@@ -490,6 +490,8 @@ const PLAYER_GEO={
 const playerMeshGeo=(traits,part)=>traits.playerStyle?PLAYER_GEO[part]:(HGEO[part]||HGEO.sphere);
 function humanPart(parent,geo,mat,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=false;o.receiveShadow=false;parent.add(o);return o}
 function finalizeHumanSkeleton(g,bones){g.bones=bones;g.skeleton=new T.Skeleton(bones);g.skeleton.calculateInverses();g.skeleton.update();return g.skeleton}
+// Safety pass: a stray oversized sphere can cover an NPC like a balloon. Keep only human-scale rounded details (head, shoes, joints).
+function removeOversizedNpcSpheres(g){g.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='SphereGeometry')return;const scale=Math.max(Math.abs(o.scale.x),Math.abs(o.scale.y),Math.abs(o.scale.z));if(scale>.31){o.visible=false;o.userData.npcOversizedSphereRemoved=true}})}
 function person(shirt,pants,skin,hair,traits={}){
  const Joint=traits.playerRig?T.Bone:T.Group;
  const g=new T.Group(),pivot=new Joint(),rig=new Joint(),bones=traits.playerRig?[pivot,rig]:[],sm=hm(HUMAN.skin,skin,.9),cm=hm(HUMAN.cloth,shirt,.78),pm=hm(HUMAN.cloth,pants,.86),hmr=hm(HUMAN.cloth,hair,.93),actionRoot=traits.playerRig?new T.Group():g;if(traits.playerRig){g.add(actionRoot);actionRoot.position.y=1.15}actionRoot.add(pivot);pivot.position.y=traits.playerRig?-.13:1.02;pivot.add(rig);rig.position.y=-1.02;
@@ -587,6 +589,7 @@ function person(shirt,pants,skin,hair,traits={}){
  if(g.age==='child'){g.scale.setScalar(.75+rnd(.07));head.scale.setScalar(1.12);body.scale.set(.93,.94,.93);g.child=true}
  else if(g.sex==='F'){body.scale.set(1.035,1,1.015)}
  if(g.sex==='F'&&traits.hairLength){humanPart(head,HGEO.sphere,hmr,-.18,.27,-.045,.055,.21,.065);humanPart(head,HGEO.sphere,hmr,.18,.27,-.045,.055,.21,.065)}
+ if(!traits.playerRig)removeOversizedNpcSpheres(g);
  return g
 }
 const swing=(g,t,a,run=0,direction=1)=>{const phase=t*(g.stride||1)*direction,s=Math.sin(phase),c=Math.cos(phase),walkAmp=a*(.48+run*.12),runAmt=run;g.l.rotation.x=s*walkAmp;g.r.rotation.x=-s*walkAmp;if(g.l2)g.l2.rotation.x=Math.max(0,-s)*(.42+.24*runAmt)*a;if(g.r2)g.r2.rotation.x=Math.max(0,s)*(.42+.24*runAmt)*a;if(g.l3)g.l3.rotation.x=-Math.max(0,s)*(.20+.12*runAmt)*a;if(g.r3)g.r3.rotation.x=-Math.max(0,-s)*(.20+.12*runAmt)*a;g.al.rotation.x=-s*walkAmp*.83-.025*a;g.ar.rotation.x=s*walkAmp*.83-.025*a;g.al.rotation.z=-.035*a+Math.max(0,s)*.035*a;g.ar.rotation.z=.035*a-Math.max(0,-s)*.035*a;if(g.al2)g.al2.rotation.x=-(.075+.34*runAmt)*a+Math.max(0,s)*(.13+.10*runAmt)*a;if(g.ar2)g.ar2.rotation.x=-(.075+.34*runAmt)*a+Math.max(0,-s)*(.13+.10*runAmt)*a;if(g.al3){g.al3.rotation.x=c*.045*a;g.al3.rotation.z=-c*.018*a}if(g.ar3){g.ar3.rotation.x=-c*.045*a;g.ar3.rotation.z=c*.018*a}g.body.rotation.x=-.012*a-.035*runAmt*a;g.body.rotation.y=c*.018*a;g.body.rotation.z=Math.sin(phase)*(.012+.008*runAmt)*a;g.pivot.rotation.y=Math.sin(phase)*.018*a;g.pivot.rotation.z=Math.sin(phase*2)*.006*a;if(g.fingers)for(let i=0;i<g.fingers.length;i++){const d=g.fingers[i],flex=.08+.10*runAmt+.045*Math.sin(phase+i*.7);d.base.rotation.x=flex;d.tip.rotation.x=flex*.45}};
