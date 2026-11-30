@@ -652,7 +652,7 @@ for(let n=0;n<NPC_TOTAL;n++){
  const lowDetail=nearHome?Math.random()<(touch?.32:.45):Math.random()<(touch?.65:.58),traits={sex,age,lowDetail,skirt:sex==='F'&&!child&&Math.random()<.16,skirtColor:shirt,hairLength:sex==='F'&&Math.random()<.48};
  const g=person(shirt,pick(PN),pick(SK),pick(HR),traits);g.stride=child?.75+rnd(.20):.82+rnd(.34);if(!child)g.scale.setScalar(.92+rnd(.16));else{g.scale.multiplyScalar(.96+rnd(.10));g.head.rotation.x=.015+rnd(.03)}
  const o={g,x:px,z:pz,dx:0,dz:0,sp:1.1+rnd(.7),speed:1.2,t:rnd(6),mode:'walk',phase:0,route:0,wait:0,think:rnd(.3),yield:0,notice:0,scan:.15+rnd(.2),blink:.8+rnd(3.5),blockedTime:0,walkSpeed:0,action:'walk',detourPath:null,detourIndex:0,crossWait:0,simAccum:rnd(.20)};
- o.age=age;o.sex=sex;o.isChild=child;o.stroller=sex==='F'&&!child&&Math.random()<.16;if(o.stroller)addStroller(g,pick([0x647d91,0x8a6577,0x637b5c,0x9b7954]));npcGoal(o);o.g.position.set(o.x,0,o.z);o.g.rotation.y=rnd(2*PI);S.add(g);npcs.push(o)
+ o.age=age;o.sex=sex;o.isChild=child;o.stroller=false;o.stuckTimer=0;npcGoal(o);o.g.position.set(o.x,0,o.z);o.g.rotation.y=rnd(2*PI);S.add(g);npcs.push(o)
 }
 
 /* armas fictícias, procurado e serviços públicos */
@@ -1410,12 +1410,12 @@ function update(dt){
             else n.dx=n.dz=0;
           }
         }
-        if(n.nearPerson&&n.nearDist<.62&&Math.hypot(n.nearPerson.dx,n.nearPerson.dz)>.1){n.dx=n.dz=0;n.blockedTime+=stepDelta;if(n.blockedTime>1.35){npcGoal(n);n.blockedTime=0}}else n.blockedTime=Math.max(0,n.blockedTime-stepDelta*.8)
+        if(n.mode!=='flee'&&n.nearPerson&&n.nearDist<.62&&Math.hypot(n.nearPerson.dx,n.nearPerson.dz)>.1){n.dx=n.dz=0;n.blockedTime+=stepDelta;if(n.blockedTime>1.1){n.detourPath=null;n.crossingGate=null;npcGoal(n);n.blockedTime=0}}else n.blockedTime=Math.max(0,n.blockedTime-stepDelta*.8)
       }
       if(solid(n.x,n.z)){n.x=(n.ox!==undefined?n.ox:n.x);n.z=(n.oz!==undefined?n.oz:n.z);n.mode='idle';n.wait=.3;npcGoal(n)}
       if(Math.hypot(n.dx,n.dz)>.01)n.face=Math.atan2(n.dx,n.dz)
     }
-    const moving=Math.hypot(n.dx,n.dz)>.01,targetSpeed=moving?n.speed:0;n.walkSpeed+=(targetSpeed-n.walkSpeed)*Math.min(1,stepDelta*(moving?3.5:6));n.t+=stepDelta*(.6+n.walkSpeed*5.8);
+    const moving=Math.hypot(n.dx,n.dz)>.01,targetSpeed=moving?n.speed:0;n.walkSpeed+=(targetSpeed-n.walkSpeed)*Math.min(1,stepDelta*(moving?5:7));const wantsMove=n.mode==='walk'||n.mode==='flee';if(wantsMove&&!moving&&n.action!=='wait-crossing'&&n.yield<=.02&&n.notice<=0){n.stuckTimer=(n.stuckTimer||0)+stepDelta;if(n.stuckTimer>1.15){n.detourPath=null;n.crossingGate=null;n.crossWait=0;n.action='walk';npcGoal(n);n.stuckTimer=0}}else n.stuckTimer=0;n.t+=stepDelta*(.6+n.walkSpeed*5.8);
     if(!n.g.visible){n.g.position.set(n.x,0,n.z);n.g.rotation.y+=wrap((n.face||0)-n.g.rotation.y)*Math.min(1,stepDelta*5.5);continue}
     swing(n.g,n.t,clamp(n.walkSpeed/1.35,0,1),n.mode==='flee'?1:0);if(n.g.skeleton)n.g.skeleton.update();if(n.g.stroller&&n.g.al2&&n.g.ar2){const hold=moving?-.60:0;n.g.al.rotation.x+=(hold-n.g.al.rotation.x)*Math.min(1,stepDelta*5);n.g.ar.rotation.x+=(hold-n.g.ar.rotation.x)*Math.min(1,stepDelta*5);n.g.al2.rotation.x+=((moving?-.36:0)-n.g.al2.rotation.x)*Math.min(1,stepDelta*5);n.g.ar2.rotation.x+=((moving?-.36:0)-n.g.ar2.rotation.x)*Math.min(1,stepDelta*5);n.g.stroller.rotation.x=Math.sin(n.t*2)*.012*n.walkSpeed}
     if(n.g.body){n.g.body.position.y=(moving?Math.abs(Math.sin(n.t*2))*.032:Math.sin(n.t*1.4)*.009);n.g.body.rotation.z=moving?Math.sin(n.t)*.022:0}
