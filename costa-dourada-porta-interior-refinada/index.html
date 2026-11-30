@@ -467,11 +467,11 @@ function person(shirt,pants,skin,hair,traits={}){
  if(!traits.playerStyle&&Math.random()<.24){const beard=hmr;humanPart(head,HGEO.sphere,beard,0,.182,.146,.125,.073,.085);if(Math.random()<.68){humanPart(head,HGEO.sphere,beard,-.048,.218,.202,.047,.020,.018);humanPart(head,HGEO.sphere,beard,.048,.218,.202,.047,.020,.018)}}
  // Collar, shirt placket and pockets make the clothing read as layered fabric.
  humanPart(body,new T.CylinderGeometry(.12,.19,.11,8),cm,0,1.73,.015,1,1,.9);
+ const outfit=traits.playerStyle?0:(traits.outfit!=null?traits.outfit:(rnd(6)|0)),trim=hm(HUMAN.trim,traits.playerStyle?0x8c765e:[0xd4b27c,0xe8e1d1,0x26313b,0xf0c05a,0x7f3030,0x477c70][outfit],.82);
  if(traits.playerStyle){const collar=new T.Mesh(new T.TorusGeometry(.132,.012,5,18),trim);collar.rotation.x=PI/2;collar.position.set(0,1.745,.025);collar.castShadow=false;body.add(collar);humanPart(body,new T.BoxGeometry(.34,.022,.014),trim,0,.81,.188);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,-.17,.84,.115);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,.17,.84,.115);for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.17,.018,.014),trim,side*.20,1.22,.219);humanPart(body,new T.BoxGeometry(.13,.018,.014),trim,side*.365,1.48,.01)}}
  for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.10,.38,.035),cm,side*.19,1.35,.221,.8,1,1);humanPart(body,HGEO.sphere,HUMAN.sclera,side*.105,1.46,.236,.012,.012,.010)}
  humanPart(body,new T.BoxGeometry(.11,.16,.035),cm,-.12,1.25,.218,.68,1,1);humanPart(body,new T.BoxGeometry(.11,.16,.035),cm,.12,1.25,.218,.68,1,1);
  // Outfit-specific stitching, zips, hems and sleeve details add readable clothing variety.
- const outfit=traits.playerStyle?0:(traits.outfit!=null?traits.outfit:(rnd(6)|0)),trim=hm(HUMAN.trim,traits.playerStyle?0x8c765e:[0xd4b27c,0xe8e1d1,0x26313b,0xf0c05a,0x7f3030,0x477c70][outfit],.82);
  if(outfit===0||outfit===3||outfit===5){humanPart(body,new T.BoxGeometry(.018,.46,.013),trim,0,1.35,.244);humanPart(body,new T.BoxGeometry(.28,.018,.018),trim,0,1.10,.238)}
  if(traits.sex==='F'&&traits.age==='adult'&&traits.skirt){const skirtMat=hm(HUMAN.cloth,traits.skirtColor||shirt,.88);humanPart(body,new T.CylinderGeometry(.205,.315,.34,12),skirtMat,0,.82,0,1,1,.9);humanPart(body,new T.BoxGeometry(.42,.035,.31),trim,0,.65,0)}
  if(outfit===1||outfit===4){humanPart(body,new T.BoxGeometry(.29,.075,.028),trim,0,1.57,.211);humanPart(body,new T.BoxGeometry(.28,.025,.028),trim,0,.91,.163)}
