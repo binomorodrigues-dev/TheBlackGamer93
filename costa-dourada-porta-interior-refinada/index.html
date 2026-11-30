@@ -183,7 +183,8 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     if(cz+12.5<WS)zebra.push([cx+o,.08,cz+12.5,.9,4,0]);if(cz-12.5>0)zebra.push([cx+o,.08,cz-12.5,.9,4,0])}
 }
 const D=new T.Object3D();
-function inst(geo,mat,arr){const m=new T.InstancedMesh(geo,mat,arr.length);arr.forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();m.setMatrixAt(i,D.matrix)});m.castShadow=true;S.add(m)}
+const INST_TILE=PD*4;
+function inst(geo,mat,arr,castsShadow=true){if(!arr.length)return;const bins=new Map();for(const a of arr){const key=((Math.floor(a[0]/INST_TILE))|0)+','+((Math.floor(a[2]/INST_TILE))|0);let q=bins.get(key);if(!q){q=[];bins.set(key,q)}q.push(a)}for(const items of bins.values()){const m=new T.InstancedMesh(geo,mat,items.length);for(let i=0;i<items.length;i++){const a=items[i];D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();m.setMatrixAt(i,D.matrix)}m.instanceMatrix.needsUpdate=true;m.castShadow=castsShadow;m.frustumCulled=true;S.add(m)}}
 {const zg=new T.PlaneGeometry(1,1);zg.rotateX(-PI/2);const zi=new T.InstancedMesh(zg,L(0xf2f0e6),zebra.length);zebra.forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],1,a[4]);D.rotation.set(0,0,0);D.updateMatrix();zi.setMatrixAt(i,D.matrix)});S.add(zi)}
 
 /* fachadas e prédios */
@@ -195,11 +196,11 @@ const FAC=[0,1,2,3,4,5].map(()=>{const m=document.createElement('canvas'),e=docu
   return[m,e].map(c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;return t})});
 const tc={};
 function tx(p,w,h,e){const rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.round(h/14)),k=p+'|'+rw+'|'+rh+'|'+e;if(!tc[k]){const t=FAC[p][e].clone();t.repeat.set(rw,rh);t.needsUpdate=true;tc[k]=t}return tc[k]}
-const TINT=[0xffd6c0,0xffe8c0,0xc0f0ea,0xdccaf0,0xf0e8d8,0xc8d8f5,0xf5b8a0,0xb8d8a8],ROOF=L(0x4a4452);
+const TINT=[0xffd6c0,0xffe8c0,0xc0f0ea,0xdccaf0,0xf0e8d8,0xc8d8f5,0xf5b8a0,0xb8d8a8],ROOF=L(0x4a4452),CITY_CORE_BOX=new T.BoxGeometry(1,1,1);
+const BX_MATERIALS=new Map(),BX_MATERIAL_ARRAYS=new Map(),BX_SOLID_MATERIALS=new Map();
 function bx(w,h,d,x,y,z,tint,win=true,col){
-  let m;
-  if(win){const p=(Math.random()*FAC.length)|0,s=L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),emissive:0xffffff,emissiveIntensity:0});NIGHT.win.push(s);m=[s,s,ROOF,ROOF,s,s]}else m=L(col);
-  const o=mk(new T.BoxGeometry(w,h,d),m);o.receiveShadow=true;o.position.set(x,y+h/2,z);S.add(o);return o
+  let m;if(win){const p=(Math.random()*FAC.length)|0,rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.round(h/14)),key=`${tint}|${p}|${rw}|${rh}`;let mat=BX_MATERIALS.get(key);if(!mat){mat=L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),emissive:0xffffff,emissiveIntensity:0});BX_MATERIALS.set(key,mat);NIGHT.win.push(mat)}m=BX_MATERIAL_ARRAYS.get(key);if(!m){m=[mat,mat,ROOF,ROOF,mat,mat];BX_MATERIAL_ARRAYS.set(key,m)}}else{m=BX_SOLID_MATERIALS.get(col);if(!m){m=L(col);BX_SOLID_MATERIALS.set(col,m)}}
+  const o=mk(CITY_CORE_BOX,m);o.scale.set(w,h,d);o.receiveShadow=true;o.position.set(x,y+h/2,z);S.add(o);return o
 }
 const ARCH={
  frame:L(0x77777a,{roughness:.72}),dark:L(0x20252d,{roughness:.9}),metal:L(0x9b9b96,{roughness:.34,metalness:.62}),paintBand:[0x315b70,0x8e563d,0x987b42,0x536b54,0x626078].map(c=>L(c,{roughness:.68,metalness:.04})),paintLight:[0xc9b99f,0xb8c5c1,0xd5b8a8,0xaebbd0].map(c=>L(c,{roughness:.74})),glass:new T.MeshStandardMaterial({color:0x29475b,emissive:0x102635,emissiveIntensity:.04,roughness:.22,metalness:.22,envMapIntensity:.8}),
@@ -296,9 +297,9 @@ function house(cx,cz,seed){
  // Pitched tiled roof with fascia, ridge and a masonry chimney; roof parts are real geometry.
  const roof=HOUSE_MAT.roof[seed%4];
  const pitch=.44,slope=Math.sqrt((d*.56/2)**2+3.6**2);
- for(const side of[-1,1]){const panel=new T.Mesh(new T.BoxGeometry(w+1.4,.42,slope),roof);panel.position.set(cx,h+1.55,cz+side*d*.14);panel.rotation.x=side*pitch;panel.castShadow=true;S.add(panel)}
+ for(const side of[-1,1]){const panel=new T.Mesh(CITY_CORE_BOX,roof);panel.scale.set(w+1.4,.42,slope);panel.position.set(cx,h+1.55,cz+side*d*.14);panel.rotation.x=side*pitch;panel.castShadow=true;S.add(panel)}
  detailBox(w+1.3,.40,.42,cx,h+3.3,cz,ARCH.metal);
- const chimney=L(0x74665d,{roughness:.91}),chim=new T.Mesh(new T.BoxGeometry(1.8,4.2,1.8),chimney);chim.position.set(cx+w*.29,h+2.4,cz+d*.12);chim.castShadow=true;S.add(chim);
+ const chimney=L(0x74665d,{roughness:.91}),chim=new T.Mesh(CITY_CORE_BOX,chimney);chim.scale.set(1.8,4.2,1.8);chim.position.set(cx+w*.29,h+2.4,cz+d*.12);chim.castShadow=true;S.add(chim);
  detailBox(2.1,.30,2.1,cx+w*.29,h+4.55,cz+d*.12,ARCH.metal);
  // Front garden, stepping-stone approach, low fence with a central gate.
  detailBox(w+2,.06,3.8,cx,.045,front-5.3,HOUSE_MAT.grass);
@@ -312,7 +313,7 @@ function house(cx,cz,seed){
 const GL=[],SGN=['CAFÉ','PIZZA','HOTEL','BANCO','MERCADO','FARMÁCIA','BAR','LOJA','CINEMA','PADARIA'].map(t=>{const c=document.createElement('canvas');c.width=256;c.height=48;const g=c.getContext('2d');g.fillStyle=pick(['#e8553d','#2a5db0','#1f8a70','#7a3fb0','#c9902a','#2a2a30']);g.fillRect(0,0,256,48);g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(3,3,250,42);g.fillStyle='#fff';g.font='bold 30px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,26);const x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;return L(0xffffff,{map:x,emissiveMap:x,emissive:0xffffff,emissiveIntensity:0})});
 SGN.forEach(m=>NIGHT.win.push(m));
 function sign(x,y,z,w,h,n){const m=new T.Mesh(new T.PlaneGeometry(w,h),SGN[Math.abs(n|0)%SGN.length]);m.position.set(x,y,z);m.rotation.y=PI;S.add(m);GL.push([x,y,z-1.5])}
-function canopy(cx,cz,w){const m=L(0x3a3640),c=mk(new T.BoxGeometry(w,.5,5),m);c.position.set(cx,5.2,cz-27.5);S.add(c);for(const s of[-1,1]){const p=mk(new T.BoxGeometry(.4,5,.4),m);p.position.set(cx+s*(w/2-.4),2.6,cz-29.4);S.add(p)}GL.push([cx,4.6,cz-28])}
+function canopy(cx,cz,w){const m=L(0x3a3640),c=mk(CITY_CORE_BOX,m);c.scale.set(w,.5,5);c.position.set(cx,5.2,cz-27.5);S.add(c);for(const s of[-1,1]){const p=mk(CITY_CORE_BOX,m);p.scale.set(.4,5,.4);p.position.set(cx+s*(w/2-.4),2.6,cz-29.4);S.add(p)}GL.push([cx,4.6,cz-28])}
 const TR=[],PM=[],BU=[],ST=[],LP=[],FLOWER=[],TUFT=[],CITY_AO=[];
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   const cx=i*PD+50,cz=j*PD+50;
@@ -337,7 +338,7 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     for(let t=0;t<3;t++)bx(5,2.5,6,cx-14+t*14,h+1.2,cz+hash(t,i)*16-8,0,false,0x8a8a92);decorateBuilding(cx,cz,48,48,h,'mid',i*17+j*5)
   }else if(r<.75){ // baixo: lojas
     for(const s of[-1,1]){const h=7+hash(i*s+3,j+s)*6,x=cx+s*12.5;bx(23,h,48,x,0,cz,TINT[(hash(i+s,j*9)*8)|0]);
-      const aw=mk(new T.BoxGeometry(23,.5,3.4),L(pick([0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff])));aw.position.set(x,4.2,cz-25.4);S.add(aw);
+      const aw=mk(CITY_CORE_BOX,L(pick([0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff])));aw.scale.set(23,.5,3.4);aw.position.set(x,4.2,cz-25.4);S.add(aw);
       bx(23,.8,48,x,h,cz,0,false,0x3a3640);sign(x,5.9,cz-25.2,13,2,i*5+j*3+s);decorateBuilding(x,cz,23,48,h,'shop',i*17+j*5+(s>0?1:0))}
   }else{ // rua residencial de casas térreas
     for(const side of[-1,1])house(cx+side*13,cz,i*73+j*19+(side>0?7:3));
@@ -361,24 +362,24 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
  inst(cn,L(0x3a7640,{roughness:.96}),TR);inst(cn2,L(0x52884b,{roughness:.96}),TR);inst(cn3,L(0x326e3a,{roughness:.97}),TR);
  const clump=new T.IcosahedronGeometry(1,2);clump.scale(1.12,1.02,.96);const canopySets=[[],[],[]],canopyMats=[0x3a7440,0x4a8246,0x5b8c4b].map(c=>new T.MeshStandardMaterial({color:c,roughness:.97}));
  const offsets=[[0,0,0],[-1.18,.55,.48],[1.1,.34,-.55]];for(const a of TR)for(let k=0;k<3;k++){const off=offsets[k],sc=a[3]*(k===0?1.08:.86);canopySets[k].push([a[0]+off[0]*a[3],4.45*a[3]+off[1]*a[3],a[2]+off[2]*a[3],sc,0,a[5]+k*1.7])}
- for(let k=0;k<3;k++){const mesh=new T.InstancedMesh(clump,canopyMats[k],canopySets[k].length);canopySets[k].forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix);const hue=hash(i,k)*.045-.02;mesh.setColorAt(i,new T.Color().setHSL(.30+hue,.34,.34+hash(k,i)*.12))});mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.castShadow=true;S.add(mesh)}
+ for(let k=0;k<3;k++){const mesh=new T.InstancedMesh(clump,canopyMats[k],canopySets[k].length);canopySets[k].forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix);const hue=hash(i,k)*.045-.02;mesh.setColorAt(i,new T.Color().setHSL(.30+hue,.34,.34+hash(k,i)*.12))});mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.castShadow=false;S.add(mesh)}
  inst(pt,L(0x806247,{roughness:.96}),PM);inst(pf,L(0x428849,{roughness:.95}),PM);inst(bg,L(0x3d7841,{roughness:.97}),BU);
  const lp=new T.CylinderGeometry(.12,.16,7,6);lp.translate(0,3.5,0);const lh=new T.BoxGeometry(1.4,.3,.6);lh.translate(0,7,0);inst(lp,L(0x333338),LP);inst(lh,NIGHT.lamp,LP);
  // Compact blooms, seed heads and fine grass clumps are instanced in parks and front gardens.
- const stemGeo=new T.CylinderGeometry(.018,.027,.42,5);stemGeo.translate(0,.21,0);const bloomGeo=new T.SphereGeometry(.095,10,8);bloomGeo.scale(1,.52,1);bloomGeo.translate(0,.43,0);inst(stemGeo,L(0x477547,{roughness:.97}),FLOWER);
+ const stemGeo=new T.CylinderGeometry(.018,.027,.42,5);stemGeo.translate(0,.21,0);const bloomGeo=new T.SphereGeometry(.095,10,8);bloomGeo.scale(1,.52,1);bloomGeo.translate(0,.43,0);inst(stemGeo,L(0x477547,{roughness:.97}),FLOWER,false);
  const bloomCols=[0xf4d86c,0xf0eee4,0xe88b86,0xb8a1d5,0xf0a64c],petalMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.70}),centerMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.68}),petalMeshes=[];
  for(let k=0;k<5;k++){const pg=new T.SphereGeometry(1,9,7);pg.scale(.073,.025,.043);pg.translate(.052,.43,0);pg.rotateY(k*PI*2/5);petalMeshes.push(new T.InstancedMesh(pg,petalMat,FLOWER.length))}
  const flowerCenters=new T.InstancedMesh(bloomGeo,centerMat,FLOWER.length);
  FLOWER.forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();flowerCenters.setMatrixAt(i,D.matrix);const fc=new T.Color(bloomCols[i%bloomCols.length]);flowerCenters.setColorAt(i,fc);for(const m of petalMeshes){m.setMatrixAt(i,D.matrix);m.setColorAt(i,fc)}});
- for(const m of[flowerCenters,...petalMeshes]){m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.castShadow=false;S.add(m)}
- const tuftGeo=new T.ConeGeometry(.055,.36,5);tuftGeo.translate(0,.18,0);for(let q=0;q<3;q++){const arr=TUFT.map(a=>[a[0]+Math.sin(q*PI/3)*.075,a[1],a[2]+Math.cos(q*PI/3)*.075,a[3],0,a[5]+q*PI/3]);inst(tuftGeo,new T.MeshStandardMaterial({color:[0x536e3d,0x71884a,0x849252][q],roughness:.98}),arr)}
+ for(const m of[flowerCenters,...petalMeshes]){m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.castShadow=false;m.frustumCulled=true;S.add(m)}
+ const tuftGeo=new T.ConeGeometry(.055,.36,5);tuftGeo.translate(0,.18,0);for(let q=0;q<3;q++){const arr=TUFT.map(a=>[a[0]+Math.sin(q*PI/3)*.075,a[1],a[2]+Math.cos(q*PI/3)*.075,a[3],0,a[5]+q*PI/3]);inst(tuftGeo,new T.MeshStandardMaterial({color:[0x536e3d,0x71884a,0x849252][q],roughness:.98}),arr,false)}
 }
 // A sparse layer of small, dry fallen leaves gathers around trees and garden edges.
 const DRY_LEAF_COUNT=Math.min(TR.length*2,touch?72:190),dryLeafGeo=new T.SphereGeometry(1,9,6),dryLeafMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:0}),dryLeafColors=[0x8b6138,0xa47443,0x987943,0x6f683d,0xb18755,0x76533b],dryLeafMesh=new T.InstancedMesh(dryLeafGeo,dryLeafMat,DRY_LEAF_COUNT),dryLeafItems=[];
 dryLeafGeo.scale(.17,.014,.075);
 for(let i=0;i<DRY_LEAF_COUNT;i++){const tree=TR[(Math.random()*TR.length)|0],a=Math.random()*PI*2,r=.8+Math.random()*3.8,item={x:tree[0]+Math.cos(a)*r,z:tree[2]+Math.sin(a)*r,y:.038+Math.random()*.012,size:.55+Math.random()*.72,yaw:Math.random()*PI*2,phase:Math.random()*PI*2,tilt:(Math.random()-.5)*.22};dryLeafItems.push(item);D.position.set(item.x,item.y,item.z);D.scale.setScalar(item.size);D.rotation.set(0,item.yaw,0);D.updateMatrix();dryLeafMesh.setMatrixAt(i,D.matrix);dryLeafMesh.setColorAt(i,new T.Color(dryLeafColors[i%dryLeafColors.length]))}
 dryLeafMesh.instanceMatrix.needsUpdate=true;dryLeafMesh.instanceColor.needsUpdate=true;dryLeafMesh.castShadow=false;dryLeafMesh.frustumCulled=true;S.add(dryLeafMesh);
-function updateDryLeaves(t){for(let i=0;i<dryLeafItems.length;i++){const a=dryLeafItems[i],flutter=Math.sin(t*.72+a.phase),drift=Math.sin(t*.21+a.phase)*.055;D.position.set(a.x+drift,a.y+Math.max(0,flutter)*.006,a.z+Math.cos(t*.25+a.phase)*.035);D.scale.setScalar(a.size);D.rotation.set(a.tilt+flutter*.035,a.yaw+flutter*.035,0);D.updateMatrix();dryLeafMesh.setMatrixAt(i,D.matrix)}dryLeafMesh.instanceMatrix.needsUpdate=true}
+let dryLeafLastUpdate=-1;function updateDryLeaves(t){if(dryLeafLastUpdate>=0&&t-dryLeafLastUpdate<.12)return;dryLeafLastUpdate=t;for(let i=0;i<dryLeafItems.length;i++){const a=dryLeafItems[i],flutter=Math.sin(t*.72+a.phase),drift=Math.sin(t*.21+a.phase)*.055;D.position.set(a.x+drift,a.y+Math.max(0,flutter)*.006,a.z+Math.cos(t*.25+a.phase)*.035);D.scale.setScalar(a.size);D.rotation.set(a.tilt+flutter*.035,a.yaw+flutter*.035,0);D.updateMatrix();dryLeafMesh.setMatrixAt(i,D.matrix)}dryLeafMesh.instanceMatrix.needsUpdate=true}
 // Broad, softly faded contact shadows anchor buildings and tree canopies to the ground.
 // Low, irregular ridgelines outside the playable boundary soften the horizon and give the megacity scale.
 const ridgeGeo=new T.ConeGeometry(1,1,7,2),ridgeMat=new T.MeshStandardMaterial({color:0x667363,roughness:1,flatShading:true}),ridges=[];
@@ -736,9 +737,9 @@ function updateBirds(dt){for(let i=0;i<birds.length;i++){const b=birds[i];b.head
 let paused=false,TS=1,Q=1,VIB=true,AC,mg,eg,ag,eo,engineOsc=[],engineFilter,engineNoiseGain,engineRpm=850,engineThrottle=0,engineGear=0,engineThrottlePrev=0,exhaustStarted=false,cd=0,gpad=null,menuI=0,GP={f:0,t:0,hb:false,run:false},pb=[];const V={m:.7,e:.7,a:.5};
 try{const s=JSON.parse(localStorage.getItem('cd3d')||'{}');if(s.V)Object.assign(V,s.V);if(s.Q!=null)Q=s.Q;if(s.TS!=null)TS=s.TS;if(s.VIB!=null)VIB=s.VIB}catch(e){}
 const save=()=>{try{localStorage.setItem('cd3d',JSON.stringify({V,Q,TS,VIB}))}catch(e){}};
-function applyRenderResolution(){const qualityCap=touch?Math.min(1.08,[.88,.98,1.08][Q]):[1,1.3,1.75][Q];R.setPixelRatio(Math.min(devicePixelRatio||1,qualityCap*perfScale));R.setSize(innerWidth,innerHeight)}
-function adaptRenderResolution(dt){perfAvg=perfAvg?perfAvg*.90+dt*.10:dt;perfSample+=dt;if(perfSample<1)return;perfSample=0;const previous=perfScale;if(perfAvg>.045)perfScale=Math.max(touch?.68:.72,perfScale-.10);else if(perfAvg>.034)perfScale=Math.max(touch?.78:.84,perfScale-.05);else if(perfAvg<.022)perfScale=Math.min(touch?1.08:1.12,perfScale+.025);if(Math.abs(previous-perfScale)>.025)applyRenderResolution()}
-function applyQ(){applyRenderResolution();R.shadowMap.enabled=touch?Q>=2:Q>0;sun.castShadow=touch?Q>=2:Q>0;const shadowSize=Q===2?(touch?384:1536):(touch?256:768);sun.shadow.mapSize.set(shadowSize,shadowSize);S.fog.far=Q?330:200;if(aoMat)aoMat.opacity=Q===0?.60:1}
+function applyRenderResolution(){const qualityCap=touch?Math.min(1.04,[.76,.88,1.00][Q]):[.92,1.16,1.55][Q];R.setPixelRatio(Math.min(devicePixelRatio||1,qualityCap*perfScale));R.setSize(innerWidth,innerHeight)}
+function adaptRenderResolution(dt){perfAvg=perfAvg?perfAvg*.86+dt*.14:dt;perfSample+=dt;if(perfSample<.5)return;perfSample=0;const previous=perfScale;if(perfAvg>.042)perfScale=Math.max(touch?.66:.72,perfScale-.08);else if(perfAvg>.032)perfScale=Math.max(touch?.76:.82,perfScale-.04);else if(perfAvg<.022)perfScale=Math.min(touch?1.04:1.12,perfScale+.035);if(Math.abs(previous-perfScale)>.025)applyRenderResolution()}
+function applyQ(){applyRenderResolution();R.shadowMap.enabled=touch?Q>=2:Q>0;sun.castShadow=touch?Q>=2:Q>0;const shadowSize=Q===2?(touch?384:1024):(touch?256:768);sun.shadow.mapSize.set(shadowSize,shadowSize);S.fog.far=Q?330:200;if(aoMat)aoMat.opacity=Q===0?.60:1}
 $('vm').value=V.m*100;$('ve').value=V.e*100;$('va').value=V.a*100;$('ql').value=Q;$('ts').value=TS;$('vb').checked=VIB;applyQ();
 $('vm').oninput=e=>{V.m=e.target.value/100;save()};$('ve').oninput=e=>{V.e=e.target.value/100;save()};$('va').oninput=e=>{V.a=e.target.value/100;save()};
 $('ql').onchange=e=>{Q=+e.target.value;applyQ();aoMat.opacity=Q===0?.60:1;save()};$('ts').onchange=e=>{TS=+e.target.value;save()};$('vb').onchange=e=>{VIB=e.target.checked;save()};$('hr').oninput=e=>{clock=+e.target.value};
