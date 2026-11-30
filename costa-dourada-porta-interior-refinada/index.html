@@ -458,6 +458,17 @@ function hm(cache,c,rough=.84){if(!cache.has(c))cache.set(c,L(c,cache===HUMAN.cl
 const HGEO={sphere:new T.SphereGeometry(1,16,12),eye:new T.SphereGeometry(1,10,8),hair:new T.SphereGeometry(1,12,8,0,2*PI,0,1.65),
  torso:new T.LatheGeometry([new T.Vector2(0,.01),new T.Vector2(.19,.02),new T.Vector2(.27,.10),new T.Vector2(.25,.28),new T.Vector2(.30,.55),new T.Vector2(.27,.72),new T.Vector2(.16,.82),new T.Vector2(0,.84)],12),
  upper:new T.CylinderGeometry(.115,.09,.43,8,1),fore:new T.CylinderGeometry(.085,.065,.37,8,1),thigh:new T.CylinderGeometry(.13,.105,.47,9,1),shin:new T.CylinderGeometry(.095,.07,.42,8,1),neck:new T.CylinderGeometry(.085,.10,.17,8,1),shoe:new T.SphereGeometry(1,10,7)};
+// Dedicated smoother, softly tapered forms for the playable character; NPC meshes stay unchanged.
+const PLAYER_GEO={
+ sphere:new T.SphereGeometry(1,24,16),
+ torso:new T.LatheGeometry([new T.Vector2(0,.01),new T.Vector2(.18,.02),new T.Vector2(.245,.065),new T.Vector2(.265,.13),new T.Vector2(.247,.23),new T.Vector2(.258,.36),new T.Vector2(.295,.55),new T.Vector2(.276,.69),new T.Vector2(.225,.78),new T.Vector2(.13,.83),new T.Vector2(0,.84)],24),
+ upper:new T.LatheGeometry([new T.Vector2(0,-.22),new T.Vector2(.052,-.22),new T.Vector2(.078,-.20),new T.Vector2(.095,-.15),new T.Vector2(.091,-.02),new T.Vector2(.106,.10),new T.Vector2(.114,.17),new T.Vector2(.089,.21),new T.Vector2(.05,.22),new T.Vector2(0,.22)],18),
+ fore:new T.LatheGeometry([new T.Vector2(0,-.19),new T.Vector2(.045,-.19),new T.Vector2(.064,-.17),new T.Vector2(.070,-.08),new T.Vector2(.079,.035),new T.Vector2(.083,.12),new T.Vector2(.067,.17),new T.Vector2(.042,.185),new T.Vector2(0,.185)],18),
+ thigh:new T.LatheGeometry([new T.Vector2(0,-.24),new T.Vector2(.075,-.235),new T.Vector2(.105,-.215),new T.Vector2(.121,-.16),new T.Vector2(.128,-.04),new T.Vector2(.137,.08),new T.Vector2(.132,.17),new T.Vector2(.105,.22),new T.Vector2(.07,.235),new T.Vector2(0,.24)],18),
+ shin:new T.LatheGeometry([new T.Vector2(0,-.21),new T.Vector2(.052,-.205),new T.Vector2(.068,-.18),new T.Vector2(.077,-.10),new T.Vector2(.087,.025),new T.Vector2(.094,.12),new T.Vector2(.087,.17),new T.Vector2(.064,.195),new T.Vector2(.045,.21),new T.Vector2(0,.21)],18),
+ neck:new T.CylinderGeometry(.084,.105,.17,16,1),shoe:new T.SphereGeometry(1,20,14)
+};
+const playerMeshGeo=(traits,part)=>traits.playerStyle?PLAYER_GEO[part]:HGEO[part];
 function humanPart(parent,geo,mat,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=false;o.receiveShadow=false;parent.add(o);return o}
 function finalizeHumanSkeleton(g,bones){g.bones=bones;g.skeleton=new T.Skeleton(bones);g.skeleton.calculateInverses();g.skeleton.update();return g.skeleton}
 function person(shirt,pants,skin,hair,traits={}){
@@ -473,22 +484,22 @@ function person(shirt,pants,skin,hair,traits={}){
   return g;
  }
  // Smooth torso and pelvis, neck and head; subtly varied proportions prevent copy-paste silhouettes.
- const body=new Joint();body.name='Spine';bones.push(body);rig.add(body);humanPart(body,HGEO.torso,cm,0,.99,0,.91+rnd(.18),1,.78+rnd(.16));
- humanPart(body,HGEO.sphere,pm,0,1.02,0,.245,.23,.18);
- humanPart(body,HGEO.neck,sm,0,1.79,0,1,1,1);
- const head=new Joint();bones.push(head);head.position.y=1.82;body.add(head);if(traits.playerStyle)head.scale.setScalar(1.07);
- humanPart(head,HGEO.sphere,sm,0,.26,0,.205,.263,.195);
+ const body=new Joint();body.name='Spine';bones.push(body);rig.add(body);humanPart(body,playerMeshGeo(traits,'torso'),cm,0,.99,0,.91+rnd(.10),1,.84+rnd(.08));
+ humanPart(body,playerMeshGeo(traits,'sphere'),pm,0,1.02,0,.245,.23,.18);
+ humanPart(body,playerMeshGeo(traits,'neck'),sm,0,1.79,0,1,1,1);
+ const head=new Joint();bones.push(head);head.position.y=1.82;body.add(head);if(traits.playerStyle)head.scale.setScalar(1.015);
+ const faceGeo=playerMeshGeo(traits,'sphere');humanPart(head,faceGeo,sm,0,.26,0,.195,.247,.185);
  const hairstyle=(traits.playerStyle?1:(traits.hairstyle!==undefined?traits.hairstyle:(rnd(8)|0))),hcap=humanPart(head,HGEO.hair,hmr,0,.37,-.005,.212,.235,.201);hcap.scale.set(.212+(hairstyle===1?.025:0)+(hairstyle===2?.012:0),.235+(hairstyle===2?.045:0)+(hairstyle===7?.018:0),.201);
- humanPart(head,HGEO.sphere,hmr,0,.26,-.155,.194,.205,.065);
+ humanPart(head,faceGeo,hmr,0,.26,-.155,.187,.197,.065);
  if(hairstyle===3)humanPart(head,HGEO.sphere,hmr,.12,.39,-.105,.085,.11,.09);
  if(hairstyle===4)humanPart(head,HGEO.sphere,hmr,0,.455,-.13,.095,.10,.10);
  if(hairstyle===5){humanPart(head,HGEO.sphere,hmr,0,.31,-.235,.075,.17,.085);humanPart(head,HGEO.sphere,hmr,0,.20,-.29,.055,.11,.06)}
  if(hairstyle===6){const capMat=hm(HUMAN.cloth,pick([0x263843,0x34485e,0x7d342d,0x3c6147]),.9);humanPart(head,HGEO.sphere,capMat,0,.435,-.005,.224,.095,.215);humanPart(head,new T.BoxGeometry(.22,.025,.13),capMat,0,.395,.17,1,1,1)}
  if(hairstyle===7)humanPart(head,HGEO.sphere,hmr,0,.455,-.005,.215,.09,.20);
- if(traits.playerStyle){const spike=new T.ConeGeometry(.062,.19,6);spike.translate(0,.095,0);for(let i=0;i<7;i++){const x=(i-3)*.052,y=.435+(i%2)*.025,z=i===0||i===6?-.015:.075,tuft=humanPart(head,spike,hmr,x,y,z,.88+(i%3)*.08,1,.92);tuft.rotation.z=(i-3)*-.12;tuft.rotation.x=i===3?.46:.22}for(const side of[-1,1]){const lock=humanPart(head,HGEO.sphere,hmr,side*.19,.24,.10,.045,.16,.06);lock.rotation.z=-side*.20}}
- for(const side of[-1,1])humanPart(head,HGEO.sphere,sm,side*.204,.24,0,.048,.070,.045);
- const eyes=[];for(const side of[-1,1]){const eyeW=traits.playerStyle?.046:.039,eyeH=traits.playerStyle?.039:.033,white=humanPart(head,HGEO.sphere,HUMAN.sclera,side*.073,.285,.174,eyeW,eyeH,.020),pupil=humanPart(head,HGEO.sphere,HUMAN.eye,side*.073,.285,.194,traits.playerStyle?.019:.015,traits.playerStyle?.025:.022,.014);eyes.push([white,pupil]);humanPart(head,HGEO.sphere,HUMAN.brow,side*.073,.337,.183,.050,.013,.012);if(traits.playerStyle)humanPart(head,HGEO.sphere,HUMAN.sclera,side*.067,.297,.207,.008,.009,.005)}
- humanPart(head,HGEO.sphere,sm,0,.225,.196,.034,.052,.035);humanPart(head,HGEO.sphere,HUMAN.shoe,0,.163,.189,.036,.009,.018);
+ if(traits.playerStyle){const spike=new T.ConeGeometry(.062,.19,6);spike.translate(0,.095,0);for(let i=0;i<7;i++){const x=(i-3)*.052,y=.435+(i%2)*.025,z=i===0||i===6?-.015:.075,tuft=humanPart(head,spike,hmr,x,y,z,.88+(i%3)*.08,1,.92);tuft.rotation.z=(i-3)*-.12;tuft.rotation.x=i===3?.46:.22}for(const side of[-1,1]){const lock=humanPart(head,faceGeo,hmr,side*.18,.24,.10,.041,.15,.055);lock.rotation.z=-side*.20}}
+ for(const side of[-1,1])humanPart(head,faceGeo,sm,side*.19,.24,0,.042,.064,.041);
+ const eyes=[];for(const side of[-1,1]){const eyeW=traits.playerStyle?.042:.039,eyeH=traits.playerStyle?.036:.033,white=humanPart(head,faceGeo,HUMAN.sclera,side*.073,.285,.174,eyeW,eyeH,.020),pupil=humanPart(head,faceGeo,HUMAN.eye,side*.073,.285,.194,traits.playerStyle?.017:.015,traits.playerStyle?.023:.022,.014);eyes.push([white,pupil]);humanPart(head,faceGeo,HUMAN.brow,side*.073,.337,.183,.047,.012,.011);if(traits.playerStyle)humanPart(head,faceGeo,HUMAN.sclera,side*.067,.297,.207,.007,.008,.005)}
+ humanPart(head,faceGeo,sm,0,.225,.194,.031,.048,.032);humanPart(head,faceGeo,HUMAN.shoe,0,.163,.189,.032,.008,.016);
  if(!traits.playerStyle&&Math.random()<.22){const frame=HUMAN.glass;for(const side of[-1,1]){humanPart(head,new T.BoxGeometry(.073,.013,.013),frame,side*.073,.284,.208,1,1,1);humanPart(head,new T.BoxGeometry(.013,.038,.013),frame,side*.11,.284,.208,1,1,1);humanPart(head,new T.BoxGeometry(.055,.008,.012),frame,side*.13,.284,.15,1,1,1)}humanPart(head,new T.BoxGeometry(.025,.009,.012),frame,0,.286,.209,1,1,1)}
  if(!traits.playerStyle&&Math.random()<.24){const beard=hmr;humanPart(head,HGEO.sphere,beard,0,.182,.146,.125,.073,.085);if(Math.random()<.68){humanPart(head,HGEO.sphere,beard,-.048,.218,.202,.047,.020,.018);humanPart(head,HGEO.sphere,beard,.048,.218,.202,.047,.020,.018)}}
  // Collar, shirt placket and pockets make the clothing read as layered fabric.
@@ -508,25 +519,27 @@ function person(shirt,pants,skin,hair,traits={}){
  for(const side of[-1,1])humanPart(body,new T.BoxGeometry(.16,.024,.25),HUMAN.shoe,side*.14,.095,.07);
  // Shoulder pivots with two-piece arms and hands; the lower segments are animated at the elbow.
  const arm=(side)=>{const p=new Joint();bones.push(p);p.position.set(side*.315,1.70,0);rig.add(p);
-  humanPart(p,HGEO.upper,cm,0,-.215,0,1,1,.94);
+  humanPart(p,playerMeshGeo(traits,'upper'),cm,0,-.215,0,1,1,.94);
+  // Rounded shoulder cap blends the sleeve into the chest instead of reading as a cylinder joint.
+  humanPart(p,faceGeo,cm,0,-.038,0,.116,.142,.119);
   const elbow=new Joint();bones.push(elbow);p.name=side<0?'LeftShoulder':'RightShoulder';elbow.name=side<0?'LeftElbow':'RightElbow';elbow.position.set(0,-.414,0);p.add(elbow);
-  humanPart(elbow,HGEO.sphere,sm,0,0,0,.080,.080,.075);
-  humanPart(elbow,HGEO.fore,sm,0,-.184,0,1,1,.92);
+  humanPart(elbow,faceGeo,sm,0,0,0,.074,.074,.072);
+  humanPart(elbow,playerMeshGeo(traits,'fore'),sm,0,-.184,0,1,1,.92);
   const wrist=new Joint();bones.push(wrist);wrist.name=side<0?'LeftWrist':'RightWrist';wrist.position.set(0,-.34,0);elbow.add(wrist);
-  humanPart(wrist,HGEO.sphere,sm,0,-.035,.008,.064,.075,.062);
-  const digits=[];if(traits.playerStyle){for(let f=0;f<4;f++){const finger=new Joint();bones.push(finger);finger.name=(side<0?'Left':'Right')+'Finger'+f;finger.position.set((f-1.5)*.026,-.083,.022);wrist.add(finger);humanPart(finger,HGEO.sphere,sm,0,-.025,.004,.012,.032,.012);const tip=new Joint();bones.push(tip);tip.name=finger.name+'Tip';tip.position.set(0,-.049,0);finger.add(tip);humanPart(tip,HGEO.sphere,sm,0,-.015,.002,.010,.022,.010);digits.push({base:finger,tip})}}else for(let f=0;f<3;f++)humanPart(wrist,HGEO.sphere,sm,-.032+f*.032,-.095,.022,.014,.045,.014);
-  humanPart(wrist,HGEO.sphere,sm,side*.075,-.055,.015,.025,.045,.020);
+  humanPart(wrist,faceGeo,sm,0,-.035,.008,.062,.071,.060);
+  const digits=[];if(traits.playerStyle){for(let f=0;f<4;f++){const finger=new Joint();bones.push(finger);finger.name=(side<0?'Left':'Right')+'Finger'+f;finger.position.set((f-1.5)*.026,-.083,.022);wrist.add(finger);humanPart(finger,faceGeo,sm,0,-.025,.004,.011,.031,.011);const tip=new Joint();bones.push(tip);tip.name=finger.name+'Tip';tip.position.set(0,-.049,0);finger.add(tip);humanPart(tip,faceGeo,sm,0,-.015,.002,.009,.021,.009);digits.push({base:finger,tip})}}else for(let f=0;f<3;f++)humanPart(wrist,HGEO.sphere,sm,-.032+f*.032,-.095,.022,.014,.045,.014);
+  humanPart(wrist,faceGeo,sm,side*.075,-.055,.015,.023,.043,.019);
   return{upper:p,lower:elbow,wrist,digits}}
  const al=arm(-1),ar=arm(1);
  // Hip -> knee -> ankle bone chains articulate each leg independently.
  const leg=(side)=>{const p=new Joint();bones.push(p);p.position.set(side*.14,1.02,0);rig.add(p);
-  humanPart(p,HGEO.sphere,pm,0,-.015,0,.115,.115,.12);
-  humanPart(p,HGEO.thigh,pm,0,-.235,0,1,1,.92);
+  humanPart(p,faceGeo,pm,0,-.015,0,.115,.115,.12);
+  humanPart(p,playerMeshGeo(traits,'thigh'),pm,0,-.235,0,1,1,.92);
   const knee=new Joint();bones.push(knee);p.name=side<0?'LeftHip':'RightHip';knee.name=side<0?'LeftKnee':'RightKnee';knee.position.set(0,-.455,0);p.add(knee);
-  humanPart(knee,HGEO.sphere,pm,0,-.015,.005,.105,.105,.105);
-  humanPart(knee,HGEO.shin,pm,0,-.205,0,1,1,.9);
+  humanPart(knee,faceGeo,pm,0,-.015,.005,.102,.102,.102);
+  humanPart(knee,playerMeshGeo(traits,'shin'),pm,0,-.205,0,1,1,.9);
   const ankle=new Joint();bones.push(ankle);ankle.name=side<0?'LeftAnkle':'RightAnkle';ankle.position.set(0,-.385,.025);knee.add(ankle);
-  humanPart(ankle,HGEO.shoe,HUMAN.shoe,0,-.02,.075,.105,.085,.18);
+  humanPart(ankle,playerMeshGeo(traits,'shoe'),HUMAN.shoe,0,-.02,.075,.105,.085,.18);
   humanPart(ankle,new T.BoxGeometry(.18,.028,.30),gearDark,0,-.062,.075,1,1,1);
   return{upper:p,lower:knee,ankle}}
  const l=leg(-1),r=leg(1);
