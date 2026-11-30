@@ -835,7 +835,7 @@ function toggle(){
   const sides=[1,-1].sort((a,b)=>{const ax=c.x+Math.cos(c.h)*a*2.35,az=c.z-Math.sin(c.h)*a*2.35,bx=c.x+Math.cos(c.h)*b*2.35,bz=c.z-Math.sin(c.h)*b*2.35;return Math.hypot(ax-st.x,az-st.z)-Math.hypot(bx-st.x,bz-st.z)});
   let side=sides.find(v=>{const x=c.x+Math.cos(c.h)*v*2.35,z=c.z-Math.sin(c.h)*v*2.35;return !solid(x,z)&&!statHit(x,z,.52)})||sides[0];
   const x=c.x+Math.cos(c.h)*side*2.35,z=c.z-Math.sin(c.h)*side*2.35,face=Math.atan2(c.x-x,c.z-z),dist=Math.hypot(x-st.x,z-st.z);
-  playerVelocity=0;playerTransition={type:'enter',elapsed:0,duration:Math.max(3.0,Math.min(3.5,2.72+dist/18)),car:c,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:face,side};c.doorSide=side;carDoor(c,side,0);msg('Aproximando-se do veículo…',1.3)
+  playerVelocity=0;playerTransition={type:'enter',elapsed:0,duration:Math.max(6.2,Math.min(6.8,5.85+dist/18)),car:c,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:face,side};c.doorSide=side;carDoor(c,side,0);msg('Aproximando-se do veículo…',1.3)
  }
 }
 function updatePlayerTransition(dt){
@@ -846,37 +846,38 @@ function updatePlayerTransition(dt){
  pl.visible=true;
  if(tr.type==='enter'){
   // Walk up to the open doorway, pivot through the aperture, lower onto the seat, and hold a readable seated pose before closing.
-  const approach=ease(u/.34),enter=ease((u-.39)/.34),seat=ease((u-.48)/.27);
+  const approach=ease(u/.22),enter=ease((u-.28)/.24),seat=ease((u-.31)/.22);
   const outsideX=tr.car.x+Math.cos(tr.car.h)*side*1.18+Math.sin(tr.car.h)*.12;
   const outsideZ=tr.car.z-Math.sin(tr.car.h)*side*1.18+Math.cos(tr.car.h)*.12;
   const seatX=tr.car.x+Math.cos(tr.car.h)*side*.43-Math.sin(tr.car.h)*.20;
   const seatZ=tr.car.z-Math.sin(tr.car.h)*side*.43-Math.cos(tr.car.h)*.20;
-  if(u<.36){st.x=tr.fromX+(outsideX-tr.fromX)*approach;st.z=tr.fromZ+(outsideZ-tr.fromZ)*approach}
+  if(u<.28){st.x=tr.fromX+(outsideX-tr.fromX)*approach;st.z=tr.fromZ+(outsideZ-tr.fromZ)*approach}
   else{st.x=outsideX+(seatX-outsideX)*enter;st.z=outsideZ+(seatZ-outsideZ)*enter}
-  const faceDoor=angleLerp(tr.fromH,tr.toH,ease(u/.34));
-  st.h=angleLerp(faceDoor,tr.car.h,ease((u-.39)/.30));
-  const open=ease((u-.12)/.20),close=ease((u-.83)/.15);
+  const faceDoor=angleLerp(tr.fromH,tr.toH,ease(u/.24));
+  st.h=angleLerp(faceDoor,tr.car.h,ease((u-.30)/.24));
+  const open=ease((u-.08)/.13),close=ease((u-.91)/.085);
   carDoor(tr.car,side,1.12*open*(1-close));
   walkT+=Math.hypot(tr.toX-tr.fromX,tr.toZ-tr.fromZ)*dt/tr.duration*2.02;
-  const reach=ease((u-.15)/.12)*(1-ease((u-.54)/.10)),pull=ease((u-.84)/.13),brace=ease((u-.34)/.16)*(1-ease((u-.59)/.12));
-  const gait=(1-ease((u-.23)/.17)),phase=walkT*2.02;
-  pl.pivot.position.y=1.02-.25*seat;
-  pl.pivot.rotation.x=-.035*reach+.13*seat+.06*pull;
-  pl.pivot.rotation.y=side*.10*enter;
-  pl.pivot.rotation.z=-side*.07*reach;
-  pl.body.rotation.x=-.13*reach-.12*brace+.04*seat+.07*pull;
-  pl.body.rotation.z=side*.035*brace;
-  arm.rotation.x=-.88*reach-.24*seat+.46*pull;arm.rotation.z=side*(.32*reach-.18*seat-.55*pull);
-  if(forearm){forearm.rotation.x=-.52*reach-.18*seat+.40*pull;forearm.rotation.z=side*.15*reach}
-  other.rotation.x=-.12*reach-.30*brace-.25*seat;
-  if(tr.side>0&&pl.al2)pl.al2.rotation.x=-.24*seat;else if(tr.side<0&&pl.ar2)pl.ar2.rotation.x=-.24*seat;
-  pl.l.rotation.x=.22*Math.sin(phase)*gait-.88*seat;
-  pl.r.rotation.x=-.22*Math.sin(phase)*gait-.93*seat;
-  if(pl.l2)pl.l2.rotation.x=Math.max(0,-Math.sin(phase))*.30*gait+1.18*seat;
-  if(pl.r2)pl.r2.rotation.x=Math.max(0,Math.sin(phase))*.30*gait+1.24*seat;
-  if(pl.l3)pl.l3.rotation.x=-.28*seat;if(pl.r3)pl.r3.rotation.x=-.32*seat;
-  if(pl.al3)pl.al3.rotation.x=-.12*reach-.20*seat+.18*pull;
-  if(pl.ar3)pl.ar3.rotation.x=-.12*reach-.20*seat+.18*pull;
+  const reach=ease((u-.14)/.10)*(1-ease((u-.31)/.09)),pull=ease((u-.91)/.075),brace=ease((u-.27)/.10)*(1-ease((u-.44)/.10)),handsWheel=ease((u-.48)/.10)*(1-ease((u-.91)/.07));
+  const gait=(1-ease((u-.20)/.11)),phase=walkT*2.02;
+  pl.pivot.position.y=1.02-.38*seat;
+  pl.pivot.rotation.x=-.04*reach-.035*seat+.05*pull;
+  pl.pivot.rotation.y=side*.12*enter;
+  pl.pivot.rotation.z=-side*.09*reach;
+  pl.body.rotation.x=-.18*reach-.14*brace+.015*seat+.05*pull;
+  pl.body.rotation.z=side*.045*brace;
+  const stillForearm=side>0?pl.al2:pl.ar2;
+  arm.rotation.x=-.92*reach-.90*handsWheel+.58*pull;arm.rotation.z=side*(.34*reach+.10*handsWheel-.62*pull);
+  if(forearm){forearm.rotation.x=-.54*reach-.42*handsWheel+.46*pull;forearm.rotation.z=side*.17*reach}
+  other.rotation.x=-.14*reach-.34*brace-.12*seat-.78*handsWheel;other.rotation.z=-side*.08*handsWheel;
+  if(stillForearm){stillForearm.rotation.x=-.36*handsWheel-.14*seat;stillForearm.rotation.z=-side*.08*handsWheel}
+  pl.l.rotation.x=.20*Math.sin(phase)*gait-1.18*seat;
+  pl.r.rotation.x=-.20*Math.sin(phase)*gait-1.22*seat;
+  if(pl.l2)pl.l2.rotation.x=Math.max(0,-Math.sin(phase))*.26*gait+1.58*seat;
+  if(pl.r2)pl.r2.rotation.x=Math.max(0,Math.sin(phase))*.26*gait+1.62*seat;
+  if(pl.l3)pl.l3.rotation.x=-.36*seat;if(pl.r3)pl.r3.rotation.x=-.40*seat;
+  if(pl.al3)pl.al3.rotation.x=-.12*reach-.48*handsWheel+.32*pull;
+  if(pl.ar3)pl.ar3.rotation.x=-.12*reach-.48*handsWheel+.32*pull;
   pl.gaitBlend=gait*(1-seat)
  }else{
   // The door opens first; the character waits at the sill, steps clear, then pulls it closed.
