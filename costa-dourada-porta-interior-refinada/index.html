@@ -648,6 +648,24 @@ function npcGoal(n){
 function npcFlee(n,threatX,threatZ,duration=5){if(!n||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')return;let ax=n.x-threatX,az=n.z-threatZ,d=Math.hypot(ax,az);if(d<.01){const a=Math.random()*PI*2;ax=Math.sin(a);az=Math.cos(a);d=1}ax/=d;az/=d;const travel=38+rnd(22),tx=clamp(n.x+ax*travel,8,WS-8),tz=clamp(n.z+az*travel,8,WS-8);let gx=laneX(0,false),gz=laneZ(0,false),dxBest=Infinity,dzBest=Infinity;for(let i=0;i<N;i++)for(const side of[false,true]){const x=laneX(i,side),z=laneZ(i,side),dx=Math.abs(x-tx),dz=Math.abs(z-tz);if(dx<dxBest){dxBest=dx;gx=x}if(dz<dzBest){dzBest=dz;gz=z}}n.gx=gx;n.gz=gz;n.phase=Math.abs(gx-n.x)>.65?0:1;n.mode='flee';n.fearTimer=Math.max(n.fearTimer||0,duration);n.fearX=threatX;n.fearZ=threatZ;n.route++;n.speed=2.45+rnd(.85);n.walkSpeed=Math.max(n.walkSpeed||0,1.6);n.dx=ax;n.dz=az;n.wait=0;n.action='run';n.detourPath=null;n.detourIndex=0;n.crossWait=0;n.blockedTime=0}
 function triggerCrowdFear(x,z,radius=25,duration=5){const r2=radius*radius;for(const n of npcs){if(n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')continue;const dx=n.x-x,dz=n.z-z,d2=dx*dx+dz*dz;if(d2>r2)continue;const intensity=1-Math.sqrt(d2)/radius;npcFlee(n,x,z,duration+intensity*2)}}
 function npcEmergencyRepath(n){if(!n||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')return;const i=clamp(Math.round((n.x-50)/PD),0,N-1),j=clamp(Math.round((n.z-50)/PD),0,N-1),opts=[];for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++)for(const sx of[false,true])for(const sz of[false,true]){const ii=i+di,jj=j+dj;if(ii<0||ii>=N||jj<0||jj>=N||ii===i&&jj===j)continue;const x=laneX(ii,sx),z=laneZ(jj,sz),d=Math.hypot(x-n.x,z-n.z);if(d>8)opts.push([x,z,d])}if(!opts.length){npcGoal(n);return}const pickAt=opts[(Math.random()*opts.length)|0];n.gx=pickAt[0];n.gz=pickAt[1];n.phase=Math.abs(n.gx-n.x)>.65?0:1;n.mode=n.fearTimer>0?'flee':'walk';n.speed=n.mode==='flee'?2.7:1.7;n.walkSpeed=Math.max(n.walkSpeed||0,.72);n.wait=0;n.notice=0;n.yield=0;n.action=n.mode==='flee'?'run':'walk';n.detourPath=null;n.detourIndex=0;n.crossingGate=null;n.crossWait=0;n.blockedTime=0;n.stuckTimer=0;n.lastProgressX=n.x;n.lastProgressZ=n.z}
+
+function npcWalkStep(n,dt){
+ if(n.mode==='idle'){n.dx=n.dz=0;n.wait-=dt;if(n.wait<=0)npcGoal(n);return}
+ if(n.mode!=='walk'&&n.mode!=='flee')return;
+ const fleeing=n.mode==='flee',axis=n.phase===0?0:1,target=axis===0?n.gx:n.gz,pos=axis===0?n.x:n.z,d=target-pos;
+ if(Math.abs(d)<.38){if(axis===0){if(n.phase===0){if(Math.abs(n.gz-n.z)<.4){n.mode='idle';n.wait=.35;n.action='look';n.dx=n.dz=0;return}n.phase=1;n.dx=n.dz=0;return}}else{n.x=n.gx;n.z=n.gz;n.mode='idle';n.wait=.35;n.action='look';n.dx=n.dz=0;return}}
+ const dir=Math.sign(d)||1,gate=npcCrossingGate(n,axis,dir),continuing=!!(gate&&n.crossingGate&&n.crossingGate.axis===axis&&n.crossingGate.center===gate.center);let pace=fleeing?Math.max(n.speed,2.65):n.speed;
+ if(n.crossingGate&&(!gate||n.crossingGate.axis!==axis))n.crossingGate=null;
+ if(gate&&!continuing&&gate.dist<2.15){if(!gate.walkSignal){pace=gate.dist<=.20?0:pace*clamp((gate.dist-.18)/1.85,0,1);if(pace===0){n.dx=n.dz=0;n.action='wait-crossing';return}}else{n.crossingGate={axis,center:gate.center};n.action=fleeing?'run':'walk'}}
+ else if(continuing&&gate.dist<-.20)n.crossingGate=null;
+ let step=Math.min(Math.abs(d),Math.max(.12,pace)*dt),nx=n.x+(axis===0?dir*step:0),nz=n.z+(axis===1?dir*step:0);
+ // Keep walkers centered on the paved sidewalk corridor as they travel between local waypoints.
+ const lane=axis===0?n.gz:n.gx;if(axis===0)nz+=clamp(lane-n.z,-.7,.7)*Math.min(1,dt*3);else nx+=clamp(lane-n.x,-.7,.7)*Math.min(1,dt*3);
+ if(npcClear(nx,nz,n)){n.dx=(nx-n.x)/Math.max(dt,.001);n.dz=(nz-n.z)/Math.max(dt,.001);n.x=nx;n.z=nz;n.action=fleeing?'run':'walk';return}
+ // If a car, prop, or building blocks the route, promptly select another nearby sidewalk target.
+ n.dx=n.dz=0;n.stuckTimer=(n.stuckTimer||0)+dt;if(n.stuckTimer>.22){n.stuckTimer=0;n.detourPath=null;n.crossingGate=null;npcEmergencyRepath(n)}
+}
+
 for(let n=0;n<NPC_TOTAL;n++){
  const age=Math.random()<.19?'child':'adult',sex=Math.random()<.51?'F':'M',child=age==='child',shirt=pick(CL),nearHome=Math.random()<(touch?.68:.50),i=nearHome?clamp(HOME_I+(rnd(3)|0)-1,0,N-1):rnd(N)|0,j=nearHome?clamp(HOME_J+(rnd(3)|0)-1,0,N-1):rnd(N)|0,sx=Math.random()<.5,sz=Math.random()<.5,px=laneX(i,sx),pz=laneZ(j,sz);
  const lowDetail=nearHome?Math.random()<(touch?.32:.45):Math.random()<(touch?.65:.58),traits={sex,age,lowDetail,skirt:sex==='F'&&!child&&Math.random()<.16,skirtColor:shirt,hairLength:sex==='F'&&Math.random()<.48};
@@ -1394,25 +1412,7 @@ function update(dt){
     if(n.notice>0){n.dx=0;n.dz=0;n.face=Math.atan2(px,pz)}
     else if(n.yield>.02){n.dx=0;n.dz=0;if(n.threatFace!=null)n.face=n.threatFace;}
     else{
-      if(n.mode==='idle'){
-        n.wait-=stepDelta;n.dx=n.dz=0;
-        if(n.wait<=0){if(n.fearTimer>0)npcFlee(n,n.fearX==null?n.x:n.fearX,n.fearZ==null?n.z:n.fearZ,n.fearTimer);else npcGoal(n)}
-      }
-      if(n.mode==='walk'||n.mode==='flee'){
-        if(n.detourPath&&n.detourIndex<n.detourPath.length){const p=n.detourPath[n.detourIndex],dx=p[0]-n.x,dz=p[1]-n.z,d=Math.hypot(dx,dz);if(d<.24){n.x=p[0];n.z=p[1];n.detourIndex++;if(n.detourIndex>=n.detourPath.length)n.detourPath=null}else{const step=Math.min(d,n.speed*stepDelta),nx=n.x+dx/d*step,nz=n.z+dz/d*step;if(npcClear(nx,nz,n)){n.dx=dx/d;n.dz=dz/d;n.x=nx;n.z=nz}else{n.detourPath=null;n.dx=n.dz=0;n.crossWait=.22}}}
-        else if(n.crossWait>0){n.dx=n.dz=0}
-        else{
-          const axis=n.phase===0?0:1,target=axis===0?n.gx:n.gz,pos=axis===0?n.x:n.z,d=target-pos;
-          if(Math.abs(d)<.42){if(axis===0){n.x=target;n.phase=1;n.blockedTime=0}else{n.z=target;n.dx=n.dz=0;n.mode='idle';n.wait=n.fearTimer>0?.35+rnd(.35):.35+rnd(1.0);n.action=n.fearTimer>0?'run':Math.random()<.22?'phone':Math.random()<.5?'look':'rest'}}
-          else{
-            const dir=Math.sign(d),gate=npcCrossingGate(n,axis,dir);let pace=n.mode==='flee'?Math.max(n.speed,2.65):n.speed;const continuing=!!(gate&&n.crossingGate&&n.crossingGate.axis===axis&&n.crossingGate.center===gate.center);if(n.crossingGate&&(!gate||n.crossingGate.axis!==axis))n.crossingGate=null;
-            if(gate&&!continuing&&gate.dist<2.15){if(!gate.walkSignal){pace=gate.dist<=.20?0:n.speed*clamp((gate.dist-.18)/1.85,0,1);if(pace===0){n.crossWait=.14;n.action='wait-crossing'}}else{n.crossingGate={axis,center:gate.center};if(n.action==='wait-crossing')n.action='walk'}}else if(continuing&&gate.dist<-.20)n.crossingGate=null;
-            if(pace>0){const obstacle=npcObstacleAhead(n,axis,dir);if(obstacle&&!(gate&&gate.dist<2.15&&!gate.walkSignal)){if(npcBuildDetour(n,axis,dir,obstacle)){n.dx=n.dz=0}else{pace*=.35;n.dx=n.dz=0}}else{const step=Math.min(Math.abs(d),pace*stepDelta),nx=n.x+(axis===0?dir*step:0),nz=n.z+(axis===1?dir*step:0);if(npcClear(nx,nz,n)){n.dx=axis===0?dir:0;n.dz=axis===1?dir:0;n.x=nx;n.z=nz}else{const o=npcObstacleAhead(n,axis,dir)||1.2;if(!npcBuildDetour(n,axis,dir,o)){n.dx=n.dz=0;n.crossWait=.18}}}}
-            else n.dx=n.dz=0;
-          }
-        }
-        if(n.mode!=='flee'&&n.nearPerson&&n.nearDist<.62&&Math.hypot(n.nearPerson.dx,n.nearPerson.dz)>.1){n.dx=n.dz=0;n.blockedTime+=stepDelta;if(n.blockedTime>1.1){n.detourPath=null;n.crossingGate=null;npcGoal(n);n.blockedTime=0}}else n.blockedTime=Math.max(0,n.blockedTime-stepDelta*.8)
-      }
+      npcWalkStep(n,stepDelta);
       if(solid(n.x,n.z)){n.x=(n.ox!==undefined?n.ox:n.x);n.z=(n.oz!==undefined?n.oz:n.z);n.mode='idle';n.wait=.3;npcGoal(n)}
       if(Math.hypot(n.dx,n.dz)>.01)n.face=Math.atan2(n.dx,n.dz)
     }
