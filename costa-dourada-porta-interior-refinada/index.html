@@ -1384,7 +1384,7 @@ function update(dt){
       for(const other of npcNearCell(n.x,n.z)){if(other===n||other.mode==='fallen'||other.mode==='recovering')continue;const ox=other.x-n.x,oz=other.z-n.z,od=Math.hypot(ox,oz);if(od<n.nearDist){n.nearDist=od;n.nearPerson=other}}
       // Yield to a nearby moving car whose heading is bringing it toward the sidewalk.
       for(const c of tr){const dx=n.x-c.x,dz=n.z-c.z,d=Math.hypot(dx,dz);if(d<5.2&&d>.01){const toward=(dx*Math.sin(c.h)+dz*Math.cos(c.h))/d;if(toward>.35&&Math.abs(c.v)>2){n.threat=Math.max(n.threat,Math.min(1,(5.2-d)/2.3));n.threatFace=Math.atan2(dx,dz);if(d<3.8)npcFlee(n,c.x,c.z,3.1);break}}}
-      if(st.inCar&&pd<8&&Math.abs(cur.v)>3)n.threat=Math.max(n.threat,Math.min(1,(8-pd)/4));
+      if(st.inCar&&pd<8&&Math.abs(cur.v)>3){n.threat=Math.max(n.threat,Math.min(1,(8-pd)/4));if(pd<6&&Math.abs(cur.v)>5)npcFlee(n,cur.x,cur.z,3.4)}
       if(!st.inCar&&started&&pd<2.5&&(Math.abs(f)>0||Math.abs(tn)>0))n.notice=.8;
       if(pd<1.45&&!st.inCar){const d=pd||1;n.x-=px/d*(1.45-d)*.7;n.z-=pz/d*(1.45-d)*.7}
     }
