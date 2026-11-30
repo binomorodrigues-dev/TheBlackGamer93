@@ -720,7 +720,7 @@ const signalState={manual:0,auto:0,hold:0,blink:0};
 const flakeCanvas=document.createElement('canvas');flakeCanvas.width=flakeCanvas.height=128;{const q=flakeCanvas.getContext('2d'),im=q.createImageData(128,128);for(let i=0;i<128*128;i++){const n=112+((Math.random()*31)|0),spark=Math.random()<.035?Math.random()*65:0,v=Math.min(255,n+spark);im.data[i*4]=v;im.data[i*4+1]=v;im.data[i*4+2]=v;im.data[i*4+3]=255}q.putImageData(im,0,0)}
 const CAR_FLAKE=new T.CanvasTexture(flakeCanvas);CAR_FLAKE.wrapS=CAR_FLAKE.wrapT=T.RepeatWrapping;CAR_FLAKE.repeat.set(3,2);CAR_FLAKE.anisotropy=4;
 function newCar(col,kind){
- const g=new T.Group(),sh=SH[kind],isSuper=kind==='super',paint=isSuper?new T.MeshPhysicalMaterial({color:col,roughness:.21,metalness:.32,clearcoat:.98,clearcoatRoughness:.075,envMapIntensity:1.5,bumpMap:CAR_FLAKE,bumpScale:.0035}):new T.MeshStandardMaterial({color:col,roughness:.24,metalness:.48,envMapIntensity:.9});let underGlowMat=null,roadGlowMat=null,roadCoreMat=null,neonLights=[],exhaustFlames=[],exhaustLights=[],doorPivots=[],doorSeams=[];
+ const g=new T.Group(),sh=SH[kind],isSuper=kind==='super',paint=isSuper?new T.MeshPhysicalMaterial({color:col,roughness:.21,metalness:.32,clearcoat:.98,clearcoatRoughness:.075,envMapIntensity:1.5,bumpMap:CAR_FLAKE,bumpScale:.0035}):new T.MeshStandardMaterial({color:col,roughness:.24,metalness:.48,envMapIntensity:.9});let underGlowMat=null,roadGlowMat=null,roadCoreMat=null,neonLights=[],exhaustFlames=[],exhaustLights=[],doorPivots=[],doorSeams=[];const wz=isSuper?1.56:kind==='suv'?1.5:1.45,wheelTrack=isSuper?.94:.95;
  if(isSuper){
   const shell=new T.Group();g.add(shell);
   // Rounded longitudinal body loft replaces the old extruded, boxy outline.
@@ -829,7 +829,6 @@ function newCar(col,kind){
   // A restrained dark panoramic roof panel and subtle lower sill strip add contrast without changing the vehicle silhouette.
   const roofGlass=new T.Mesh(new T.BoxGeometry(isSUV?.62:.50,.012,isSUV?1.18:.94),new T.MeshPhysicalMaterial({color:0x101922,roughness:.17,metalness:.18,clearcoat:.85}));roofGlass.position.set(0,cabinTop+.05,-.10);g.add(roofGlass);
  }
- const wz=isSuper?1.56:kind==='suv'?1.5:1.45,wheelTrack=isSuper?.94:.95;
  for(const x of[-wheelTrack,wheelTrack])for(const z of[wz,-wz]){const w=mk(WG,tire);w.rotation.z=PI/2;w.position.set(x,.42,z);g.add(w);const h=new T.Mesh(HG,hub);h.rotation.z=PI/2;h.position.set(x,.42,z);g.add(h);if(isSuper){const rim=new T.Mesh(new T.TorusGeometry(.188,.006,8,32),new T.MeshStandardMaterial({color:0x125da8,emissive:0x01214a,emissiveIntensity:.08,metalness:.78,roughness:.24}));rim.rotation.y=PI/2;rim.position.set(x*1.20,.42,z);g.add(rim)}}
  const fz=sh.b[1][0]-.05,brakeMat=new T.MeshStandardMaterial({color:0x5a0908,emissive:0xff160c,emissiveIntensity:0,roughness:.34,metalness:.1}),signalMats=[0,1].map(()=>new T.MeshStandardMaterial({color:0x9c4b08,emissive:0xff9b19,emissiveIntensity:0,roughness:.32})),turnMeshes=[[],[]];
  for(const x of[-.72,.72]){if(!isSuper){const lamp=new T.Mesh(LG,NIGHT.head);lamp.position.set(x,.72,fz+.05);g.add(lamp)}const tail=new T.Mesh(new T.BoxGeometry(isSuper?.58:.45,isSuper?.13:.20,.09),brakeMat);tail.position.set(x,isSuper?.71*1.38:.75,-fz+.02);g.add(tail)}
