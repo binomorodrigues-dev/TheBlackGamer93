@@ -468,7 +468,7 @@ function person(shirt,pants,skin,hair,traits={}){
  if(g.sex==='F'&&traits.hairLength){humanPart(head,HGEO.sphere,hmr,-.18,.27,-.045,.055,.21,.065);humanPart(head,HGEO.sphere,hmr,.18,.27,-.045,.055,.21,.065)}
  return g
 }
-const swing=(g,t,a,run=0,direction=1)=>{const phase=t*(g.stride||1)*direction,s=Math.sin(phase),c=Math.cos(phase),walkAmp=a*(.46+run*.16),runAmt=run;g.l.rotation.x=s*walkAmp;g.r.rotation.x=-s*walkAmp;if(g.l2)g.l2.rotation.x=Math.max(0,-s)*(.48+.20*runAmt)*a;if(g.r2)g.r2.rotation.x=Math.max(0,s)*(.48+.20*runAmt)*a;if(g.l3)g.l3.rotation.x=-Math.max(0,s)*(.15+.05*runAmt)*a;if(g.r3)g.r3.rotation.x=-Math.max(0,-s)*(.15+.05*runAmt)*a;g.al.rotation.x=-s*walkAmp*.72-.025*a;g.ar.rotation.x=s*walkAmp*.72-.025*a;if(g.al2)g.al2.rotation.x=-(.10+.16*runAmt)*a+Math.max(0,s)*.13*a;if(g.ar2)g.ar2.rotation.x=-(.10+.16*runAmt)*a+Math.max(0,-s)*.13*a;if(g.al3)g.al3.rotation.x=c*.055*a;if(g.ar3)g.ar3.rotation.x=-c*.055*a;g.body.rotation.x=-.025*a-.045*runAmt*a;g.body.rotation.z=Math.sin(phase*2)*.014*a;g.pivot.rotation.y=Math.sin(phase)*.024*a;g.pivot.rotation.z=Math.sin(phase*2)*.012*a};
+const swing=(g,t,a,run=0,direction=1)=>{const phase=t*(g.stride||1)*direction,s=Math.sin(phase),c=Math.cos(phase),walkAmp=a*(.50+run*.11),runAmt=run;g.l.rotation.x=s*walkAmp;g.r.rotation.x=-s*walkAmp;if(g.l2)g.l2.rotation.x=Math.max(0,-s)*(.52+.17*runAmt)*a;if(g.r2)g.r2.rotation.x=Math.max(0,s)*(.52+.17*runAmt)*a;if(g.l3)g.l3.rotation.x=-Math.max(0,s)*(.16+.06*runAmt)*a;if(g.r3)g.r3.rotation.x=-Math.max(0,-s)*(.16+.06*runAmt)*a;g.al.rotation.x=-s*walkAmp*.78-.02*a;g.ar.rotation.x=s*walkAmp*.78-.02*a;if(g.al2)g.al2.rotation.x=-(.045+.10*runAmt)*a+Math.max(0,s)*.16*a;if(g.ar2)g.ar2.rotation.x=-(.045+.10*runAmt)*a+Math.max(0,-s)*.16*a;if(g.al3)g.al3.rotation.x=c*.035*a;if(g.ar3)g.ar3.rotation.x=-c*.035*a;g.body.rotation.x=-.018*a-.028*runAmt*a;g.body.rotation.z=Math.sin(phase)*.006*a;g.pivot.rotation.y=Math.sin(phase)*.012*a;g.pivot.rotation.z=Math.sin(phase*2)*.004*a};
 const SK=[0xf0cdb0,0xe0b090,0xd4a17a,0xc68a64,0xa86e4b,0x8a5a3a,0x6a4328,0x4f3328],HR=[0x2a1d1a,0x5a3a20,0x8b5e34,0xd8b060,0x111111,0x8a2a1a,0x514d48,0xc1a27a,0x342639,0x6c6a38,0xa94a2f],CL=[0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff,0xf4f0e6,0x3b82f6,0xff8fb1,0x4a8a4a,0x263843,0xdee5e7,0x39495a,0xb16f48,0x713548,0x728a9d,0xc7b79a,0x2d5360,0xd8a85d,0x6a6b74,0x9aaf83,0x904d39],PN=[0x2f3a5a,0x3a3a3a,0x6a5a4a,0x20202a,0x526b78,0x78634f,0x3e5148,0x58515d,0x293443,0x827c71,0x4a352e,0x263c39];
 const pl=person(0xff7a3d,0x2f3a5a,0xe0b090,0x2a1d1a,{playerRig:true});
 // Player-only silhouette details: compact backpack, shoulder straps, zipper and outdoor gear accents.
@@ -670,7 +670,7 @@ function npcOnPath(x0,z0,x1,z1){
 }
 function togglePause(){if(!started)return;paused=!paused;$('pause').style.display=paused?'flex':'none';eP=false;skip=false;if(paused){$('hr').value=clock;menuI=0}}
 $('pc').onclick=togglePause;$('bP').onpointerdown=togglePause;
-$('pr').onclick=()=>{st.x=HOME_X;st.z=HOME_Z;st.h=0;st.inCar=false;cur.v=0;togglePause()};
+$('pr').onclick=()=>{st.x=HOME_X;st.z=HOME_Z;st.h=0;st.inCar=false;playerTransition=null;playerVelocity=0;S.add(pl);pl.visible=true;cur.v=0;togglePause()};
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')togglePause();if(e.code==='KeyH')horn()});
 function poll(){
  let g=null;try{for(const x of navigator.getGamepads())if(x&&x.connected){g=x;break}}catch(e){}
@@ -737,8 +737,8 @@ function toggle(){
  if(st.inCar){
   const side=cur.doorSide||1,rx=Math.cos(cur.h)*side,rz=-Math.sin(cur.h)*side;let x=cur.x+rx*2.5,z=cur.z+rz*2.5;
   if(solid(x,z)||statHit(x,z,.55)){x=cur.x-rx*2.5;z=cur.z-rz*2.5}
-  st.inCar=false;st.x=cur.x+rx*.9;st.z=cur.z+rz*.9;st.h=cur.h;playerVelocity=0;
-  playerTransition={type:'exit',elapsed:0,duration:.82,car:cur,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:cur.h,side};pl.visible=true;pl.pivot.rotation.x=.22;msg('Saindo do veículo…',1.2)
+  st.inCar=false;st.x=cur.x+rx*.9;st.z=cur.z+rz*.9;st.h=cur.h;playerVelocity=0;S.add(pl);pl.visible=true;
+  playerTransition={type:'exit',elapsed:0,duration:.82,car:cur,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:Math.atan2(rx,rz),side};pl.visible=true;pl.pivot.rotation.x=.22;msg('Saindo do veículo…',1.2)
  }else{
   const c=nearCar();if(!c)return;
   const sides=[1,-1].sort((a,b)=>{const ax=c.x+Math.cos(c.h)*a*2.35,az=c.z-Math.sin(c.h)*a*2.35,bx=c.x+Math.cos(c.h)*b*2.35,bz=c.z-Math.sin(c.h)*b*2.35;return Math.hypot(ax-st.x,az-st.z)-Math.hypot(bx-st.x,bz-st.z)});
@@ -747,11 +747,11 @@ function toggle(){
   playerVelocity=0;playerTransition={type:'enter',elapsed:0,duration:Math.max(.95,Math.min(1.5,.78+dist/7)),car:c,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:face,side};c.doorSide=side;msg('Aproximando-se do veículo…',1.3)
  }
 }
-function updatePlayerTransition(dt){const tr=playerTransition;if(!tr)return;tr.elapsed=Math.min(tr.duration,tr.elapsed+dt);const u=clamp(tr.elapsed/tr.duration,0,1),smooth=u*u*(3-2*u);st.x=tr.fromX+(tr.toX-tr.fromX)*smooth;st.z=tr.fromZ+(tr.toZ-tr.fromZ)*smooth;st.h=angleLerp(tr.fromH,tr.toH,smooth);pl.visible=true;if(tr.type==='enter'&&u<.68)walkT+=Math.hypot(tr.toX-tr.fromX,tr.toZ-tr.fromZ)*dt/tr.duration*1.65;
+function updatePlayerTransition(dt){const tr=playerTransition;if(!tr)return;tr.elapsed=Math.min(tr.duration,tr.elapsed+dt);const u=clamp(tr.elapsed/tr.duration,0,1),smooth=u*u*(3-2*u);st.x=tr.fromX+(tr.toX-tr.fromX)*smooth;st.z=tr.fromZ+(tr.toZ-tr.fromZ)*smooth;st.h=angleLerp(tr.fromH,tr.toH,smooth);pl.visible=true;if(tr.type==='enter'&&u<.68)walkT+=Math.hypot(tr.toX-tr.fromX,tr.toZ-tr.fromZ)*dt/tr.duration*2.02;
  if(tr.type==='enter'){
   const reach=clamp((u-.48)/.30,0,1),crouch=clamp((u-.66)/.28,0,1);pl.pivot.rotation.x=-.02-.15*reach+.23*crouch;pl.pivot.rotation.z=-tr.side*.045*reach;pl.body.rotation.x=-.03-.13*reach;pl.al.rotation.x=-.42*reach;pl.ar.rotation.x=-.25*reach;pl.al2&&(pl.al2.rotation.x=-.16*reach);pl.ar2&&(pl.ar2.rotation.x=-.10*reach);pl.l2.rotation.x=.17*crouch;pl.r2.rotation.x=.17*crouch;pl.gaitBlend=clamp(1-u*1.4,0,1);
  }else{const rise=1-smooth;pl.pivot.rotation.x=.22*rise;pl.pivot.rotation.z=-tr.side*.025*rise;pl.l2.rotation.x=.10*rise;pl.r2.rotation.x=.10*rise;pl.al.rotation.x=-.14*rise;pl.ar.rotation.x=-.14*rise}
- if(u>=1){const c=tr.car;if(tr.type==='enter'){cur=c;st.x=c.x;st.z=c.z;st.h=c.h;st.inCar=true;c.g.add(spot,sT);pl.visible=false;msg('Ao volante',1.4)}else{st.inCar=false;cur.v=0;st.x=tr.toX;st.z=tr.toZ;st.h=tr.toH;pl.visible=true;msg('Você saiu do veículo',1.4)}pl.pivot.rotation.set(0,0,0);pl.body.rotation.set(0,0,0);pl.al.rotation.x=pl.ar.rotation.x=0;pl.al2.rotation.x=pl.ar2.rotation.x=0;pl.l2.rotation.x=pl.r2.rotation.x=0;playerTransition=null}
+ if(u>=1){const c=tr.car;if(tr.type==='enter'){cur=c;st.x=c.x;st.z=c.z;st.h=c.h;st.inCar=true;c.g.add(spot,sT);pl.visible=false;S.remove(pl);msg('Ao volante',1.4)}else{st.inCar=false;cur.v=0;st.x=tr.toX;st.z=tr.toZ;st.h=tr.toH;pl.visible=true;msg('Você saiu do veículo',1.4)}pl.pivot.rotation.set(0,0,0);pl.body.rotation.set(0,0,0);pl.al.rotation.x=pl.ar.rotation.x=0;pl.al2.rotation.x=pl.ar2.rotation.x=0;pl.l2.rotation.x=pl.r2.rotation.x=0;playerTransition=null}
 }
 function collisionInfo(x,z,h){const co=Math.cos(h),sn=Math.sin(h);for(const[px,pz]of[[1,2.2],[-1,2.2],[1,-2.2],[-1,-2.2]]){const qx=x+px*co+pz*sn,qz=z-px*sn+pz*co;if(solid(qx,qz)){const dx=x-qx,dz=z-qz,l=Math.hypot(dx,dz)||1;return{type:qx<2||qz<2||qx>WS-2||qz>WS-2?'building':'building',x:qx,z:qz,nx:dx/l,nz:dz/l}}}
  for(const sign of[-1,1]){const qx=x+sign*sn*1.6,qz=z+sign*co*1.6,o=statHit(qx,qz,1.1);if(o){const pole=LP.some(a=>a[0]===o[0]&&a[2]===o[1]);return{type:pole?'pole':'tree',x:o[0],z:o[1],nx:0,nz:1}}}return null}
@@ -785,16 +785,16 @@ function update(dt){
     st.x=cur.x;st.z=cur.z;st.h=cur.h;cur.g.position.set(cur.x,0,cur.z);cur.g.rotation.y=cur.h
   }else if(started&&!playerTransition){
     st.h+=tn*2.35*dt;const sprint=k.ShiftLeft||k.ShiftRight||GP.run,sp=sprint?8.4:4.7,targetVelocity=f*sp,accel=Math.abs(targetVelocity)>Math.abs(playerVelocity)?5.0:7.2;playerVelocity+=(targetVelocity-playerVelocity)*Math.min(1,dt*accel);if(Math.abs(playerVelocity)<.025)playerVelocity=0;
-    const nx=st.x+Math.sin(st.h)*playerVelocity*dt,nz=st.z+Math.cos(st.h)*playerVelocity*dt;if(footOk(nx,st.z))st.x=nx;else playerVelocity*=.45;if(footOk(st.x,nz))st.z=nz;else playerVelocity*=.45;walkT+=Math.abs(playerVelocity)*dt*1.65
+    const nx=st.x+Math.sin(st.h)*playerVelocity*dt,nz=st.z+Math.cos(st.h)*playerVelocity*dt;if(footOk(nx,st.z))st.x=nx;else playerVelocity*=.45;if(footOk(st.x,nz))st.z=nz;else playerVelocity*=.45;walkT+=playerVelocity*dt*(sprinting?1.86:2.02)
   }
   const sprinting=k.ShiftLeft||k.ShiftRight||GP.run;
-  const playerMoving=playerTransition?(playerTransition.type==='enter'&&playerTransition.elapsed<playerTransition.duration*.58?.72:0):(started&&!st.inCar?clamp(Math.max(Math.abs(f),Math.abs(playerVelocity)/(sprinting?8.4:4.7)),0,1):0);
+  const playerMoving=playerTransition?(playerTransition.type==='enter'&&playerTransition.elapsed<playerTransition.duration*.58?.72:0):(started&&!st.inCar?clamp(Math.abs(playerVelocity)/(sprinting?8.4:4.7),0,1):0);
   playerMoveBlend+=(playerMoving-playerMoveBlend)*Math.min(1,dt*(playerMoving>playerMoveBlend?4.2:6.0));
   playerAnimTime+=dt*(2+playerMoveBlend*(sprinting?7.4:5.0));
-  swing(pl,walkT,playerMoveBlend,sprinting?1:0,playerVelocity<-.05?-1:1);
+  swing(pl,walkT,playerMoveBlend,sprinting?1:0,1);
   if(playerTransition){const tr=playerTransition,u=clamp(tr.elapsed/tr.duration,0,1);if(tr.type==='enter'){const reach=clamp((u-.48)/.30,0,1),crouch=clamp((u-.66)/.28,0,1);pl.pivot.rotation.x=-.02-.15*reach+.23*crouch;pl.pivot.rotation.z=-tr.side*.045*reach;pl.body.rotation.x=-.03-.13*reach;pl.al.rotation.x=-.42*reach;pl.ar.rotation.x=-.25*reach;if(pl.al2)pl.al2.rotation.x=-.16*reach;if(pl.ar2)pl.ar2.rotation.x=-.10*reach;pl.l2.rotation.x=.17*crouch;pl.r2.rotation.x=.17*crouch}else{const rise=1-u*u*(3-2*u);pl.pivot.rotation.x=.22*rise;pl.pivot.rotation.z=-tr.side*.025*rise;pl.l2.rotation.x=.10*rise;pl.r2.rotation.x=.10*rise;pl.al.rotation.x=-.14*rise;pl.ar.rotation.x=-.14*rise}}
   if(pl.skeleton)pl.skeleton.update();
-  if(pl.body){const bob=playerMoveBlend>.025?Math.abs(Math.sin(walkT*1.65))*.052*playerMoveBlend:Math.sin(playerAnimTime)*.005;pl.body.position.y=bob;if(!playerTransition){pl.body.rotation.x=-.028*playerMoveBlend-(sprinting?.035:0)*playerMoveBlend+Math.sin(playerAnimTime*.45)*.003*(1-playerMoveBlend);pl.body.rotation.z+=((Math.sin(walkT*1.65)*.014*playerMoveBlend)-pl.body.rotation.z)*Math.min(1,dt*3.8)}}
+  if(pl.body){const gaitPhase=walkT*(sprinting?1.86:2.02),bob=playerMoveBlend>.025?(1-Math.cos(gaitPhase*2))*.009*playerMoveBlend:Math.sin(playerAnimTime*.65)*.0015;pl.body.position.y=bob;if(!playerTransition){pl.body.rotation.x=-.018*playerMoveBlend-(sprinting?.025:0)*playerMoveBlend;pl.body.rotation.z+=(Math.sin(gaitPhase)*.004*playerMoveBlend-pl.body.rotation.z)*Math.min(1,dt*3.2)}}
   if(pl.head){const gazeYaw=playerMoving>.15?Math.sin(st.h)*.012:0;pl.head.rotation.y+=(gazeYaw-pl.head.rotation.y)*Math.min(1,dt*2.8);pl.head.rotation.x+=(Math.sin(playerAnimTime*.7)*.008-pl.head.rotation.x)*Math.min(1,dt*2.4)}
   for(const c of tr)traffic(c,dt);
   rebuildNpcObstacleCells();
