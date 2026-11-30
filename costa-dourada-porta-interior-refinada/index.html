@@ -466,7 +466,7 @@ const tlg=new T.BoxGeometry(.8,1.1,.8),tlA=new T.InstancedMesh(tlg,tlM,TLP.lengt
 TLP.forEach((a,i)=>{D.scale.set(1,1,1);D.rotation.set(0,0,0);D.position.set(a[0]+a[2]*1.1,5.6,a[1]);D.updateMatrix();tlA.setMatrixAt(i,D.matrix);D.position.set(a[0],5.6,a[1]+a[3]*1.1);D.updateMatrix();tlB.setMatrixAt(i,D.matrix)});
 S.add(tlA,tlB);
 const cR=new T.Color(0xff2a2a),cG=new T.Color(0x35e060);let tl=0,tph=-1;
-function tlights(dt){tl+=dt;const p=(tl/12|0)%2;if(p===tph)return;tph=p;for(let i=0;i<TLP.length;i++){tlA.setColorAt(i,p?cR:cG);tlB.setColorAt(i,p?cG:cR)}tlA.instanceColor.needsUpdate=tlB.instanceColor.needsUpdate=true}
+function tlights(dt){tl+=dt;const p=(tl/8|0)%2;if(p===tph)return;tph=p;for(let i=0;i<TLP.length;i++){tlA.setColorAt(i,p?cR:cG);tlB.setColorAt(i,p?cG:cR)}tlA.instanceColor.needsUpdate=tlB.instanceColor.needsUpdate=true}
 
 /* NPCs: proporções humanas, roupas variadas e movimento articulado */
 const fabricNormal=normalTexture(64,'fabric',741);fabricNormal.repeat.set(2,2);
@@ -616,7 +616,7 @@ const strollerM={frame:L(0x3f4a4e,{roughness:.7,metalness:.38}),fabric:new Map()
 function strollerFabric(c){if(!strollerM.fabric.has(c))strollerM.fabric.set(c,L(c,{roughness:.88,normalMap:fabricNormal,normalScale:new T.Vector2(.08,.08)}));return strollerM.fabric.get(c)}
 function addStroller(g,color){const pr=new T.Group(),fab=strollerFabric(color),frame=strollerM.frame,wheelGeo=new T.CylinderGeometry(.135,.135,.055,12),tubeGeo=new T.CylinderGeometry(.026,.026,1,7);wheelGeo.rotateZ(PI/2);g.add(pr);pr.position.set(0,0,.58);
  humanPart(pr,new T.BoxGeometry(.56,.34,.52),fab,0,.66,.34);humanPart(pr,new T.BoxGeometry(.48,.20,.43),strollerM.blanket,0,.67,.39);
- const hoodGeo=new T.SphereGeometry(1,16,10,0,PI,0,PI/2),hood=humanPart(pr,hoodGeo,fab,0,.96,.39,.255,.19,.29);hood.rotation.x=-.14;
+ const canopy=humanPart(pr,new T.BoxGeometry(.40,.045,.26),fab,0,.99,.28);canopy.rotation.x=-.10;
  const babyMat=hm(HUMAN.skin,0xf0c49c,.92),baby=humanPart(pr,HGEO.sphere,babyMat,0,.84,.48,.082,.096,.074);humanPart(pr,HGEO.sphere,strollerM.blanket,0,.69,.52,.16,.12,.11);
  for(const side of[-1,1]){humanPart(pr,frame,tubeGeo,side*.30,.45,.02,.63,1,1);const w=humanPart(pr,wheelGeo,strollerM.wheel,side*.34,.17,.12);w.rotation.set(0,0,PI/2);const w2=humanPart(pr,wheelGeo,strollerM.wheel,side*.34,.17,.62);w2.rotation.set(0,0,PI/2);humanPart(pr,frame,new T.CylinderGeometry(.027,.027,.52,7),side*.29,1.02,-.14,1,1,1)}
  for(const side of[-1,1]){const handle=humanPart(pr,frame,tubeGeo,side*.22,.99,-.08,.48,1,1);handle.rotation.x=-.48}
@@ -631,7 +631,7 @@ function npcCrossingGate(n,axis,dir){
  if(center<8||center>WS-8)return null;
  const stop=center-dir*10.8,dist=(stop-pos)*dir;
  if(dist<-.15||dist>15)return null;
- return{axis,center,stop,dist,walkSignal:(((tl/12)|0)%2)!==axis};
+ return{axis,center,stop,dist,walkSignal:(((tl/8)|0)%2)!==axis};
 }
 function npcVehicleAt(x,z){for(const c of pk.concat(tr)){if(Math.abs(c.x-x)>4||Math.abs(c.z-z)>4)continue;const dx=x-c.x,dz=z-c.z,sn=Math.sin(c.h),co=Math.cos(c.h),along=dx*sn+dz*co,across=dx*co-dz*sn;if(Math.abs(along)<2.85&&Math.abs(across)<1.62)return true}return false}
 function npcClear(x,z,self=null){if(solid(x,z)||statHit(x,z,.48)||npcVehicleAt(x,z))return false;if(self&&self.stroller){const sn=Math.sin(self.g.rotation.y),co=Math.cos(self.g.rotation.y),fx=x+sn*1.3,fz=z+co*1.3;if(solid(fx,fz)||statHit(fx,fz,.40)||npcVehicleAt(fx,fz))return false}return true}
@@ -641,15 +641,15 @@ let npcGridRefresh=0,npcCrowdRefresh=0;function rebuildNpcObstacleCells(){npcObs
 function npcNearCell(x,z){const out=[],ix=x/2|0,iz=z/2|0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const n of(npcObstacleCells.get((ix+a)+':'+(iz+b))||[]))out.push(n);return out}
 function npcObstacleAhead(n,axis,dir){let nearest=3.3;for(let d=.45;d<=3.2;d+=.45){const x=n.x+(axis===0?dir*d:0),z=n.z+(axis===1?dir*d:0);if(!npcClear(x,z,n)){nearest=d;break}for(const other of npcNearCell(x,z)){if(other===n)continue;const dx=other.x-x,dz=other.z-z;if(dx*dx+dz*dz<.68*.68){nearest=d;break}if(other.stroller){const sn=Math.sin(other.g.rotation.y),co=Math.cos(other.g.rotation.y),rx=x-other.x,rz=z-other.z,front=rx*sn+rz*co,side=rx*co-rz*sn;if(front>-.25&&front<2.3&&Math.abs(side)<.72){nearest=d;break}}}if(nearest<3.3)break}return nearest<3.3?nearest:0}
 function npcGoal(n){
- const baseI=clamp(Math.round((n.x-50)/PD),0,N-1),baseJ=clamp(Math.round((n.z-50)/PD),0,N-1);let gi=clamp(baseI+(rnd(7)|0)-3,0,N-1),gj=clamp(baseJ+(rnd(7)|0)-3,0,N-1),sx=Math.random()<.5,sz=Math.random()<.5;if(gi===baseI&&gj===baseJ){if(Math.random()<.5)gi=clamp(baseI+(Math.random()<.5?-1:1),0,N-1);else gj=clamp(baseJ+(Math.random()<.5?-1:1),0,N-1)}
+ const baseI=clamp(Math.round((n.x-50)/PD),0,N-1),baseJ=clamp(Math.round((n.z-50)/PD),0,N-1);let gi=clamp(baseI+(rnd(3)|0)-1,0,N-1),gj=clamp(baseJ+(rnd(3)|0)-1,0,N-1),sx=Math.random()<.5,sz=Math.random()<.5;if(gi===baseI&&gj===baseJ){if(Math.random()<.5)gi=clamp(baseI+(Math.random()<.5?-1:1),0,N-1);else gj=clamp(baseJ+(Math.random()<.5?-1:1),0,N-1)}
  n.gx=laneX(gi,sx);n.gz=laneZ(gj,sz);n.phase=Math.abs(n.gx-n.x)>.65?0:1;
- n.wait=0;n.mode='walk';n.route++;n.speed=.85+rnd(.58);n.walkSpeed=0;n.t=rnd(6);n.think=.15+rnd(.2);n.blockedTime=0;n.action='walk';n.detourPath=null;n.detourIndex=0;n.crossWait=0;n.fearTimer=0;n.fearX=null;n.fearZ=null;
+ n.wait=0;n.mode='walk';n.route++;n.speed=1.55+rnd(.48);n.walkSpeed=Math.max(n.walkSpeed||0,.70);n.t=rnd(6);n.think=.15+rnd(.2);n.blockedTime=0;n.action='walk';n.detourPath=null;n.detourIndex=0;n.crossWait=0;n.fearTimer=0;n.fearX=null;n.fearZ=null;
 }
 function npcFlee(n,threatX,threatZ,duration=5){if(!n||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')return;let ax=n.x-threatX,az=n.z-threatZ,d=Math.hypot(ax,az);if(d<.01){const a=Math.random()*PI*2;ax=Math.sin(a);az=Math.cos(a);d=1}ax/=d;az/=d;const travel=38+rnd(22),tx=clamp(n.x+ax*travel,8,WS-8),tz=clamp(n.z+az*travel,8,WS-8);let gx=laneX(0,false),gz=laneZ(0,false),dxBest=Infinity,dzBest=Infinity;for(let i=0;i<N;i++)for(const side of[false,true]){const x=laneX(i,side),z=laneZ(i,side),dx=Math.abs(x-tx),dz=Math.abs(z-tz);if(dx<dxBest){dxBest=dx;gx=x}if(dz<dzBest){dzBest=dz;gz=z}}n.gx=gx;n.gz=gz;n.phase=Math.abs(gx-n.x)>.65?0:1;n.mode='flee';n.fearTimer=Math.max(n.fearTimer||0,duration);n.fearX=threatX;n.fearZ=threatZ;n.route++;n.speed=2.45+rnd(.85);n.walkSpeed=Math.max(n.walkSpeed||0,1.6);n.dx=ax;n.dz=az;n.wait=0;n.action='run';n.detourPath=null;n.detourIndex=0;n.crossWait=0;n.blockedTime=0}
 function triggerCrowdFear(x,z,radius=25,duration=5){const r2=radius*radius;for(const n of npcs){if(n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')continue;const dx=n.x-x,dz=n.z-z,d2=dx*dx+dz*dz;if(d2>r2)continue;const intensity=1-Math.sqrt(d2)/radius;npcFlee(n,x,z,duration+intensity*2)}}
 for(let n=0;n<NPC_TOTAL;n++){
  const age=Math.random()<.19?'child':'adult',sex=Math.random()<.51?'F':'M',child=age==='child',shirt=pick(CL),nearHome=Math.random()<(touch?.68:.50),i=nearHome?clamp(HOME_I+(rnd(3)|0)-1,0,N-1):rnd(N)|0,j=nearHome?clamp(HOME_J+(rnd(3)|0)-1,0,N-1):rnd(N)|0,sx=Math.random()<.5,sz=Math.random()<.5,px=laneX(i,sx),pz=laneZ(j,sz);
- const lowDetail=nearHome?Math.random()<(touch?.78:.72):Math.random()<(touch?.94:.88),traits={sex,age,lowDetail,skirt:sex==='F'&&!child&&Math.random()<.16,skirtColor:shirt,hairLength:sex==='F'&&Math.random()<.48};
+ const lowDetail=nearHome?Math.random()<(touch?.32:.45):Math.random()<(touch?.65:.58),traits={sex,age,lowDetail,skirt:sex==='F'&&!child&&Math.random()<.16,skirtColor:shirt,hairLength:sex==='F'&&Math.random()<.48};
  const g=person(shirt,pick(PN),pick(SK),pick(HR),traits);g.stride=child?.75+rnd(.20):.82+rnd(.34);if(!child)g.scale.setScalar(.92+rnd(.16));else{g.scale.multiplyScalar(.96+rnd(.10));g.head.rotation.x=.015+rnd(.03)}
  const o={g,x:px,z:pz,dx:0,dz:0,sp:1.1+rnd(.7),speed:1.2,t:rnd(6),mode:'walk',phase:0,route:0,wait:0,think:rnd(.3),yield:0,notice:0,scan:.15+rnd(.2),blink:.8+rnd(3.5),blockedTime:0,walkSpeed:0,action:'walk',detourPath:null,detourIndex:0,crossWait:0,simAccum:rnd(.20)};
  o.age=age;o.sex=sex;o.isChild=child;o.stroller=sex==='F'&&!child&&Math.random()<.16;if(o.stroller)addStroller(g,pick([0x647d91,0x8a6577,0x637b5c,0x9b7954]));npcGoal(o);o.g.position.set(o.x,0,o.z);o.g.rotation.y=rnd(2*PI);S.add(g);npcs.push(o)
@@ -1402,7 +1402,7 @@ function update(dt){
         else if(n.crossWait>0){n.dx=n.dz=0}
         else{
           const axis=n.phase===0?0:1,target=axis===0?n.gx:n.gz,pos=axis===0?n.x:n.z,d=target-pos;
-          if(Math.abs(d)<.42){if(axis===0){n.x=target;n.phase=1;n.blockedTime=0}else{n.z=target;n.dx=n.dz=0;n.mode='idle';n.wait=n.fearTimer>0?.55+rnd(.55):1.0+rnd(2.7);n.action=n.fearTimer>0?'run':Math.random()<.22?'phone':Math.random()<.5?'look':'rest'}}
+          if(Math.abs(d)<.42){if(axis===0){n.x=target;n.phase=1;n.blockedTime=0}else{n.z=target;n.dx=n.dz=0;n.mode='idle';n.wait=n.fearTimer>0?.35+rnd(.35):.35+rnd(1.0);n.action=n.fearTimer>0?'run':Math.random()<.22?'phone':Math.random()<.5?'look':'rest'}}
           else{
             const dir=Math.sign(d),gate=npcCrossingGate(n,axis,dir);let pace=n.mode==='flee'?Math.max(n.speed,2.65):n.speed;const continuing=!!(gate&&n.crossingGate&&n.crossingGate.axis===axis&&n.crossingGate.center===gate.center);if(n.crossingGate&&(!gate||n.crossingGate.axis!==axis))n.crossingGate=null;
             if(gate&&!continuing&&gate.dist<2.15){if(!gate.walkSignal){pace=gate.dist<=.20?0:n.speed*clamp((gate.dist-.18)/1.85,0,1);if(pace===0){n.crossWait=.14;n.action='wait-crossing'}}else{n.crossingGate={axis,center:gate.center};if(n.action==='wait-crossing')n.action='walk'}}else if(continuing&&gate.dist<-.20)n.crossingGate=null;
