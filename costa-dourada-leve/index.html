@@ -386,6 +386,7 @@ function tlights(dt){tl+=dt;const p=(tl/12|0)%2;if(p===tph)return;tph=p;for(let 
 /* NPCs: proporções humanas, roupas variadas e movimento articulado */
 const fabricNormal=normalTexture(64,'fabric',741);fabricNormal.repeat.set(2,2);
 const HUMAN={skin:new Map(),cloth:new Map(),eye:L(0x171516,{roughness:.58}),sclera:L(0xe5ddcf,{roughness:.62}),shoe:L(0x242326,{roughness:.8}),brow:L(0x35241d,{roughness:.82}),trim:new Map(),glass:L(0x22252a,{roughness:.36,metalness:.48})};
+const gearDark=L(0x25282b,{roughness:.78});
 function hm(cache,c,rough=.84){if(!cache.has(c))cache.set(c,L(c,cache===HUMAN.cloth?{roughness:rough,metalness:0,normalMap:fabricNormal,normalScale:new T.Vector2(.11,.11)}:{roughness:rough,metalness:0}));return cache.get(c)}
 const HGEO={sphere:new T.SphereGeometry(1,16,12),eye:new T.SphereGeometry(1,10,8),hair:new T.SphereGeometry(1,12,8,0,2*PI,0,1.65),
  torso:new T.LatheGeometry([new T.Vector2(0,.01),new T.Vector2(.19,.02),new T.Vector2(.27,.10),new T.Vector2(.25,.28),new T.Vector2(.30,.55),new T.Vector2(.27,.72),new T.Vector2(.16,.82),new T.Vector2(0,.84)],12),
@@ -470,7 +471,7 @@ const swing=(g,t,a,run=0,direction=1)=>{const stride=g.stride||1,phase=t*stride*
 const SK=[0xf0cdb0,0xe0b090,0xd4a17a,0xc68a64,0xa86e4b,0x8a5a3a,0x6a4328,0x4f3328],HR=[0x2a1d1a,0x5a3a20,0x8b5e34,0xd8b060,0x111111,0x8a2a1a,0x514d48,0xc1a27a,0x342639,0x6c6a38,0xa94a2f],CL=[0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff,0xf4f0e6,0x3b82f6,0xff8fb1,0x4a8a4a,0x263843,0xdee5e7,0x39495a,0xb16f48,0x713548,0x728a9d,0xc7b79a,0x2d5360,0xd8a85d,0x6a6b74,0x9aaf83,0x904d39],PN=[0x2f3a5a,0x3a3a3a,0x6a5a4a,0x20202a,0x526b78,0x78634f,0x3e5148,0x58515d,0x293443,0x827c71,0x4a352e,0x263c39];
 const pl=person(0xff7a3d,0x2f3a5a,0xe0b090,0x2a1d1a);
 // Player-only silhouette details: compact backpack, shoulder straps, zipper and outdoor gear accents.
-const packMat=L(0x263843,{roughness:.91}),packTrim=L(0xd7a35b,{roughness:.72}),gearDark=L(0x25282b,{roughness:.78});
+const packMat=L(0x263843,{roughness:.91}),packTrim=L(0xd7a35b,{roughness:.72});
 humanPart(pl.body,new T.BoxGeometry(.34,.43,.17),packMat,0,1.22,-.255,1,1,1);
 humanPart(pl.body,new T.BoxGeometry(.29,.08,.18),packMat,0,1.00,-.255,1,1,1);
 for(const side of[-1,1]){
