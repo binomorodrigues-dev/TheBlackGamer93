@@ -621,8 +621,9 @@ function addStroller(g,color){const pr=new T.Group(),fab=strollerFabric(color),f
  for(const side of[-1,1]){humanPart(pr,frame,tubeGeo,side*.30,.45,.02,.63,1,1);const w=humanPart(pr,wheelGeo,strollerM.wheel,side*.34,.17,.12);w.rotation.set(0,0,PI/2);const w2=humanPart(pr,wheelGeo,strollerM.wheel,side*.34,.17,.62);w2.rotation.set(0,0,PI/2);humanPart(pr,frame,new T.CylinderGeometry(.027,.027,.52,7),side*.29,1.02,-.14,1,1,1)}
  for(const side of[-1,1]){const handle=humanPart(pr,frame,tubeGeo,side*.22,.99,-.08,.48,1,1);handle.rotation.x=-.48}
  humanPart(pr,frame,new T.CylinderGeometry(.027,.027,.42,7),0,1.00,-.12,1,1,1);for(const side of[-1,1]){const rib=humanPart(pr,frame,new T.TorusGeometry(.27,.014,5,16,PI),side*.12,.94,.39,1,1,1);rib.rotation.y=side*.12}g.stroller=pr;g.strollerBaby=baby;return pr}
-function laneX(i,side){return i*PD+(side?77.5:22.5)}
-function laneZ(i,side){return i*PD+(side?77.5:22.5)}
+// Pedestrian lanes sit inside the paved sidewalk, offset from the streetlamp collision points at 22.5/77.5.
+function laneX(i,side){return i*PD+(side?78.6:21.4)}
+function laneZ(i,side){return i*PD+(side?78.6:21.4)}
 // Sidewalk traffic logic: striped-crosswalk gates, signal phase awareness and local obstacle checks.
 function npcCrossingGate(n,axis,dir){
  const lane=axis===0?n.z:n.x,phase=((lane%PD)+PD)%PD;
