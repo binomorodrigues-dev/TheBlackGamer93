@@ -187,7 +187,8 @@ function inst(geo,mat,arr){const m=new T.InstancedMesh(geo,mat,arr.length);arr.f
 {const zg=new T.PlaneGeometry(1,1);zg.rotateX(-PI/2);const zi=new T.InstancedMesh(zg,L(0xf2f0e6),zebra.length);zebra.forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],1,a[4]);D.rotation.set(0,0,0);D.updateMatrix();zi.setMatrixAt(i,D.matrix)});S.add(zi)}
 
 /* fachadas e prédios */
-const FAC=[0,1,2].map(()=>{const m=document.createElement('canvas'),e=document.createElement('canvas');m.width=m.height=e.width=e.height=128;const a=m.getContext('2d'),b=e.getContext('2d');a.fillStyle=pick(['#b2a99a','#9c9b98','#9c8e82']);a.fillRect(0,0,128,128);b.fillStyle='#000';b.fillRect(0,0,128,128);
+const FAC=[0,1,2,3,4,5].map(()=>{const m=document.createElement('canvas'),e=document.createElement('canvas');m.width=m.height=e.width=e.height=128;const a=m.getContext('2d'),b=e.getContext('2d');a.fillStyle=pick(['#b2a99a','#9c9b98','#9c8e82','#c4b49c','#aab6ad','#b9a5a0']);a.fillRect(0,0,128,128);b.fillStyle='#000';b.fillRect(0,0,128,128);
+  const stripe=pick(['rgba(47,91,111,.30)','rgba(141,82,57,.26)','rgba(145,121,65,.26)','rgba(67,101,77,.25)','rgba(91,89,124,.24)']);a.fillStyle=stripe;a.fillRect(0,3,128,3);a.fillRect(0,62,128,2);a.fillRect(0,123,128,3);a.fillStyle='rgba(241,226,201,.24)';a.fillRect(2,6,3,116);
   // Fine plaster/brick mottling and vertically varied window bays.
   for(let n=0;n<850;n++){const v=70+(Math.random()*110|0);a.fillStyle=`rgba(${v},${v-3},${v-8},${.025+Math.random()*.08})`;a.fillRect(rnd(128),rnd(128),1+(Math.random()*3|0),1+(Math.random()*3|0))}
   for(let y=0;y<4;y++)for(let x=0;x<4;x++){const wx=x*32+6,wy=y*32+5,lit=Math.random()<.34;a.fillStyle='#5a554f';a.fillRect(wx-2,wy-2,22,22);a.fillStyle=pick(['#294051','#344c5c','#425b68']);a.fillRect(wx,wy,18,18);a.fillStyle='rgba(235,240,240,.28)';a.fillRect(wx,wy,18,2);a.fillStyle='rgba(25,28,31,.58)';a.fillRect(wx+8,wy,2,18);a.fillStyle='rgba(225,225,216,.45)';a.fillRect(wx-3,wy+19,24,2);if(lit){b.fillStyle=pick(['#ffc66b','#ffe1a3','#f7b75c']);b.fillRect(wx,wy,18,18)}}
@@ -197,11 +198,11 @@ function tx(p,w,h,e){const rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.ro
 const TINT=[0xffd6c0,0xffe8c0,0xc0f0ea,0xdccaf0,0xf0e8d8,0xc8d8f5,0xf5b8a0,0xb8d8a8],ROOF=L(0x4a4452);
 function bx(w,h,d,x,y,z,tint,win=true,col){
   let m;
-  if(win){const p=(Math.random()*3)|0,s=L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),emissive:0xffffff,emissiveIntensity:0});NIGHT.win.push(s);m=[s,s,ROOF,ROOF,s,s]}else m=L(col);
+  if(win){const p=(Math.random()*FAC.length)|0,s=L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),emissive:0xffffff,emissiveIntensity:0});NIGHT.win.push(s);m=[s,s,ROOF,ROOF,s,s]}else m=L(col);
   const o=mk(new T.BoxGeometry(w,h,d),m);o.receiveShadow=true;o.position.set(x,y+h/2,z);S.add(o);return o
 }
 const ARCH={
- frame:L(0x77777a,{roughness:.72}),dark:L(0x20252d,{roughness:.9}),metal:L(0x9b9b96,{roughness:.34,metalness:.62}),glass:new T.MeshStandardMaterial({color:0x29475b,emissive:0x102635,emissiveIntensity:.04,roughness:.22,metalness:.22,envMapIntensity:.8}),
+ frame:L(0x77777a,{roughness:.72}),dark:L(0x20252d,{roughness:.9}),metal:L(0x9b9b96,{roughness:.34,metalness:.62}),paintBand:[0x315b70,0x8e563d,0x987b42,0x536b54,0x626078].map(c=>L(c,{roughness:.68,metalness:.04})),paintLight:[0xc9b99f,0xb8c5c1,0xd5b8a8,0xaebbd0].map(c=>L(c,{roughness:.74})),glass:new T.MeshStandardMaterial({color:0x29475b,emissive:0x102635,emissiveIntensity:.04,roughness:.22,metalness:.22,envMapIntensity:.8}),
  shopGlass:new T.MeshStandardMaterial({color:0x315466,emissive:0x152a34,emissiveIntensity:.07,roughness:.18,metalness:.18,envMapIntensity:1.05}),
  lit:[0,1,2].map(i=>new T.MeshStandardMaterial({color:[0xffd49a,0xffc982,0xffe2b4][i],emissive:[0xffa74e,0xffc16b,0xffd58e][i],emissiveIntensity:0,roughness:.52,metalness:.02})),
  accent:new T.MeshStandardMaterial({color:0x59bdb5,emissive:0x247b77,emissiveIntensity:0,roughness:.42,metalness:.18})
@@ -212,8 +213,8 @@ const tileTex=new T.CanvasTexture(tileCanvas);tileTex.encoding=T.sRGBEncoding;ti
 const HOUSE_MAT={roof:[0x665348,0x4e4b48,0x70584c,0x5d4d43].map(c=>new T.MeshStandardMaterial({color:c,map:tileTex,roughness:.82,metalness:0,bumpMap:tileNormal,bumpScale:.075})),door:[0x73513c,0x574234,0x8c6041].map(c=>L(c,{roughness:.78})),grass:L(0x64714b,{roughness:.98}),path:L(0xaaa69b,{roughness:.96}),bush:[0x3f7545,0x4c8248,0x39703f].map(c=>L(c,{roughness:.98}))};
 const HOUSE_BUSH=[[],[],[]],HOUSE_BUSH_GEO=new T.SphereGeometry(1,8,6);
 const ARCH_BATCH=new Map(),ARCH_GEO=new T.BoxGeometry(1,1,1);
-function detailBox(w,h,d,x,y,z,mat){let a=ARCH_BATCH.get(mat);if(!a){a=[];ARCH_BATCH.set(mat,a)}a.push([w,h,d,x,y,z])}
-function flushArchitecture(){for(const[mat,a]of ARCH_BATCH){const mesh=new T.InstancedMesh(ARCH_GEO,mat,a.length);for(let i=0;i<a.length;i++){const q=a[i];D.position.set(q[3],q[4],q[5]);D.scale.set(q[0],q[1],q[2]);D.rotation.set(0,0,0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=false;mesh.receiveShadow=false;S.add(mesh)}ARCH_BATCH.clear()}
+function detailBox(w,h,d,x,y,z,mat,rx=0,ry=0,rz=0){let a=ARCH_BATCH.get(mat);if(!a){a=[];ARCH_BATCH.set(mat,a)}a.push([w,h,d,x,y,z,rx,ry,rz])}
+function flushArchitecture(){for(const[mat,a]of ARCH_BATCH){const mesh=new T.InstancedMesh(ARCH_GEO,mat,a.length);for(let i=0;i<a.length;i++){const q=a[i];D.position.set(q[3],q[4],q[5]);D.scale.set(q[0],q[1],q[2]);D.rotation.set(q[6]||0,q[7]||0,q[8]||0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=false;mesh.receiveShadow=false;S.add(mesh)}ARCH_BATCH.clear()}
 function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
  const front=cz-d/2,back=cz+d/2,side=cx+w/2,other=cx-w/2,baseY=baseOffset==null?(kind==='tower'?9:0):baseOffset,roofPad=kind==='tower'?16:kind==='mid'?1.2:kind==='shop'?.8:0;
  const floors=kind==='tower'?Math.max(4,Math.floor(h/11)):kind==='mid'?Math.max(2,Math.floor(h/7.5)):1;
@@ -221,9 +222,11 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
  // Continuous plinth, floor slabs, corner pilasters and a proper roof parapet.
  detailBox(w+.55,.62,d+.55,cx,baseY+.31,cz,ARCH.dark);
  detailBox(w+.75,.35,d+.75,cx,baseY+h+roofPad+.16,cz,ARCH.metal);
- for(const x of[other+.18,side-.18])detailBox(.34,Math.max(2,h-.5),d+.22,x,baseY+h/2,cz,ARCH.frame);
- for(const z of[front+.18,back-.18])detailBox(w+.22,Math.max(2,h-.5),.34,cx,baseY+h/2,z,ARCH.frame);
- for(let f=1;f<floors;f++){const y=baseY+f*floorH;detailBox(w+.35,.22,d+.35,cx,y,cz,ARCH.metal)}
+ for(const x of[other+.18,side-.18]){detailBox(.34,Math.max(2,h-.5),d+.22,x,baseY+h/2,cz,ARCH.frame);detailBox(.095,Math.max(2,h-.8),d+.40,x+(x<cx?.20:-.20),baseY+h/2,cz,ARCH.paintBand[Math.abs(seed+Math.round(x))%ARCH.paintBand.length])}
+ for(const z of[front+.18,back-.18]){detailBox(w+.22,Math.max(2,h-.5),.34,cx,baseY+h/2,z,ARCH.frame);detailBox(w+.42,Math.max(2,h-.8),.095,cx,baseY+h/2,z+(z<cz?.20:-.20),ARCH.paintBand[Math.abs(seed+Math.round(z))%ARCH.paintBand.length])}
+ // Painted plinth, roof cornices and thin color bands make each building read as finished masonry.
+ const band=ARCH.paintBand[Math.abs(seed)%ARCH.paintBand.length],pale=ARCH.paintLight[Math.abs(seed+2)%ARCH.paintLight.length];detailBox(w+.40,.20,d+.40,cx,baseY+.78,cz,band);detailBox(w+.65,.24,d+.65,cx,baseY+h+roofPad+.39,cz,pale);
+ for(let f=1;f<floors;f++){const y=baseY+f*floorH;detailBox(w+.35,.22,d+.35,cx,y,cz,ARCH.metal);if(f%2===1)detailBox(w+.38,.075,d+.38,cx,y+.16,cz,band)}
  // Windows on all four elevations: recessed dark frame, reflective glass, sill and mullion.
  function windowAt(horizontal,y,along,axis,ww,wh,lit){
   const z=axis==='z'?along:horizontal,x=axis==='x'?along:horizontal;
@@ -232,7 +235,7 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
   const gm=lit?ARCH.lit[(seed+Math.round(y*3)+Math.round(horizontal*7))%ARCH.lit.length]:ARCH.glass;
   if(axis==='z')detailBox(ww,wh,dep+.035,x,y,z+(along<cz?-.035:.035),gm);else detailBox(dep+.035,wh,ww,x+(along<cx?-.035:.035),y,z,gm);
   // slim center mullion and a projecting stone sill
-  if(axis==='z'){detailBox(.075,wh,.07,x,y,z+(along<cz?-.085:.085),ARCH.metal);detailBox(fw+.16,.13,.42,x,y-wh/2-.12,z+(along<cz?-.10:.10),ARCH.metal)}
+  if(axis==='z'){detailBox(.075,wh,.07,x,y,z+(along<cz?-.085:.085),ARCH.metal);detailBox(fw+.16,.13,.42,x,y-wh/2-.12,z+(along<cz?-.10:.10),ARCH.metal);if(kind!=='shop'&&hash(seed+Math.round(x*3),Math.round(y*5))>.55){const frontZ=z+(along<cz?-.18:.18);detailBox(fw*.76,.16,.34,x,y-wh/2-.24,frontZ,ARCH.paintBand[Math.abs(seed+Math.round(x))%ARCH.paintBand.length]);for(const q of[-.34,.34])detailBox(.055,.28,.08,x+fw*q,y-wh/2-.30,frontZ,ARCH.metal)}}
   else{detailBox(.07,wh,.075,x+(along<cx?-.085:.085),y,z,ARCH.metal);detailBox(.42,.13,fw+.16,x+(along<cx?-.10:.10),y-wh/2-.12,z,ARCH.metal)}
  }
  const nFront=windows(w),nSide=windows(d),usableFront=w*.78,usableSide=d*.78;
@@ -247,7 +250,7 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
     // Repeating balconies on selected residential bays.
     if((kind==='tower'||kind==='mid')&&f>0&&((k+f+seed)%3===0)){
      const z=front-.66,balW=ww*.94;detailBox(balW,.18,1.05,x,y-wh/2-.18,z,ARCH.dark);detailBox(balW,.09,.09,x,y+.30,z-.48,ARCH.metal);
-     for(const q of[-.42,0,.42])detailBox(.07,.48,.07,x+balW*q,y+.07,z-.48,ARCH.metal)
+     for(const q of[-.42,0,.42])detailBox(.07,.48,.07,x+balW*q,y+.07,z-.48,ARCH.metal);detailBox(balW,.065,.07,x,y+.31,z-.48,ARCH.paintLight[Math.abs(seed+f+k)%ARCH.paintLight.length])
     }
    }
   }
@@ -264,6 +267,9 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
   detailBox(.12,gh,.28,cx-w*.055,gy,pz-.06,ARCH.metal);
   detailBox(w*.76,.20,.74,cx-w*.04,gy+gh/2+.12,pz-.28,ARCH.dark);
   detailBox(w*.80,.30,.90,cx-w*.03,Math.min(h-.7,5.1),pz-.38,ARCH.accent);
+  const awY=Math.min(h-.35,gh+1.35),awZ=pz-.66,sw=w*.68/6;
+  for(let k=0;k<6;k++){const awMat=k%2?ARCH.paintLight[Math.abs(seed+k)%ARCH.paintLight.length]:ARCH.paintBand[Math.abs(seed+k)%ARCH.paintBand.length];detailBox(sw-.035,.16,.92,cx-w*.055-w*.34+(k+.5)*sw,awY,awZ,awMat,.12,0,0)}
+  detailBox(w*.70,.12,.10,cx-w*.055,awY-.12,awZ-.42,ARCH.metal);for(const q of[-.34,.34])detailBox(.07,.45,.08,cx-w*.055+w*.34*q,awY-.23,pz-.34,ARCH.metal)
  }
  // Roof edge, small service housings and a water tank on larger buildings.
  if(h>18){
@@ -284,7 +290,9 @@ function house(cx,cz,seed){
  detailBox(2.42,.20,.44,cx+.34,4.62,front-.3,ARCH.metal);
  detailBox(.45,.45,.10,cx+1.0,2.3,front-.38,ARCH.lit[seed%ARCH.lit.length]);
  detailBox(5.4,.25,3.9,cx,5.6,front-1.65,ARCH.dark);
- for(const sx of[-2.35,2.35])detailBox(.22,5.5,.22,cx+sx,2.75,front-2.95,ARCH.metal);
+ detailBox(5.65,.13,.10,cx,5.73,front-3.53,ARCH.paintBand[Math.abs(seed)%ARCH.paintBand.length]);
+ for(let k=0;k<5;k++)detailBox(1.02,.08,3.45,cx-2.04+k*1.02,5.68,front-1.68,k%2?ARCH.paintLight[Math.abs(seed+k)%ARCH.paintLight.length]:ARCH.paintBand[Math.abs(seed+k)%ARCH.paintBand.length],.10,0,0);
+ for(const sx of[-2.35,2.35]){detailBox(.22,5.5,.22,cx+sx,2.75,front-2.95,ARCH.metal);detailBox(.28,.12,2.9,cx+sx,5.35,front-1.85,ARCH.paintBand[Math.abs(seed+Math.round(sx))%ARCH.paintBand.length],.12,0,0)}
  // Pitched tiled roof with fascia, ridge and a masonry chimney; roof parts are real geometry.
  const roof=HOUSE_MAT.roof[seed%4];
  const pitch=.44,slope=Math.sqrt((d*.56/2)**2+3.6**2);
@@ -297,7 +305,7 @@ function house(cx,cz,seed){
  for(let k=0;k<4;k++)detailBox(1.5,.09,1.45,cx+.34,.10,front-3.8-k*1.25,HOUSE_MAT.path);
  for(const side of[-1,1]){for(let k=0;k<5;k++){const x=cx+side*(w*.50+k*.02);detailBox(.12,.85,.12,x,.48,front-6.8,ARCH.metal)}detailBox(w*.28,.12,.12,cx+side*w*.35,.75,front-6.8,ARCH.metal);detailBox(w*.28,.12,.12,cx+side*w*.35,.37,front-6.8,ARCH.metal)}
  // Low ornamental shrubs along the side garden (batched foliage).
- for(const side of[-1,1])for(let k=0;k<3;k++){const x=cx+side*(w*.5+2.4),z=cz-6+k*5.4,mi=(seed+k)%3;HOUSE_BUSH[mi].push([x,.62,z,1.1,.72,1.15])}
+ for(const side of[-1,1])for(let k=0;k<3;k++){const x=cx+side*(w*.5+2.4),z=cz-6+k*5.4,mi=Math.abs(seed+k)%3;HOUSE_BUSH[mi].push([x,.62,z,1.1,.72,1.15]);FLOWER.push([cx+side*(w*.5+1.35),.02,z+.7,.60+hash(seed,k)*.30,0,hash(k,seed)*PI*2])}
  // Exterior porch sconce and two emissive front windows.
  detailBox(.18,.58,.12,cx-w*.31,3.2,front-.18,ARCH.lit[(seed+1)%3]);
 }
@@ -305,16 +313,17 @@ const GL=[],SGN=['CAFÉ','PIZZA','HOTEL','BANCO','MERCADO','FARMÁCIA','BAR','LO
 SGN.forEach(m=>NIGHT.win.push(m));
 function sign(x,y,z,w,h,n){const m=new T.Mesh(new T.PlaneGeometry(w,h),SGN[Math.abs(n|0)%SGN.length]);m.position.set(x,y,z);m.rotation.y=PI;S.add(m);GL.push([x,y,z-1.5])}
 function canopy(cx,cz,w){const m=L(0x3a3640),c=mk(new T.BoxGeometry(w,.5,5),m);c.position.set(cx,5.2,cz-27.5);S.add(c);for(const s of[-1,1]){const p=mk(new T.BoxGeometry(.4,5,.4),m);p.position.set(cx+s*(w/2-.4),2.6,cz-29.4);S.add(p)}GL.push([cx,4.6,cz-28])}
-const TR=[],PM=[],BU=[],ST=[],LP=[],CITY_AO=[];
+const TR=[],PM=[],BU=[],ST=[],LP=[],FLOWER=[],TUFT=[],CITY_AO=[];
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   const cx=i*PD+50,cz=j*PD+50;
   for(const[a,b]of[[22.5,22.5],[77.5,22.5],[22.5,77.5],[77.5,77.5],[34,22.5],[66,77.5],[22.5,66],[77.5,34]])LP.push([i*PD+a,0,j*PD+b,1,1,0]);
   if(park(i,j)){
     const g=new T.Mesh(new T.PlaneGeometry(50,50),L(0x4f8a4e));g.rotation.x=-PI/2;g.position.set(cx,.05,cz);g.receiveShadow=true;S.add(g);
     for(const q of[0,1]){const pa=new T.Mesh(new T.PlaneGeometry(q?50:4,q?4:50),L(0xcdb98f));pa.rotation.x=-PI/2;pa.position.set(cx,.07,cz);S.add(pa)}
-    for(let t=0;t<9;t++){const x=cx-21+hash(i+t,j*3)*42,z=cz-21+hash(j+t*2,i)*42;if(Math.abs(x-cx)<4||Math.abs(z-cz)<4)continue;
-      if(t<4)PM.push([x,0,z,.9+hash(t,i+j)*.4,0,0]);else if(t<7)TR.push([x,0,z,.9+hash(t+3,j)*.5,0,0]);else BU.push([x,0,z,1.2,0,0])}
-    for(let t=0;t<8;t++)BU.push([cx-22+hash(t*3,i+j)*44,0,cz-22+hash(i,t*5+j)*44,.8+hash(t,j)*.8,0,0]);
+    for(let t=0;t<15;t++){const x=cx-21+hash(i+t,j*3)*42,z=cz-21+hash(j+t*2,i)*42;if(Math.abs(x-cx)<4||Math.abs(z-cz)<4)continue;
+      if(t<3)PM.push([x,0,z,.9+hash(t,i+j)*.4,0,0]);else if(t<8)TR.push([x,0,z,.9+hash(t+3,j)*.5,0,0]);else if(t<12)BU.push([x,0,z,1.0+hash(t,j)*.55,0,0]);else FLOWER.push([x,.02,z,.72+hash(t,i)*.55,0,hash(t,j)*PI*2])}
+    for(let t=0;t<11;t++)BU.push([cx-22+hash(t*3,i+j)*44,0,cz-22+hash(i,t*5+j)*44,.8+hash(t,j)*.8,0,0]);
+    for(let t=0;t<24;t++){const x=cx-22+hash(t*7+i,j*4)*44,z=cz-22+hash(i*3,j+t*5)*44;if(Math.abs(x-cx)<3||Math.abs(z-cz)<3)continue;const size=.62+hash(t,i+j)*.72;(t%4===0?TUFT:FLOWER).push([x,.02,z,size,0,hash(t*2,j)*PI*2])}
     continue;
   }
   CITY_AO.push([cx,cz,49,49]);
@@ -333,6 +342,8 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   }else{ // rua residencial de casas térreas
     for(const side of[-1,1])house(cx+side*13,cz,i*73+j*19+(side>0?7:3));
   }
+  // Small planted verge patches and occasional wildflowers soften otherwise bare sidewalks.
+  for(let t=0;t<6;t++){const edge=t<3?22.2:77.8,along=30+(t%3)*18.5,x=i*PD+edge,z=j*PD+along;if(hash(i*13+t,j*17+2)>.28)TUFT.push([x,.02,z,.7+hash(t,j)*.45,0,hash(i,t)*PI*2]);if(t===1&&hash(i,j*9+t)>.45)FLOWER.push([x+(edge<50?1:-1),.02,z+2,.62,0,hash(t,j)*PI*2])}
   // árvores e canteiros ao longo das calçadas
 }
 for(let m=0;m<HOUSE_BUSH.length;m++)if(HOUSE_BUSH[m].length){const mesh=new T.InstancedMesh(HOUSE_BUSH_GEO,HOUSE_MAT.bush[m],HOUSE_BUSH[m].length);for(let q=0;q<HOUSE_BUSH[m].length;q++){const a=HOUSE_BUSH[m][q];D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[4],a[5]);D.updateMatrix();mesh.setMatrixAt(q,D.matrix)}S.add(mesh)}
@@ -342,13 +353,32 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   for(let t=0;t<4;t++){const o=30+t*13.3;
     for(const[x,z]of[[22.5,o],[77.5,o],[o,22.5],[o,77.5]]){const h=hash(i*7+t+x,j*3+z);if(h<.7)(h<.2?PM:TR).push([i*PD+x,0,j*PD+z,.8+hash(t,i+j)*.5,0,h*6])}}
 }
-{const tk=new T.CylinderGeometry(.22,.32,4,8);tk.translate(0,2,0);
- const cn=new T.SphereGeometry(2.25,10,8);cn.translate(0,4.8,0);const cn2=new T.SphereGeometry(1.8,9,7);cn2.translate(-1.2,5.8,.2);const cn3=new T.SphereGeometry(1.75,9,7);cn3.translate(1.2,5.7,-.25);
- const pt=new T.CylinderGeometry(.18,.3,9,8);pt.translate(0,4.5,0);const pf=new T.SphereGeometry(2.8,10,8);pf.scale(1,.34,1);pf.translate(0,9.2,0);
+{const tk=new T.CylinderGeometry(.22,.34,4.2,10);tk.translate(0,2.1,0);
+ const cn=new T.SphereGeometry(2.15,14,10);cn.translate(0,4.9,0);const cn2=new T.SphereGeometry(1.8,12,9);cn2.translate(-1.15,5.8,.35);const cn3=new T.SphereGeometry(1.72,12,9);cn3.translate(1.12,5.55,-.45);
+ const pt=new T.CylinderGeometry(.18,.3,9,8);pt.translate(0,4.5,0);const pf=new T.SphereGeometry(2.8,12,9);pf.scale(1,.34,1);pf.translate(0,9.2,0);
  const bg=new T.DodecahedronGeometry(1,1);bg.scale(1.15,.78,1.15);bg.translate(0,.62,0);
- inst(tk,L(0x6b5037,{roughness:.95}),TR);inst(cn,L(0x377d40,{roughness:.96}),TR);inst(cn2,L(0x438d49,{roughness:.95}),TR);inst(cn3,L(0x2f713a,{roughness:.96}),TR);inst(pt,L(0x8a6a45,{roughness:.95}),PM);inst(pf,L(0x338646,{roughness:.94}),PM);inst(bg,L(0x3b783d,{roughness:.97}),BU);
- const lp=new T.CylinderGeometry(.12,.16,7,6);lp.translate(0,3.5,0);const lh=new T.BoxGeometry(1.4,.3,.6);lh.translate(0,7,0);
- inst(lp,L(0x333338),LP);inst(lh,NIGHT.lamp,LP)}
+ const bark=L(0x64472f,{roughness:.98}),branchA=new T.CylinderGeometry(.035,.12,2.5,7);branchA.rotateZ(-.48);branchA.translate(-.55,3.55,0);const branchB=new T.CylinderGeometry(.035,.12,2.35,7);branchB.rotateZ(.52);branchB.translate(.54,3.50,.16);inst(tk,bark,TR);inst(branchA,bark,TR);inst(branchB,bark,TR);
+ inst(cn,L(0x3a7640,{roughness:.96}),TR);inst(cn2,L(0x52884b,{roughness:.96}),TR);inst(cn3,L(0x326e3a,{roughness:.97}),TR);
+ const clump=new T.IcosahedronGeometry(1,2);clump.scale(1.12,1.02,.96);const canopySets=[[],[],[]],canopyMats=[0x3a7440,0x4a8246,0x5b8c4b].map(c=>new T.MeshStandardMaterial({color:c,roughness:.97}));
+ const offsets=[[0,0,0],[-1.18,.55,.48],[1.1,.34,-.55]];for(const a of TR)for(let k=0;k<3;k++){const off=offsets[k],sc=a[3]*(k===0?1.08:.86);canopySets[k].push([a[0]+off[0]*a[3],4.45*a[3]+off[1]*a[3],a[2]+off[2]*a[3],sc,0,a[5]+k*1.7])}
+ for(let k=0;k<3;k++){const mesh=new T.InstancedMesh(clump,canopyMats[k],canopySets[k].length);canopySets[k].forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix);const hue=hash(i,k)*.045-.02;mesh.setColorAt(i,new T.Color().setHSL(.30+hue,.34,.34+hash(k,i)*.12))});mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.castShadow=true;S.add(mesh)}
+ inst(pt,L(0x806247,{roughness:.96}),PM);inst(pf,L(0x428849,{roughness:.95}),PM);inst(bg,L(0x3d7841,{roughness:.97}),BU);
+ const lp=new T.CylinderGeometry(.12,.16,7,6);lp.translate(0,3.5,0);const lh=new T.BoxGeometry(1.4,.3,.6);lh.translate(0,7,0);inst(lp,L(0x333338),LP);inst(lh,NIGHT.lamp,LP);
+ // Compact blooms, seed heads and fine grass clumps are instanced in parks and front gardens.
+ const stemGeo=new T.CylinderGeometry(.018,.027,.42,5);stemGeo.translate(0,.21,0);const bloomGeo=new T.SphereGeometry(.095,10,8);bloomGeo.scale(1,.52,1);bloomGeo.translate(0,.43,0);inst(stemGeo,L(0x477547,{roughness:.97}),FLOWER);
+ const bloomCols=[0xf4d86c,0xf0eee4,0xe88b86,0xb8a1d5,0xf0a64c],petalMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.70}),centerMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.68}),petalMeshes=[];
+ for(let k=0;k<5;k++){const pg=new T.SphereGeometry(1,9,7);pg.scale(.073,.025,.043);pg.translate(.052,.43,0);pg.rotateY(k*PI*2/5);petalMeshes.push(new T.InstancedMesh(pg,petalMat,FLOWER.length))}
+ const flowerCenters=new T.InstancedMesh(bloomGeo,centerMat,FLOWER.length);
+ FLOWER.forEach((a,i)=>{D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[3],a[3]);D.rotation.set(0,a[5],0);D.updateMatrix();flowerCenters.setMatrixAt(i,D.matrix);const fc=new T.Color(bloomCols[i%bloomCols.length]);flowerCenters.setColorAt(i,fc);for(const m of petalMeshes){m.setMatrixAt(i,D.matrix);m.setColorAt(i,fc)}});
+ for(const m of[flowerCenters,...petalMeshes]){m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.castShadow=false;S.add(m)}
+ const tuftGeo=new T.ConeGeometry(.055,.36,5);tuftGeo.translate(0,.18,0);for(let q=0;q<3;q++){const arr=TUFT.map(a=>[a[0]+Math.sin(q*PI/3)*.075,a[1],a[2]+Math.cos(q*PI/3)*.075,a[3],0,a[5]+q*PI/3]);inst(tuftGeo,new T.MeshStandardMaterial({color:[0x536e3d,0x71884a,0x849252][q],roughness:.98}),arr)}
+}
+// A sparse layer of small, dry fallen leaves gathers around trees and garden edges.
+const DRY_LEAF_COUNT=Math.min(TR.length*2,touch?72:190),dryLeafGeo=new T.SphereGeometry(1,9,6),dryLeafMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:0}),dryLeafColors=[0x8b6138,0xa47443,0x987943,0x6f683d,0xb18755,0x76533b],dryLeafMesh=new T.InstancedMesh(dryLeafGeo,dryLeafMat,DRY_LEAF_COUNT),dryLeafItems=[];
+dryLeafGeo.scale(.17,.014,.075);
+for(let i=0;i<DRY_LEAF_COUNT;i++){const tree=TR[(Math.random()*TR.length)|0],a=Math.random()*PI*2,r=.8+Math.random()*3.8,item={x:tree[0]+Math.cos(a)*r,z:tree[2]+Math.sin(a)*r,y:.038+Math.random()*.012,size:.55+Math.random()*.72,yaw:Math.random()*PI*2,phase:Math.random()*PI*2,tilt:(Math.random()-.5)*.22};dryLeafItems.push(item);D.position.set(item.x,item.y,item.z);D.scale.setScalar(item.size);D.rotation.set(0,item.yaw,0);D.updateMatrix();dryLeafMesh.setMatrixAt(i,D.matrix);dryLeafMesh.setColorAt(i,new T.Color(dryLeafColors[i%dryLeafColors.length]))}
+dryLeafMesh.instanceMatrix.needsUpdate=true;dryLeafMesh.instanceColor.needsUpdate=true;dryLeafMesh.castShadow=false;dryLeafMesh.frustumCulled=true;S.add(dryLeafMesh);
+function updateDryLeaves(t){for(let i=0;i<dryLeafItems.length;i++){const a=dryLeafItems[i],flutter=Math.sin(t*.72+a.phase),drift=Math.sin(t*.21+a.phase)*.055;D.position.set(a.x+drift,a.y+Math.max(0,flutter)*.006,a.z+Math.cos(t*.25+a.phase)*.035);D.scale.setScalar(a.size);D.rotation.set(a.tilt+flutter*.035,a.yaw+flutter*.035,0);D.updateMatrix();dryLeafMesh.setMatrixAt(i,D.matrix)}dryLeafMesh.instanceMatrix.needsUpdate=true}
 // Broad, softly faded contact shadows anchor buildings and tree canopies to the ground.
 // Low, irregular ridgelines outside the playable boundary soften the horizon and give the megacity scale.
 const ridgeGeo=new T.ConeGeometry(1,1,7,2),ridgeMat=new T.MeshStandardMaterial({color:0x667363,roughness:1,flatShading:true}),ridges=[];
@@ -940,7 +970,7 @@ function bump(a,b){
 function toggleSignal(side){signalState.manual=signalState.manual===side?0:side;signalState.auto=0;signalState.hold=0;$('bL').classList.toggle('signal-on',signalState.manual===-1);$('bR').classList.toggle('signal-on',signalState.manual===1)}
 function updateVehicleLights(dt,steer){signalState.blink=(signalState.blink+dt)%1.0;const blinking=signalState.blink<.48;signalState.hold=Math.max(0,signalState.hold-dt);if(st.inCar&&Math.abs(cur.v)>1&&Math.abs(steer)>.34){signalState.auto=steer>0?1:-1;signalState.hold=1.0}else if(signalState.hold<=0)signalState.auto=0;const playerSignal=signalState.manual||signalState.auto;for(const c of pk.concat(tr)){const active=c===cur&&st.inCar?playerSignal:c.signalSide||0;for(let side=0;side<2;side++){const enabled=active===(side===0?-1:1)&&blinking;c.signalMats[side].emissiveIntensity=enabled?2.4:.025;c.signalMats[side].color.setHex(enabled?0xffb32c:0x9c4b08)}c.brakeMat.emissiveIntensity=(nightF*.28)+(c.braking?2.25:0)}for(const c of pk.concat(tr)){const glow=c.underGlowMat,lights=c.neonLights||[];if(glow)glow.opacity=nightF*.92;if(c.roadGlowMat)c.roadGlowMat.opacity=nightF*.72;if(c.roadCoreMat)c.roadCoreMat.opacity=nightF*.46;for(const lamp of lights)lamp.intensity=nightF*2.35}spot.intensity=nightF*(st.inCar?2.5:.85);spotR.intensity=nightF*(st.inCar?2.5:.85)}
 function update(dt){
-  tlights(dt);lastWallImpact=Math.max(0,lastWallImpact-dt);updateEffects(dt);if(started)clock=(clock+dt/60*TS)%24;
+  tlights(dt);updateDryLeaves(tl);lastWallImpact=Math.max(0,lastWallImpact-dt);updateEffects(dt);if(started)clock=(clock+dt/60*TS)%24;
   if(skip){skip=false;clock=(clock+1)%24;msg('Agora são '+String(Math.floor(clock)).padStart(2,'0')+'h',1.5)}
   if(eP){eP=false;if(started)toggle()}
   if(!st.inCar)engineThrottle=0;
