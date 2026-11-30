@@ -637,7 +637,7 @@ function npcVehicleAt(x,z){for(const c of pk.concat(tr)){if(Math.abs(c.x-x)>4||M
 function npcClear(x,z,self=null){if(solid(x,z)||statHit(x,z,.48)||npcVehicleAt(x,z))return false;if(self&&self.stroller){const sn=Math.sin(self.g.rotation.y),co=Math.cos(self.g.rotation.y),fx=x+sn*1.3,fz=z+co*1.3;if(solid(fx,fz)||statHit(fx,fz,.40)||npcVehicleAt(fx,fz))return false}return true}
 function npcBuildDetour(n,axis,dir,distance){const perp=axis===0?[0,1]:[1,0],step=Math.max(1.35,distance+1.25);for(const side of[1,-1]){const ox=perp[0]*side*1.45,oz=perp[1]*side*1.45,fx=axis===0?dir*step:0,fz=axis===1?dir*step:0,path=[[n.x+ox,n.z+oz],[n.x+fx+ox,n.z+fz+oz],[n.x+fx,n.z+fz]];let clear=true,px=n.x,pz=n.z;for(const pt of path){const len=Math.hypot(pt[0]-px,pt[1]-pz),steps=Math.max(2,Math.ceil(len/.35));for(let q=1;q<=steps;q++){const u=q/steps;if(!npcClear(px+(pt[0]-px)*u,pz+(pt[1]-pz)*u,n)){clear=false;break}}if(!clear)break;px=pt[0];pz=pt[1]}if(clear){n.detourPath=path;n.detourIndex=0;n.detourSide=side;return true}}return false}
 let npcObstacleCells=new Map();
-function rebuildNpcObstacleCells(){npcObstacleCells.clear();for(const other of npcs){if(other.mode==='fallen'||other.mode==='recovering'||other.mode==='dead')continue;const key=((other.x/2)|0)+':'+((other.z/2)|0);if(!npcObstacleCells.has(key))npcObstacleCells.set(key,[]);npcObstacleCells.get(key).push(other)}}
+let npcGridRefresh=0,npcCrowdRefresh=0;function rebuildNpcObstacleCells(){npcObstacleCells.clear();for(const other of npcs){if(other.mode==='fallen'||other.mode==='recovering'||other.mode==='dead')continue;const key=((other.x/2)|0)+':'+((other.z/2)|0);if(!npcObstacleCells.has(key))npcObstacleCells.set(key,[]);npcObstacleCells.get(key).push(other)}}
 function npcNearCell(x,z){const out=[],ix=x/2|0,iz=z/2|0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const n of(npcObstacleCells.get((ix+a)+':'+(iz+b))||[]))out.push(n);return out}
 function npcObstacleAhead(n,axis,dir){let nearest=3.3;for(let d=.45;d<=3.2;d+=.45){const x=n.x+(axis===0?dir*d:0),z=n.z+(axis===1?dir*d:0);if(!npcClear(x,z,n)){nearest=d;break}for(const other of npcNearCell(x,z)){if(other===n)continue;const dx=other.x-x,dz=other.z-z;if(dx*dx+dz*dz<.68*.68){nearest=d;break}if(other.stroller){const sn=Math.sin(other.g.rotation.y),co=Math.cos(other.g.rotation.y),rx=x-other.x,rz=z-other.z,front=rx*sn+rz*co,side=rx*co-rz*sn;if(front>-.25&&front<2.3&&Math.abs(side)<.72){nearest=d;break}}}if(nearest<3.3)break}return nearest<3.3?nearest:0}
 function npcGoal(n){
@@ -1261,11 +1261,11 @@ function update(dt){
   if(pl.body){const gaitPhase=walkT*(sprinting?1.86:playerCrouched||GP.crouch?2.25:2.02),bob=playerRoll?0:playerMoveBlend>.025?(1-Math.cos(gaitPhase*2))*(.012+.003*(sprinting?1:0))*playerMoveBlend:Math.sin(playerAnimTime*.65)*.0015;pl.body.position.y=bob;if(!playerTransition&&!playerRoll){pl.body.rotation.x+=-.012*playerMoveBlend-(sprinting?.035:0)*playerMoveBlend;pl.body.rotation.z+=(Math.sin(gaitPhase)*.006*playerMoveBlend-pl.body.rotation.z)*Math.min(1,dt*3.2)}}
   if(pl.head&&!playerTransition&&!playerRoll){const gazeYaw=playerMoving>.15?Math.sin(st.h)*.012:0;pl.head.rotation.y+=(gazeYaw-pl.head.rotation.y)*Math.min(1,dt*2.8);pl.head.rotation.x+=(Math.sin(playerAnimTime*.7)*.008-pl.head.rotation.x)*Math.min(1,dt*2.4)}
   for(const c of tr)traffic(c,dt);
-  rebuildNpcObstacleCells();
+  npcGridRefresh+=dt;if(npcGridRefresh>=.14){npcGridRefresh=0;rebuildNpcObstacleCells()}
   for(const n of npcs){
     const npcDistance=Math.hypot(n.x-st.x,n.z-st.z);n.g.visible=npcDistance<NPC_VIEW;let stepDelta=dt;
     if(n.mode==='dead'){n.deathTimer=Math.max(0,(n.deathTimer||0)-dt);n.g.pivot.rotation.z+=(n.roll-n.g.pivot.rotation.z)*Math.min(1,dt*4);if(n.deathTimer<=0)n.g.visible=false;continue}
-    if(npcDistance>48){n.simAccum=(n.simAccum||0)+stepDelta;const tick=npcDistance<NPC_VIEW?.11:.20;if(n.simAccum<tick)continue;stepDelta=Math.min(.22,n.simAccum);n.simAccum=Math.max(0,n.simAccum-stepDelta)}else n.simAccum=0;
+    n.simAccum=(n.simAccum||0)+dt;const tick=npcDistance<24?(touch?.065:.045):npcDistance<48?(touch?.10:.075):npcDistance<NPC_VIEW?(touch?.19:.14):.42;if(n.simAccum<tick)continue;stepDelta=Math.min(.42,n.simAccum);n.simAccum=0;
     if(n.mode==='fallen'||n.mode==='recovering'){n.fall-=stepDelta;if(n.mode==='fallen'&&n.slideV>.03){const nx=n.x+n.slideX*n.slideV*stepDelta,nz=n.z+n.slideZ*n.slideV*stepDelta;if(!solid(nx,nz)){n.x=nx;n.z=nz}n.slideV*=Math.max(0,1-stepDelta*3.8)}if(n.fall<.82){n.mode='recovering';const u=clamp((.82-n.fall)/.82,0,1);n.g.pivot.rotation.z=n.roll*(1-u);n.g.position.y=-.66*(1-u);n.g.pivot.rotation.x=Math.sin(u*PI)*-.20}else{n.g.pivot.rotation.z=n.roll;n.g.pivot.rotation.x=0;n.g.position.y=-.66}if(n.fall<=0){n.g.pivot.rotation.set(0,0,0);n.g.position.y=0;n.mode='idle';n.wait=.65;n.action='rest';npcGoal(n)}n.g.position.x=n.x;n.g.position.z=n.z;n.g.visible=Math.hypot(n.x-st.x,n.z-st.z)<NPC_VIEW;continue}
     const px=st.x-n.x,pz=st.z-n.z,pd=Math.hypot(px,pz);
     n.scan-=stepDelta;
@@ -1315,7 +1315,7 @@ function update(dt){
     n.g.position.set(n.x,0,n.z);n.g.rotation.y+=wrap((n.face||0)-n.g.rotation.y)*Math.min(1,stepDelta*5.5);
     n.g.visible=Math.hypot(n.x-st.x,n.z-st.z)<NPC_VIEW
   }
-  updatePets(dt);updateBirds(dt);crowd();if(st.inCar){pl.visible=false;if(pl.parent===S)S.remove(pl)}else{if(pl.parent!==S)S.add(pl);pl.visible=true}pl.position.set(st.x,playerTransition&&playerTransition.type==='enter'?(playerTransition.sinkY||0):0,st.z);pl.rotation.y=st.h;
+  updatePets(dt);updateBirds(dt);npcCrowdRefresh+=dt;if(npcCrowdRefresh>=.10){npcCrowdRefresh=0;crowd()}if(st.inCar){pl.visible=false;if(pl.parent===S)S.remove(pl)}else{if(pl.parent!==S)S.add(pl);pl.visible=true}pl.position.set(st.x,playerTransition&&playerTransition.type==='enter'?(playerTransition.sinkY||0):0,st.z);pl.rotation.y=st.h;
   const fx=Math.sin(st.h),fz=Math.cos(st.h),d=(st.inCar?9.5:6.2)*CAMERA,hh=(st.inCar?3.8:3.15)*(.85+CAMERA*.15),a=Math.min(1,5*dt);
   cam.position.x+=(st.x-fx*d-cam.position.x)*a;cam.position.z+=(st.z-fz*d-cam.position.z)*a;cam.position.y+=(hh-cam.position.y)*a;if(cameraShake>0){cam.position.x+=(Math.random()-.5)*cameraShakePower;cam.position.y+=(Math.random()-.5)*cameraShakePower*.65;cam.position.z+=(Math.random()-.5)*cameraShakePower}
   cam.lookAt(st.x+fx*3,1.4,st.z+fz*3);cam.fov+=((st.inCar?62+Math.abs(cur.v)*.8:65)-cam.fov)*a;cam.updateProjectionMatrix();
@@ -1326,6 +1326,9 @@ function update(dt){
   const nearbyEntry=!st.inCar?nearestInteriorEntry():null;$('hint').textContent=st.inCar?'Setas: ◀ / ▶  ·  Freio: botão ou Espaço':nearbyEntry?'E: entrar em '+nearbyEntry.label:'E: entrar no carro';
   if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').style.opacity=0}
 }
+// Repair incomplete bounds defensively before the first render; this preserves every scene object but avoids Three.js culling crashes on an uninitialized geometry sphere.
+function prepareSceneBounds(scene){let fixed=0;const seenGeometry=new Set(),seenMaterial=new Set();scene.traverse(o=>{const g=o.geometry;if(g&&!seenGeometry.has(g)){seenGeometry.add(g);if(g.attributes&&g.attributes.position&&typeof g.computeBoundingSphere==='function'&&(g.boundingSphere===undefined||(g.boundingSphere!==null&&!g.boundingSphere.center))){g.boundingSphere=null;g.computeBoundingSphere();fixed++}}const mats=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const mat of mats){if(seenMaterial.has(mat))continue;seenMaterial.add(mat);for(const value of Object.values(mat))if(value&&value.isTexture&&value.center===undefined){value.center=new T.Vector2(.5,.5);fixed++}}});return fixed}
+const repairedSceneBounds=prepareSceneBounds(S)+prepareSceneBounds(INTERIOR_SCENE);
 cam.position.set(st.x,3,st.z-6);
 let last=performance.now(),pageHidden=document.hidden;document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;last=performance.now()});
 (function loop(t){if(pageHidden){last=t;requestAnimationFrame(loop);return}const dt=Math.min(.05,(t-last)/1000);last=t;adaptRenderResolution(dt);poll();cd-=dt;if(!paused)update(dt);drawMiniMap();audioUpd();R.render(indoorMode?INTERIOR_SCENE:S,cam);requestAnimationFrame(loop)})(last);
