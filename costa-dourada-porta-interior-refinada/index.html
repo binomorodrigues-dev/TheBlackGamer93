@@ -645,8 +645,10 @@ function npcGoal(n){
  if(Math.abs(laneX(gi,sx)-n.x)<25)gi=(gi+3+(rnd(4)|0))%N;
  if(Math.abs(laneZ(gj,sz)-n.z)<25)gj=(gj+2+(rnd(5)|0))%N;
  n.gx=laneX(gi,sx);n.gz=laneZ(gj,sz);n.phase=Math.abs(n.gx-n.x)>.65?0:1;
- n.wait=0;n.mode='walk';n.route++;n.speed=.85+rnd(.58);n.walkSpeed=0;n.t=rnd(6);n.think=.15+rnd(.2);n.blockedTime=0;n.action='walk';n.detourPath=null;n.detourIndex=0;n.crossWait=0;
+ n.wait=0;n.mode='walk';n.route++;n.speed=.85+rnd(.58);n.walkSpeed=0;n.t=rnd(6);n.think=.15+rnd(.2);n.blockedTime=0;n.action='walk';n.detourPath=null;n.detourIndex=0;n.crossWait=0;n.fearTimer=0;n.fearX=null;n.fearZ=null;
 }
+function npcFlee(n,threatX,threatZ,duration=5){if(!n||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')return;let ax=n.x-threatX,az=n.z-threatZ,d=Math.hypot(ax,az);if(d<.01){const a=Math.random()*PI*2;ax=Math.sin(a);az=Math.cos(a);d=1}ax/=d;az/=d;const travel=38+rnd(22),tx=clamp(n.x+ax*travel,8,WS-8),tz=clamp(n.z+az*travel,8,WS-8);let gx=laneX(0,false),gz=laneZ(0,false),dxBest=Infinity,dzBest=Infinity;for(let i=0;i<N;i++)for(const side of[false,true]){const x=laneX(i,side),z=laneZ(i,side),dx=Math.abs(x-tx),dz=Math.abs(z-tz);if(dx<dxBest){dxBest=dx;gx=x}if(dz<dzBest){dzBest=dz;gz=z}}n.gx=gx;n.gz=gz;n.phase=Math.abs(gx-n.x)>.65?0:1;n.mode='flee';n.fearTimer=Math.max(n.fearTimer||0,duration);n.fearX=threatX;n.fearZ=threatZ;n.route++;n.speed=2.45+rnd(.85);n.walkSpeed=Math.max(n.walkSpeed||0,1.6);n.dx=ax;n.dz=az;n.wait=0;n.action='run';n.detourPath=null;n.detourIndex=0;n.crossWait=0;n.blockedTime=0}
+function triggerCrowdFear(x,z,radius=25,duration=5){const r2=radius*radius;for(const n of npcs){if(n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')continue;const dx=n.x-x,dz=n.z-z,d2=dx*dx+dz*dz;if(d2>r2)continue;const intensity=1-Math.sqrt(d2)/radius;npcFlee(n,x,z,duration+intensity*2)}}
 for(let n=0;n<NPC_TOTAL;n++){
  const age=Math.random()<.19?'child':'adult',sex=Math.random()<.51?'F':'M',child=age==='child',shirt=pick(CL),nearHome=Math.random()<(touch?.68:.50),i=nearHome?clamp(HOME_I+(rnd(3)|0)-1,0,N-1):rnd(N)|0,j=nearHome?clamp(HOME_J+(rnd(3)|0)-1,0,N-1):rnd(N)|0,sx=Math.random()<.5,sz=Math.random()<.5,px=laneX(i,sx),pz=laneZ(j,sz);
  const lowDetail=nearHome?Math.random()<(touch?.78:.72):Math.random()<(touch?.94:.88),traits={sex,age,lowDetail,skirt:sex==='F'&&!child&&Math.random()<.16,skirtColor:shirt,hairLength:sex==='F'&&Math.random()<.48};
@@ -682,6 +684,7 @@ function makeResponder(type,tx,tz){
  // Roof lightbar: emissive red/blue lenses pulse through the preserved responder update loop.
  const red=new T.MeshStandardMaterial({color:0xff3344,emissive:0xc40012,emissiveIntensity:1.4,roughness:.2}),blue=new T.MeshStandardMaterial({color:0x4aa8ff,emissive:0x064fc7,emissiveIntensity:1.4,roughness:.2}),roofY=police?1.66:1.89;
  panel(0,roofY-.10,.03,police?1.08:1.18,.08,.31,trimMat);const lights=[];for(const [side,mat]of[[-1,red],[1,blue]]){const lamp=new T.Mesh(new T.BoxGeometry(.48,.19,.25),mat);lamp.position.set(side*.28,roofY,.03);lamp.castShadow=true;group.add(lamp);lights.push(mat);const base=new T.Mesh(new T.CylinderGeometry(.16,.19,.045,12),trimMat);base.position.set(side*.28,roofY-.105,.03);group.add(base)}
+ let medicCrew=null;if(ambulance){medicCrew=new T.Group();const uniform=L(0xf0f0e8,{roughness:.76}),trouser=L(0x263744,{roughness:.85}),skin=L(0xc99068,{roughness:.92}),reflect=L(0x39a887,{roughness:.65,metalness:.1});const torso=new T.Mesh(new T.BoxGeometry(.28,.48,.18),uniform);torso.position.y=.86;medicCrew.add(torso);const chest=new T.Mesh(new T.BoxGeometry(.29,.10,.19),reflect);chest.position.set(0,.88,.008);medicCrew.add(chest);const head=new T.Mesh(new T.SphereGeometry(.115,12,9),skin);head.position.y=1.22;medicCrew.add(head);const cap=new T.Mesh(new T.SphereGeometry(.12,12,8),uniform);cap.scale.y=.38;cap.position.y=1.315;medicCrew.add(cap);for(const side of[-1,1]){const arm=new T.Mesh(new T.CylinderGeometry(.052,.06,.40,8),uniform);arm.position.set(side*.205,.83,.025);arm.rotation.z=-side*.24;medicCrew.add(arm);const leg=new T.Mesh(new T.CylinderGeometry(.06,.07,.43,8),trouser);leg.position.set(side*.085,.28,0);medicCrew.add(leg);const boot=new T.Mesh(new T.BoxGeometry(.12,.09,.20),trimMat);boot.position.set(side*.085,.07,.045);medicCrew.add(boot)}medicCrew.visible=false;group.add(medicCrew)}
  if(!police){
   // Utility rack and equipment make ambulance and fire-rescue silhouettes distinct from civilian SUVs.
   for(const side of[-1,1]){const rail=new T.Mesh(new T.BoxGeometry(.055,.07,1.10),trimMat);rail.position.set(side*.50,roofY-.13,-.38);group.add(rail)}
@@ -690,13 +693,32 @@ function makeResponder(type,tx,tz){
  }
  // Emergency front and rear flashers, set up as a small palette alongside the roof bar.
  for(const [z,side,mat]of [[2.12,-.65,red],[2.12,.65,blue],[-2.10,-.65,blue],[-2.10,.65,red]]){const lamp=new T.Mesh(new T.BoxGeometry(.20,.10,.055),mat);lamp.position.set(side,.70,z);group.add(lamp)}
- const x=clamp(10+Math.round((tx-10)/PD)*PD,10,WS-10),z0=clamp(10+Math.round((tz-10)/PD)*PD+PD*2,10,WS-10),zz=Math.abs(z0-tz)<PD*.6?clamp(z0-PD*2,10,WS-10):z0;group.position.set(x,.05,zz);S.add(group);return{type,g:group,tx,tz,path:buildRoadRoute(x,zz,tx,tz),pathIndex:1,speed:0,life:police?Infinity:25,blink:0,lights,targetTimer:0,x,z:zz,heading:0}
+ const x=clamp(10+Math.round((tx-10)/PD)*PD,10,WS-10),z0=clamp(10+Math.round((tz-10)/PD)*PD+PD*2,10,WS-10),zz=Math.abs(z0-tz)<PD*.6?clamp(z0-PD*2,10,WS-10):z0;group.position.set(x,.05,zz);S.add(group);return{type,g:group,tx,tz,path:buildRoadRoute(x,zz,tx,tz),pathIndex:1,speed:0,life:police?Infinity:25,blink:0,lights,crew:medicCrew,targetTimer:0,x,z:zz,heading:0}
 }
-function dispatchPublicService(type,x=st.x,z=st.z){if(type==='police'){const count=responders.filter(r=>r.type==='police').length;if(count>=Math.min(3,Math.max(1,wantedLevel)))return;const unit=makeResponder('police',x,z);unit.chase=true;responders.push(unit);return}if(responders.some(r=>r.type===type&&Math.hypot(r.tx-x,r.tz-z)<28))return;responders.push(makeResponder(type,x,z));if(type==='ambulance')msg('Ambulância enviada para o local',2.0);if(type==='fire')msg('Bombeiros enviados para o acidente',2.0)}
+function dispatchPublicService(type,x=st.x,z=st.z,patient=null){if(type==='police'){const count=responders.filter(r=>r.type==='police').length;if(count>=Math.min(3,Math.max(1,wantedLevel)))return;const unit=makeResponder('police',x,z);unit.chase=true;responders.push(unit);return}const nearby=responders.find(r=>r.type===type&&Math.hypot(r.tx-x,r.tz-z)<28);if(nearby){if(type==='ambulance'&&patient){nearby.patients=nearby.patients||[];if(!nearby.patients.includes(patient))nearby.patients.push(patient)}return}const unit=makeResponder(type,x,z);if(type==='ambulance'){unit.patients=patient?[patient]:[];unit.treatTarget=null;unit.treatTimer=0;unit.life=125}responders.push(unit);if(type==='ambulance')msg('Ambulância enviada · paramédicos a caminho',2.0);if(type==='fire')msg('Bombeiros enviados para o acidente',2.0)}
 function increaseWanted(){const next=Math.min(6,1+Math.floor(Math.max(0,crimeCount-3)/2));if(next>wantedLevel){wantedLevel=next;msg(next===1?'Polícia acionada · nível de procurado 1/6':'Procurado nível '+next+'/6',3);$('wanted').textContent='PROCURADO '+('★'.repeat(next))+('☆'.repeat(6-next))+' · '+next+'/6';if(next===1||next>lastWantedDispatchLevel){dispatchPublicService('police',st.x,st.z);lastWantedDispatchLevel=next;if(next>=4)dispatchPublicService('fire',st.x,st.z)}}}
-function defeatCivilian(n,weapon){if(!n||n.isChild||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')return false;n.mode='dead';n.deathTimer=.95;n.dx=n.dz=0;n.gx=n.gz=0;n.roll=(Math.random()<.5?-1:1)*1.18;n.g.pivot.rotation.z=n.roll;n.g.position.y=-.28;n.g.visible=true;crimeCount++;shotsTaken++;rumble();dispatchPublicService('ambulance',n.x,n.z);if(crimeCount>2)increaseWanted();return true}
-function attackWithWeapon(){if(!started||paused||indoorMode||playerTransition||weaponCooldown>0)return;if(selectedWeapon==='rifle'&&!st.inCar){msg('O rifle só fica disponível ao entrar no carro',1.5);return}const spec=WEAPON_DATA[selectedWeapon];if(spec.ammoCost&&weaponAmmo[selectedWeapon]<=0){msg('Sem munição · use outra arma',1.2);return}weaponCooldown=spec.cooldown;startWeaponAnimation('fire',selectedWeapon);if(st.inCar&&selectedWeapon==='rifle')spawnCarRifleFlash(cur);if(spec.ammoCost)weaponAmmo[selectedWeapon]=Math.max(0,weaponAmmo[selectedWeapon]-spec.ammoCost);if(selectedWeapon!=='katana')sfx(selectedWeapon==='shotgun'?78:selectedWeapon==='rifle'?122:95,.07,'square',.035,30);const ox=st.inCar?cur.x:st.x,oz=st.inCar?cur.z:st.z,heading=st.inCar?cur.h:st.h,reach=spec.range;let chosen=null,score=1e9;for(const n of npcs){if(n.isChild||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')continue;const dx=n.x-ox,dz=n.z-oz,d=Math.hypot(dx,dz);if(d>reach||d<.01)continue;const angle=Math.abs(wrap(Math.atan2(dx,dz)-heading));if(angle>spec.cone)continue;const value=d+angle*reach*2;if(value<score){score=value;chosen=n}}if(chosen){const headingTo=Math.atan2(chosen.x-ox,chosen.z-oz);impactEffect('ped',chosen.x,chosen.z,.32);const down=defeatCivilian(chosen,selectedWeapon);if(down)msg('Alvo atingido · '+WEAPON_DATA[selectedWeapon].label,1.1)}else if(selectedWeapon==='katana'){msg('Golpe no vazio',.8)}else{msg('Disparo · '+WEAPON_DATA[selectedWeapon].label,0.75)}syncWeaponUI()}
-function updatePublicServices(dt){if(weaponCooldown>0)weaponCooldown=Math.max(0,weaponCooldown-dt);fireDispatchCooldown=Math.max(0,fireDispatchCooldown-dt);if(!responders.length)return;serviceClock+=dt;for(let i=responders.length-1;i>=0;i--){const r=responders[i];r.blink+=dt;const phase=(r.blink%0.52)<.26;r.lights[0].emissiveIntensity=phase?3:.15;r.lights[1].emissiveIntensity=phase?.15:3;if(r.chase){r.targetTimer-=dt;if(r.targetTimer<=0){r.targetTimer=2.2;r.tx=st.inCar?cur.x:st.x;r.tz=st.inCar?cur.z:st.z;r.path=buildRoadRoute(r.x,r.z,r.tx,r.tz);r.pathIndex=1}}else r.life-=dt;let goal=r.path[r.pathIndex];if(goal){const dx=goal[0]-r.x,dz=goal[1]-r.z,dist=Math.hypot(dx,dz);if(dist<1.1){r.x=goal[0];r.z=goal[1];r.pathIndex++}else{r.heading=Math.atan2(dx,dz);const step=Math.min(dist,(r.type==='police'?13:10)*dt);r.x+=dx/dist*step;r.z+=dz/dist*step}}r.g.position.set(r.x,.05,r.z);r.g.rotation.y=r.heading;r.g.visible=Math.hypot(r.x-(st.inCar?cur.x:st.x),r.z-(st.inCar?cur.z:st.z))<480;if(!r.chase&&(r.life<=0||Math.hypot(r.x-r.tx,r.z-r.tz)<4&&r.life<18)){S.remove(r.g);responders.splice(i,1)}}}
+function defeatCivilian(n,weapon){if(!n||n.isChild||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')return false;n.mode='dead';n.deathTimer=125;n.dx=n.dz=0;n.gx=n.gz=0;n.roll=(Math.random()<.5?-1:1)*1.18;n.g.pivot.rotation.z=n.roll;n.g.position.y=-.28;n.g.visible=true;triggerCrowdFear(n.x,n.z,34,6);crimeCount++;shotsTaken++;rumble();dispatchPublicService('ambulance',n.x,n.z,n);if(crimeCount>2)increaseWanted();return true}
+function reviveCivilian(n){if(!n||n.mode!=='dead'||n.deathTimer<=0)return false;n.mode='recovering';n.fall=3.2;n.roll=(Math.random()<.5?-1:1)*1.12;n.g.pivot.rotation.set(0,0,n.roll);n.g.pivot.rotation.x=0;n.g.position.y=-.66;n.g.visible=true;n.dx=n.dz=0;n.fearTimer=Math.max(n.fearTimer||0,2.5);n.action='rescued';msg('Paramédicos reanimaram um pedestre',3.2);return true}
+function attackWithWeapon(){if(!started||paused||indoorMode||playerTransition||weaponCooldown>0)return;if(selectedWeapon==='rifle'&&!st.inCar){msg('O rifle só fica disponível ao entrar no carro',1.5);return}const spec=WEAPON_DATA[selectedWeapon];if(spec.ammoCost&&weaponAmmo[selectedWeapon]<=0){msg('Sem munição · use outra arma',1.2);return}weaponCooldown=spec.cooldown;startWeaponAnimation('fire',selectedWeapon);if(st.inCar&&selectedWeapon==='rifle')spawnCarRifleFlash(cur);if(spec.ammoCost)weaponAmmo[selectedWeapon]=Math.max(0,weaponAmmo[selectedWeapon]-spec.ammoCost);if(selectedWeapon!=='katana')sfx(selectedWeapon==='shotgun'?78:selectedWeapon==='rifle'?122:95,.07,'square',.035,30);const ox=st.inCar?cur.x:st.x,oz=st.inCar?cur.z:st.z,heading=st.inCar?cur.h:st.h,reach=spec.range;triggerCrowdFear(ox,oz,selectedWeapon==='katana'?9:selectedWeapon==='shotgun'?32:38,selectedWeapon==='katana'?3.2:4.8);let chosen=null,score=1e9;for(const n of npcs){if(n.isChild||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering')continue;const dx=n.x-ox,dz=n.z-oz,d=Math.hypot(dx,dz);if(d>reach||d<.01)continue;const angle=Math.abs(wrap(Math.atan2(dx,dz)-heading));if(angle>spec.cone)continue;const value=d+angle*reach*2;if(value<score){score=value;chosen=n}}if(chosen){const headingTo=Math.atan2(chosen.x-ox,chosen.z-oz);impactEffect('ped',chosen.x,chosen.z,.32);const down=defeatCivilian(chosen,selectedWeapon);if(down)msg('Alvo atingido · '+WEAPON_DATA[selectedWeapon].label,1.1)}else if(selectedWeapon==='katana'){msg('Golpe no vazio',.8)}else{msg('Disparo · '+WEAPON_DATA[selectedWeapon].label,0.75)}syncWeaponUI()}
+function updatePublicServices(dt){
+ if(weaponCooldown>0)weaponCooldown=Math.max(0,weaponCooldown-dt);fireDispatchCooldown=Math.max(0,fireDispatchCooldown-dt);if(!responders.length)return;serviceClock+=dt;
+ for(let i=responders.length-1;i>=0;i--){const r=responders[i];r.blink+=dt;const phase=(r.blink%0.52)<.26;r.lights[0].emissiveIntensity=phase?3:.15;r.lights[1].emissiveIntensity=phase?.15:3;
+  if(r.chase){r.targetTimer-=dt;if(r.targetTimer<=0){r.targetTimer=2.2;r.tx=st.inCar?cur.x:st.x;r.tz=st.inCar?cur.z:st.z;r.path=buildRoadRoute(r.x,r.z,r.tx,r.tz);r.pathIndex=1}}
+  else if(r.type==='ambulance'){
+   r.patients=(r.patients||[]).filter(p=>p&&p.mode==='dead'&&p.deathTimer>0);
+   if(r.treatTarget&&r.treatTarget.mode!=='dead'){r.treatTarget=null;r.treatTimer=0;if(r.crew)r.crew.visible=false}
+   if(!r.treatTarget&&r.patients.length){r.treatTarget=r.patients[0];r.tx=r.treatTarget.x;r.tz=r.treatTarget.z;r.path=buildRoadRoute(r.x,r.z,r.tx,r.tz);r.pathIndex=1;r.treatTimer=0}
+   if(!r.treatTarget)r.life-=dt
+  }else r.life-=dt;
+  const patient=r.type==='ambulance'?r.treatTarget:null;let treating=false;
+  if(patient){const patientDist=Math.hypot(patient.x-r.x,patient.z-r.z);if(patientDist<4.8){treating=true;r.treatTimer=(r.treatTimer||0)+dt;if(r.crew){const dx=patient.x-r.x,dz=patient.z-r.z,c=Math.cos(r.heading),sn=Math.sin(r.heading);r.crew.position.set(c*dx-sn*dz+1.15,.05,sn*dx+c*dz);r.crew.rotation.y=Math.sin(r.treatTimer*2)*.08;if(r.crew.children[0])r.crew.children[0].rotation.x=-.18-Math.max(0,Math.sin(r.treatTimer*PI*2))*.08;for(const arm of[r.crew.children[4],r.crew.children[7]])if(arm)arm.rotation.x=Math.sin(r.treatTimer*PI*2)*.14;r.crew.visible=true}if(r.treatTimer>=4.6){reviveCivilian(patient);r.patients=r.patients.filter(p=>p!==patient);r.treatTarget=null;r.treatTimer=0;if(r.crew)r.crew.visible=false;if(!r.patients.length)r.life=4}}
+   else if(r.crew)r.crew.visible=false
+  }
+  if(!treating){const goal=r.path[r.pathIndex];if(goal){const dx=goal[0]-r.x,dz=goal[1]-r.z,dist=Math.hypot(dx,dz);if(dist<1.1){r.x=goal[0];r.z=goal[1];r.pathIndex++}else{r.heading=Math.atan2(dx,dz);const step=Math.min(dist,(r.type==='police'?13:10)*dt);r.x+=dx/dist*step;r.z+=dz/dist*step}}}
+  r.g.position.set(r.x,.05,r.z);r.g.rotation.y=r.heading;r.g.visible=Math.hypot(r.x-(st.inCar?cur.x:st.x),r.z-(st.inCar?cur.z:st.z))<480;
+  if(!r.chase&&(r.life<=0||r.type!=='ambulance'&&Math.hypot(r.x-r.tx,r.z-r.tz)<4&&r.life<18)){S.remove(r.g);responders.splice(i,1)}
+ }
+}
 
 /* carros */
 const SH={
@@ -995,7 +1017,7 @@ function updateEffects(dt){
 }
 function knockDownNPC(n,heading,speed){
  if(!n||n.mode==='fallen'||n.mode==='recovering')return;
- const impact=Math.abs(speed),side=Math.sign(Math.sin(heading-n.g.rotation.y))||(Math.random()<.5?-1:1);
+ triggerCrowdFear(n.x,n.z,25,4.2);const impact=Math.abs(speed),side=Math.sign(Math.sin(heading-n.g.rotation.y))||(Math.random()<.5?-1:1);
  n.mode='fallen';n.fall=2.25+Math.min(1.25,impact*.035);n.dx=n.dz=0;n.gx=n.gz=0;n.roll=side*(1.30+Math.min(.30,impact*.012));n.g.pivot.rotation.z=n.roll;n.g.position.y=-.66;
  n.slideV=Math.min(3.2,impact*.12);n.slideX=Math.sin(heading);n.slideZ=Math.cos(heading);n.fallHeading=heading;
  impactEffect('ped',n.x,n.z,Math.min(1.5,.72+impact*.035));
@@ -1361,29 +1383,30 @@ function update(dt){
     if(n.scan<=0){n.scan=.18+rnd(.12);n.threat=0;n.threatFace=null;n.nearPerson=null;n.nearDist=3.2;
       for(const other of npcNearCell(n.x,n.z)){if(other===n||other.mode==='fallen'||other.mode==='recovering')continue;const ox=other.x-n.x,oz=other.z-n.z,od=Math.hypot(ox,oz);if(od<n.nearDist){n.nearDist=od;n.nearPerson=other}}
       // Yield to a nearby moving car whose heading is bringing it toward the sidewalk.
-      for(const c of tr){const dx=n.x-c.x,dz=n.z-c.z,d=Math.hypot(dx,dz);if(d<5.2&&d>.01){const toward=(dx*Math.sin(c.h)+dz*Math.cos(c.h))/d;if(toward>.35&&Math.abs(c.v)>2){n.threat=Math.max(n.threat,Math.min(1,(5.2-d)/2.3));n.threatFace=Math.atan2(dx,dz);break}}}
+      for(const c of tr){const dx=n.x-c.x,dz=n.z-c.z,d=Math.hypot(dx,dz);if(d<5.2&&d>.01){const toward=(dx*Math.sin(c.h)+dz*Math.cos(c.h))/d;if(toward>.35&&Math.abs(c.v)>2){n.threat=Math.max(n.threat,Math.min(1,(5.2-d)/2.3));n.threatFace=Math.atan2(dx,dz);if(d<3.8)npcFlee(n,c.x,c.z,3.1);break}}}
       if(st.inCar&&pd<8&&Math.abs(cur.v)>3)n.threat=Math.max(n.threat,Math.min(1,(8-pd)/4));
       if(!st.inCar&&started&&pd<2.5&&(Math.abs(f)>0||Math.abs(tn)>0))n.notice=.8;
       if(pd<1.45&&!st.inCar){const d=pd||1;n.x-=px/d*(1.45-d)*.7;n.z-=pz/d*(1.45-d)*.7}
     }
-    n.notice=Math.max(0,n.notice-stepDelta);n.yield=Math.max(0,n.yield-stepDelta);n.crossWait=Math.max(0,(n.crossWait||0)-stepDelta);
-    if(n.threat>.05)n.yield=Math.max(n.yield,.15+n.threat*.35);
-    if(n.nearPerson&&n.nearDist<.85&&Math.hypot(n.dx,n.dz)>.1&&Math.hypot(n.nearPerson.dx,n.nearPerson.dz)>.1){const dot=n.dx*n.nearPerson.dx+n.dz*n.nearPerson.dz;if(dot<0&&((n.route+n.nearPerson.route)%2===0))n.yield=Math.max(n.yield,.28)}
+    n.notice=Math.max(0,n.notice-stepDelta);n.yield=Math.max(0,n.yield-stepDelta);n.crossWait=Math.max(0,(n.crossWait||0)-stepDelta);n.fearTimer=Math.max(0,(n.fearTimer||0)-stepDelta);
+    if(n.mode==='flee'){n.notice=0;n.yield=0;if(n.fearTimer<=0)npcGoal(n)}
+    if(n.threat>.05&&n.mode!=='flee')n.yield=Math.max(n.yield,.15+n.threat*.35);
+    if(n.mode!=='flee'&&n.nearPerson&&n.nearDist<.85&&Math.hypot(n.dx,n.dz)>.1&&Math.hypot(n.nearPerson.dx,n.nearPerson.dz)>.1){const dot=n.dx*n.nearPerson.dx+n.dz*n.nearPerson.dz;if(dot<0&&((n.route+n.nearPerson.route)%2===0))n.yield=Math.max(n.yield,.28)}
     if(n.notice>0){n.dx=0;n.dz=0;n.face=Math.atan2(px,pz)}
     else if(n.yield>.02){n.dx=0;n.dz=0;if(n.threatFace!=null)n.face=n.threatFace;}
     else{
       if(n.mode==='idle'){
         n.wait-=stepDelta;n.dx=n.dz=0;
-        if(n.wait<=0)npcGoal(n)
+        if(n.wait<=0){if(n.fearTimer>0)npcFlee(n,n.fearX==null?n.x:n.fearX,n.fearZ==null?n.z:n.fearZ,n.fearTimer);else npcGoal(n)}
       }
-      if(n.mode==='walk'){
+      if(n.mode==='walk'||n.mode==='flee'){
         if(n.detourPath&&n.detourIndex<n.detourPath.length){const p=n.detourPath[n.detourIndex],dx=p[0]-n.x,dz=p[1]-n.z,d=Math.hypot(dx,dz);if(d<.24){n.x=p[0];n.z=p[1];n.detourIndex++;if(n.detourIndex>=n.detourPath.length)n.detourPath=null}else{const step=Math.min(d,n.speed*stepDelta),nx=n.x+dx/d*step,nz=n.z+dz/d*step;if(npcClear(nx,nz,n)){n.dx=dx/d;n.dz=dz/d;n.x=nx;n.z=nz}else{n.detourPath=null;n.dx=n.dz=0;n.crossWait=.22}}}
         else if(n.crossWait>0){n.dx=n.dz=0}
         else{
           const axis=n.phase===0?0:1,target=axis===0?n.gx:n.gz,pos=axis===0?n.x:n.z,d=target-pos;
-          if(Math.abs(d)<.42){if(axis===0){n.x=target;n.phase=1;n.blockedTime=0}else{n.z=target;n.dx=n.dz=0;n.mode='idle';n.wait=1.0+rnd(2.7);n.action=Math.random()<.22?'phone':Math.random()<.5?'look':'rest'}}
+          if(Math.abs(d)<.42){if(axis===0){n.x=target;n.phase=1;n.blockedTime=0}else{n.z=target;n.dx=n.dz=0;n.mode='idle';n.wait=n.fearTimer>0?.55+rnd(.55):1.0+rnd(2.7);n.action=n.fearTimer>0?'run':Math.random()<.22?'phone':Math.random()<.5?'look':'rest'}}
           else{
-            const dir=Math.sign(d),gate=npcCrossingGate(n,axis,dir);let pace=n.speed;
+            const dir=Math.sign(d),gate=npcCrossingGate(n,axis,dir);let pace=n.mode==='flee'?Math.max(n.speed,2.65):n.speed;
             if(gate){if(!gate.walkSignal&&gate.dist<2.15){pace=gate.dist<=.22?0:n.speed*clamp((gate.dist-.15)/1.7,0,1);if(pace===0){n.crossWait=.16;n.action='wait-crossing'}}else if(gate.walkSignal&&n.action==='wait-crossing')n.action='walk'}
             if(pace>0){const obstacle=npcObstacleAhead(n,axis,dir);if(obstacle&&!(gate&&gate.dist<2.15&&!gate.walkSignal)){if(npcBuildDetour(n,axis,dir,obstacle)){n.dx=n.dz=0}else{pace*=.35;n.dx=n.dz=0}}else{const step=Math.min(Math.abs(d),pace*stepDelta),nx=n.x+(axis===0?dir*step:0),nz=n.z+(axis===1?dir*step:0);if(npcClear(nx,nz,n)){n.dx=axis===0?dir:0;n.dz=axis===1?dir:0;n.x=nx;n.z=nz}else{const o=npcObstacleAhead(n,axis,dir)||1.2;if(!npcBuildDetour(n,axis,dir,o)){n.dx=n.dz=0;n.crossWait=.18}}}}
             else n.dx=n.dz=0;
