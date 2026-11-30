@@ -207,6 +207,7 @@ function bx(w,h,d,x,y,z,tint,win=true,col){
 const ARCH={
  frame:L(0x77777a,{roughness:.72}),dark:L(0x20252d,{roughness:.9}),metal:L(0x9b9b96,{roughness:.34,metalness:.62}),paintBand:[0x315b70,0x8e563d,0x987b42,0x536b54,0x626078].map(c=>L(c,{roughness:.68,metalness:.04})),paintLight:[0xc9b99f,0xb8c5c1,0xd5b8a8,0xaebbd0].map(c=>L(c,{roughness:.74})),glass:new T.MeshStandardMaterial({color:0x29475b,emissive:0x102635,emissiveIntensity:.04,roughness:.22,metalness:.22,envMapIntensity:.8}),
  shopGlass:new T.MeshStandardMaterial({color:0x315466,emissive:0x152a34,emissiveIntensity:.07,roughness:.18,metalness:.18,envMapIntensity:1.05}),
+ entryDoor:[0x48382f,0x33434a,0x6b4636,0x424148].map(c=>L(c,{roughness:.72,metalness:.08})),entryGlass:new T.MeshStandardMaterial({color:0x243b49,emissive:0x132833,emissiveIntensity:.08,roughness:.22,metalness:.22}),
  lit:[0,1,2].map(i=>new T.MeshStandardMaterial({color:[0xffd49a,0xffc982,0xffe2b4][i],emissive:[0xffa74e,0xffc16b,0xffd58e][i],emissiveIntensity:0,roughness:.52,metalness:.02})),
  accent:new T.MeshStandardMaterial({color:0x59bdb5,emissive:0x247b77,emissiveIntensity:0,roughness:.42,metalness:.18})
 };
@@ -218,6 +219,23 @@ const HOUSE_BUSH=[[],[],[]],HOUSE_BUSH_GEO=new T.SphereGeometry(1,8,6);
 const ARCH_BATCH=new Map(),ARCH_GEO=new T.BoxGeometry(1,1,1);
 function detailBox(w,h,d,x,y,z,mat,rx=0,ry=0,rz=0){let a=ARCH_BATCH.get(mat);if(!a){a=[];ARCH_BATCH.set(mat,a)}a.push([w,h,d,x,y,z,rx,ry,rz])}
 function flushArchitecture(){for(const[mat,a]of ARCH_BATCH){const mesh=new T.InstancedMesh(ARCH_GEO,mat,a.length);for(let i=0;i<a.length;i++){const q=a[i];D.position.set(q[3],q[4],q[5]);D.scale.set(q[0],q[1],q[2]);D.rotation.set(q[6]||0,q[7]||0,q[8]||0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=false;mesh.receiveShadow=false;S.add(mesh)}ARCH_BATCH.clear()}
+function storefrontEntrance(x,y,z,width,height,seed){
+ const w=width,h=height,mat=ARCH.entryDoor[Math.abs(seed)%ARCH.entryDoor.length];
+ // Contrasting jamb, glazed upper panel, sill and a readable handle; all details join the existing instanced architecture batches.
+ detailBox(w+.30,h+.10,.28,x,y,z,ARCH.dark);detailBox(w,h,.20,x,y,z-.13,mat);
+ detailBox(w*.54,.76,.055,x,y+.52,z-.245,ARCH.entryGlass);
+ detailBox(.055,.83,.075,x,y+.52,z-.284,ARCH.metal);detailBox(w*.57,.055,.075,x,y+.52,z-.284,ARCH.metal);
+ detailBox(.07,.34,.09,x+w*.32,y-.22,z-.28,ARCH.metal);detailBox(.19,.045,.06,x+w*.32,y-.22,z-.33,ARCH.paintLight[Math.abs(seed+1)%ARCH.paintLight.length]);
+ detailBox(w+.52,.14,.42,x,y-h/2-.02,z-.04,ARCH.metal);
+}
+function towerEntrance(cx,z,seed){
+ // A double glazed lobby door anchors high-rises to the pedestrian street.
+ const mat=ARCH.entryDoor[Math.abs(seed)%ARCH.entryDoor.length],y=2.30;
+ detailBox(4.55,4.68,.32,cx,y,z,ARCH.frame);detailBox(4.02,4.16,.22,cx,y,z-.19,ARCH.dark);
+ for(const side of[-1,1]){const x=cx+side*.96;detailBox(1.84,3.92,.18,x,y,z-.34,mat);detailBox(1.34,1.32,.055,x,y+.92,z-.46,ARCH.entryGlass);detailBox(1.39,.055,.075,x,y+.92,z-.50,ARCH.metal);detailBox(.065,1.38,.075,x,y+.92,z-.50,ARCH.metal);detailBox(.055,.38,.09,x-side*.50,y-.23,z-.51,ARCH.metal);detailBox(.12,.045,.07,x-side*.50,y-.23,z-.56,ARCH.paintLight[(Math.abs(seed)+1)%ARCH.paintLight.length])}
+ detailBox(.10,4.05,.20,cx,y,z-.42,ARCH.metal);detailBox(5.25,.28,1.48,cx,4.86,z-.67,ARCH.dark);detailBox(4.92,.10,1.16,cx,4.70,z-.67,ARCH.accent);detailBox(5.30,.20,.68,cx,.12,z-.27,ARCH.metal);
+ for(const side of[-1,1]){detailBox(.24,4.85,.30,cx+side*2.74,2.42,z-.24,ARCH.metal);detailBox(.30,.18,.34,cx+side*2.74,4.82,z-.28,ARCH.paintLight[(Math.abs(seed)+side+1)%ARCH.paintLight.length])}
+}
 function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
  const front=cz-d/2,back=cz+d/2,side=cx+w/2,other=cx-w/2,baseY=baseOffset==null?(kind==='tower'?9:0):baseOffset,roofPad=kind==='tower'?16:kind==='mid'?1.2:kind==='shop'?.8:0;
  const floors=kind==='tower'?Math.max(4,Math.floor(h/11)):kind==='mid'?Math.max(2,Math.floor(h/7.5)):1;
@@ -275,6 +293,7 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
   for(let k=0;k<6;k++){const awMat=k%2?ARCH.paintLight[Math.abs(seed+k)%ARCH.paintLight.length]:ARCH.paintBand[Math.abs(seed+k)%ARCH.paintBand.length];detailBox(sw-.035,.16,.92,cx-w*.055-w*.34+(k+.5)*sw,awY,awZ,awMat,.12,0,0)}
   detailBox(w*.70,.12,.10,cx-w*.055,awY-.12,awZ-.42,ARCH.metal);for(const q of[-.34,.34])detailBox(.07,.45,.08,cx-w*.055+w*.34*q,awY-.23,pz-.34,ARCH.metal);detailBox(w*.68,.12,.14,cx-w*.055,awY-.13,pz-.20,ARCH.paintLight[Math.abs(seed)%ARCH.paintLight.length]);
   for(const q of[-.42,.42]){const bx0=cx-w*.055+w*.34*q,bz0=pz-.58;detailBox(.20,.72,.20,bx0,.36,bz0,ARCH.dark);detailBox(.205,.09,.205,bx0,.50,bz0,ARCH.paintLight[(Math.abs(seed)+1)%ARCH.paintLight.length])}
+  const entranceW=kind==='shop'?1.18:1.48,entranceH=Math.min(2.92,gh-.22),entranceX=cx+w*.205;storefrontEntrance(entranceX,entranceH/2+.12,pz-.28,entranceW,entranceH,seed);
  }
  // Roof edge, small service housings and a water tank on larger buildings.
  if(h>18){
@@ -339,7 +358,7 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   if(r<.25){ // torre
     const th=65+hash(j,i*2)*75;
     bx(50,9,50,cx,0,cz,TINT[(hash(j,i)*8)|0]);const t=bx(34,th,34,cx,9,cz,tint);canopy(cx,cz,16);sign(cx,7.4,cz-25.2,14,2.2,i+j*2);
-    bx(22,16,22,cx,9+th,cz,tint);const an=mk(new T.CylinderGeometry(.4,.6,14,6),L(0x888888));an.position.set(cx,9+th+16+7,cz);S.add(an);decorateBuilding(cx,cz,34,34,th,'tower',i*17+j*5,9);decorateBuilding(cx,cz,22,22,16,'tower',i*17+j*5+101,9+th);
+    bx(22,16,22,cx,9+th,cz,tint);const an=mk(new T.CylinderGeometry(.4,.6,14,6),L(0x888888));an.position.set(cx,9+th+16+7,cz);S.add(an);decorateBuilding(cx,cz,34,34,th,'tower',i*17+j*5,9);decorateBuilding(cx,cz,22,22,16,'tower',i*17+j*5+101,9+th);towerEntrance(cx,cz-25.18,i*17+j*5);
   }else if(r<.62){ // médio
     const h=24+hash(i,j*3)*34;bx(48,h,48,cx,0,cz,tint);canopy(cx,cz,14);sign(cx,7.2,cz-25.2,12,2,i*3+j);bx(50,1.2,50,cx,h,cz,0,false,0x3a3640);
     for(let t=0;t<3;t++)bx(5,2.5,6,cx-14+t*14,h+1.2,cz+hash(t,i)*16-8,0,false,0x8a8a92);decorateBuilding(cx,cz,48,48,h,'mid',i*17+j*5)
