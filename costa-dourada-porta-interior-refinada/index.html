@@ -15,7 +15,7 @@ canvas{display:block}
 #spd{font-size:28px;font-weight:800;font-style:italic}
 #msg{position:fixed;left:0;right:0;top:30%;text-align:center;font-size:20px;font-weight:700;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .4s;padding:0 20px}
 #touch{display:none;justify-content:space-between;align-items:flex-end}
-#stick{pointer-events:auto;width:150px;height:150px;border-radius:50%;background:rgba(251,233,208,.12);border:2px solid rgba(251,233,208,.35);display:flex;align-items:center;justify-content:center}#touch>div:last-child{display:grid;grid-template-columns:repeat(3,48px);gap:3px}#touch .b{width:48px;height:50px;margin-left:0;padding:2px;font-size:11px;touch-action:none}#bA{background:rgba(45,135,80,.88);border-color:#a9f1bd}#bL,#bR{background:rgba(224,147,42,.78);border-color:#ffe09a;font-size:19px!important}#bL.signal-on,#bR.signal-on{background:#ffb523;color:#24190b;box-shadow:0 0 14px #ff9d27}
+#stick{pointer-events:auto;width:150px;height:150px;border-radius:50%;background:rgba(251,233,208,.12);border:2px solid rgba(251,233,208,.35);display:flex;align-items:center;justify-content:center}#touch>div:last-child{display:grid;grid-template-columns:repeat(3,48px);gap:3px}#touch .b{width:48px;height:50px;margin-left:0;padding:2px;font-size:11px;touch-action:none}#bA{background:rgba(45,135,80,.88);border-color:#a9f1bd}#bC{background:rgba(79,97,142,.86);border-color:#c5d4ff}#bC.crouch-on{background:#7b91c8;color:#101522;box-shadow:0 0 10px #91a8ed}#bD{background:rgba(161,89,62,.88);border-color:#ffd0b7}#bL,#bR{background:rgba(224,147,42,.78);border-color:#ffe09a;font-size:19px!important}#bL.signal-on,#bR.signal-on{background:#ffb523;color:#24190b;box-shadow:0 0 14px #ff9d27}
 #knob{width:56px;height:56px;border-radius:50%;background:rgba(251,233,208,.5)}
 .b{pointer-events:auto;width:62px;height:62px;border-radius:50%;border:2px solid var(--sand);background:rgba(29,26,34,.6);color:var(--sand);font:inherit;font-size:13px;margin-left:8px}
 #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(29,26,34,.8);padding:20px}
@@ -43,7 +43,7 @@ h1{font-size:44px;line-height:1;margin:0 0 12px;color:var(--sun);font-style:ital
 </script>
 <div id="hud">
   <div id="top"><div><div id="clk"></div><div id="hint"></div></div><div style="display:flex;align-items:center;gap:6px"><div id="spd"></div><button class="b" id="bP" style="width:48px;height:48px;font-size:16px">II</button></div></div>
-  <div id="touch"><div id="stick"><div id="knob"></div></div><div><button class="b" id="bT">+1h</button><button class="b" id="bS">Freio</button><button class="b" id="bA" aria-label="Acelerar">Gás</button><button class="b" id="bL" aria-label="Seta para a esquerda" title="Sinalizar à esquerda">◀</button><button class="b" id="bR" aria-label="Seta para a direita" title="Sinalizar à direita">▶</button><button class="b" id="bE" aria-label="Entrar ou sair do veículo">E</button></div></div>
+  <div id="touch"><div id="stick"><div id="knob"></div></div><div><button class="b" id="bT">+1h</button><button class="b" id="bS">Freio</button><button class="b" id="bA" aria-label="Acelerar">Gás</button><button class="b" id="bL" aria-label="Seta para a esquerda" title="Sinalizar à esquerda">◀</button><button class="b" id="bR" aria-label="Seta para a direita" title="Sinalizar à direita">▶</button><button class="b" id="bC" aria-label="Agachar" title="Agachar ou levantar">Agachar</button><button class="b" id="bD" aria-label="Rolar para o lado">Rolar</button><button class="b" id="bE" aria-label="Entrar ou sair do veículo">E</button></div></div>
 </div>
 <div id="msg"></div>
 <div id="pause"><div class="card">
@@ -57,7 +57,7 @@ h1{font-size:44px;line-height:1;margin:0 0 12px;color:var(--sun);font-style:ital
  <label class="opt">Vibração do controle<input id="vb" type="checkbox"></label>
  <div id="gpn"></div>
  <button id="pc">Continuar</button><button id="pr" class="alt">Voltar ao início</button>
- <details><summary>Controles</summary>Teclado: W A S D, E entra e sai do carro, Espaço freio, Shift corre, H buzina, T avança 1 hora, ESC pausa.<br>Controle: analógico esquerdo move, R2 acelera, L2 freia e dá ré, △ entra e sai, □ buzina, ○ freio de mão e correr, Select avança 1 hora, Start pausa. Na pausa, o direcional navega e ajusta, e ✕ confirma.</details>
+ <details><summary>Controles</summary>Teclado: W A S D, Shift corre, C agacha/levanta, Q rola para o lado, E entra/sai do carro, Espaço freia, H buzina, T avança 1 hora, ESC pausa.<br>Controle: analógico esquerdo move, R2 acelera, L2 freia e dá ré, L1 agacha, R1 rola, △ entra e sai, □ buzina, ○ freio de mão e correr, Select avança 1 hora, Start pausa. Na pausa, o direcional navega e ajusta, e ✕ confirma.</details>
 </div></div>
 <div id="menu"><div class="card">
   <h1>Costa Dourada 3D</h1>
@@ -65,7 +65,7 @@ h1{font-size:44px;line-height:1;margin:0 0 12px;color:var(--sun);font-style:ital
   <ul>
     <li>W e S: frente e trás. A e D: virar</li>
     <li>E: entrar ou sair de um carro estacionado</li>
-    <li>Espaço: freio. Shift: correr. T: avançar 1 hora</li>
+    <li>Espaço: freio. Shift: correr. C: agachar/levantar. Q: rolar para o lado. T: avançar 1 hora</li>
     <li>No celular: direcional e botões</li>
     <li>Controle (PS3, PS4 ou PC): conecte e aperte um botão</li>
     <li>ESC ou P: pausa e configurações</li>
@@ -436,7 +436,7 @@ function humanPart(parent,geo,mat,x,y,z,sx=1,sy=1,sz=1){const o=new T.Mesh(geo,m
 function finalizeHumanSkeleton(g,bones){g.bones=bones;g.skeleton=new T.Skeleton(bones);g.skeleton.calculateInverses();g.skeleton.update();return g.skeleton}
 function person(shirt,pants,skin,hair,traits={}){
  const Joint=traits.playerRig?T.Bone:T.Group;
- const g=new T.Group(),pivot=new Joint(),rig=new Joint(),bones=traits.playerRig?[pivot,rig]:[],sm=hm(HUMAN.skin,skin,.9),cm=hm(HUMAN.cloth,shirt,.78),pm=hm(HUMAN.cloth,pants,.86),hmr=hm(HUMAN.cloth,hair,.93);g.add(pivot);pivot.position.y=1.02;pivot.add(rig);rig.position.y=-1.02;
+ const g=new T.Group(),pivot=new Joint(),rig=new Joint(),bones=traits.playerRig?[pivot,rig]:[],sm=hm(HUMAN.skin,skin,.9),cm=hm(HUMAN.cloth,shirt,.78),pm=hm(HUMAN.cloth,pants,.86),hmr=hm(HUMAN.cloth,hair,.93),actionRoot=traits.playerRig?new T.Group():g;if(traits.playerRig){g.add(actionRoot);actionRoot.position.y=1.15}actionRoot.add(pivot);pivot.position.y=traits.playerRig?-.13:1.02;pivot.add(rig);rig.position.y=-1.02;
  if(traits.lowDetail){
   const body=new Joint();bones.push(body);rig.add(body);humanPart(body,HGEO.torso,cm,0,.99,0,.94,1,.82);
   const head=new Joint();head.name='Head';bones.push(head);head.position.y=1.82;body.add(head);humanPart(head,HGEO.sphere,sm,0,.26,0,.205,.263,.195);humanPart(head,HGEO.hair,hmr,0,.38,-.025,.212,.22,.20);
@@ -450,26 +450,28 @@ function person(shirt,pants,skin,hair,traits={}){
  const body=new Joint();body.name='Spine';bones.push(body);rig.add(body);humanPart(body,HGEO.torso,cm,0,.99,0,.91+rnd(.18),1,.78+rnd(.16));
  humanPart(body,HGEO.sphere,pm,0,1.02,0,.245,.23,.18);
  humanPart(body,HGEO.neck,sm,0,1.79,0,1,1,1);
- const head=new Joint();bones.push(head);head.position.y=1.82;body.add(head);
+ const head=new Joint();bones.push(head);head.position.y=1.82;body.add(head);if(traits.playerStyle)head.scale.setScalar(1.07);
  humanPart(head,HGEO.sphere,sm,0,.26,0,.205,.263,.195);
- const hairstyle=(traits.hairstyle!==undefined?traits.hairstyle:(rnd(8)|0)),hcap=humanPart(head,HGEO.hair,hmr,0,.37,-.005,.212,.235,.201);hcap.scale.set(.212+(hairstyle===1?.025:0)+(hairstyle===2?.012:0),.235+(hairstyle===2?.045:0)+(hairstyle===7?.018:0),.201);
+ const hairstyle=(traits.playerStyle?1:(traits.hairstyle!==undefined?traits.hairstyle:(rnd(8)|0))),hcap=humanPart(head,HGEO.hair,hmr,0,.37,-.005,.212,.235,.201);hcap.scale.set(.212+(hairstyle===1?.025:0)+(hairstyle===2?.012:0),.235+(hairstyle===2?.045:0)+(hairstyle===7?.018:0),.201);
  humanPart(head,HGEO.sphere,hmr,0,.26,-.155,.194,.205,.065);
  if(hairstyle===3)humanPart(head,HGEO.sphere,hmr,.12,.39,-.105,.085,.11,.09);
  if(hairstyle===4)humanPart(head,HGEO.sphere,hmr,0,.455,-.13,.095,.10,.10);
  if(hairstyle===5){humanPart(head,HGEO.sphere,hmr,0,.31,-.235,.075,.17,.085);humanPart(head,HGEO.sphere,hmr,0,.20,-.29,.055,.11,.06)}
  if(hairstyle===6){const capMat=hm(HUMAN.cloth,pick([0x263843,0x34485e,0x7d342d,0x3c6147]),.9);humanPart(head,HGEO.sphere,capMat,0,.435,-.005,.224,.095,.215);humanPart(head,new T.BoxGeometry(.22,.025,.13),capMat,0,.395,.17,1,1,1)}
  if(hairstyle===7)humanPart(head,HGEO.sphere,hmr,0,.455,-.005,.215,.09,.20);
+ if(traits.playerStyle){const spike=new T.ConeGeometry(.062,.19,6);spike.translate(0,.095,0);for(let i=0;i<7;i++){const x=(i-3)*.052,y=.435+(i%2)*.025,z=i===0||i===6?-.015:.075,tuft=humanPart(head,spike,hmr,x,y,z,.88+(i%3)*.08,1,.92);tuft.rotation.z=(i-3)*-.12;tuft.rotation.x=i===3?.46:.22}for(const side of[-1,1]){const lock=humanPart(head,HGEO.sphere,hmr,side*.19,.24,.10,.045,.16,.06);lock.rotation.z=-side*.20}}
  for(const side of[-1,1])humanPart(head,HGEO.sphere,sm,side*.204,.24,0,.048,.070,.045);
- const eyes=[];for(const side of[-1,1]){const white=humanPart(head,HGEO.sphere,HUMAN.sclera,side*.073,.285,.174,.039,.033,.018),pupil=humanPart(head,HGEO.sphere,HUMAN.eye,side*.073,.285,.192,.015,.022,.013);eyes.push([white,pupil]);humanPart(head,HGEO.sphere,HUMAN.brow,side*.073,.332,.183,.047,.012,.011)}
+ const eyes=[];for(const side of[-1,1]){const eyeW=traits.playerStyle?.046:.039,eyeH=traits.playerStyle?.039:.033,white=humanPart(head,HGEO.sphere,HUMAN.sclera,side*.073,.285,.174,eyeW,eyeH,.020),pupil=humanPart(head,HGEO.sphere,HUMAN.eye,side*.073,.285,.194,traits.playerStyle?.019:.015,traits.playerStyle?.025:.022,.014);eyes.push([white,pupil]);humanPart(head,HGEO.sphere,HUMAN.brow,side*.073,.337,.183,.050,.013,.012);if(traits.playerStyle)humanPart(head,HGEO.sphere,HUMAN.sclera,side*.067,.297,.207,.008,.009,.005)}
  humanPart(head,HGEO.sphere,sm,0,.225,.196,.034,.052,.035);humanPart(head,HGEO.sphere,HUMAN.shoe,0,.163,.189,.036,.009,.018);
- if(Math.random()<.22){const frame=HUMAN.glass;for(const side of[-1,1]){humanPart(head,new T.BoxGeometry(.073,.013,.013),frame,side*.073,.284,.208,1,1,1);humanPart(head,new T.BoxGeometry(.013,.038,.013),frame,side*.11,.284,.208,1,1,1);humanPart(head,new T.BoxGeometry(.055,.008,.012),frame,side*.13,.284,.15,1,1,1)}humanPart(head,new T.BoxGeometry(.025,.009,.012),frame,0,.286,.209,1,1,1)}
- if(Math.random()<.24){const beard=hmr;humanPart(head,HGEO.sphere,beard,0,.182,.146,.125,.073,.085);if(Math.random()<.68){humanPart(head,HGEO.sphere,beard,-.048,.218,.202,.047,.020,.018);humanPart(head,HGEO.sphere,beard,.048,.218,.202,.047,.020,.018)}}
+ if(!traits.playerStyle&&Math.random()<.22){const frame=HUMAN.glass;for(const side of[-1,1]){humanPart(head,new T.BoxGeometry(.073,.013,.013),frame,side*.073,.284,.208,1,1,1);humanPart(head,new T.BoxGeometry(.013,.038,.013),frame,side*.11,.284,.208,1,1,1);humanPart(head,new T.BoxGeometry(.055,.008,.012),frame,side*.13,.284,.15,1,1,1)}humanPart(head,new T.BoxGeometry(.025,.009,.012),frame,0,.286,.209,1,1,1)}
+ if(!traits.playerStyle&&Math.random()<.24){const beard=hmr;humanPart(head,HGEO.sphere,beard,0,.182,.146,.125,.073,.085);if(Math.random()<.68){humanPart(head,HGEO.sphere,beard,-.048,.218,.202,.047,.020,.018);humanPart(head,HGEO.sphere,beard,.048,.218,.202,.047,.020,.018)}}
  // Collar, shirt placket and pockets make the clothing read as layered fabric.
  humanPart(body,new T.CylinderGeometry(.12,.19,.11,8),cm,0,1.73,.015,1,1,.9);
+ if(traits.playerStyle){const collar=new T.Mesh(new T.TorusGeometry(.132,.012,5,18),trim);collar.rotation.x=PI/2;collar.position.set(0,1.745,.025);collar.castShadow=false;body.add(collar);humanPart(body,new T.BoxGeometry(.34,.022,.014),trim,0,.81,.188);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,-.17,.84,.115);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,.17,.84,.115);for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.17,.018,.014),trim,side*.20,1.22,.219);humanPart(body,new T.BoxGeometry(.13,.018,.014),trim,side*.365,1.48,.01)}}
  for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.10,.38,.035),cm,side*.19,1.35,.221,.8,1,1);humanPart(body,HGEO.sphere,HUMAN.sclera,side*.105,1.46,.236,.012,.012,.010)}
  humanPart(body,new T.BoxGeometry(.11,.16,.035),cm,-.12,1.25,.218,.68,1,1);humanPart(body,new T.BoxGeometry(.11,.16,.035),cm,.12,1.25,.218,.68,1,1);
  // Outfit-specific stitching, zips, hems and sleeve details add readable clothing variety.
- const outfit=rnd(6)|0,trim=hm(HUMAN.trim,[0xd4b27c,0xe8e1d1,0x26313b,0xf0c05a,0x7f3030,0x477c70][outfit],.82);
+ const outfit=traits.playerStyle?0:(traits.outfit!=null?traits.outfit:(rnd(6)|0)),trim=hm(HUMAN.trim,traits.playerStyle?0x8c765e:[0xd4b27c,0xe8e1d1,0x26313b,0xf0c05a,0x7f3030,0x477c70][outfit],.82);
  if(outfit===0||outfit===3||outfit===5){humanPart(body,new T.BoxGeometry(.018,.46,.013),trim,0,1.35,.244);humanPart(body,new T.BoxGeometry(.28,.018,.018),trim,0,1.10,.238)}
  if(traits.sex==='F'&&traits.age==='adult'&&traits.skirt){const skirtMat=hm(HUMAN.cloth,traits.skirtColor||shirt,.88);humanPart(body,new T.CylinderGeometry(.205,.315,.34,12),skirtMat,0,.82,0,1,1,.9);humanPart(body,new T.BoxGeometry(.42,.035,.31),trim,0,.65,0)}
  if(outfit===1||outfit===4){humanPart(body,new T.BoxGeometry(.29,.075,.028),trim,0,1.57,.211);humanPart(body,new T.BoxGeometry(.28,.025,.028),trim,0,.91,.163)}
@@ -486,9 +488,9 @@ function person(shirt,pants,skin,hair,traits={}){
   humanPart(elbow,HGEO.fore,sm,0,-.184,0,1,1,.92);
   const wrist=new Joint();bones.push(wrist);wrist.name=side<0?'LeftWrist':'RightWrist';wrist.position.set(0,-.34,0);elbow.add(wrist);
   humanPart(wrist,HGEO.sphere,sm,0,-.035,.008,.064,.075,.062);
-  for(let f=0;f<3;f++)humanPart(wrist,HGEO.sphere,sm,-.032+f*.032,-.095,.022,.014,.045,.014);
+  const digits=[];if(traits.playerStyle){for(let f=0;f<4;f++){const finger=new Joint();bones.push(finger);finger.name=(side<0?'Left':'Right')+'Finger'+f;finger.position.set((f-1.5)*.026,-.083,.022);wrist.add(finger);humanPart(finger,HGEO.sphere,sm,0,-.025,.004,.012,.032,.012);const tip=new Joint();bones.push(tip);tip.name=finger.name+'Tip';tip.position.set(0,-.049,0);finger.add(tip);humanPart(tip,HGEO.sphere,sm,0,-.015,.002,.010,.022,.010);digits.push({base:finger,tip})}}else for(let f=0;f<3;f++)humanPart(wrist,HGEO.sphere,sm,-.032+f*.032,-.095,.022,.014,.045,.014);
   humanPart(wrist,HGEO.sphere,sm,side*.075,-.055,.015,.025,.045,.020);
-  return{upper:p,lower:elbow,wrist}}
+  return{upper:p,lower:elbow,wrist,digits}}
  const al=arm(-1),ar=arm(1);
  // Hip -> knee -> ankle bone chains articulate each leg independently.
  const leg=(side)=>{const p=new Joint();bones.push(p);p.position.set(side*.14,1.02,0);rig.add(p);
@@ -503,15 +505,15 @@ function person(shirt,pants,skin,hair,traits={}){
   return{upper:p,lower:knee,ankle}}
  const l=leg(-1),r=leg(1);
  if(Math.random()<.22){const pack=L(0x464a4e,{roughness:.9}),bag=humanPart(body,new T.BoxGeometry(.27,.38,.14),pack,0,1.15,-.205);humanPart(body,new T.BoxGeometry(.045,.52,.035),pack,-.16,1.34,-.09);humanPart(body,new T.BoxGeometry(.045,.52,.035),pack,.16,1.34,-.09)}
- pivot.name='PelvisRoot';rig.name='SkeletonRoot';body.name='Spine';head.name='Head';g.body=body;g.head=head;g.eyes=eyes;g.pivot=pivot;g.rig=rig;g.lowDetail=!!traits.lowDetail;g.sex=traits.sex||'U';g.age=traits.age||'adult';g.l=l.upper;g.r=r.upper;g.al=al.upper;g.ar=ar.upper;g.l2=l.lower;g.r2=r.lower;g.al2=al.lower;g.ar2=ar.lower;g.al3=al.wrist;g.ar3=ar.wrist;g.l3=l.ankle;g.r3=r.ankle;if(traits.playerRig)finalizeHumanSkeleton(g,bones);
+ pivot.name='PelvisRoot';rig.name='SkeletonRoot';body.name='Spine';head.name='Head';g.body=body;g.head=head;g.eyes=eyes;g.pivot=pivot;g.rig=rig;g.lowDetail=!!traits.lowDetail;g.sex=traits.sex||'U';g.age=traits.age||'adult';g.l=l.upper;g.r=r.upper;g.al=al.upper;g.ar=ar.upper;g.l2=l.lower;g.r2=r.lower;g.al2=al.lower;g.ar2=ar.lower;g.al3=al.wrist;g.ar3=ar.wrist;g.fingers=[...(al.digits||[]),...(ar.digits||[])];g.l3=l.ankle;g.r3=r.ankle;g.actionRoot=actionRoot;g.actionRestY=traits.playerRig?1.15:0;g.restPivotY=traits.playerRig?-.13:1.02;if(traits.playerRig)finalizeHumanSkeleton(g,bones);
  if(g.age==='child'){g.scale.setScalar(.75+rnd(.07));head.scale.setScalar(1.12);body.scale.set(.93,.94,.93);g.child=true}
  else if(g.sex==='F'){body.scale.set(1.035,1,1.015)}
  if(g.sex==='F'&&traits.hairLength){humanPart(head,HGEO.sphere,hmr,-.18,.27,-.045,.055,.21,.065);humanPart(head,HGEO.sphere,hmr,.18,.27,-.045,.055,.21,.065)}
  return g
 }
-const swing=(g,t,a,run=0,direction=1)=>{const phase=t*(g.stride||1)*direction,s=Math.sin(phase),c=Math.cos(phase),walkAmp=a*(.50+run*.11),runAmt=run;g.l.rotation.x=s*walkAmp;g.r.rotation.x=-s*walkAmp;if(g.l2)g.l2.rotation.x=Math.max(0,-s)*(.52+.17*runAmt)*a;if(g.r2)g.r2.rotation.x=Math.max(0,s)*(.52+.17*runAmt)*a;if(g.l3)g.l3.rotation.x=-Math.max(0,s)*(.16+.06*runAmt)*a;if(g.r3)g.r3.rotation.x=-Math.max(0,-s)*(.16+.06*runAmt)*a;g.al.rotation.x=-s*walkAmp*.78-.02*a;g.ar.rotation.x=s*walkAmp*.78-.02*a;if(g.al2)g.al2.rotation.x=-(.045+.10*runAmt)*a+Math.max(0,s)*.16*a;if(g.ar2)g.ar2.rotation.x=-(.045+.10*runAmt)*a+Math.max(0,-s)*.16*a;if(g.al3)g.al3.rotation.x=c*.035*a;if(g.ar3)g.ar3.rotation.x=-c*.035*a;g.body.rotation.x=-.018*a-.028*runAmt*a;g.body.rotation.z=Math.sin(phase)*.006*a;g.pivot.rotation.y=Math.sin(phase)*.012*a;g.pivot.rotation.z=Math.sin(phase*2)*.004*a};
+const swing=(g,t,a,run=0,direction=1)=>{const phase=t*(g.stride||1)*direction,s=Math.sin(phase),c=Math.cos(phase),walkAmp=a*(.48+run*.12),runAmt=run;g.l.rotation.x=s*walkAmp;g.r.rotation.x=-s*walkAmp;if(g.l2)g.l2.rotation.x=Math.max(0,-s)*(.42+.24*runAmt)*a;if(g.r2)g.r2.rotation.x=Math.max(0,s)*(.42+.24*runAmt)*a;if(g.l3)g.l3.rotation.x=-Math.max(0,s)*(.20+.12*runAmt)*a;if(g.r3)g.r3.rotation.x=-Math.max(0,-s)*(.20+.12*runAmt)*a;g.al.rotation.x=-s*walkAmp*.83-.025*a;g.ar.rotation.x=s*walkAmp*.83-.025*a;g.al.rotation.z=-.035*a+Math.max(0,s)*.035*a;g.ar.rotation.z=.035*a-Math.max(0,-s)*.035*a;if(g.al2)g.al2.rotation.x=-(.075+.34*runAmt)*a+Math.max(0,s)*(.13+.10*runAmt)*a;if(g.ar2)g.ar2.rotation.x=-(.075+.34*runAmt)*a+Math.max(0,-s)*(.13+.10*runAmt)*a;if(g.al3){g.al3.rotation.x=c*.045*a;g.al3.rotation.z=-c*.018*a}if(g.ar3){g.ar3.rotation.x=-c*.045*a;g.ar3.rotation.z=c*.018*a}g.body.rotation.x=-.012*a-.035*runAmt*a;g.body.rotation.y=c*.018*a;g.body.rotation.z=Math.sin(phase)*(.012+.008*runAmt)*a;g.pivot.rotation.y=Math.sin(phase)*.018*a;g.pivot.rotation.z=Math.sin(phase*2)*.006*a;if(g.fingers)for(let i=0;i<g.fingers.length;i++){const d=g.fingers[i],flex=.08+.10*runAmt+.045*Math.sin(phase+i*.7);d.base.rotation.x=flex;d.tip.rotation.x=flex*.45}};
 const SK=[0xf0cdb0,0xe0b090,0xd4a17a,0xc68a64,0xa86e4b,0x8a5a3a,0x6a4328,0x4f3328],HR=[0x2a1d1a,0x5a3a20,0x8b5e34,0xd8b060,0x111111,0x8a2a1a,0x514d48,0xc1a27a,0x342639,0x6c6a38,0xa94a2f],CL=[0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff,0xf4f0e6,0x3b82f6,0xff8fb1,0x4a8a4a,0x263843,0xdee5e7,0x39495a,0xb16f48,0x713548,0x728a9d,0xc7b79a,0x2d5360,0xd8a85d,0x6a6b74,0x9aaf83,0x904d39],PN=[0x2f3a5a,0x3a3a3a,0x6a5a4a,0x20202a,0x526b78,0x78634f,0x3e5148,0x58515d,0x293443,0x827c71,0x4a352e,0x263c39];
-const pl=person(0xff7a3d,0x2f3a5a,0xe0b090,0x2a1d1a,{playerRig:true});
+const pl=person(0xe8dfd1,0x354154,0xd5a17b,0x211d20,{playerRig:true,playerStyle:true,age:"teen",hairstyle:1});pl.scale.setScalar(.88);
 // Player-only silhouette details: compact backpack, shoulder straps, zipper and outdoor gear accents.
 const packMat=L(0x263843,{roughness:.91}),packTrim=L(0xd7a35b,{roughness:.72});
 humanPart(pl.body,new T.BoxGeometry(.34,.43,.17),packMat,0,1.22,-.255,1,1,1);
@@ -524,6 +526,8 @@ humanPart(pl.body,new T.BoxGeometry(.026,.42,.018),packTrim,0,1.37,.231,1,1,1);
 humanPart(pl.body,new T.BoxGeometry(.12,.14,.025),packMat,-.135,1.27,.23,1,1,1);
 humanPart(pl.body,new T.BoxGeometry(.12,.14,.025),packMat,.135,1.27,.23,1,1,1);
 humanPart(pl.body,new T.BoxGeometry(.10,.065,.032),packTrim,0,.835,.157,1,1,1);
+const denimStitch=L(0xb6a583,{roughness:.9});for(const side of[-1,1]){humanPart(pl.body,new T.BoxGeometry(.012,.12,.012),denimStitch,side*.205,.965,.178);humanPart(pl.body,new T.BoxGeometry(.10,.012,.012),denimStitch,side*.18,1.07,.175);for(let n=0;n<3;n++)humanPart(pl.l3,new T.BoxGeometry(.065,.009,.014),denimStitch,0,-.015+n*.024,.157)}
+for(const side of[-1,1])for(let n=0;n<3;n++)humanPart(side<0?pl.l3:pl.r3,new T.BoxGeometry(.055,.009,.014),packTrim,side*.005,-.015+n*.022,.174);
 // A small utility watch follows the left arm pivot; the band stays clear of the moving hand.
 humanPart(pl.al,new T.BoxGeometry(.16,.09,.14),gearDark,0,-.305,.004,1,1,1);
 humanPart(pl.al,new T.BoxGeometry(.095,.035,.015),packTrim,0,-.305,.079,1,1,1);
@@ -744,7 +748,7 @@ const BIRD_N=touch?5:24,birdBodyGeo=new T.SphereGeometry(.14,6,4),birdWingGeo=ne
 for(let i=0;i<BIRD_N;i++){const wingA=new T.Mesh(birdWingGeo,birdWingMat),wingB=new T.Mesh(birdWingGeo,birdWingMat);S.add(wingA,wingB);birds.push({x:rnd(WS),z:rnd(WS),y:8+rnd(12),phase:rnd(6.28),heading:rnd(6.28),speed:2+rnd(2),wingA,wingB})}S.add(birdBodies);
 function updateBirds(dt){for(let i=0;i<birds.length;i++){const b=birds[i];b.heading+=Math.sin(performance.now()*.00018+b.phase)*dt*.18;b.x+=Math.sin(b.heading)*b.speed*dt;b.z+=Math.cos(b.heading)*b.speed*dt;if(b.x<0)b.x+=WS;if(b.x>WS)b.x-=WS;if(b.z<0)b.z+=WS;if(b.z>WS)b.z-=WS;const flap=Math.sin(performance.now()*.012+b.phase)*.48;b.y=9+Math.sin(performance.now()*.001+b.phase)*1.6;const nearBird=Math.hypot(b.x-st.x,b.z-st.z)<220;D.position.set(b.x,b.y,b.z);D.rotation.set(0,b.heading,0);D.scale.setScalar(nearBird?1:0);D.updateMatrix();birdBodies.setMatrixAt(i,D.matrix);for(const [w,side]of[[b.wingA,-1],[b.wingB,1]]){w.position.set(b.x+Math.cos(b.heading)*side*.19,b.y+Math.abs(flap)*.06,b.z-Math.sin(b.heading)*side*.19);w.rotation.set(flap*side,b.heading,0);w.visible=Math.hypot(b.x-st.x,b.z-st.z)<220}}birdBodies.instanceMatrix.needsUpdate=true;birdBodies.visible=birds.some(b=>Math.hypot(b.x-st.x,b.z-st.z)<220)}
 /* configurações, áudio, pausa, controle */
-let paused=false,TS=1,Q=1,VIB=true,AC,mg,eg,ag,eo,engineOsc=[],engineFilter,engineNoiseGain,engineRpm=850,engineThrottle=0,engineGear=0,engineThrottlePrev=0,exhaustStarted=false,cd=0,gpad=null,menuI=0,GP={f:0,t:0,hb:false,run:false},pb=[];const V={m:.7,e:.7,a:.5};
+let paused=false,TS=1,Q=1,VIB=true,AC,mg,eg,ag,eo,engineOsc=[],engineFilter,engineNoiseGain,engineRpm=850,engineThrottle=0,engineGear=0,engineThrottlePrev=0,exhaustStarted=false,cd=0,gpad=null,menuI=0,GP={f:0,t:0,hb:false,run:false,crouch:false},pb=[];const V={m:.7,e:.7,a:.5};
 try{const s=JSON.parse(localStorage.getItem('cd3d')||'{}');if(s.V)Object.assign(V,s.V);if(s.Q!=null)Q=s.Q;if(s.TS!=null)TS=s.TS;if(s.VIB!=null)VIB=s.VIB}catch(e){}
 const save=()=>{try{localStorage.setItem('cd3d',JSON.stringify({V,Q,TS,VIB}))}catch(e){}};
 function applyRenderResolution(){const qualityCap=touch?Math.min(1.04,[.76,.88,1.00][Q]):[.92,1.16,1.55][Q];R.setPixelRatio(Math.min(devicePixelRatio||1,qualityCap*perfScale));R.setSize(innerWidth,innerHeight)}
@@ -817,12 +821,12 @@ function npcOnPath(x0,z0,x1,z1){
 }
 function togglePause(){if(!started)return;paused=!paused;$('pause').style.display=paused?'flex':'none';eP=false;skip=false;if(paused){$('hr').value=clock;menuI=0}}
 $('pc').onclick=togglePause;$('bP').onpointerdown=togglePause;
-$('pr').onclick=()=>{st.x=HOME_X;st.z=HOME_Z;st.h=0;st.inCar=false;playerTransition=null;playerVelocity=0;S.add(pl);pl.visible=true;cur.v=0;togglePause()};
+$('pr').onclick=()=>{st.x=HOME_X;st.z=HOME_Z;st.h=0;st.inCar=false;playerTransition=null;playerVelocity=0;playerCrouched=false;playerRoll=null;rollRequested=false;$('bC').textContent='Agachar';$('bC').classList.remove('crouch-on');pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY;S.add(pl);pl.visible=true;cur.v=0;togglePause()};
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')togglePause();if(e.code==='KeyH')horn()});
 function poll(){
  let g=null;try{for(const x of navigator.getGamepads())if(x&&x.connected){g=x;break}}catch(e){}
  gpad=g;
- if(!g){GP.f=GP.t=0;GP.hb=GP.run=false;$('gpn').textContent='Nenhum controle detectado. Conecte e aperte um botão.';return}
+ if(!g){GP.f=GP.t=0;GP.hb=GP.run=GP.crouch=false;$('gpn').textContent='Nenhum controle detectado. Conecte e aperte um botão.';return}
  $('gpn').textContent='Controle: '+String(g.id).slice(0,38);
  const bv=i=>g.buttons[i]?g.buttons[i].value:0,c=[];for(let i=0;i<17;i++)c[i]=bv(i)>.5;
  const e=i=>c[i]&&!pb[i],ax=i=>{const v=g.axes[i]||0;return Math.abs(v)<.15?0:v};
@@ -837,7 +841,7 @@ function poll(){
   if(e(1))togglePause();
   GP.f=GP.t=0;GP.hb=GP.run=false
  }else{
-  GP.f=clamp(-ax(1)+bv(7)-bv(6)+(c[12]?1:0)-(c[13]?1:0),-1,1);GP.t=clamp(-ax(0)+(c[14]?1:0)-(c[15]?1:0),-1,1);GP.hb=c[1];GP.run=c[1]||c[10];
+  GP.f=clamp(-ax(1)+bv(7)-bv(6)+(c[12]?1:0)-(c[13]?1:0),-1,1);GP.t=clamp(-ax(0)+(c[14]?1:0)-(c[15]?1:0),-1,1);GP.hb=c[1];GP.run=c[1]||c[10];GP.crouch=c[4];if(e(5))rollRequested=true;
   if(e(3))eP=true;if(e(2))horn();if(e(8))skip=true
  }
  pb=c
@@ -866,29 +870,32 @@ function crowd(){
  for(const n of npcs){n.ox=n.x;n.oz=n.z;if(n.mode!=='fallen'&&n.mode!=='recovering')n.g.position.set(n.x,0,n.z)}
 }
 /* estado, controles */
-const st={x:HOME_X,z:HOME_Z,h:0,inCar:false};let cur=startCar,started=false,msgT=0,walkT=0,playerMoveBlend=0,playerAnimTime=0,playerVelocity=0,playerTransition=null;
+const st={x:HOME_X,z:HOME_Z,h:0,inCar:false};let cur=startCar,started=false,msgT=0,walkT=0,playerMoveBlend=0,playerAnimTime=0,playerVelocity=0,playerTransition=null,playerCrouched=false,crouchBlend=0,playerRoll=null,rollRequested=false,rollSide=1,rollCooldown=0;
 const k={},tk={x:0,y:0};let eP=false,brk=false,accelerate=false,skip=false;
-addEventListener('keydown',e=>{if(e.code==='KeyE'&&!k.KeyE)eP=true;if(e.code==='KeyT'&&!k.KeyT)skip=true;k[e.code]=1;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keydown',e=>{if(e.code==='KeyE'&&!k.KeyE)eP=true;if(e.code==='KeyT'&&!k.KeyT)skip=true;if(e.code==='KeyC'&&!k.KeyC&&started&&!paused&&!st.inCar&&!playerTransition)togglePlayerCrouch();if(e.code==='KeyQ'&&!k.KeyQ&&started&&!paused&&!st.inCar)rollRequested=true;k[e.code]=1;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>k[e.code]=0);
 if(touch)$('touch').style.display='flex';
 let so=null;const stk=$('stick'),kn=$('knob');
 stk.addEventListener('touchstart',e=>{const t=e.changedTouches[0];so={id:t.identifier,x:t.clientX,y:t.clientY};e.preventDefault()},{passive:false});
 stk.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(so&&t.identifier===so.id){let dx=t.clientX-so.x,dy=t.clientY-so.y;const m=Math.hypot(dx,dy);if(m>50){dx*=50/m;dy*=50/m}tk.x=Math.abs(dx)>10?dx/50:0;tk.y=Math.abs(dy)>10?dy/50:0;kn.style.transform=`translate(${dx}px,${dy}px)`}e.preventDefault()},{passive:false});
 const se=()=>{so=null;tk.x=tk.y=0;kn.style.transform=''};stk.addEventListener('touchend',se);stk.addEventListener('touchcancel',se);
-$('bE').onpointerdown=()=>eP=true;$('bT').onpointerdown=()=>skip=true;$('bL').onpointerdown=()=>toggleSignal(-1);$('bR').onpointerdown=()=>toggleSignal(1);$('bS').onpointerdown=()=>brk=true;$('bS').onpointerup=$('bS').onpointercancel=$('bS').onpointerleave=()=>brk=false;const accelButton=$('bA');accelButton.onpointerdown=e=>{accelerate=true;try{accelButton.setPointerCapture(e.pointerId)}catch(_){}};accelButton.onpointerup=accelButton.onpointercancel=accelButton.onlostpointercapture=()=>accelerate=false;
+$('bE').onpointerdown=()=>eP=true;$('bT').onpointerdown=()=>skip=true;$('bC').onclick=()=>{if(started&&!paused&&!st.inCar&&!playerTransition)togglePlayerCrouch()};$('bD').onpointerdown=()=>{if(started&&!paused&&!st.inCar)rollRequested=true};$('bL').onpointerdown=()=>toggleSignal(-1);$('bR').onpointerdown=()=>toggleSignal(1);$('bS').onpointerdown=()=>brk=true;$('bS').onpointerup=$('bS').onpointercancel=$('bS').onpointerleave=()=>brk=false;const accelButton=$('bA');accelButton.onpointerdown=e=>{accelerate=true;try{accelButton.setPointerCapture(e.pointerId)}catch(_){}};accelButton.onpointerup=accelButton.onpointercancel=accelButton.onlostpointercapture=()=>accelerate=false;
 const msg=(t,s=2.6)=>{$('msg').textContent=t;$('msg').style.opacity=1;msgT=s};
+function togglePlayerCrouch(){if(paused||playerRoll||st.inCar||playerTransition)return;playerCrouched=!playerCrouched;$('bC').textContent=playerCrouched?'Levantar':'Agachar';$('bC').classList.toggle('crouch-on',playerCrouched);msg(playerCrouched?'Agachado':'Em pé',.9)}
+function beginPlayerRoll(){if(!started||paused||st.inCar||playerTransition||playerRoll||rollCooldown>0)return;playerCrouched=false;$('bC').textContent='Agachar';$('bC').classList.remove('crouch-on');const steer=((k.KeyA||k.ArrowLeft)?1:0)-((k.KeyD||k.ArrowRight)?1:0)||-tk.x||GP.t;let side=Math.abs(steer)>.15?(steer>0?-1:1):rollSide;rollSide=-side;const distance=.92,clear=(sign)=>{const rx=Math.cos(st.h)*sign,rz=-Math.sin(st.h)*sign;for(let q=1;q<=4;q++){const u=q/4;if(!footOk(st.x+rx*distance*u,st.z+rz*distance*u))return false}return true};if(!clear(side)){if(clear(-side))side=-side;else side=0}const rx=Math.cos(st.h)*side,rz=-Math.sin(st.h)*side;playerRoll={elapsed:0,duration:.92,side,fromX:st.x,fromZ:st.z,rx,rz,distance:side?distance:0};playerVelocity=0;rollCooldown=1.05}
 function nearCar(){let b=null,bd=6;for(const c of pk){const d=Math.hypot(c.x-st.x,c.z-st.z);if(d<bd){bd=d;b=c}}return b}
 function angleLerp(a,b,t){return a+wrap(b-a)*t}
 function carDoor(c,side,angle){if(!c||!c.doorPivots)return;const d=c.doorPivots.find(q=>q.side===side);if(d){d.pivot.rotation.y=-side*angle;d.cavity.visible=angle>.08;d.pivot.userData.openAmount=angle;for(const seam of(c.doorSeams||[]))if(seam.side===side){seam.seam.visible=angle<.035;seam.handle.visible=angle<.035}}}
 function toggle(){
- if(playerTransition)return;
+ if(playerTransition||playerRoll)return;
  if(st.inCar){
+  playerCrouched=false;$('bC').textContent='Agachar';$('bC').classList.remove('crouch-on');playerRoll=null;pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY;
   const side=cur.doorSide||1,rx=Math.cos(cur.h)*side,rz=-Math.sin(cur.h)*side;let x=cur.x+rx*2.5,z=cur.z+rz*2.5;
   if(solid(x,z)||statHit(x,z,.55)){x=cur.x-rx*2.5;z=cur.z-rz*2.5}
   st.inCar=false;st.x=cur.x+Math.cos(cur.h)*side*.43;st.z=cur.z-Math.sin(cur.h)*side*.43;st.h=cur.h;playerVelocity=0;S.add(pl);pl.visible=true;
   playerTransition={type:'exit',elapsed:0,duration:1.62,car:cur,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:Math.atan2(rx,rz),side};carDoor(cur,side,0);pl.visible=true;pl.pivot.rotation.x=.22;msg('Abrindo a porta…',1.2)
  }else{
-  const c=nearCar();if(!c)return;
+  const c=nearCar();if(!c)return;playerCrouched=false;$('bC').textContent='Agachar';$('bC').classList.remove('crouch-on');
   const sides=[1,-1].sort((a,b)=>{const ax=c.x+Math.cos(c.h)*a*2.35,az=c.z-Math.sin(c.h)*a*2.35,bx=c.x+Math.cos(c.h)*b*2.35,bz=c.z-Math.sin(c.h)*b*2.35;return Math.hypot(ax-st.x,az-st.z)-Math.hypot(bx-st.x,bz-st.z)});
   let side=sides.find(v=>{const x=c.x+Math.cos(c.h)*v*2.35,z=c.z-Math.sin(c.h)*v*2.35;return !solid(x,z)&&!statHit(x,z,.52)})||sides[0];
   const x=c.x+Math.cos(c.h)*side*2.35,z=c.z-Math.sin(c.h)*side*2.35,face=Math.atan2(c.x-x,c.z-z),dist=Math.hypot(x-st.x,z-st.z);
@@ -917,7 +924,7 @@ function updatePlayerTransition(dt){
   walkT+=Math.hypot(tr.toX-tr.fromX,tr.toZ-tr.fromZ)*dt/tr.duration*2.02;
   const reach=ease((u-.14)/.10)*(1-ease((u-.31)/.09)),pull=ease((u-.91)/.075),brace=ease((u-.27)/.10)*(1-ease((u-.44)/.10)),handsWheel=ease((u-.48)/.10)*(1-ease((u-.91)/.07));
   const gait=(1-ease((u-.20)/.11)),phase=walkT*2.02;
-  pl.pivot.position.y=1.02-.52*seat;tr.sinkY=-.22*seat;
+  pl.pivot.position.y=pl.restPivotY-.52*seat;tr.sinkY=-.22*seat;
   pl.pivot.rotation.x=-.04*reach-.035*seat+.05*pull;
   pl.pivot.rotation.y=side*.12*enter;
   pl.pivot.rotation.z=-side*.09*reach;
@@ -962,7 +969,7 @@ function updatePlayerTransition(dt){
    st.x=tr.toX;st.z=tr.toZ;st.h=tr.toH;if(pl.parent!==S)S.add(pl);pl.visible=true;
    signalState.manual=signalState.auto=0;signalState.hold=0;$('bL').classList.remove('signal-on');$('bR').classList.remove('signal-on');msg('Você saiu do veículo',1.4)
   }
-  pl.pivot.rotation.set(0,0,0);pl.pivot.position.y=1.02;pl.body.rotation.set(0,0,0);
+  pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY;pl.body.rotation.set(0,0,0);
   pl.al.rotation.x=pl.ar.rotation.x=pl.al.rotation.z=pl.ar.rotation.z=0;
   if(pl.al2&&pl.ar2){pl.al2.rotation.x=pl.ar2.rotation.x=pl.al2.rotation.z=pl.ar2.rotation.z=0}
   pl.l.rotation.x=pl.r.rotation.x=0;pl.l2.rotation.x=pl.r2.rotation.x=0;if(pl.l3)pl.l3.rotation.x=pl.r3.rotation.x=0;if(pl.al3)pl.al3.rotation.x=0;if(pl.ar3)pl.ar3.rotation.x=0;playerTransition=null
@@ -987,8 +994,9 @@ function update(dt){
   if(!st.inCar)engineThrottle=0;
   updateVehicleEngineEffects(dt);
   if(playerTransition)updatePlayerTransition(dt);
-  const sprinting=k.ShiftLeft||k.ShiftRight||GP.run;
+  rollCooldown=Math.max(0,rollCooldown-dt);const sprinting=(k.ShiftLeft||k.ShiftRight||GP.run)&&!playerCrouched&&!GP.crouch&&!playerRoll;
   const f=((k.KeyW||k.ArrowUp)?1:0)-((k.KeyS||k.ArrowDown)?1:0)||-tk.y||GP.f,tn=((k.KeyA||k.ArrowLeft)?1:0)-((k.KeyD||k.ArrowRight)?1:0)||-tk.x||GP.t;
+  if(rollRequested){rollRequested=false;beginPlayerRoll()}
   if(started&&st.inCar){
     const driveF=accelerate?Math.max(f,1):f;engineThrottle=clamp(driveF,0,1);let v=cur.v;v+=(driveF>0?(v<0?30:16):(v>0?30:10))*driveF*dt;
     cur.braking=!!(k.Space||brk||GP.hb);if(cur.braking)v-=Math.sign(v)*Math.min(Math.abs(v),32*dt);
@@ -1004,17 +1012,21 @@ function update(dt){
     cur.v=v;for(const o of tr)if(bump(cur,o)&&Math.abs(v)>5)crash();for(const o of pk)if(o!==cur&&bump(cur,o)&&Math.abs(v)>5)crash();
     st.x=cur.x;st.z=cur.z;st.h=cur.h;cur.g.position.set(cur.x,0,cur.z);cur.g.rotation.y=cur.h
   }else if(started&&!playerTransition){
-    engineThrottle=0;st.h+=tn*2.35*dt;const sprint=k.ShiftLeft||k.ShiftRight||GP.run,sp=sprint?8.4:4.7,targetVelocity=f*sp,accel=Math.abs(targetVelocity)>Math.abs(playerVelocity)?5.0:7.2;playerVelocity+=(targetVelocity-playerVelocity)*Math.min(1,dt*accel);if(Math.abs(playerVelocity)<.025)playerVelocity=0;
-    const nx=st.x+Math.sin(st.h)*playerVelocity*dt,nz=st.z+Math.cos(st.h)*playerVelocity*dt;if(footOk(nx,st.z))st.x=nx;else playerVelocity*=.45;if(footOk(st.x,nz))st.z=nz;else playerVelocity*=.45;walkT+=playerVelocity*dt*(sprinting?1.86:2.02)
+    engineThrottle=0;
+    if(playerRoll){const roll=playerRoll;roll.elapsed=Math.min(roll.duration,roll.elapsed+dt);roll.u=roll.elapsed/roll.duration;roll.progress=roll.u*roll.u*(3-2*roll.u);const nx=roll.fromX+roll.rx*roll.distance*roll.progress,nz=roll.fromZ+roll.rz*roll.distance*roll.progress;if(roll.distance&&footOk(nx,nz)){st.x=nx;st.z=nz}playerVelocity=0;if(roll.u>=1){playerRoll=null;pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY;pl.pivot.rotation.set(0,0,0)}}
+    else{st.h+=tn*2.35*dt;const sprint=(k.ShiftLeft||k.ShiftRight||GP.run)&&!playerCrouched&&!GP.crouch,slow=playerCrouched||GP.crouch,sp=slow?2.35:sprint?8.4:4.7,targetVelocity=f*sp,accel=Math.abs(targetVelocity)>Math.abs(playerVelocity)?5.0:7.2;playerVelocity+=(targetVelocity-playerVelocity)*Math.min(1,dt*accel);if(Math.abs(playerVelocity)<.025)playerVelocity=0;
+    const nx=st.x+Math.sin(st.h)*playerVelocity*dt,nz=st.z+Math.cos(st.h)*playerVelocity*dt;if(footOk(nx,st.z))st.x=nx;else playerVelocity*=.45;if(footOk(st.x,nz))st.z=nz;else playerVelocity*=.45;walkT+=playerVelocity*dt*(sprint?1.86:slow?2.25:2.02)}
   }
-  const playerMoving=playerTransition?(playerTransition.type==='enter'&&playerTransition.elapsed<playerTransition.duration*.58?.72:0):(started&&!st.inCar?clamp(Math.abs(playerVelocity)/(sprinting?8.4:4.7),0,1):0);
+  const playerMoving=playerRoll?0:playerTransition?(playerTransition.type==='enter'&&playerTransition.elapsed<playerTransition.duration*.58?.72:0):(started&&!st.inCar?clamp(Math.abs(playerVelocity)/(playerCrouched||GP.crouch?2.35:sprinting?8.4:4.7),0,1):0);
   playerMoveBlend+=(playerMoving-playerMoveBlend)*Math.min(1,dt*(playerMoving>playerMoveBlend?4.2:6.0));
   playerAnimTime+=dt*(2+playerMoveBlend*(sprinting?7.4:5.0));
-  if(!playerTransition)swing(pl,walkT,playerMoveBlend,sprinting?1:0,1);
-
+  if(!playerTransition&&!playerRoll)swing(pl,walkT,playerMoveBlend,sprinting?1:0,1);
+  const crouchTarget=(started&&!st.inCar&&!playerRoll&&!playerTransition&&(playerCrouched||GP.crouch))?1:0;crouchBlend+=(crouchTarget-crouchBlend)*Math.min(1,dt*(crouchTarget?5:7));
+  if(playerRoll){const roll=playerRoll,u=roll.progress||0,side=roll.side;pl.actionRoot.position.set(Math.sin(u*PI)*.10,1.50,0);pl.actionRoot.rotation.set(0,0,side*2*PI*u);pl.pivot.position.y=pl.restPivotY+pl.actionRestY-1.50;pl.pivot.rotation.x=.10*Math.sin(u*2*PI);pl.body.rotation.set(.20,0,0);pl.al.rotation.x=pl.ar.rotation.x=-.94;pl.al.rotation.z=side*.24;pl.ar.rotation.z=-side*.24;if(pl.al2)pl.al2.rotation.x=pl.ar2.rotation.x=-.82;pl.l.rotation.x=pl.r.rotation.x=.48;if(pl.l2)pl.l2.rotation.x=pl.r2.rotation.x=1.15;if(pl.l3)pl.l3.rotation.x=pl.r3.rotation.x=-.35;for(const d of pl.fingers){d.base.rotation.x=.58;d.tip.rotation.x=.35}}
+  else if(!playerTransition){pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY-.13*crouchBlend;pl.pivot.rotation.z+=Math.sin(playerAnimTime*.8)*.0004*(1-crouchBlend);pl.l.rotation.x+=-.22*crouchBlend;pl.r.rotation.x+=-.22*crouchBlend;if(pl.l2)pl.l2.rotation.x+=1.05*crouchBlend;if(pl.r2)pl.r2.rotation.x+=1.05*crouchBlend;if(pl.l3)pl.l3.rotation.x-=.38*crouchBlend;if(pl.r3)pl.r3.rotation.x-=.38*crouchBlend;pl.body.rotation.x+=.23*crouchBlend;pl.al.rotation.x-=.16*crouchBlend;pl.ar.rotation.x-=.16*crouchBlend;if(pl.al2)pl.al2.rotation.x-=.40*crouchBlend;if(pl.ar2)pl.ar2.rotation.x-=.40*crouchBlend;for(const d of pl.fingers){d.base.rotation.x+=.12*crouchBlend;d.tip.rotation.x+=.08*crouchBlend}}
   if(pl.skeleton)pl.skeleton.update();
-  if(pl.body){const gaitPhase=walkT*(sprinting?1.86:2.02),bob=playerMoveBlend>.025?(1-Math.cos(gaitPhase*2))*.009*playerMoveBlend:Math.sin(playerAnimTime*.65)*.0015;pl.body.position.y=bob;if(!playerTransition){pl.body.rotation.x=-.018*playerMoveBlend-(sprinting?.025:0)*playerMoveBlend;pl.body.rotation.z+=(Math.sin(gaitPhase)*.004*playerMoveBlend-pl.body.rotation.z)*Math.min(1,dt*3.2)}}
-  if(pl.head&&!playerTransition){const gazeYaw=playerMoving>.15?Math.sin(st.h)*.012:0;pl.head.rotation.y+=(gazeYaw-pl.head.rotation.y)*Math.min(1,dt*2.8);pl.head.rotation.x+=(Math.sin(playerAnimTime*.7)*.008-pl.head.rotation.x)*Math.min(1,dt*2.4)}
+  if(pl.body){const gaitPhase=walkT*(sprinting?1.86:playerCrouched||GP.crouch?2.25:2.02),bob=playerRoll?0:playerMoveBlend>.025?(1-Math.cos(gaitPhase*2))*(.012+.003*(sprinting?1:0))*playerMoveBlend:Math.sin(playerAnimTime*.65)*.0015;pl.body.position.y=bob;if(!playerTransition&&!playerRoll){pl.body.rotation.x+=-.012*playerMoveBlend-(sprinting?.035:0)*playerMoveBlend;pl.body.rotation.z+=(Math.sin(gaitPhase)*.006*playerMoveBlend-pl.body.rotation.z)*Math.min(1,dt*3.2)}}
+  if(pl.head&&!playerTransition&&!playerRoll){const gazeYaw=playerMoving>.15?Math.sin(st.h)*.012:0;pl.head.rotation.y+=(gazeYaw-pl.head.rotation.y)*Math.min(1,dt*2.8);pl.head.rotation.x+=(Math.sin(playerAnimTime*.7)*.008-pl.head.rotation.x)*Math.min(1,dt*2.4)}
   for(const c of tr)traffic(c,dt);
   rebuildNpcObstacleCells();
   for(const n of npcs){
