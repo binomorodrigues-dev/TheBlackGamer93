@@ -190,6 +190,8 @@ function inst(geo,mat,arr,castsShadow=true){if(!arr.length)return;const bins=new
 /* fachadas e prédios */
 const FAC=[0,1,2,3,4,5].map(()=>{const m=document.createElement('canvas'),e=document.createElement('canvas');m.width=m.height=e.width=e.height=128;const a=m.getContext('2d'),b=e.getContext('2d');a.fillStyle=pick(['#b2a99a','#9c9b98','#9c8e82','#c4b49c','#aab6ad','#b9a5a0']);a.fillRect(0,0,128,128);b.fillStyle='#000';b.fillRect(0,0,128,128);
   const stripe=pick(['rgba(47,91,111,.30)','rgba(141,82,57,.26)','rgba(145,121,65,.26)','rgba(67,101,77,.25)','rgba(91,89,124,.24)']);a.fillStyle=stripe;a.fillRect(0,3,128,3);a.fillRect(0,62,128,2);a.fillRect(0,123,128,3);a.fillStyle='rgba(241,226,201,.24)';a.fillRect(2,6,3,116);
+  const weather=a.createLinearGradient(0,79,0,128);weather.addColorStop(0,'rgba(62,54,47,0)');weather.addColorStop(.74,'rgba(67,58,49,.055)');weather.addColorStop(1,'rgba(57,50,43,.17)');a.fillStyle=weather;a.fillRect(0,78,128,50);
+  for(let n=0;n<18;n++){const x=4+rnd(120),y=8+rnd(112),len=3+rnd(20);a.strokeStyle=`rgba(52,48,43,${.025+rnd(.05)})`;a.lineWidth=.35+rnd(.45);a.beginPath();a.moveTo(x,y);a.lineTo(x+(rnd(2)-1)*1.2,Math.min(127,y+len));a.stroke()}
   // Fine plaster/brick mottling and vertically varied window bays.
   for(let n=0;n<850;n++){const v=70+(Math.random()*110|0);a.fillStyle=`rgba(${v},${v-3},${v-8},${.025+Math.random()*.08})`;a.fillRect(rnd(128),rnd(128),1+(Math.random()*3|0),1+(Math.random()*3|0))}
   for(let y=0;y<4;y++)for(let x=0;x<4;x++){const wx=x*32+6,wy=y*32+5,lit=Math.random()<.34;a.fillStyle='#5a554f';a.fillRect(wx-2,wy-2,22,22);a.fillStyle=pick(['#294051','#344c5c','#425b68']);a.fillRect(wx,wy,18,18);a.fillStyle='rgba(235,240,240,.28)';a.fillRect(wx,wy,18,2);a.fillStyle='rgba(25,28,31,.58)';a.fillRect(wx+8,wy,2,18);a.fillStyle='rgba(225,225,216,.45)';a.fillRect(wx-3,wy+19,24,2);if(lit){b.fillStyle=pick(['#ffc66b','#ffe1a3','#f7b75c']);b.fillRect(wx,wy,18,18)}}
@@ -226,7 +228,7 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
  for(const x of[other+.18,side-.18]){detailBox(.34,Math.max(2,h-.5),d+.22,x,baseY+h/2,cz,ARCH.frame);detailBox(.095,Math.max(2,h-.8),d+.40,x+(x<cx?.20:-.20),baseY+h/2,cz,ARCH.paintBand[Math.abs(seed+Math.round(x))%ARCH.paintBand.length])}
  for(const z of[front+.18,back-.18]){detailBox(w+.22,Math.max(2,h-.5),.34,cx,baseY+h/2,z,ARCH.frame);detailBox(w+.42,Math.max(2,h-.8),.095,cx,baseY+h/2,z+(z<cz?.20:-.20),ARCH.paintBand[Math.abs(seed+Math.round(z))%ARCH.paintBand.length])}
  // Painted plinth, roof cornices and thin color bands make each building read as finished masonry.
- const band=ARCH.paintBand[Math.abs(seed)%ARCH.paintBand.length],pale=ARCH.paintLight[Math.abs(seed+2)%ARCH.paintLight.length];detailBox(w+.40,.20,d+.40,cx,baseY+.78,cz,band);detailBox(w+.65,.24,d+.65,cx,baseY+h+roofPad+.39,cz,pale);
+ const band=ARCH.paintBand[Math.abs(seed)%ARCH.paintBand.length],pale=ARCH.paintLight[Math.abs(seed+2)%ARCH.paintLight.length];detailBox(w+.40,.20,d+.40,cx,baseY+.78,cz,band);detailBox(w+.65,.24,d+.65,cx,baseY+h+roofPad+.39,cz,pale);detailBox(w+.24,.10,.16,cx,baseY+h+roofPad+.55,front-.28,ARCH.paintLight[Math.abs(seed+1)%ARCH.paintLight.length]);
  for(let f=1;f<floors;f++){const y=baseY+f*floorH;detailBox(w+.35,.22,d+.35,cx,y,cz,ARCH.metal);if(f%2===1)detailBox(w+.38,.075,d+.38,cx,y+.16,cz,band)}
  // Windows on all four elevations: recessed dark frame, reflective glass, sill and mullion.
  function windowAt(horizontal,y,along,axis,ww,wh,lit){
@@ -265,20 +267,23 @@ function decorateBuilding(cx,cz,w,d,h,kind,seed,baseOffset){
   const gh=Math.min(3.6,floorH*.66),gy=gh/2+.65,pz=front-.18;
   detailBox(w*.74,gh,.20,cx-w*.055,gy,pz,ARCH.frame);
   detailBox(w*.68,gh-.30,.24,cx-w*.055,gy,pz-.025,ARCH.shopGlass);
-  detailBox(.12,gh,.28,cx-w*.055,gy,pz-.06,ARCH.metal);
+  detailBox(.12,gh,.28,cx-w*.055,gy,pz-.06,ARCH.metal);for(const q of[-.24,.24])detailBox(.055,gh-.30,.065,cx-w*.055+w*.68*q,gy,pz-.10,ARCH.metal);
+  detailBox(.045,.58,.08,cx+w*.27,1.45,pz-.16,ARCH.metal);detailBox(w*.74,.10,.12,cx-w*.055,gy-gh/2+.02,pz-.14,ARCH.dark);
   detailBox(w*.76,.20,.74,cx-w*.04,gy+gh/2+.12,pz-.28,ARCH.dark);
   detailBox(w*.80,.30,.90,cx-w*.03,Math.min(h-.7,5.1),pz-.38,ARCH.accent);
   const awY=Math.min(h-.35,gh+1.35),awZ=pz-.66,sw=w*.68/6;
   for(let k=0;k<6;k++){const awMat=k%2?ARCH.paintLight[Math.abs(seed+k)%ARCH.paintLight.length]:ARCH.paintBand[Math.abs(seed+k)%ARCH.paintBand.length];detailBox(sw-.035,.16,.92,cx-w*.055-w*.34+(k+.5)*sw,awY,awZ,awMat,.12,0,0)}
-  detailBox(w*.70,.12,.10,cx-w*.055,awY-.12,awZ-.42,ARCH.metal);for(const q of[-.34,.34])detailBox(.07,.45,.08,cx-w*.055+w*.34*q,awY-.23,pz-.34,ARCH.metal)
+  detailBox(w*.70,.12,.10,cx-w*.055,awY-.12,awZ-.42,ARCH.metal);for(const q of[-.34,.34])detailBox(.07,.45,.08,cx-w*.055+w*.34*q,awY-.23,pz-.34,ARCH.metal);detailBox(w*.68,.12,.14,cx-w*.055,awY-.13,pz-.20,ARCH.paintLight[Math.abs(seed)%ARCH.paintLight.length]);
+  for(const q of[-.42,.42]){const bx0=cx-w*.055+w*.34*q,bz0=pz-.58;detailBox(.20,.72,.20,bx0,.36,bz0,ARCH.dark);detailBox(.205,.09,.205,bx0,.50,bz0,ARCH.paintLight[(Math.abs(seed)+1)%ARCH.paintLight.length])}
  }
  // Roof edge, small service housings and a water tank on larger buildings.
  if(h>18){
   detailBox(w*.58,1.25,d*.48,cx,baseY+h+roofPad+.85,cz,ARCH.dark);
   detailBox(2.3,1.7,2.3,cx-w*.28,baseY+h+roofPad+.95,cz+d*.22,ARCH.metal);
   detailBox(2.3,1.7,2.3,cx+w*.28,baseY+h+roofPad+.95,cz-d*.22,ARCH.metal);
-  // Raised roof access block with a contrasting cap.
-  detailBox(6,2.1,5,cx,baseY+h+roofPad+1.25,cz,ARCH.frame);detailBox(6.3,.22,5.3,cx,baseY+h+roofPad+2.4,cz,ARCH.metal)
+  const unitY=baseY+h+roofPad+.48;for(const q of[-1,1]){const ux=cx+q*w*.19,uz=cz+q*d*.15;detailBox(4.2,1.15,3.1,ux,unitY+.58,uz,ARCH.dark);detailBox(4.3,.12,3.2,ux,unitY+1.20,uz,ARCH.metal);for(let v=0;v<5;v++)detailBox(.055,.48,2.5,ux-1.65+v*.82,unitY+.57,uz,ARCH.frame);detailBox(.9,.10,.9,ux,unitY+1.30,uz,ARCH.paintBand[Math.abs(seed+q)%ARCH.paintBand.length])}
+  // Raised roof access block with a contrasting cap and a protected service edge.
+  detailBox(6,2.1,5,cx,baseY+h+roofPad+1.25,cz,ARCH.frame);detailBox(6.3,.22,5.3,cx,baseY+h+roofPad+2.4,cz,ARCH.metal);for(const q of[-1,1])detailBox(.08,.85,d*.38,cx+q*w*.36,baseY+h+roofPad+.58,cz,ARCH.paintLight[Math.abs(seed+q)%ARCH.paintLight.length])
  }
 }
 function house(cx,cz,seed){
@@ -299,6 +304,7 @@ function house(cx,cz,seed){
  const pitch=.44,slope=Math.sqrt((d*.56/2)**2+3.6**2);
  for(const side of[-1,1]){const panel=new T.Mesh(CITY_CORE_BOX,roof);panel.scale.set(w+1.4,.42,slope);panel.position.set(cx,h+1.55,cz+side*d*.14);panel.rotation.x=side*pitch;panel.castShadow=true;S.add(panel)}
  detailBox(w+1.3,.40,.42,cx,h+3.3,cz,ARCH.metal);
+ for(const side of[-1,1]){detailBox(.12,.16,d*.82,cx+side*(w/2+.55),h+.28,cz,ARCH.metal);for(const q of[-1,1])detailBox(.09,h+.35,.09,cx+side*(w/2+.58),h*.48,cz+q*d*.40,ARCH.paintBand[Math.abs(seed+q)%ARCH.paintBand.length])}
  const chimney=L(0x74665d,{roughness:.91}),chim=new T.Mesh(CITY_CORE_BOX,chimney);chim.scale.set(1.8,4.2,1.8);chim.position.set(cx+w*.29,h+2.4,cz+d*.12);chim.castShadow=true;S.add(chim);
  detailBox(2.1,.30,2.1,cx+w*.29,h+4.55,cz+d*.12,ARCH.metal);
  // Front garden, stepping-stone approach, low fence with a central gate.
@@ -314,7 +320,7 @@ const GL=[],SGN=['CAFÉ','PIZZA','HOTEL','BANCO','MERCADO','FARMÁCIA','BAR','LO
 SGN.forEach(m=>NIGHT.win.push(m));
 function sign(x,y,z,w,h,n){const m=new T.Mesh(new T.PlaneGeometry(w,h),SGN[Math.abs(n|0)%SGN.length]);m.position.set(x,y,z);m.rotation.y=PI;S.add(m);GL.push([x,y,z-1.5])}
 function canopy(cx,cz,w){const m=L(0x3a3640),c=mk(CITY_CORE_BOX,m);c.scale.set(w,.5,5);c.position.set(cx,5.2,cz-27.5);S.add(c);for(const s of[-1,1]){const p=mk(CITY_CORE_BOX,m);p.scale.set(.4,5,.4);p.position.set(cx+s*(w/2-.4),2.6,cz-29.4);S.add(p)}GL.push([cx,4.6,cz-28])}
-const TR=[],PM=[],BU=[],ST=[],LP=[],FLOWER=[],TUFT=[],CITY_AO=[];
+const TR=[],PM=[],BU=[],ST=[],LP=[],FLOWER=[],TUFT=[],MANHOLE=[],CITY_AO=[];
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   const cx=i*PD+50,cz=j*PD+50;
   for(const[a,b]of[[22.5,22.5],[77.5,22.5],[22.5,77.5],[77.5,77.5],[34,22.5],[66,77.5],[22.5,66],[77.5,34]])LP.push([i*PD+a,0,j*PD+b,1,1,0]);
@@ -324,10 +330,11 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     for(let t=0;t<15;t++){const x=cx-21+hash(i+t,j*3)*42,z=cz-21+hash(j+t*2,i)*42;if(Math.abs(x-cx)<4||Math.abs(z-cz)<4)continue;
       if(t<3)PM.push([x,0,z,.9+hash(t,i+j)*.4,0,0]);else if(t<8)TR.push([x,0,z,.9+hash(t+3,j)*.5,0,0]);else if(t<12)BU.push([x,0,z,1.0+hash(t,j)*.55,0,0]);else FLOWER.push([x,.02,z,.72+hash(t,i)*.55,0,hash(t,j)*PI*2])}
     for(let t=0;t<11;t++)BU.push([cx-22+hash(t*3,i+j)*44,0,cz-22+hash(i,t*5+j)*44,.8+hash(t,j)*.8,0,0]);
+    const wood=ARCH.paintBand[(i+j)%ARCH.paintBand.length];for(const side of[-1,1]){const bx0=cx+side*7.2,bz0=cz+3;detailBox(2.25,.16,.58,bx0,.57,bz0,wood);detailBox(2.25,.12,.12,bx0,1.02,bz0-.22,ARCH.metal);for(const q of[-.85,.85]){detailBox(.12,.55,.12,bx0+q,.30,bz0,ARCH.metal);detailBox(.10,.46,.10,bx0+q,.86,bz0-.22,ARCH.metal)}}detailBox(.58,.82,.58,cx-4.6,.41,cz-5.2,ARCH.dark);detailBox(.62,.12,.62,cx-4.6,.86,cz-5.2,ARCH.paintLight[(i+j)%ARCH.paintLight.length]);
     for(let t=0;t<24;t++){const x=cx-22+hash(t*7+i,j*4)*44,z=cz-22+hash(i*3,j+t*5)*44;if(Math.abs(x-cx)<3||Math.abs(z-cz)<3)continue;const size=.62+hash(t,i+j)*.72;(t%4===0?TUFT:FLOWER).push([x,.02,z,size,0,hash(t*2,j)*PI*2])}
     continue;
   }
-  CITY_AO.push([cx,cz,49,49]);
+  CITY_AO.push([cx,cz,49,49]);if((i+j)%2===0)MANHOLE.push([i*PD+10,.025,j*PD+50,1,1,hash(i,j)*PI*2]);
   const r=hash(i*5+1,j*3+2),tint=TINT[(hash(i*3,j*7)*8)|0];
   if(r<.25){ // torre
     const th=65+hash(j,i*2)*75;
@@ -343,12 +350,15 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   }else{ // rua residencial de casas térreas
     for(const side of[-1,1])house(cx+side*13,cz,i*73+j*19+(side>0?7:3));
   }
+  // Thin curb-side drainage slots add a subtle, repeated urban scale cue.
+  for(const side of[-1,1])for(const along of[-13,13]){const gx=cx+side*29.55,gz=cz+along;detailBox(.90,.026,.34,gx,.192,gz,ARCH.dark);for(let v=0;v<6;v++)detailBox(.045,.032,.30,gx-.36+v*.145,.197,gz,ARCH.metal);const hx=cx+along,hz=cz+side*29.55;detailBox(.34,.026,.90,hx,.192,hz,ARCH.dark);for(let v=0;v<6;v++)detailBox(.30,.032,.045,hx,.197,hz-.36+v*.145,ARCH.metal)}
   // Small planted verge patches and occasional wildflowers soften otherwise bare sidewalks.
   for(let t=0;t<6;t++){const edge=t<3?22.2:77.8,along=30+(t%3)*18.5,x=i*PD+edge,z=j*PD+along;if(hash(i*13+t,j*17+2)>.28)TUFT.push([x,.02,z,.7+hash(t,j)*.45,0,hash(i,t)*PI*2]);if(t===1&&hash(i,j*9+t)>.45)FLOWER.push([x+(edge<50?1:-1),.02,z+2,.62,0,hash(t,j)*PI*2])}
   // árvores e canteiros ao longo das calçadas
 }
 for(let m=0;m<HOUSE_BUSH.length;m++)if(HOUSE_BUSH[m].length){const mesh=new T.InstancedMesh(HOUSE_BUSH_GEO,HOUSE_MAT.bush[m],HOUSE_BUSH[m].length);for(let q=0;q<HOUSE_BUSH[m].length;q++){const a=HOUSE_BUSH[m][q];D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[4],a[5]);D.updateMatrix();mesh.setMatrixAt(q,D.matrix)}S.add(mesh)}
 flushArchitecture();
+{const mh=new T.CylinderGeometry(.44,.44,.024,24);mh.translate(0,.012,0);const mr=new T.TorusGeometry(.425,.014,6,24);mr.rotateX(PI/2);inst(mh,new T.MeshStandardMaterial({color:0x34383a,metalness:.72,roughness:.52}),MANHOLE,false);inst(mr,new T.MeshStandardMaterial({color:0x858b8d,metalness:.84,roughness:.32}),MANHOLE,false)}
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   if(park(i,j))continue;
   for(let t=0;t<4;t++){const o=30+t*13.3;
