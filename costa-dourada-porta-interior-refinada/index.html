@@ -931,15 +931,16 @@ const place=(c,x,z,h)=>{c.x=x;c.z=z;c.h=h;c.g.position.set(x,0,z);c.g.rotation.y
 const PAL=[0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff,0xf4f0e6,0x3b82f6,0xff8fb1,0x2a2a2e,0x9aa0a8,0x8a1a2a,0x485461,0xc8bca6,0x216b62,0x9c6434,0x4c556f,0xd5d9dc],KD=CAR_MODELS;
 const startCar=newCar(0x05080d,'super');place(startCar,HOME_X-5,HOME_Z+8,0);
 const pk=[startCar],tr=[];
-for(let n=0;n<12;n++){const c=newCar(pick(PAL),KD[n%KD.length]),i=rnd(N)|0,j=rnd(N)|0,s=Math.random()<.5?18:2;
-  if(Math.random()<.5)place(c,i*PD+25+rnd(50),j*PD+(s===18?18:2),PI/2);else place(c,i*PD+(s===18?18:2),j*PD+25+rnd(50),0);pk.push(c)}
+// Park cars beside street corners/curbs, not on sidewalks, crossings or the player's garage approach.
+const parkingSpots=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(park(i,j))continue;for(const along of[29,65])for(const edge of[18.4,1.6])parkingSpots.push([i*PD+along,j*PD+edge,PI/2]);for(const edge of[18.4,1.6])for(const along of[29,65])parkingSpots.push([i*PD+edge,j*PD+along,0])}
+for(let i=parkingSpots.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[parkingSpots[i],parkingSpots[j]]=[parkingSpots[j],parkingSpots[i]]}
+const PARKED_TARGET=touch?16:20;let parkedCount=0;for(const[x,z,h]of parkingSpots){if(parkedCount>=PARKED_TARGET-1)break;if(Math.abs(x-startCar.x)<9&&Math.abs(z-startCar.z)<9)continue;if(pk.some(o=>Math.hypot(o.x-x,o.z-z)<9.2))continue;const c=newCar(pick(PAL),pick(KD));place(c,x,z,h);pk.push(c);parkedCount++}
 const DX=[1,-1,0,0],DZ=[0,0,1,-1],HD=[PI/2,-PI/2,0,PI];
-for(let n=0;n<18;n++){const c=newCar(pick(PAL),KD[(n+12)%KD.length]),d=rnd(4)|0,k=rnd(N)|0;c.d=d;c.v=10;c.bt=0;
-  if(d<2)place(c,30+rnd(WS-60),k*PD+10+(d?-5:5),HD[d]);else place(c,k*PD+10+(d===2?-5:5),30+rnd(WS-60),HD[d]);tr.push(c)}
+const TRAFFIC_TARGET=touch?22:26;for(let n=0,tries=0;n<TRAFFIC_TARGET&&tries<TRAFFIC_TARGET*50;tries++){const d=rnd(4)|0,k=rnd(N)|0,x=d<2?30+rnd(WS-60):k*PD+10+(d===2?-5:5),z=d<2?k*PD+10+(d?-5:5):30+rnd(WS-60);if(tr.some(o=>Math.hypot(o.x-x,o.z-z)<13.5))continue;const c=newCar(pick(PAL),KD[(n+12)%KD.length]);c.d=d;c.v=8.5+rnd(3.8);c.cruise=9.2+rnd(3.4);c.bt=0;place(c,x,z,HD[d]);tr.push(c);n++}
 const spot=new T.SpotLight(0xb5ff00,0,72,.47,.55);spot.position.set(-.55,.70*1.38,1.72);const sT=new T.Object3D();sT.position.set(-.55,-.20,19);spot.target=sT;const spotR=new T.SpotLight(0xb5ff00,0,72,.47,.55);spotR.position.set(.55,.70*1.38,1.72);const sTR=new T.Object3D();sTR.position.set(.55,-.20,19);spotR.target=sTR;startCar.g.add(spot,sT,spotR,sTR);
 const valid=(c,d)=>d===0?c.x<WS-PD:d===1?c.x>PD:d===2?c.z<WS-PD:c.z>PD;
 function traffic(c,dt){
-  const oldSpeed=c.v;let tv=11,red=false;const ax=c.d<2?0:1;if(((tl/12|0)%2)!==ax){const p0=c.d<2?c.x:c.z,sg=DX[c.d]+DZ[c.d],r0=(p0-10)/PD,nc=(sg>0?Math.ceil(r0):Math.floor(r0))*PD+10,ds=(nc-p0)*sg;if(ds>9&&ds<17){tv=0;red=true}}
+  const oldSpeed=c.v;let tv=c.cruise||11,red=false;const ax=c.d<2?0:1;if(((tl/12|0)%2)!==ax){const p0=c.d<2?c.x:c.z,sg=DX[c.d]+DZ[c.d],r0=(p0-10)/PD,nc=(sg>0?Math.ceil(r0):Math.floor(r0))*PD+10,ds=(nc-p0)*sg;if(ds>9&&ds<17){tv=0;red=true}}
   const chk=(x,z)=>{const dx=x-c.x,dz=z-c.z,f=dx*DX[c.d]+dz*DZ[c.d];return f>0&&f<10&&Math.abs(dx*DZ[c.d]-dz*DX[c.d])<3};
   for(const o of tr)if(o!==c&&chk(o.x,o.z)){tv=0;break}
   if(tv&&cur&&chk(cur.x,cur.z))tv=0;
