@@ -508,7 +508,10 @@ function person(shirt,pants,skin,hair,traits={}){
  // Collar, shirt placket and pockets make the clothing read as layered fabric.
  humanPart(body,new T.CylinderGeometry(.12,.19,.11,8),cm,0,1.73,.015,1,1,.9);
  const outfit=traits.playerStyle?0:(traits.outfit!=null?traits.outfit:(rnd(6)|0)),trim=hm(HUMAN.trim,traits.playerStyle?0x8c765e:[0xd4b27c,0xe8e1d1,0x26313b,0xf0c05a,0x7f3030,0x477c70][outfit],.82);
- if(traits.playerStyle){const collar=new T.Mesh(new T.TorusGeometry(.132,.012,5,18),trim);collar.rotation.x=PI/2;collar.position.set(0,1.745,.025);collar.castShadow=false;body.add(collar);humanPart(body,new T.BoxGeometry(.34,.022,.014),trim,0,.81,.188);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,-.17,.84,.115);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,.17,.84,.115);for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.17,.018,.014),trim,side*.20,1.22,.219);humanPart(body,new T.BoxGeometry(.13,.018,.014),trim,side*.365,1.48,.01)}}
+ if(traits.playerStyle){const collar=new T.Mesh(new T.TorusGeometry(.132,.012,6,24),trim);collar.rotation.x=PI/2;collar.position.set(0,1.745,.025);collar.castShadow=false;body.add(collar);humanPart(body,new T.BoxGeometry(.34,.022,.014),trim,0,.81,.188);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,-.17,.84,.115);humanPart(body,new T.BoxGeometry(.19,.018,.014),trim,.17,.84,.115);for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.17,.018,.014),trim,side*.20,1.22,.219);humanPart(body,new T.BoxGeometry(.13,.018,.014),trim,side*.365,1.48,.01)}
+  // Fine curved yoke seams follow the shoulders and make the shirt sit more naturally.
+  for(const side of[-1,1]){const seamCurve=new T.CatmullRomCurve3([new T.Vector3(0,1.72,.141),new T.Vector3(side*.09,1.69,.176),new T.Vector3(side*.19,1.63,.185),new T.Vector3(side*.255,1.59,.15)]),seam=new T.Mesh(new T.TubeGeometry(seamCurve,10,.0045,5,false),trim);seam.castShadow=false;body.add(seam)}
+ }
  for(const side of[-1,1]){humanPart(body,new T.BoxGeometry(.10,.38,.035),cm,side*.19,1.35,.221,.8,1,1);humanPart(body,HGEO.sphere,HUMAN.sclera,side*.105,1.46,.236,.012,.012,.010)}
  humanPart(body,new T.BoxGeometry(.11,.16,.035),cm,-.12,1.25,.218,.68,1,1);humanPart(body,new T.BoxGeometry(.11,.16,.035),cm,.12,1.25,.218,.68,1,1);
  // Outfit-specific stitching, zips, hems and sleeve details add readable clothing variety.
@@ -525,13 +528,17 @@ function person(shirt,pants,skin,hair,traits={}){
   humanPart(p,playerMeshGeo(traits,'upper'),cm,0,-.215,0,1,1,.94);
   // Rounded shoulder cap blends the sleeve into the chest instead of reading as a cylinder joint.
   humanPart(p,faceGeo,cm,0,-.038,0,.116,.142,.119);
+  if(traits.playerStyle){const cuff=new T.Mesh(new T.TorusGeometry(.078,.006,5,16),trim);cuff.rotation.x=PI/2;cuff.position.y=-.405;cuff.scale.set(1,.88,1);cuff.castShadow=false;p.add(cuff)}
   const elbow=new Joint();bones.push(elbow);p.name=side<0?'LeftShoulder':'RightShoulder';elbow.name=side<0?'LeftElbow':'RightElbow';elbow.position.set(0,-.414,0);p.add(elbow);
   humanPart(elbow,faceGeo,sm,0,0,0,.074,.074,.072);
   humanPart(elbow,playerMeshGeo(traits,'fore'),sm,0,-.184,0,1,1,.92);
   const wrist=new Joint();bones.push(wrist);wrist.name=side<0?'LeftWrist':'RightWrist';wrist.position.set(0,-.34,0);elbow.add(wrist);
   humanPart(wrist,faceGeo,sm,0,-.035,.008,.062,.071,.060);
   if(traits.playerStyle)humanPart(wrist,PLAYER_GEO.palm,sm,0,-.092,.018,.052,.066,.030);
-  const digits=[];if(traits.playerStyle){for(let f=0;f<4;f++){const finger=new Joint();bones.push(finger);finger.name=(side<0?'Left':'Right')+'Finger'+f;finger.position.set((f-1.5)*.026,-.083,.022);wrist.add(finger);humanPart(finger,faceGeo,sm,0,-.025,.004,.011,.031,.011);const tip=new Joint();bones.push(tip);tip.name=finger.name+'Tip';tip.position.set(0,-.049,0);finger.add(tip);humanPart(tip,faceGeo,sm,0,-.015,.002,.009,.021,.009);digits.push({base:finger,tip})}}else for(let f=0;f<3;f++)humanPart(wrist,HGEO.sphere,sm,-.032+f*.032,-.095,.022,.014,.045,.014);
+  const digits=[];if(traits.playerStyle){for(let f=0;f<4;f++){const finger=new Joint();bones.push(finger);finger.name=(side<0?'Left':'Right')+'Finger'+f;finger.position.set((f-1.5)*.026,-.083,.022);wrist.add(finger);finger.rotation.z=(f-1.5)*-.045;humanPart(finger,faceGeo,sm,0,-.025,.004,.011,.031,.011);const tip=new Joint();bones.push(tip);tip.name=finger.name+'Tip';tip.position.set(0,-.049,0);finger.add(tip);humanPart(tip,faceGeo,sm,0,-.015,.002,.009,.021,.009);digits.push({base:finger,tip})}
+   // A separately jointed thumb gives the hand a clear five-digit silhouette.
+   const thumb=new Joint();bones.push(thumb);thumb.name=(side<0?'Left':'Right')+'Thumb';thumb.position.set(side*.047,-.104,.027);thumb.rotation.z=-side*.48;wrist.add(thumb);humanPart(thumb,faceGeo,sm,0,-.021,0,.014,.029,.013);const thumbTip=new Joint();bones.push(thumbTip);thumbTip.name=thumb.name+'Tip';thumbTip.position.set(0,-.039,0);thumb.add(thumbTip);humanPart(thumbTip,faceGeo,sm,0,-.013,0,.012,.021,.011);digits.push({base:thumb,tip:thumbTip})
+  }else for(let f=0;f<3;f++)humanPart(wrist,HGEO.sphere,sm,-.032+f*.032,-.095,.022,.014,.045,.014);
   humanPart(wrist,faceGeo,sm,side*.075,-.055,.015,.023,.043,.019);
   return{upper:p,lower:elbow,wrist,digits}}
  const al=arm(-1),ar=arm(1);
