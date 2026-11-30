@@ -835,7 +835,7 @@ function toggle(){
   const sides=[1,-1].sort((a,b)=>{const ax=c.x+Math.cos(c.h)*a*2.35,az=c.z-Math.sin(c.h)*a*2.35,bx=c.x+Math.cos(c.h)*b*2.35,bz=c.z-Math.sin(c.h)*b*2.35;return Math.hypot(ax-st.x,az-st.z)-Math.hypot(bx-st.x,bz-st.z)});
   let side=sides.find(v=>{const x=c.x+Math.cos(c.h)*v*2.35,z=c.z-Math.sin(c.h)*v*2.35;return !solid(x,z)&&!statHit(x,z,.52)})||sides[0];
   const x=c.x+Math.cos(c.h)*side*2.35,z=c.z-Math.sin(c.h)*side*2.35,face=Math.atan2(c.x-x,c.z-z),dist=Math.hypot(x-st.x,z-st.z);
-  playerVelocity=0;playerTransition={type:'enter',elapsed:0,duration:Math.max(2.05,Math.min(2.55,1.82+dist/18)),car:c,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:face,side};c.doorSide=side;carDoor(c,side,0);msg('Aproximando-se do veículo…',1.3)
+  playerVelocity=0;playerTransition={type:'enter',elapsed:0,duration:Math.max(3.0,Math.min(3.5,2.72+dist/18)),car:c,fromX:st.x,fromZ:st.z,toX:x,toZ:z,fromH:st.h,toH:face,side};c.doorSide=side;carDoor(c,side,0);msg('Aproximando-se do veículo…',1.3)
  }
 }
 function updatePlayerTransition(dt){
@@ -845,23 +845,39 @@ function updatePlayerTransition(dt){
  const side=tr.side,arm=side>0?pl.ar:pl.al,forearm=side>0?pl.ar2:pl.al2,other=side>0?pl.al:pl.ar;
  pl.visible=true;
  if(tr.type==='enter'){
-  // Walk up to the sill, open the door wide, then lower into the cabin before pulling it shut.
-  const approach=ease(u/.36),seat=ease((u-.46)/.33);
-  if(u<.46){st.x=tr.fromX+(tr.toX-tr.fromX)*approach;st.z=tr.fromZ+(tr.toZ-tr.fromZ)*approach}
-  else{st.x=tr.toX+(tr.car.x-tr.toX)*seat;st.z=tr.toZ+(tr.car.z-tr.toZ)*seat}
-  st.h=angleLerp(tr.fromH,tr.toH,ease(u/.42));
-  const open=ease((u-.18)/.20),close=ease((u-.79)/.18);
-  carDoor(tr.car,side,1.08*open*(1-close));
+  // Walk up to the open doorway, pivot through the aperture, lower onto the seat, and hold a readable seated pose before closing.
+  const approach=ease(u/.34),enter=ease((u-.39)/.34),seat=ease((u-.48)/.27);
+  const outsideX=tr.car.x+Math.cos(tr.car.h)*side*1.18+Math.sin(tr.car.h)*.12;
+  const outsideZ=tr.car.z-Math.sin(tr.car.h)*side*1.18+Math.cos(tr.car.h)*.12;
+  const seatX=tr.car.x+Math.cos(tr.car.h)*side*.43-Math.sin(tr.car.h)*.20;
+  const seatZ=tr.car.z-Math.sin(tr.car.h)*side*.43-Math.cos(tr.car.h)*.20;
+  if(u<.36){st.x=tr.fromX+(outsideX-tr.fromX)*approach;st.z=tr.fromZ+(outsideZ-tr.fromZ)*approach}
+  else{st.x=outsideX+(seatX-outsideX)*enter;st.z=outsideZ+(seatZ-outsideZ)*enter}
+  const faceDoor=angleLerp(tr.fromH,tr.toH,ease(u/.34));
+  st.h=angleLerp(faceDoor,tr.car.h,ease((u-.39)/.30));
+  const open=ease((u-.12)/.20),close=ease((u-.83)/.15);
+  carDoor(tr.car,side,1.12*open*(1-close));
   walkT+=Math.hypot(tr.toX-tr.fromX,tr.toZ-tr.fromZ)*dt/tr.duration*2.02;
-  const reach=ease((u-.16)/.13)*(1-ease((u-.45)/.12)),pull=ease((u-.79)/.17),crouch=ease((u-.47)/.18)*(1-ease((u-.82)/.15));
-  pl.pivot.rotation.x=-.02-.13*reach+.31*crouch+.07*pull;
-  pl.pivot.rotation.z=-side*.075*reach;
-  pl.body.rotation.x=-.025-.17*crouch+.09*pull;
-  arm.rotation.x=-.96*reach+.48*pull;arm.rotation.z=side*(.37*reach-.60*pull);
-  if(forearm){forearm.rotation.x=-.62*reach+.43*pull;forearm.rotation.z=side*.18*reach}
-  other.rotation.x=-.18*reach-.12*crouch;
-  if(side>0&&pl.al2)pl.al2.rotation.x=-.12*reach;else if(side<0&&pl.ar2)pl.ar2.rotation.x=-.12*reach;
-  pl.l2.rotation.x=.26*crouch;pl.r2.rotation.x=.26*crouch;pl.gaitBlend=clamp(1-u*1.35,0,1)
+  const reach=ease((u-.15)/.12)*(1-ease((u-.54)/.10)),pull=ease((u-.84)/.13),brace=ease((u-.34)/.16)*(1-ease((u-.59)/.12));
+  const gait=(1-ease((u-.23)/.17)),phase=walkT*2.02;
+  pl.pivot.position.y=1.02-.25*seat;
+  pl.pivot.rotation.x=-.035*reach+.13*seat+.06*pull;
+  pl.pivot.rotation.y=side*.10*enter;
+  pl.pivot.rotation.z=-side*.07*reach;
+  pl.body.rotation.x=-.13*reach-.12*brace+.04*seat+.07*pull;
+  pl.body.rotation.z=side*.035*brace;
+  arm.rotation.x=-.88*reach-.24*seat+.46*pull;arm.rotation.z=side*(.32*reach-.18*seat-.55*pull);
+  if(forearm){forearm.rotation.x=-.52*reach-.18*seat+.40*pull;forearm.rotation.z=side*.15*reach}
+  other.rotation.x=-.12*reach-.30*brace-.25*seat;
+  if(tr.side>0&&pl.al2)pl.al2.rotation.x=-.24*seat;else if(tr.side<0&&pl.ar2)pl.ar2.rotation.x=-.24*seat;
+  pl.l.rotation.x=.22*Math.sin(phase)*gait-.88*seat;
+  pl.r.rotation.x=-.22*Math.sin(phase)*gait-.93*seat;
+  if(pl.l2)pl.l2.rotation.x=Math.max(0,-Math.sin(phase))*.30*gait+1.18*seat;
+  if(pl.r2)pl.r2.rotation.x=Math.max(0,Math.sin(phase))*.30*gait+1.24*seat;
+  if(pl.l3)pl.l3.rotation.x=-.28*seat;if(pl.r3)pl.r3.rotation.x=-.32*seat;
+  if(pl.al3)pl.al3.rotation.x=-.12*reach-.20*seat+.18*pull;
+  if(pl.ar3)pl.ar3.rotation.x=-.12*reach-.20*seat+.18*pull;
+  pl.gaitBlend=gait*(1-seat)
  }else{
   // The door opens first; the character waits at the sill, steps clear, then pulls it closed.
   const step=ease((u-.25)/.48),open=ease(u/.20),close=ease((u-.77)/.19);
@@ -888,10 +904,10 @@ function updatePlayerTransition(dt){
    st.x=tr.toX;st.z=tr.toZ;st.h=tr.toH;if(pl.parent!==S)S.add(pl);pl.visible=true;
    signalState.manual=signalState.auto=0;signalState.hold=0;$('bL').classList.remove('signal-on');$('bR').classList.remove('signal-on');msg('Você saiu do veículo',1.4)
   }
-  pl.pivot.rotation.set(0,0,0);pl.body.rotation.set(0,0,0);
+  pl.pivot.rotation.set(0,0,0);pl.pivot.position.y=1.02;pl.body.rotation.set(0,0,0);
   pl.al.rotation.x=pl.ar.rotation.x=pl.al.rotation.z=pl.ar.rotation.z=0;
   if(pl.al2&&pl.ar2){pl.al2.rotation.x=pl.ar2.rotation.x=pl.al2.rotation.z=pl.ar2.rotation.z=0}
-  pl.l2.rotation.x=pl.r2.rotation.x=0;playerTransition=null
+  pl.l.rotation.x=pl.r.rotation.x=0;pl.l2.rotation.x=pl.r2.rotation.x=0;if(pl.l3)pl.l3.rotation.x=pl.r3.rotation.x=0;if(pl.al3)pl.al3.rotation.x=0;if(pl.ar3)pl.ar3.rotation.x=0;playerTransition=null
  }
 }
 function collisionInfo(x,z,h){const co=Math.cos(h),sn=Math.sin(h);for(const[px,pz]of[[1,2.2],[-1,2.2],[1,-2.2],[-1,-2.2]]){const qx=x+px*co+pz*sn,qz=z-px*sn+pz*co;if(solid(qx,qz)){const dx=x-qx,dz=z-qz,l=Math.hypot(dx,dz)||1;return{type:qx<2||qz<2||qx>WS-2||qz>WS-2?'building':'building',x:qx,z:qz,nx:dx/l,nz:dz/l}}}
@@ -936,11 +952,11 @@ function update(dt){
   const playerMoving=playerTransition?(playerTransition.type==='enter'&&playerTransition.elapsed<playerTransition.duration*.58?.72:0):(started&&!st.inCar?clamp(Math.abs(playerVelocity)/(sprinting?8.4:4.7),0,1):0);
   playerMoveBlend+=(playerMoving-playerMoveBlend)*Math.min(1,dt*(playerMoving>playerMoveBlend?4.2:6.0));
   playerAnimTime+=dt*(2+playerMoveBlend*(sprinting?7.4:5.0));
-  swing(pl,walkT,playerMoveBlend,sprinting?1:0,1);
+  if(!playerTransition)swing(pl,walkT,playerMoveBlend,sprinting?1:0,1);
 
   if(pl.skeleton)pl.skeleton.update();
   if(pl.body){const gaitPhase=walkT*(sprinting?1.86:2.02),bob=playerMoveBlend>.025?(1-Math.cos(gaitPhase*2))*.009*playerMoveBlend:Math.sin(playerAnimTime*.65)*.0015;pl.body.position.y=bob;if(!playerTransition){pl.body.rotation.x=-.018*playerMoveBlend-(sprinting?.025:0)*playerMoveBlend;pl.body.rotation.z+=(Math.sin(gaitPhase)*.004*playerMoveBlend-pl.body.rotation.z)*Math.min(1,dt*3.2)}}
-  if(pl.head){const gazeYaw=playerMoving>.15?Math.sin(st.h)*.012:0;pl.head.rotation.y+=(gazeYaw-pl.head.rotation.y)*Math.min(1,dt*2.8);pl.head.rotation.x+=(Math.sin(playerAnimTime*.7)*.008-pl.head.rotation.x)*Math.min(1,dt*2.4)}
+  if(pl.head&&!playerTransition){const gazeYaw=playerMoving>.15?Math.sin(st.h)*.012:0;pl.head.rotation.y+=(gazeYaw-pl.head.rotation.y)*Math.min(1,dt*2.8);pl.head.rotation.x+=(Math.sin(playerAnimTime*.7)*.008-pl.head.rotation.x)*Math.min(1,dt*2.4)}
   for(const c of tr)traffic(c,dt);
   rebuildNpcObstacleCells();
   for(const n of npcs){
