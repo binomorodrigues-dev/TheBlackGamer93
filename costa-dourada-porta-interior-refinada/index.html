@@ -538,30 +538,32 @@ const SH={
  coupe:{b:[[-2.1,.32],[2.1,.32],[2.15,.7],[1.2,.85],[.5,.9],[-2,.9]],c:[[-1,.9],[.7,.9],[0,1.4],[-.7,1.4]]},
  super:{b:[[-2.35,.27],[2.35,.27],[2.32,.43],[1.78,.57],[1.28,.66],[-1.70,.72],[-2.27,.57]],c:[[-1.10,.67],[.72,.67],[.30,1.20],[-.83,1.20]]}
 };
-const glass=new T.MeshStandardMaterial({color:0x182030,roughness:.16,metalness:.16,envMapIntensity:.95}),tire=L(0x111111,{roughness:.92}),hub=new T.MeshStandardMaterial({color:0xcccccc,roughness:.28,metalness:.82});
+const glass=new T.MeshPhysicalMaterial({color:0x182630,roughness:.12,metalness:.07,clearcoat:.9,clearcoatRoughness:.04,envMapIntensity:1.35}),tire=L(0x111111,{roughness:.92}),hub=new T.MeshStandardMaterial({color:0x8f969c,roughness:.24,metalness:.88});
 function ext(pts,w,mat){const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));const g=new T.ExtrudeGeometry(s,{depth:w,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:2});g.translate(0,0,-w/2);g.rotateY(-PI/2);return mk(g,mat)}
-const WG=new T.CylinderGeometry(.42,.42,.34,12),HG=new T.CylinderGeometry(.24,.24,.36,10),LG=new T.BoxGeometry(.45,.2,.12);
+const WG=new T.CylinderGeometry(.42,.42,.34,32),HG=new T.CylinderGeometry(.24,.24,.36,24),LG=new T.BoxGeometry(.45,.2,.12);
 function smoothLoft(stations,mat,steps=5,radial=20,doorOpenings=false){
  const profile=[];for(let i=0;i<stations.length-1;i++){const a=stations[Math.max(0,i-1)],b=stations[i],c=stations[i+1],d=stations[Math.min(stations.length-1,i+2)];for(let j=0;j<steps;j++){const t=j/steps,t2=t*t,t3=t2*t;profile.push(b.map((v,k)=>.5*((2*v)+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(-a[k]+3*b[k]-3*c[k]+d[k])*t3)))}}profile.push(stations[stations.length-1]);
- const verts=[],idx=[];for(let i=0;i<profile.length;i++){const[z,rx,cy,ry]=profile[i];for(let j=0;j<radial;j++){const a=j/radial*Math.PI*2;verts.push(Math.cos(a)*Math.max(.005,rx),cy+Math.sin(a)*Math.max(.005,ry),z)}}
+ const verts=[],idx=[],uv=[];for(let i=0;i<profile.length;i++){const[z,rx,cy,ry]=profile[i];for(let j=0;j<radial;j++){const a=j/radial*Math.PI*2;verts.push(Math.cos(a)*Math.max(.005,rx),cy+Math.sin(a)*Math.max(.005,ry),z);uv.push(j/radial,i/Math.max(1,profile.length-1))}}
  for(let i=0;i<profile.length-1;i++)for(let j=0;j<radial;j++){const zm=(profile[i][0]+profile[i+1][0])*.5,ang=(j+.5)/radial*Math.PI*2,sideBand=Math.abs(Math.cos(ang))>.70;if(doorOpenings&&sideBand&&zm>-.58&&zm<.84)continue;const a=i*radial+j,b=i*radial+(j+1)%radial,c=(i+1)*radial+(j+1)%radial,d=(i+1)*radial+j;idx.push(a,b,d,b,c,d)}
- const start=verts.length/3;verts.push(0,profile[0][2],profile[0][0]);const end=verts.length/3;verts.push(0,profile[profile.length-1][2],profile[profile.length-1][0]);for(let j=0;j<radial;j++){idx.push(start,(j+1)%radial,j);const o=(profile.length-1)*radial;idx.push(end,o+j,o+(j+1)%radial)}
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();return new T.Mesh(geo,mat)
+ const start=verts.length/3;verts.push(0,profile[0][2],profile[0][0]);uv.push(.5,0);const end=verts.length/3;verts.push(0,profile[profile.length-1][2],profile[profile.length-1][0]);uv.push(.5,1);for(let j=0;j<radial;j++){idx.push(start,(j+1)%radial,j);const o=(profile.length-1)*radial;idx.push(end,o+j,o+(j+1)%radial)}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();return new T.Mesh(geo,mat)
 }
 
 const signalState={manual:0,auto:0,hold:0,blink:0};
+const flakeCanvas=document.createElement('canvas');flakeCanvas.width=flakeCanvas.height=128;{const q=flakeCanvas.getContext('2d'),im=q.createImageData(128,128);for(let i=0;i<128*128;i++){const n=112+((Math.random()*31)|0),spark=Math.random()<.035?Math.random()*65:0,v=Math.min(255,n+spark);im.data[i*4]=v;im.data[i*4+1]=v;im.data[i*4+2]=v;im.data[i*4+3]=255}q.putImageData(im,0,0)}
+const CAR_FLAKE=new T.CanvasTexture(flakeCanvas);CAR_FLAKE.wrapS=CAR_FLAKE.wrapT=T.RepeatWrapping;CAR_FLAKE.repeat.set(3,2);CAR_FLAKE.anisotropy=4;
 function newCar(col,kind){
- const g=new T.Group(),sh=SH[kind],isSuper=kind==='super',paint=isSuper?new T.MeshPhysicalMaterial({color:col,roughness:.15,metalness:.72,clearcoat:.94,clearcoatRoughness:.10,envMapIntensity:1.3}):new T.MeshStandardMaterial({color:col,roughness:.24,metalness:.48,envMapIntensity:.9});let underGlowMat=null,roadGlowMat=null,roadCoreMat=null,neonLights=[],exhaustFlames=[],exhaustLights=[],doorPivots=[],doorSeams=[];
+ const g=new T.Group(),sh=SH[kind],isSuper=kind==='super',paint=isSuper?new T.MeshPhysicalMaterial({color:col,roughness:.21,metalness:.32,clearcoat:.98,clearcoatRoughness:.075,envMapIntensity:1.5,bumpMap:CAR_FLAKE,bumpScale:.0035}):new T.MeshStandardMaterial({color:col,roughness:.24,metalness:.48,envMapIntensity:.9});let underGlowMat=null,roadGlowMat=null,roadCoreMat=null,neonLights=[],exhaustFlames=[],exhaustLights=[],doorPivots=[],doorSeams=[];
  if(isSuper){
   const shell=new T.Group();g.add(shell);
   // Rounded longitudinal body loft replaces the old extruded, boxy outline.
   shell.add(smoothLoft([[-2.40,.48,.48,.18],[-2.25,.88,.49,.23],[-1.90,1.02,.50,.25],[-1.55,1.04,.52,.26],[-1.12,.94,.52,.27],[-.45,.91,.51,.26],[.45,.95,.49,.25],[1.25,1.02,.46,.23],[1.87,.99,.43,.20],[2.20,.83,.42,.16],[2.38,.43,.43,.12]],paint,5,24,true));
-  const canopy=new T.MeshStandardMaterial({color:0x14202b,roughness:.13,metalness:.30,envMapIntensity:1.15});
+  const canopy=new T.MeshPhysicalMaterial({color:0x15212b,roughness:.10,metalness:.08,clearcoat:.86,clearcoatRoughness:.045,envMapIntensity:1.65});
   shell.add(smoothLoft([[-1.25,.08,.83,.035],[-1.04,.40,.93,.17],[-.77,.57,1.00,.23],[-.30,.62,1.025,.235],[.28,.57,1.00,.22],[.63,.40,.91,.16],[.78,.07,.82,.035]],canopy,6,24));
   const roofMat=new T.MeshStandardMaterial({color:0x0753a8,roughness:.22,metalness:.66,emissive:0x031737,emissiveIntensity:.18,envMapIntensity:1.1});
   const roof=shell.add(smoothLoft([[-.53,.04,1.225,.012],[-.37,.36,1.228,.018],[.10,.38,1.224,.018],[.30,.25,1.205,.014]],roofMat,4,16));
   const panelMat=new T.MeshStandardMaterial({color:0x080b10,roughness:.24,metalness:.46});
-  const carbon=L(0x090d13,{roughness:.5,metalness:.34}),dark=L(0x080b10,{roughness:.34,metalness:.32}),edgeMat=new T.MeshStandardMaterial({color:0x087bff,emissive:0x034a99,emissiveIntensity:.22,roughness:.27,metalness:.72});
+  const carbon=L(0x090d13,{roughness:.5,metalness:.34}),dark=L(0x080b10,{roughness:.34,metalness:.32}),edgeMat=new T.MeshStandardMaterial({color:0x087bff,emissive:0x034a99,emissiveIntensity:.22,roughness:.27,metalness:.72}),headGlass=new T.MeshStandardMaterial({color:0x14202a,emissive:0xc5e4f6,emissiveIntensity:.12,metalness:.18,roughness:.16});
   // A tapered lower front lip and sculpted lower rear diffuser, both blended into the wedge body.
   shell.add(smoothLoft([[1.83,.68,.36,.045],[1.98,.78,.35,.055],[2.15,.66,.34,.05],[2.30,.38,.35,.035]],carbon,3,20));
   shell.add(smoothLoft([[-2.28,.66,.35,.055],[-2.14,.82,.34,.06],[-1.88,.76,.34,.055]],carbon,3,20));
@@ -574,17 +576,17 @@ function newCar(col,kind){
    const doorPts=[new T.Vector3(side*.91,.53,.73),new T.Vector3(side*.965,.67,.60),new T.Vector3(side*.99,.77,.28),new T.Vector3(side*.985,.77,-.42),new T.Vector3(side*.965,.67,-.93),new T.Vector3(side*.94,.53,-1.12)],seam=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(doorPts),28,.008,5,false),dark);shell.add(seam);
    const handle=new T.Mesh(new T.BoxGeometry(.018,.025,.18),edgeMat);handle.position.set(side*.99,.66,-.16);shell.add(handle);doorSeams.push({side,seam,handle});
    // Slim swept mirrors and side skirt blades follow the body silhouette.
-   const mirror=new T.Mesh(new T.SphereGeometry(1,12,8),paint);mirror.scale.set(.14,.062,.11);mirror.position.set(side*.75,.88,.53);shell.add(mirror);
+   const mirrorStem=new T.Mesh(new T.CylinderGeometry(.018,.026,.19,8),carbon);mirrorStem.position.set(side*.79,.82,.53);mirrorStem.rotation.z=side*.24;shell.add(mirrorStem);const mirror=new T.Mesh(new T.SphereGeometry(1,18,12),paint);mirror.scale.set(.14,.062,.11);mirror.position.set(side*.75,.88,.53);shell.add(mirror);const mirrorGlass=new T.Mesh(new T.SphereGeometry(1,14,10),new T.MeshPhysicalMaterial({color:0x94b1c8,metalness:.82,roughness:.14,clearcoat:.55}));mirrorGlass.scale.set(.008,.036,.072);mirrorGlass.position.set(side*.75,.89,.53);shell.add(mirrorGlass);
    const sill=new T.Mesh(new T.SphereGeometry(1,14,8),carbon);sill.scale.set(.065,.052,1.08);sill.position.set(side*.95,.35,-.05);shell.add(sill)
   }
-  // Six-spoke alloy faces and warm brake calipers add recognizable sports-car wheel detail.
-  const spokeMat=new T.MeshStandardMaterial({color:0x176bd0,emissive:0x031a3b,emissiveIntensity:.24,metalness:.88,roughness:.22}),caliperMat=new T.MeshStandardMaterial({color:0x087bff,emissive:0x022c62,emissiveIntensity:.18,metalness:.62,roughness:.28});
+  // Ten-spoke forged-alloy faces, drilled steel rotors, lug nuts and blue calipers add layered wheel detail.
+  const spokeMat=new T.MeshStandardMaterial({color:0x9da8b2,metalness:.92,roughness:.19}),caliperMat=new T.MeshStandardMaterial({color:0x087bff,emissive:0x022c62,emissiveIntensity:.10,metalness:.48,roughness:.30}),rotorMat=new T.MeshStandardMaterial({color:0x535a60,metalness:.88,roughness:.34}),lugMat=new T.MeshStandardMaterial({color:0xb8c0c7,metalness:.95,roughness:.16});
   for(const side of[-1,1])for(const z of[-1.56,1.56]){
-   const faceX=side*1.115;
-   const ring=new T.Mesh(new T.TorusGeometry(.205,.018,6,20),spokeMat);ring.rotation.y=Math.PI/2;ring.position.set(faceX,.42,z);shell.add(ring);
-   const hubCap=new T.Mesh(new T.CylinderGeometry(.073,.073,.035,12),spokeMat);hubCap.rotation.z=Math.PI/2;hubCap.position.set(faceX,.42,z);shell.add(hubCap);
-   for(let j=0;j<6;j++){const a=j*Math.PI/3,spoke=new T.Mesh(new T.BoxGeometry(.027,.275,.035),spokeMat);spoke.rotation.x=a;spoke.rotation.z=Math.PI/2;spoke.position.set(faceX,.42+Math.sin(a)*.115,z+Math.cos(a)*.115);shell.add(spoke)}
-   const caliper=new T.Mesh(new T.BoxGeometry(.045,.19,.10),caliperMat);caliper.position.set(side*1.075,.45,z+.17);shell.add(caliper)
+   const ring=new T.Mesh(new T.TorusGeometry(.205,.016,8,32),spokeMat);ring.rotation.y=Math.PI/2;ring.position.set(side*1.13,.42,z);g.add(ring);
+   const tireBead=new T.Mesh(new T.TorusGeometry(.365,.012,6,32),tire);tireBead.rotation.y=Math.PI/2;tireBead.position.set(side*1.095,.42,z);g.add(tireBead);const rotor=new T.Mesh(new T.CylinderGeometry(.174,.174,.025,32),rotorMat);rotor.rotation.z=Math.PI/2;rotor.position.set(side*1.055,.42,z);g.add(rotor);for(let h=0;h<8;h++){const a=h*Math.PI/4,drill=new T.Mesh(new T.SphereGeometry(.009,6,5),dark);drill.position.set(side*1.071,.42+Math.sin(a)*.135,z+Math.cos(a)*.135);g.add(drill)}const innerRing=new T.Mesh(new T.TorusGeometry(.145,.008,5,32),lugMat);innerRing.rotation.y=Math.PI/2;innerRing.position.set(side*1.072,.42,z);g.add(innerRing);
+   for(let j=0;j<10;j++){const a=j*Math.PI/5,spoke=new T.Mesh(new T.BoxGeometry(.022,.295,.028),spokeMat);spoke.rotation.x=a;spoke.rotation.z=Math.PI/2;spoke.position.set(side*1.13,.42+Math.sin(a)*.112,z+Math.cos(a)*.112);g.add(spoke)}
+   const hubCap=new T.Mesh(new T.CylinderGeometry(.071,.071,.045,24),spokeMat);hubCap.rotation.z=Math.PI/2;hubCap.position.set(side*1.145,.42,z);g.add(hubCap);for(let j=0;j<5;j++){const a=j*2*Math.PI/5,bolt=new T.Mesh(new T.SphereGeometry(.018,8,6),lugMat);bolt.position.set(side*1.158,.42+Math.sin(a)*.105,z+Math.cos(a)*.105);g.add(bolt)}
+   const caliper=new T.Mesh(new T.BoxGeometry(.055,.20,.12),caliperMat);caliper.position.set(side*1.015,.46,z+.14);g.add(caliper)
   }
   // Rear engine-cover cooling louvers, twin exhaust tips, sculpted rear lights and diffuser fins.
   const louverMat=new T.MeshStandardMaterial({color:0x102c4d,emissive:0x04152b,emissiveIntensity:.16,metalness:.56,roughness:.34});
@@ -592,6 +594,10 @@ function newCar(col,kind){
   const exhaustMat=new T.MeshStandardMaterial({color:0x454a4e,metalness:.86,roughness:.22});
   for(const side of[-1,1]){const tip=new T.Mesh(new T.CylinderGeometry(.092,.10,.13,16),exhaustMat);tip.rotation.x=Math.PI/2;tip.position.set(side*.43,.43,-2.32);shell.add(tip);const inner=new T.Mesh(new T.CircleGeometry(.065,14),dark);inner.position.set(side*.43,.43,-2.39);shell.add(inner)}
   for(const side of[-1,1])for(let j=0;j<3;j++){const fin=new T.Mesh(new T.BoxGeometry(.035,.11,.34),carbon);fin.position.set(side*(.22+j*.20),.32,-2.13);shell.add(fin)}
+  // Black window seals follow the curved lower side edges of the glazing.
+  for(const side of[-1,1]){const sealPts=[new T.Vector3(side*.11,.84,.71),new T.Vector3(side*.31,.91,.51),new T.Vector3(side*.48,.94,.24),new T.Vector3(side*.53,.91,-.20),new T.Vector3(side*.46,.86,-.72),new T.Vector3(side*.25,.81,-1.02)];shell.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(sealPts),32,.012,6,false),dark));const indicator=new T.Mesh(new T.BoxGeometry(.014,.026,.075),headGlass);indicator.position.set(side*.87,.90,.53);indicator.rotation.z=side*.18;shell.add(indicator)}
+  // A flush, ringed fuel cap on the rear quarter panel.
+  for(const side of[-1,1]){const capRing=new T.Mesh(new T.TorusGeometry(.074,.008,6,24),spokeMat);capRing.rotation.y=Math.PI/2;capRing.position.set(side*.91,.57,-1.24);shell.add(capRing);const cap=new T.Mesh(new T.CircleGeometry(.064,24),carbon);cap.rotation.y=side*Math.PI/2;cap.position.set(side*.916,.57,-1.24);shell.add(cap)}
   // Raised, slim rear aerofoil with narrow supports, integrated above the rear deck.
   const aero=new T.Mesh(new T.CylinderGeometry(.075,.12,1.76,14),paint);aero.rotation.z=Math.PI/2;aero.position.set(0,.91,-1.94);shell.add(aero);
   for(const side of[-1,1]){const support=new T.Mesh(new T.CylinderGeometry(.035,.05,.27,8),carbon);support.position.set(side*.59,.76,-1.90);shell.add(support)}
@@ -602,9 +608,9 @@ function newCar(col,kind){
    const pillar=new T.Mesh(new T.BoxGeometry(.045,.48,.045),paint);pillar.position.set(side*.37,1.00,.15);pillar.rotation.x=-.55;shell.add(pillar)
   }
   // Y-inspired LED signature and slim red rear light bars; no badges or lettering.
-  const headGlass=new T.MeshStandardMaterial({color:0x14202a,emissive:0xc5e4f6,emissiveIntensity:.12,metalness:.18,roughness:.16});
   const tailLens=new T.MeshStandardMaterial({color:0x630c12,emissive:0xff130c,emissiveIntensity:.08,roughness:.24});
   for(const side of[-1,1]){
+   const lensMat=new T.MeshPhysicalMaterial({color:0xb8d5e8,emissive:0x6384a3,emissiveIntensity:.10,metalness:.16,roughness:.12,clearcoat:.95,clearcoatRoughness:.035});const lens=new T.Mesh(new T.SphereGeometry(1,18,12),lensMat);lens.scale.set(.235,.052,.035);lens.position.set(side*.44,.592,2.16);shell.add(lens);
    const yArm=[new T.Vector3(side*.28,.585,2.22),new T.Vector3(side*.44,.603,2.07),new T.Vector3(side*.59,.60,1.91)];
    shell.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(yArm),14,.028,6,false),NIGHT.head));
    const lowerArm=[new T.Vector3(side*.59,.60,1.91),new T.Vector3(side*.57,.565,1.78),new T.Vector3(side*.47,.555,1.69)];
@@ -618,13 +624,20 @@ function newCar(col,kind){
   for(const side of[-1,1]){const outerMat=new T.MeshBasicMaterial({color:0xff7a26,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,toneMapped:false}),coreMat=new T.MeshBasicMaterial({color:0xb7e9ff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,toneMapped:false});const outer=new T.Mesh(new T.ConeGeometry(.13,.60,12),outerMat);outer.rotation.x=-PI/2;outer.position.set(side*.43,.43,-2.62);outer.visible=false;shell.add(outer);const core=new T.Mesh(new T.ConeGeometry(.062,.40,10),coreMat);core.rotation.x=-PI/2;core.position.set(side*.43,.43,-2.57);core.visible=false;shell.add(core);exhaustFlames.push({mesh:outer,base:.60},{mesh:core,base:.40});const jetLight=new T.PointLight(0xff6b2a,0,2.2,2);jetLight.position.set(side*.43,.44,-2.48);shell.add(jetLight);exhaustLights.push(jetLight)}
 
 
+  // Subtle dark wheel-arch lips follow the tyre radius and visually connect the raised fenders to the wheels.
+  for(const side of[-1,1])for(const z of[-1.56,1.56]){const pts=[];for(let j=0;j<=16;j++){const a=Math.PI*j/16;pts.push(new T.Vector3(side*.99,.42/1.38+.455/1.38*Math.sin(a),z+.455*Math.cos(a)))}const arch=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),32,.018,6,false),carbon);g.add(arch)}
+  // Recessed front intakes, horizontal grille vanes and fine windshield wipers add scale cues.
+  const grilleMat=new T.MeshStandardMaterial({color:0x080b10,roughness:.42,metalness:.28}),grilleLip=new T.MeshStandardMaterial({color:0x68727b,metalness:.78,roughness:.30});
+  const frontIntake=new T.Mesh(new T.SphereGeometry(1,24,12),grilleMat);frontIntake.scale.set(.39,.095,.030);frontIntake.position.set(0,.54,2.205);shell.add(frontIntake);
+  for(let j=0;j<5;j++){const vane=new T.Mesh(new T.BoxGeometry(.62,.009,.012),grilleLip);vane.position.set(0,.49+j*.022,2.226);shell.add(vane)}
+  for(const side of[-1,1]){const brakeDuct=new T.Mesh(new T.SphereGeometry(1,16,10),grilleMat);brakeDuct.scale.set(.13,.07,.025);brakeDuct.position.set(side*.73,.52,2.16);shell.add(brakeDuct);const wiper=new T.Mesh(new T.BoxGeometry(.34,.009,.018),dark);wiper.position.set(side*.17,.834,.69);wiper.rotation.y=side*.16;shell.add(wiper);const wiperArm=new T.Mesh(new T.CylinderGeometry(.006,.009,.16,6),carbon);wiperArm.position.set(side*.17,.83,.62);wiperArm.rotation.x=Math.PI/2;shell.add(wiperArm)}
   // Lift the supercar body and cabin while keeping the shared wheel assemblies on the original ground line.
   shell.scale.y=1.38;
  }else{
   g.add(ext(sh.b,2,paint),ext(sh.c,1.7,glass));const c=sh.c;g.add(ext([[c[3][0],c[3][1]],[c[2][0],c[2][1]],[c[2][0],c[2][1]+.08],[c[3][0],c[3][1]+.08]],1.76,paint))
  }
  const wz=isSuper?1.56:kind==='suv'?1.5:1.45,wheelTrack=isSuper?.94:.95;
- for(const x of[-wheelTrack,wheelTrack])for(const z of[wz,-wz]){const w=mk(WG,tire);w.rotation.z=PI/2;w.position.set(x,.42,z);g.add(w);const h=new T.Mesh(HG,hub);h.rotation.z=PI/2;h.position.set(x,.42,z);g.add(h);if(isSuper){const rim=new T.Mesh(new T.TorusGeometry(.142,.018,5,12),new T.MeshStandardMaterial({color:0x1384ff,emissive:0x034b9c,emissiveIntensity:.25,metalness:.68,roughness:.25}));rim.rotation.y=PI/2;rim.position.set(x*1.006,.42,z);g.add(rim)}}
+ for(const x of[-wheelTrack,wheelTrack])for(const z of[wz,-wz]){const w=mk(WG,tire);w.rotation.z=PI/2;w.position.set(x,.42,z);g.add(w);const h=new T.Mesh(HG,hub);h.rotation.z=PI/2;h.position.set(x,.42,z);g.add(h);if(isSuper){const rim=new T.Mesh(new T.TorusGeometry(.188,.006,8,32),new T.MeshStandardMaterial({color:0x125da8,emissive:0x01214a,emissiveIntensity:.08,metalness:.78,roughness:.24}));rim.rotation.y=PI/2;rim.position.set(x*1.20,.42,z);g.add(rim)}}
  const fz=sh.b[1][0]-.05,brakeMat=new T.MeshStandardMaterial({color:0x5a0908,emissive:0xff160c,emissiveIntensity:0,roughness:.34,metalness:.1}),signalMats=[0,1].map(()=>new T.MeshStandardMaterial({color:0x9c4b08,emissive:0xff9b19,emissiveIntensity:0,roughness:.32})),turnMeshes=[[],[]];
  for(const x of[-.72,.72]){if(!isSuper){const lamp=new T.Mesh(LG,NIGHT.head);lamp.position.set(x,.72,fz+.05);g.add(lamp)}const tail=new T.Mesh(new T.BoxGeometry(isSuper?.58:.45,isSuper?.13:.20,.09),brakeMat);tail.position.set(x,isSuper?.71*1.38:.75,-fz+.02);g.add(tail)}
  for(let side=0;side<2;side++)for(const z of[fz+.13,-fz-.04]){const lens=new T.Mesh(new T.BoxGeometry(.24,.095,.055),signalMats[side]);lens.position.set(side===0?-.82:.82,isSuper?.76*1.38:.76,z);g.add(lens);turnMeshes[side].push(lens)}
