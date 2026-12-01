@@ -1442,10 +1442,10 @@ function update(dt){
   for(const c of tr)traffic(c,dt);
   npcGridRefresh+=dt;if(npcGridRefresh>=.14){npcGridRefresh=0;rebuildNpcObstacleCells()}
   for(const n of npcs){
-    const npcDistance=Math.hypot(n.x-st.x,n.z-st.z);n.g.visible=npcDistance<NPC_VIEW;let stepDelta=dt;
+    const ndx=n.x-st.x,ndz=n.z-st.z,npcDistanceSq=ndx*ndx+ndz*ndz;n.g.visible=npcDistanceSq<NPC_VIEW*NPC_VIEW;let stepDelta=dt;
     if(n.mode==='dead'){n.deathTimer=Math.max(0,(n.deathTimer||0)-dt);n.g.pivot.rotation.z+=(n.roll-n.g.pivot.rotation.z)*Math.min(1,dt*4);if(n.deathTimer<=0)n.g.visible=false;continue}
     n.simAccum=(n.simAccum||0)+dt;const tick=npcDistance<24?.035:npcDistance<48?(touch?.05:.045):npcDistance<NPC_VIEW?(touch?.12:.10):.42;if(n.simAccum<tick)continue;stepDelta=Math.min(.42,n.simAccum);n.simAccum=0;
-    if(n.mode==='fallen'||n.mode==='recovering'){n.fall-=stepDelta;if(n.mode==='fallen'&&n.slideV>.03){const nx=n.x+n.slideX*n.slideV*stepDelta,nz=n.z+n.slideZ*n.slideV*stepDelta;if(!solid(nx,nz)){n.x=nx;n.z=nz}n.slideV*=Math.max(0,1-stepDelta*3.8)}if(n.fall<.82){n.mode='recovering';const u=clamp((.82-n.fall)/.82,0,1);n.g.pivot.rotation.z=n.roll*(1-u);n.g.position.y=-.66*(1-u);n.g.pivot.rotation.x=Math.sin(u*PI)*-.20}else{n.g.pivot.rotation.z=n.roll;n.g.pivot.rotation.x=0;n.g.position.y=-.66}if(n.fall<=0){n.g.pivot.rotation.set(0,0,0);n.g.position.y=0;n.mode='idle';n.wait=.65;n.action='rest';npcGoal(n)}n.g.position.x=n.x;n.g.position.z=n.z;n.g.visible=Math.hypot(n.x-st.x,n.z-st.z)<NPC_VIEW;continue}
+    if(n.mode==='fallen'||n.mode==='recovering'){n.fall-=stepDelta;if(n.mode==='fallen'&&n.slideV>.03){const nx=n.x+n.slideX*n.slideV*stepDelta,nz=n.z+n.slideZ*n.slideV*stepDelta;if(!solid(nx,nz)){n.x=nx;n.z=nz}n.slideV*=Math.max(0,1-stepDelta*3.8)}if(n.fall<.82){n.mode='recovering';const u=clamp((.82-n.fall)/.82,0,1);n.g.pivot.rotation.z=n.roll*(1-u);n.g.position.y=-.66*(1-u);n.g.pivot.rotation.x=Math.sin(u*PI)*-.20}else{n.g.pivot.rotation.z=n.roll;n.g.pivot.rotation.x=0;n.g.position.y=-.66}if(n.fall<=0){n.g.pivot.rotation.set(0,0,0);n.g.position.y=0;n.mode='idle';n.wait=.65;n.action='rest';npcGoal(n)}n.g.position.x=n.x;n.g.position.z=n.z;n.g.visible=(n.x-st.x)*(n.x-st.x)+(n.z-st.z)*(n.z-st.z)<NPC_VIEW*NPC_VIEW;continue}
     const px=st.x-n.x,pz=st.z-n.z,pd=Math.hypot(px,pz);
     n.scan-=stepDelta;
     if(n.scan<=0){n.scan=.18+rnd(.12);n.threat=0;n.threatFace=null;n.nearPerson=null;n.nearDist=3.2;
@@ -1476,7 +1476,7 @@ function update(dt){
     if(n.mode==='idle'&&n.action==='phone'&&!n.g.lowDetail&&n.g.al2&&n.g.ar2){n.g.al.rotation.x=-.38+Math.sin(n.t*1.5)*.035;n.g.ar.rotation.x=-.50+Math.sin(n.t*1.5)*.035;n.g.al2.rotation.x=-.32;n.g.ar2.rotation.x=-.38}
     n.blink-=stepDelta;if(n.blink<=0){n.blink=.12;n.blinking=true}else if(n.blink<.12){n.blinking=false;n.blink=1.9+rnd(4.2)}if(n.g.eyes)for(const eye of n.g.eyes){eye[0].scale.y=n.blinking?.002:.031;eye[1].scale.y=n.blinking?.001:.021}
     n.g.position.set(n.x,0,n.z);n.g.rotation.y+=wrap((n.face||0)-n.g.rotation.y)*Math.min(1,stepDelta*5.5);
-    n.g.visible=Math.hypot(n.x-st.x,n.z-st.z)<NPC_VIEW
+    n.g.visible=(n.x-st.x)*(n.x-st.x)+(n.z-st.z)*(n.z-st.z)<NPC_VIEW*NPC_VIEW
   }
   updatePets(dt);updateBirds(dt);npcCrowdRefresh+=dt;if(npcCrowdRefresh>=.10){npcCrowdRefresh=0;crowd()}if(st.inCar){pl.visible=false;if(pl.parent===S)S.remove(pl)}else{if(pl.parent!==S)S.add(pl);pl.visible=true}pl.position.set(st.x,playerTransition&&playerTransition.type==='enter'?(playerTransition.sinkY||0):0,st.z);pl.rotation.y=st.h;
   const fx=Math.sin(st.h),fz=Math.cos(st.h),insideHomeGarage=st.inCar&&HOME_GARAGE&&Math.hypot(cur.x-HOME_GARAGE.x,cur.z-HOME_GARAGE.z)<13,d=(st.inCar?(insideHomeGarage?Math.min(4.8*CAMERA,5.4):9.5*CAMERA):6.2*CAMERA),hh=(st.inCar?(insideHomeGarage?2.8:3.8):3.15)*(.85+CAMERA*.15),a=Math.min(1,5*dt);
@@ -1493,8 +1493,8 @@ function update(dt){
 function prepareSceneBounds(scene){let fixed=0;const seenGeometry=new Set(),seenMaterial=new Set();scene.traverse(o=>{const g=o.geometry;if(g&&!seenGeometry.has(g)){seenGeometry.add(g);if(g.boundingSphere===undefined||g.boundingSphere===null||!g.boundingSphere.center){if(g.attributes&&g.attributes.position&&typeof g.computeBoundingSphere==='function'){g.boundingSphere=null;g.computeBoundingSphere()}if(!g.boundingSphere||!g.boundingSphere.center)g.boundingSphere=new T.Sphere(new T.Vector3(),0);fixed++}}if(o.isSprite&&(!o.center||typeof o.center.set!=='function')){o.center=new T.Vector2(.5,.5);fixed++}const mats=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const mat of mats){if(seenMaterial.has(mat))continue;seenMaterial.add(mat);for(const value of Object.values(mat))if(value&&value.isTexture&&(!value.center||typeof value.center.set!=='function')){value.center=new T.Vector2(.5,.5);fixed++}}});return fixed}
 const repairedSceneBounds=prepareSceneBounds(S)+prepareSceneBounds(INTERIOR_SCENE);
 cam.position.set(st.x-Math.sin(st.h)*Math.min(4.8*CAMERA,5.4),2.8,st.z-Math.cos(st.h)*Math.min(4.8*CAMERA,5.4));
-let last=performance.now(),pageHidden=document.hidden;document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;last=performance.now()});
-(function loop(t){if(pageHidden){last=t;requestAnimationFrame(loop);return}const dt=Math.min(.05,(t-last)/1000);last=t;adaptRenderResolution(dt);poll();cd-=dt;if(!paused)update(dt);drawMiniMap();audioUpd();R.render(indoorMode?INTERIOR_SCENE:S,cam);requestAnimationFrame(loop)})(last);
+const SIM_STEP=1/60,MAX_SIM_STEPS=3;let simAccumulator=0,last=performance.now(),pageHidden=document.hidden;document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;last=performance.now();simAccumulator=0});
+(function loop(t){if(pageHidden){last=t;simAccumulator=0;requestAnimationFrame(loop);return}const frameDt=Math.max(0,(t-last)/1000),safeFrameDt=Math.min(.05,frameDt);last=t;adaptRenderResolution(Math.min(.25,frameDt));poll();cd-=safeFrameDt;if(!paused){simAccumulator+=safeFrameDt;let steps=0;while(simAccumulator>=SIM_STEP&&steps<MAX_SIM_STEPS){update(SIM_STEP);simAccumulator-=SIM_STEP;steps++}if(steps===MAX_SIM_STEPS&&simAccumulator>=SIM_STEP)simAccumulator%=SIM_STEP}else simAccumulator=0;drawMiniMap();audioUpd();R.render(indoorMode?INTERIOR_SCENE:S,cam);requestAnimationFrame(loop)})(last);
 $('play').onclick=()=>{$('menu').style.display='none';started=true;document.body.classList.add('playing');initAudio();if(AC)AC.resume();startWeaponAnimation('draw',selectedWeapon);msg('Arsenal: toque em ARMAS · 1–4 seleciona · F usa · polícia responde a 3 baixas',4)};
 </script>
 </body>
