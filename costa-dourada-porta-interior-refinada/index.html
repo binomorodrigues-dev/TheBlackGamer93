@@ -418,7 +418,6 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   for(let t=0;t<curbTrees.length;t++){const [x0,z0]=curbTrees[t],h=hash(i*19+t,j*23+7);if(h>.46)continue;const x=i*PD+x0,z=j*PD+z0,sc=.82+hash(t,i+j)*.38;if(hash(t+3,i*2+j)<.24)PM.push([x,0,z,sc,0,hash(i,t)*PI*2]);else TR.push([x,0,z,sc,0,hash(j,t)*PI*2])}
 }
 clearHomeGaragePlants([TR,PM]);
-for(const arr of[TR,PM,BU,FLOWER,TUFT,FOREST_PINE])for(let i=arr.length-1;i>=0;i--)if(HILLS.some(h=>hillTrailDistance(arr[i][0],arr[i][2],h)<4.2))arr.splice(i,1);
 // Elevated coastal ridges sit outside the street grid so no buildings, roads, or footpaths are tilted.
 const HILLS=[{x:WS*.25,z:-132,r:154,h:66,seed:11},{x:WS*.77,z:-168,r:176,h:61,seed:23},{x:WS+132,z:WS*.57,r:154,h:76,seed:37},{x:WS*.57,z:WS+132,r:154,h:68,seed:51},{x:-132,z:WS*.52,r:154,h:66,seed:67}];
 // Keep the visual mesh, vegetation bases and walkable surface on the same procedural heightfield.
