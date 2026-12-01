@@ -489,6 +489,8 @@ for(let q=0;HILLS.length&&q<56;q++){const h=HILLS[q%HILLS.length],a=hash(q+13,h.
 const meadowTreePositions=TR.concat(PM,BU,FOREST_PINE);
 for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(park(i,j)){const cx=i*PD+50,cz=j*PD+50,limit=touch?54:92;let added=0;for(let q=0;q<limit*3&&added<limit;q++){const x=cx-22+hash(q*11+i*7,j*13+q)*44,z=cz-22+hash(q*5+j*17,i*19+q)*44;if(Math.abs(x-cx)<5.3||Math.abs(z-cz)<5.3)continue;if(Math.hypot(x-(cx-7.2),z-(cz+3))<2.2||Math.hypot(x-(cx+7.2),z-(cz+3))<2.2)continue;if(meadowTreePositions.some(a=>Math.hypot(a[0]-x,a[2]-z)<2.2))continue;MEADOW_GRASS.push([x,.056,z,.66+hash(q+31,i+j)*.52,0,hash(q*3,i+j*11)*PI*2]);added++}}
 for(let q=0;HILLS.length&&q<(touch?42:84);q++){const h=HILLS[q%HILLS.length],a=hash(q+711,h.seed)*PI*2,r=(.24+hash(q*7,h.seed+31)*.58)*h.r,x=h.x+Math.cos(a)*r,z=h.z+Math.sin(a)*r;if(hillTrailDistance(x,z,h)<7.2||HILLS.some(hh=>hillTrailDistance(x,z,hh)<4.8))continue;if(meadowTreePositions.some(t=>Math.hypot(t[0]-x,t[2]-z)<2.7))continue;const y=terrainBaseY(x,z);if(y>.07)MEADOW_GRASS.push([x,y+.025,z,.65+hash(q,h.seed+73)*.55,0,hash(q+17,h.seed)*PI*2])}
+// Temporary tree removal requested before the replacement model arrives: clear broadleaf, palm, and pine instances globally.
+TR.length=0;PM.length=0;FOREST_PINE.length=0;
 // Run again after city, grove, and hill planting so no vegetation overlaps the home garage mouth.
 clearHomeGaragePlants([TR,PM,BU,FLOWER,TUFT,MEADOW_GRASS,FOREST_PINE]);
 // Leave the visible hiking tracks clear so their full width stays walkable.
