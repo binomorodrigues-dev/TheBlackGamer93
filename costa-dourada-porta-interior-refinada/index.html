@@ -1444,7 +1444,7 @@ function update(dt){
   for(const n of npcs){
     const ndx=n.x-st.x,ndz=n.z-st.z,npcDistanceSq=ndx*ndx+ndz*ndz;n.g.visible=npcDistanceSq<NPC_VIEW*NPC_VIEW;let stepDelta=dt;
     if(n.mode==='dead'){n.deathTimer=Math.max(0,(n.deathTimer||0)-dt);n.g.pivot.rotation.z+=(n.roll-n.g.pivot.rotation.z)*Math.min(1,dt*4);if(n.deathTimer<=0)n.g.visible=false;continue}
-    n.simAccum=(n.simAccum||0)+dt;const tick=npcDistance<24?.035:npcDistance<48?(touch?.05:.045):npcDistance<NPC_VIEW?(touch?.12:.10):.42;if(n.simAccum<tick)continue;stepDelta=Math.min(.42,n.simAccum);n.simAccum=0;
+    n.simAccum=(n.simAccum||0)+dt;const tick=npcDistanceSq<576?.035:npcDistanceSq<2304?(touch?.05:.045):npcDistanceSq<NPC_VIEW*NPC_VIEW?(touch?.12:.10):.42;if(n.simAccum<tick)continue;stepDelta=Math.min(.42,n.simAccum);n.simAccum=0;
     if(n.mode==='fallen'||n.mode==='recovering'){n.fall-=stepDelta;if(n.mode==='fallen'&&n.slideV>.03){const nx=n.x+n.slideX*n.slideV*stepDelta,nz=n.z+n.slideZ*n.slideV*stepDelta;if(!solid(nx,nz)){n.x=nx;n.z=nz}n.slideV*=Math.max(0,1-stepDelta*3.8)}if(n.fall<.82){n.mode='recovering';const u=clamp((.82-n.fall)/.82,0,1);n.g.pivot.rotation.z=n.roll*(1-u);n.g.position.y=-.66*(1-u);n.g.pivot.rotation.x=Math.sin(u*PI)*-.20}else{n.g.pivot.rotation.z=n.roll;n.g.pivot.rotation.x=0;n.g.position.y=-.66}if(n.fall<=0){n.g.pivot.rotation.set(0,0,0);n.g.position.y=0;n.mode='idle';n.wait=.65;n.action='rest';npcGoal(n)}n.g.position.x=n.x;n.g.position.z=n.z;n.g.visible=(n.x-st.x)*(n.x-st.x)+(n.z-st.z)*(n.z-st.z)<NPC_VIEW*NPC_VIEW;continue}
     const px=st.x-n.x,pz=st.z-n.z,pd=Math.hypot(px,pz);
     n.scan-=stepDelta;
