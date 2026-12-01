@@ -760,6 +760,10 @@ function npcWalkStep(n,dt){
  // If a car, prop, or building blocks the route, promptly select another nearby sidewalk target.
  n.dx=n.dz=0;n.stuckTimer=(n.stuckTimer||0)+dt;if(n.stuckTimer>.22){n.stuckTimer=0;n.detourPath=null;n.crossingGate=null;npcEmergencyRepath(n)}
 }
+// Initialize collision data and vehicle lists before NPC spawning; spawn validation calls these immediately.
+const SG=new Map(),gk=(x,z)=>((x/10)|0)*1000+((z/10)|0);let pk=[],tr=[];
+LP.map(a=>[a[0],a[2],.4]).concat(TR.map(a=>[a[0],a[2],.55]),PM.map(a=>[a[0],a[2],.4]),FOREST_PINE.map(a=>[a[0],a[2],.72])).forEach(o=>{const k=gk(o[0],o[1]);if(!SG.has(k))SG.set(k,[]);SG.get(k).push(o)});
+function statHit(x,z,r){for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=SG.get(gk(x+i*10,z+j*10));if(l)for(const o of l)if(Math.hypot(o[0]-x,o[1]-z)<o[2]+r)return o}return null}
 // Choose a clear, unoccupied sidewalk point before creating each pedestrian; this prevents coincident spawns that crowd separation cannot resolve reliably.
 function npcSpawnPosition(preferredI,preferredJ,exclude=null){for(let radius=0;radius<Math.max(N,1);radius++){const choices=[];for(let di=-radius;di<=radius;di++)for(let dj=-radius;dj<=radius;dj++){if(radius&&Math.abs(di)!==radius&&Math.abs(dj)!==radius)continue;const i=preferredI+di,j=preferredJ+dj;if(i<0||i>=N||j<0||j>=N)continue;for(const sx of[false,true])for(const sz of[false,true]){const x=laneX(i,sx),z=laneZ(j,sz);if(!npcClear(x,z))continue;let gap=Infinity;for(const other of npcs){if(other===exclude||other.mode==='dead'||other.mode==='fallen'||other.mode==='recovering')continue;gap=Math.min(gap,Math.hypot(x-other.x,z-other.z))}if(gap>=1.18)choices.push([x,z])}}if(choices.length)return choices[(Math.random()*choices.length)|0]}return null}
 
@@ -1129,7 +1133,7 @@ function newCar(col,kind){
 const place=(c,x,z,h)=>{c.x=x;c.z=z;c.h=h;c.g.position.set(x,0,z);c.g.rotation.y=h};
 const PAL=[0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff,0xf4f0e6,0x3b82f6,0xff8fb1,0x2a2a2e,0x9aa0a8,0x8a1a2a,0x485461,0xc8bca6,0x216b62,0x9c6434,0x4c556f,0xd5d9dc],KD=CAR_MODELS;
 const startCar=newCar(0x05080d,'super');if(HOME_GARAGE){place(startCar,HOME_GARAGE.x,HOME_GARAGE.z-1.4,PI);HOME_GARAGE.open=false;HOME_GARAGE.doorLift=0;HOME_GARAGE.door.position.y=0;HOME_GARAGE.door.visible=true}else place(startCar,HOME_X-5,HOME_Z+8,0);
-const pk=[startCar],tr=[];
+pk.push(startCar);
 // Park cars beside street corners/curbs, not on sidewalks, crossings or the player's garage approach.
 const parkingSpots=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(park(i,j))continue;for(const along of[29,65])for(const edge of[18.4,1.6])parkingSpots.push([i*PD+along,j*PD+edge,PI/2]);for(const edge of[18.4,1.6])for(const along of[29,65])parkingSpots.push([i*PD+edge,j*PD+along,0])}
 for(let i=parkingSpots.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[parkingSpots[i],parkingSpots[j]]=[parkingSpots[j],parkingSpots[i]]}
@@ -1281,9 +1285,6 @@ function poll(){
  pb=c
 }
 /* colisões */
-const SG=new Map(),gk=(x,z)=>((x/10)|0)*1000+((z/10)|0);
-LP.map(a=>[a[0],a[2],.4]).concat(TR.map(a=>[a[0],a[2],.55]),PM.map(a=>[a[0],a[2],.4]),FOREST_PINE.map(a=>[a[0],a[2],.72])).forEach(o=>{const k=gk(o[0],o[1]);if(!SG.has(k))SG.set(k,[]);SG.get(k).push(o)});
-function statHit(x,z,r){for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=SG.get(gk(x+i*10,z+j*10));if(l)for(const o of l)if(Math.hypot(o[0]-x,o[1]-z)<o[2]+r)return o}return null}
 function pushOut(o,c,m){const s=Math.sin(c.h),co=Math.cos(c.h),dx=o.x-c.x,dz=o.z-c.z,al=dx*s+dz*co,ac=dx*co-dz*s,a=2.3+m,b=1.1+m;if(Math.abs(al)>=a||Math.abs(ac)>=b)return false;const pa=a-Math.abs(al),pb2=b-Math.abs(ac);if(pa<pb2){const t=Math.sign(al||1)*pa;o.x+=s*t;o.z+=co*t}else{const t=Math.sign(ac||1)*pb2;o.x+=co*t;o.z-=s*t}return true}
 function doorwayClear(x,z){return INTERIOR_ENTRIES.some(e=>Math.abs(x-e.x)<1.02&&(e.garageAccess?Math.abs(z-e.z)<1.65:z>e.z-12&&z<e.z+2.4))}
 function garageFootBlocked(x,z){const g=HOME_GARAGE;if(!g)return false;const left=g.x-g.width/2,right=g.x+g.width/2;if(z>g.front+.18&&z<g.back-.18){if(Math.abs(x-left)<.48&&Math.abs(z-g.z)>1.30)return true;if(Math.abs(x-right)<.48)return true}if(Math.abs(z-g.back)<.48&&Math.abs(x-g.x)<g.width/2+.3)return true;if(g.doorLift<3.25&&Math.abs(z-g.front)<.48&&Math.abs(x-g.x)<g.width/2-1.7)return true;return false}
