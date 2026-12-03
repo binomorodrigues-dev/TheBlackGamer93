@@ -144,6 +144,21 @@ button:focus-visible{outline:3px solid #bde8ed!important;outline-offset:3px!impo
 #gameIntroProgressFill{display:block;width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,#fff,#fff8f8);box-shadow:0 0 8px rgba(255,255,255,.82);transition:width .12s linear}
 @media(prefers-reduced-motion:reduce){#gameIntro{transition:none}}
 
+
+#gameCredits{position:fixed;inset:0;z-index:101;display:grid;place-items:center;overflow:hidden;background:#000;color:#f5f3f2;font-family:system-ui,-apple-system,Segoe UI,sans-serif;opacity:0;transition:opacity .75s ease;pointer-events:none}
+#gameCredits.is-visible{opacity:1}
+#gameCredits.is-ending{opacity:0}
+#gameCreditCard{width:min(88vw,760px);padding:32px 24px;text-align:center;box-sizing:border-box}
+#gameCreditEyebrow{margin:0 0 22px;color:#ff9b9b;font-size:clamp(12px,2.8vw,16px);font-weight:800;letter-spacing:.30em;text-transform:uppercase}
+#gameCreditHeading{margin:0 0 20px;color:#fff;font-size:clamp(25px,6vw,43px);font-weight:750;letter-spacing:.035em;text-shadow:0 0 26px rgba(255,255,255,.12)}
+#gameCreditBody{max-width:680px;margin:0 auto;color:#e6e3e2;font-size:clamp(17px,4.2vw,24px);line-height:1.65;white-space:pre-line}
+#gameCreditItem{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+#gameCreditItem.is-active{opacity:1;transform:translateY(0)}
+#gameCreditProgress{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 27px);display:flex;gap:9px;transform:translateX(-50%)}
+.game-credit-dot{width:7px;height:7px;border-radius:50%;background:#5d5353;transition:background .4s,box-shadow .4s}
+.game-credit-dot.is-active{background:#ff9b9b;box-shadow:0 0 12px #ff7777}
+@media(prefers-reduced-motion:reduce){#gameCredits,#gameCreditItem,.game-credit-dot{transition:none}}
+
 </style>
 </head>
 <body>
@@ -195,6 +210,10 @@ button:focus-visible{outline:3px solid #bde8ed!important;outline-offset:3px!impo
  </video>
  <div id="gameIntroTitle">COSTA DOURADA 3D</div>
  <div id="gameIntroProgress" role="progressbar" aria-label="Carregamento da introdução" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gameIntroProgressFill"></span></div>
+</div>
+<div id="gameCredits" aria-live="polite" aria-label="Créditos do jogo">
+ <div id="gameCreditCard"><div id="gameCreditItem"><p id="gameCreditEyebrow"></p><h2 id="gameCreditHeading"></h2><p id="gameCreditBody"></p></div></div>
+ <div id="gameCreditProgress" aria-hidden="true"><span class="game-credit-dot"></span><span class="game-credit-dot"></span><span class="game-credit-dot"></span></div>
 </div>
 <div id="menu" style="display:none"><div class="card">
   <h1>Costa Dourada 3D</h1>
@@ -2103,11 +2122,19 @@ $('play').onclick=()=>{$('menu').style.display='none';if(!OCEAN_ONLY){const spaw
 <!-- Mobile touch layout: camera beside movement, with stacked right-hand actions. -->
 <script>
 (()=>{
- const intro=document.getElementById('gameIntro'),video=document.getElementById('gameIntroVideo'),bar=document.getElementById('gameIntroProgress'),fill=document.getElementById('gameIntroProgressFill'),menu=document.getElementById('menu');
- if(!intro||!video||!bar||!fill||!menu)return;
- let closed=false;
+ const intro=document.getElementById('gameIntro'),video=document.getElementById('gameIntroVideo'),bar=document.getElementById('gameIntroProgress'),fill=document.getElementById('gameIntroProgressFill'),credits=document.getElementById('gameCredits'),creditItem=document.getElementById('gameCreditItem'),eyebrow=document.getElementById('gameCreditEyebrow'),heading=document.getElementById('gameCreditHeading'),body=document.getElementById('gameCreditBody'),dots=[...document.querySelectorAll('.game-credit-dot')],menu=document.getElementById('menu');
+ if(!intro||!video||!bar||!fill||!credits||!creditItem||!menu)return;
+ let closed=false,creditTimer=0,activeCredit=0;
+ const pages=[
+  {eyebrow:'CRÉDITOS',heading:'Criador do jogo',body:'Daniel Rodrigues\n(TheBlackGamer93)'},
+  {eyebrow:'SOBRE O JOGO',heading:'Proposta',body:'Esse game foi criado no intuito de introduzir um pouco de cultura pop, ação e terror e uma pegada de jogos de tiro.'},
+  {eyebrow:'CRIAÇÃO',heading:'TheBlackGamer93/oficinadeapps',body:'Criado em: TheBlackGamer93/oficinadeapps\nAno: 11/2026'}
+ ];
  const paintProgress=()=>{const duration=video.duration,ratio=Number.isFinite(duration)&&duration>0?Math.max(0,Math.min(1,video.currentTime/duration)):0,value=Math.round(ratio*100);fill.style.width=value+'%';bar.setAttribute('aria-valuenow',String(value));};
- const finish=()=>{if(closed)return;closed=true;video.pause();fill.style.width='100%';bar.setAttribute('aria-valuenow','100');intro.classList.add('is-ending');setTimeout(()=>{intro.hidden=true;menu.style.display='flex';},430);};
+ const showCredit=index=>{activeCredit=index;const item=pages[index];creditItem.classList.remove('is-active');for(let i=0;i<dots.length;i++)dots[i].classList.toggle('is-active',i===index);setTimeout(()=>{eyebrow.textContent=item.eyebrow;heading.textContent=item.heading;body.textContent=item.body;creditItem.classList.add('is-active');},220);};
+ const finishCredits=()=>{credits.classList.add('is-ending');setTimeout(()=>{credits.hidden=true;menu.style.display='flex';},780);};
+ const advanceCredits=()=>{if(activeCredit+1<pages.length){showCredit(activeCredit+1);creditTimer=setTimeout(advanceCredits,4300)}else finishCredits()};
+ const finish=()=>{if(closed)return;closed=true;video.pause();fill.style.width='100%';bar.setAttribute('aria-valuenow','100');intro.classList.add('is-ending');setTimeout(()=>{intro.hidden=true;showCredit(0);credits.classList.add('is-visible');creditTimer=setTimeout(advanceCredits,4300);},430);};
  for(const eventName of ['timeupdate','durationchange','loadedmetadata','progress','canplay'])video.addEventListener(eventName,paintProgress);
  video.addEventListener('ended',finish,{once:true});
  video.addEventListener('error',finish,{once:true});
