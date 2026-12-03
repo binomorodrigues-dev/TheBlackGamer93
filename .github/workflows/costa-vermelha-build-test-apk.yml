@@ -1,0 +1,46 @@
+name: Costa Vermelha 3D test APK
+
+on:
+  push:
+    paths:
+      - 'costa-vermelha-apk/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  android-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle --no-daemon --stacktrace -p costa-vermelha-apk :app:assembleDebug
+      - name: Verify APK signature and package
+        run: |
+          APK=costa-vermelha-apk/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | head -8
+          unzip -p "$APK" assets/index.html | sha256sum
+      - name: Upload APK for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Costa-Vermelha-3D-APK-Teste-v1
+          path: costa-vermelha-apk/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
