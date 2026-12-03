@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'br.com.theblackgamer93.costavermelha'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.com.theblackgamer93.costavermelha'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0-teste'
+    }
+}
