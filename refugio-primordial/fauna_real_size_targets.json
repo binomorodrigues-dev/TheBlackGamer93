@@ -1,0 +1,546 @@
+{
+  "title": "Fauna adult physical-size targets",
+  "version": 1,
+  "coordinate_order": [
+    "model-forward length (m)",
+    "vertical height (m)",
+    "lateral width or wingspan (m)"
+  ],
+  "method": "Each existing mesh is bounded from embedded vertex data, then scaled on its three local axes to match this adult-size bounding box. This preserves placement, animation, rarity flags, movement and materials. Real species sizes are approximate adult targets; fictional names do not have scientific real-world size. Their scale uses the closest body-plan analogue listed and is explicitly an art-direction estimate. In particular extinct megafauna and dinosaurs are conservative adult-size estimates, not specimen-by-specimen reconstructions.",
+  "references": {
+    "red_deer": {
+      "url": "https://www.britannica.com/animal/red-deer-mammal",
+      "basis": "Britannica: red deer about 1.2 m at shoulder; overall render target includes head/antlers."
+    },
+    "wild_boar": {
+      "url": "https://www.britannica.com/animal/boar-mammal",
+      "basis": "Britannica: wild boar up to 0.90 m shoulder."
+    },
+    "hare": {
+      "url": "https://www.britannica.com/animal/hare-mammal",
+      "basis": "Britannica: adult hare body length 0.40–0.70 m."
+    },
+    "giant_tortoise": {
+      "url": "https://nationalzoo.si.edu/animals/aldabra-tortoise",
+      "basis": "Smithsonian National Zoo: male carapace up to 1.22 m."
+    },
+    "caiman": {
+      "url": "https://www.britannica.com/animal/spectacled-caiman",
+      "basis": "Britannica: male caiman typically 2.0–2.5 m long."
+    },
+    "moose": {
+      "url": "https://www.britannica.com/animal/moose-mammal",
+      "basis": "Britannica: moose can stand about 2.1 m at shoulder."
+    },
+    "albatross": {
+      "url": "https://www.discoverwildlife.com/animal-facts/birds/albatross-facts",
+      "basis": "Discover Wildlife: wandering albatross is largest living bird by wingspan, around 3 m."
+    },
+    "great_white_shark": {
+      "url": "https://ocean.si.edu/ocean-life/sharks-rays/how-big-are-great-white-sharks",
+      "basis": "Smithsonian Ocean: most adult white sharks 3.4–4.9 m (males) and 4.6–4.9 m (females); reef-shark proxy intentionally much smaller."
+    },
+    "noaa_white_shark": {
+      "url": "https://www.fisheries.noaa.gov/species/white-shark",
+      "basis": "NOAA Fisheries: adult white shark can reach up to 6.4 m; used only as broad shark-size context, reef proxy is smaller."
+    },
+    "real_animal_reference": {
+      "url": "https://www.britannica.com/animal/crocodile-order",
+      "basis": "Britannica crocodilian morphology/range context for crocodile-like fictional fauna."
+    }
+  },
+  "species": [
+    {
+      "name": "Cervo_Pedralume",
+      "adult_target_m": {
+        "length_or_body_axis": 2.0,
+        "height": 2.15,
+        "width_or_wingspan": 0.65
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "red deer; antlered overall silhouette",
+      "source_reference": "red_deer"
+    },
+    {
+      "name": "Javali_Ferro",
+      "adult_target_m": {
+        "length_or_body_axis": 1.55,
+        "height": 0.9,
+        "width_or_wingspan": 0.7
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "wild boar",
+      "source_reference": "wild_boar"
+    },
+    {
+      "name": "Lebre_Boreal",
+      "adult_target_m": {
+        "length_or_body_axis": 0.62,
+        "height": 0.4,
+        "width_or_wingspan": 0.3
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "arctic hare",
+      "source_reference": "hare"
+    },
+    {
+      "name": "Perereca_Cristalina",
+      "adult_target_m": {
+        "length_or_body_axis": 0.12,
+        "height": 0.09,
+        "width_or_wingspan": 0.1
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "tree frog; fictional coloration only",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Cabra_Pedra_Viva",
+      "adult_target_m": {
+        "length_or_body_axis": 1.25,
+        "height": 0.9,
+        "width_or_wingspan": 0.48
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "mountain goat/ibex",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Lagarto_Espinho_Dourado",
+      "adult_target_m": {
+        "length_or_body_axis": 0.48,
+        "height": 0.19,
+        "width_or_wingspan": 0.24
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "spiny lizard",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Aranha_de_Gruta",
+      "adult_target_m": {
+        "length_or_body_axis": 0.18,
+        "height": 0.08,
+        "width_or_wingspan": 0.2
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large tarantula; leg span",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Escorpiao_Cinza",
+      "adult_target_m": {
+        "length_or_body_axis": 0.18,
+        "height": 0.08,
+        "width_or_wingspan": 0.13
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large scorpion",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Tartaruga_Casco_de_Musgo",
+      "adult_target_m": {
+        "length_or_body_axis": 1.22,
+        "height": 0.72,
+        "width_or_wingspan": 0.95
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "Aldabra giant tortoise; shell length basis",
+      "source_reference": "giant_tortoise"
+    },
+    {
+      "name": "Jacare_Dente_de_Rio",
+      "adult_target_m": {
+        "length_or_body_axis": 2.3,
+        "height": 0.62,
+        "width_or_wingspan": 0.72
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "spectacled caiman",
+      "source_reference": "caiman"
+    },
+    {
+      "name": "Nadadora_Coral",
+      "adult_target_m": {
+        "length_or_body_axis": 0.75,
+        "height": 0.26,
+        "width_or_wingspan": 0.28
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large reef fish; fictional species, modest fish analogue",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Morcego_de_Cristal",
+      "adult_target_m": {
+        "length_or_body_axis": 0.28,
+        "height": 0.17,
+        "width_or_wingspan": 0.9
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large bat; 0.90 m target wingspan, not fictional crystal growth",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Muralha_CascaViva",
+      "adult_target_m": {
+        "length_or_body_axis": 1.22,
+        "height": 0.8,
+        "width_or_wingspan": 1.0
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional shell-armored grazer; giant-tortoise analogue, not a kaiju",
+      "source_reference": "giant_tortoise"
+    },
+    {
+      "name": "Fagulha_Corrente",
+      "adult_target_m": {
+        "length_or_body_axis": 3.5,
+        "height": 2.8,
+        "width_or_wingspan": 0.95
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "fictional bipedal runner; ostrich/large terrestrial-bird proportions",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "RasgaBrejo",
+      "adult_target_m": {
+        "length_or_body_axis": 3.4,
+        "height": 2.3,
+        "width_or_wingspan": 0.9
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "fictional wetland predator; crocodilian body-size analogue",
+      "source_reference": "caiman"
+    },
+    {
+      "name": "Asa_Nebulosa",
+      "adult_target_m": {
+        "length_or_body_axis": 1.4,
+        "height": 0.95,
+        "width_or_wingspan": 3.0
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional glider; wandering-albatross wingspan analogue",
+      "source_reference": "albatross"
+    },
+    {
+      "name": "Besouro_Carapaca_de_Cobre",
+      "adult_target_m": {
+        "length_or_body_axis": 0.065,
+        "height": 0.04,
+        "width_or_wingspan": 0.055
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large beetle",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Peneira_do_Ceu",
+      "adult_target_m": {
+        "length_or_body_axis": 0.7,
+        "height": 0.52,
+        "width_or_wingspan": 1.55
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "fictional flying animal; large raptor/bird wingspan analogue",
+      "source_reference": "albatross"
+    },
+    {
+      "name": "Serpente_Folha_Escura",
+      "adult_target_m": {
+        "length_or_body_axis": 1.5,
+        "height": 0.16,
+        "width_or_wingspan": 0.2
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "medium adult snake",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Mamut_Tromba_de_Gelo",
+      "adult_target_m": {
+        "length_or_body_axis": 6.0,
+        "height": 3.3,
+        "width_or_wingspan": 2.5
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare extinct mammoth; adult elephant-sized, conservative lower adult range",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Tigre_Dente_de_Nevoa",
+      "adult_target_m": {
+        "length_or_body_axis": 3.0,
+        "height": 1.1,
+        "width_or_wingspan": 0.95
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional tiger; tiger body plus tail, not oversized saber-tooth reconstruction",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Coruja_Gelo",
+      "adult_target_m": {
+        "length_or_body_axis": 0.65,
+        "height": 0.55,
+        "width_or_wingspan": 1.35
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "snowy owl; adult wingspan/body scale",
+      "source_reference": "albatross"
+    },
+    {
+      "name": "Tatu_Pedra_Rolante",
+      "adult_target_m": {
+        "length_or_body_axis": 0.75,
+        "height": 0.32,
+        "width_or_wingspan": 0.42
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large armadillo",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Caranguejo_Ferrugem",
+      "adult_target_m": {
+        "length_or_body_axis": 0.32,
+        "height": 0.18,
+        "width_or_wingspan": 0.38
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large land crab; leg span",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Raposa_da_Nevasca",
+      "adult_target_m": {
+        "length_or_body_axis": 0.9,
+        "height": 0.58,
+        "width_or_wingspan": 0.42
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "arctic fox",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Alce_Coroa_de_Gelo",
+      "adult_target_m": {
+        "length_or_body_axis": 2.7,
+        "height": 2.1,
+        "width_or_wingspan": 1.3
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional antlered elk; moose adult shoulder-height analogue",
+      "source_reference": "moose"
+    },
+    {
+      "name": "Chifrudo_de_Crista",
+      "adult_target_m": {
+        "length_or_body_axis": 7.0,
+        "height": 3.0,
+        "width_or_wingspan": 2.4
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "fictional horned dinosaur; medium ceratopsian/triceratops-like analogue",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Rinoceronte_de_Basalto",
+      "adult_target_m": {
+        "length_or_body_axis": 3.8,
+        "height": 1.85,
+        "width_or_wingspan": 1.7
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "adult rhinoceros",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Saurio_Pescoco_Alto",
+      "adult_target_m": {
+        "length_or_body_axis": 12.0,
+        "height": 6.0,
+        "width_or_wingspan": 3.5
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "fictional long-necked sauropod; deliberately modest adult sauropod scale",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Ptero_Asa_de_Brasa",
+      "adult_target_m": {
+        "length_or_body_axis": 2.0,
+        "height": 1.7,
+        "width_or_wingspan": 6.0
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional pterosaur; mid-sized Pteranodon-like wingspan",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Avestruz_de_Areia",
+      "adult_target_m": {
+        "length_or_body_axis": 2.1,
+        "height": 2.4,
+        "width_or_wingspan": 0.8
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "adult ostrich",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Salamandra_de_Cristal",
+      "adult_target_m": {
+        "length_or_body_axis": 0.28,
+        "height": 0.11,
+        "width_or_wingspan": 0.15
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large salamander",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Guardiao_de_Obsidiana",
+      "adult_target_m": {
+        "length_or_body_axis": 6.5,
+        "height": 1.9,
+        "width_or_wingspan": 2.3
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional armored guardian; ankylosaur-like adult body scale",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Anquilossauro_Couraçado",
+      "adult_target_m": {
+        "length_or_body_axis": 6.5,
+        "height": 1.8,
+        "width_or_wingspan": 2.2
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "ankylosaurus adult; conservative 6.5 m length",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Falcao_do_Deserto",
+      "adult_target_m": {
+        "length_or_body_axis": 0.55,
+        "height": 0.34,
+        "width_or_wingspan": 1.15
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare falcon; adult peregrine-class body/wingspan",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Escorpiao_de_Brasa",
+      "adult_target_m": {
+        "length_or_body_axis": 0.22,
+        "height": 0.1,
+        "width_or_wingspan": 0.16
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large emperor-scorpion-class; fire/crystal effects do not change animal scale",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Arraia_da_Fossa",
+      "adult_target_m": {
+        "length_or_body_axis": 1.5,
+        "height": 0.22,
+        "width_or_wingspan": 1.8
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "deep-water ray; body length plus disc width",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Enguia_da_Lagoa",
+      "adult_target_m": {
+        "length_or_body_axis": 1.0,
+        "height": 0.22,
+        "width_or_wingspan": 0.18
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "adult freshwater eel",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Lagosta_Espinhosa",
+      "adult_target_m": {
+        "length_or_body_axis": 0.6,
+        "height": 0.28,
+        "width_or_wingspan": 0.4
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large spiny lobster",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Piranha_de_Pedra",
+      "adult_target_m": {
+        "length_or_body_axis": 0.32,
+        "height": 0.14,
+        "width_or_wingspan": 0.12
+      },
+      "rare": false,
+      "real_species": false,
+      "analogue": "large piranha",
+      "source_reference": "real_animal_reference"
+    },
+    {
+      "name": "Tubarão_de_Coral",
+      "adult_target_m": {
+        "length_or_body_axis": 2.5,
+        "height": 0.78,
+        "width_or_wingspan": 1.25
+      },
+      "rare": true,
+      "real_species": false,
+      "analogue": "rare fictional reef shark; medium adult reef-shark scale, far below great-white maximum",
+      "source_reference": "great_white_shark"
+    }
+  ]
+}
