@@ -6,7 +6,7 @@
     "vertical height (m)",
     "lateral width or wingspan (m)"
   ],
-  "method": "Each existing mesh is bounded from embedded vertex data, then scaled on its three local axes to match this adult-size bounding box. This preserves placement, animation, rarity flags, movement and materials. Real species sizes are approximate adult targets; fictional names do not have scientific real-world size. Their scale uses the closest body-plan analogue listed and is explicitly an art-direction estimate. In particular extinct megafauna and dinosaurs are conservative adult-size estimates, not specimen-by-specimen reconstructions.",
+  "method": "Each existing mesh is bounded from embedded vertex data, then scaled on its three local axes to match this adult-size bounding box. This preserves placement, animation, rarity flags, movement and materials. Real species sizes are approximate adult targets; fictional names do not have scientific real-world size. Their scale uses the closest body-plan analogue listed and is explicitly an art-direction estimate. Direct web references are attached only to the species whose corresponding real analogue has been checked in the listed source. Other dimensions are conservative adult-scale art estimates from the named real-world analogue, not claims that every species has been individually measured or web-verified. Extinct megafauna and dinosaurs are estimates, not specimen-by-specimen reconstructions.",
   "references": {
     "red_deer": {
       "url": "https://www.britannica.com/animal/red-deer-mammal",
@@ -38,15 +38,11 @@
     },
     "great_white_shark": {
       "url": "https://ocean.si.edu/ocean-life/sharks-rays/how-big-are-great-white-sharks",
-      "basis": "Smithsonian Ocean: most adult white sharks 3.4–4.9 m (males) and 4.6–4.9 m (females); reef-shark proxy intentionally much smaller."
+      "basis": "Smithsonian Ocean: adult males are about 3.4–4.0 m and females 4.6–4.9 m; reef-shark proxy intentionally much smaller."
     },
     "noaa_white_shark": {
       "url": "https://www.fisheries.noaa.gov/species/white-shark",
       "basis": "NOAA Fisheries: adult white shark can reach up to 6.4 m; used only as broad shark-size context, reef proxy is smaller."
-    },
-    "real_animal_reference": {
-      "url": "https://www.britannica.com/animal/crocodile-order",
-      "basis": "Britannica crocodilian morphology/range context for crocodile-like fictional fauna."
     }
   },
   "species": [
@@ -96,7 +92,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "tree frog; fictional coloration only",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Cabra_Pedra_Viva",
@@ -108,7 +104,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "mountain goat/ibex",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Lagarto_Espinho_Dourado",
@@ -120,7 +116,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "spiny lizard",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Aranha_de_Gruta",
@@ -132,7 +128,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large tarantula; leg span",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Escorpiao_Cinza",
@@ -144,7 +140,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large scorpion",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Tartaruga_Casco_de_Musgo",
@@ -180,7 +176,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large reef fish; fictional species, modest fish analogue",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Morcego_de_Cristal",
@@ -192,7 +188,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large bat; 0.90 m target wingspan, not fictional crystal growth",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Muralha_CascaViva",
@@ -216,7 +212,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "fictional bipedal runner; ostrich/large terrestrial-bird proportions",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "RasgaBrejo",
@@ -252,7 +248,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large beetle",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Peneira_do_Ceu",
@@ -276,7 +272,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "medium adult snake",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Mamut_Tromba_de_Gelo",
@@ -288,7 +284,7 @@
       "rare": true,
       "real_species": false,
       "analogue": "rare extinct mammoth; adult elephant-sized, conservative lower adult range",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Tigre_Dente_de_Nevoa",
@@ -300,7 +296,7 @@
       "rare": true,
       "real_species": false,
       "analogue": "rare fictional tiger; tiger body plus tail, not oversized saber-tooth reconstruction",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Coruja_Gelo",
@@ -324,7 +320,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large armadillo",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Caranguejo_Ferrugem",
@@ -336,7 +332,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large land crab; leg span",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Raposa_da_Nevasca",
@@ -348,7 +344,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "arctic fox",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Alce_Coroa_de_Gelo",
@@ -372,7 +368,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "fictional horned dinosaur; medium ceratopsian/triceratops-like analogue",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Rinoceronte_de_Basalto",
@@ -384,7 +380,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "adult rhinoceros",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Saurio_Pescoco_Alto",
@@ -396,7 +392,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "fictional long-necked sauropod; deliberately modest adult sauropod scale",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Ptero_Asa_de_Brasa",
@@ -408,7 +404,7 @@
       "rare": true,
       "real_species": false,
       "analogue": "rare fictional pterosaur; mid-sized Pteranodon-like wingspan",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Avestruz_de_Areia",
@@ -420,7 +416,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "adult ostrich",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Salamandra_de_Cristal",
@@ -432,7 +428,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large salamander",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Guardiao_de_Obsidiana",
@@ -444,7 +440,7 @@
       "rare": true,
       "real_species": false,
       "analogue": "rare fictional armored guardian; ankylosaur-like adult body scale",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Anquilossauro_Couraçado",
@@ -456,7 +452,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "ankylosaurus adult; conservative 6.5 m length",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Falcao_do_Deserto",
@@ -468,7 +464,7 @@
       "rare": true,
       "real_species": false,
       "analogue": "rare falcon; adult peregrine-class body/wingspan",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Escorpiao_de_Brasa",
@@ -480,7 +476,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large emperor-scorpion-class; fire/crystal effects do not change animal scale",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Arraia_da_Fossa",
@@ -492,7 +488,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "deep-water ray; body length plus disc width",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Enguia_da_Lagoa",
@@ -504,7 +500,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "adult freshwater eel",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Lagosta_Espinhosa",
@@ -516,7 +512,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large spiny lobster",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Piranha_de_Pedra",
@@ -528,7 +524,7 @@
       "rare": false,
       "real_species": false,
       "analogue": "large piranha",
-      "source_reference": "real_animal_reference"
+      "source_reference": null
     },
     {
       "name": "Tubarão_de_Coral",
