@@ -52,6 +52,51 @@
 @media(max-height:680px) and (max-width:700px){#hud .stats{grid-template-columns:repeat(2,minmax(0,1fr));width:min(258px,calc(100vw - 150px));top:max(63px,calc(env(safe-area-inset-top) + 60px));gap:4px 6px}#hud .quest{max-height:70px}#hud>.actionrow{bottom:max(67px,calc(env(safe-area-inset-bottom) + 64px))}#hud>.actionrow button{height:42px;min-height:40px}}
 @media(prefers-reduced-motion:reduce){#hud *,#hud *:before{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .voice-resource-button{position:absolute;right:12px;top:66px;z-index:6;padding:7px 10px;border:1px solid #cfddc777;border-radius:10px;background:#101a20df;color:#eff5e8;font:700 10px system-ui;touch-action:manipulation}.voice-resource-button[aria-pressed="false"]{color:#aab9ad;border-color:#87918b66}@media(max-width:700px){.voice-resource-button{top:calc(env(safe-area-inset-top) + 64px);right:10px}}
+
+/* HUD compacto: libera a área central da cena sem encolher demais os alvos de toque. */
+#pause-open{min-width:72px;height:36px;padding:0 9px;font-size:10px;border-radius:10px}
+@media(max-width:700px){
+ #pause-open{left:8px;top:clamp(148px,26vh,220px);min-width:64px;height:32px;padding:0 7px;font-size:9px;border-radius:9px}
+ #hud .mapbox{width:clamp(82px,23vw,100px);padding:3px;border-radius:12px}
+ #hud .maplabel{top:calc(max(8px,env(safe-area-inset-top) + 8px) + clamp(82px,23vw,100px) + 3px);font-size:6px;padding:2px 5px}
+ #hud .top{min-height:42px;padding:6px 8px;border-radius:12px}
+ #hud .top b{font-size:10px}
+ #hud .stats{top:max(58px,calc(env(safe-area-inset-top) + 56px));gap:3px;padding:6px 7px;border-radius:11px}
+ #hud .barrow{grid-template-columns:34px minmax(22px,1fr) 18px;gap:3px;font-size:7px}
+ #hud .bar{height:5px}
+ #hud .quest{top:calc(max(8px,env(safe-area-inset-top) + 8px) + clamp(82px,23vw,100px) + 21px);max-height:76px;padding:19px 7px 6px 24px;font-size:8px;line-height:1.28}
+ #hud>.actionrow{right:max(7px,env(safe-area-inset-right) + 7px);bottom:max(61px,calc(env(safe-area-inset-bottom) + 58px));width:min(52vw,220px);gap:4px;padding:5px;border-radius:14px}
+ #hud>.actionrow button{height:39px;min-height:38px;padding:3px 2px;border-radius:9px;font-size:7px}
+ #hud>.actionrow button:before{font-size:12px;margin-bottom:1px}
+ #hud .weapon-controls{right:max(8px,env(safe-area-inset-right) + 8px);bottom:max(164px,calc(env(safe-area-inset-bottom) + 158px));width:min(188px,44vw);gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #hud .weapon-controls .action{height:34px;min-height:34px;padding:0 2px;border-radius:9px;font-size:8px}
+ #hud #weapon-sword{height:39px;min-height:39px;font-size:10px;letter-spacing:.025em}
+ #hud .weapon-info{right:max(8px,env(safe-area-inset-right) + 8px);bottom:max(322px,calc(env(safe-area-inset-bottom) + 314px));max-width:min(188px,44vw);padding:4px 6px;border-radius:8px;font-size:8px}
+ #hud .controls{left:max(8px,env(safe-area-inset-left) + 8px);bottom:max(12px,env(safe-area-inset-bottom) + 12px);width:96px;height:96px}
+ #hud #joyknob{width:40px;height:40px;margin:-20px}
+ #hud .turns{right:max(8px,env(safe-area-inset-right) + 8px);bottom:max(12px,env(safe-area-inset-bottom) + 12px);gap:5px}
+ #hud .turns button{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:11px;font-size:15px}
+ #hud #viewBtn{min-width:82px;min-height:29px;height:29px;padding:0 8px;font-size:8px;border-radius:9px}
+ #hud .hint{font-size:8px;padding:5px 8px;bottom:max(16px,calc(env(safe-area-inset-bottom) + 48px))}
+ #hud .voice-resource-button{top:calc(env(safe-area-inset-top) + 56px);right:8px;padding:5px 7px;font-size:8px;border-radius:8px}
+}
+@media(max-width:380px){
+ #hud .weapon-controls{width:min(180px,47vw)}
+ #hud .weapon-info{max-width:min(180px,47vw)}
+ #hud>.actionrow{width:54vw}
+ #hud .controls{width:88px;height:88px}
+ #hud #joyknob{width:36px;height:36px;margin:-18px}
+ #hud #viewBtn{min-width:76px}
+}
+@media(max-height:680px) and (max-width:700px){
+ #hud .weapon-controls{bottom:max(145px,calc(env(safe-area-inset-bottom) + 140px))}
+ #hud .weapon-info{bottom:max(300px,calc(env(safe-area-inset-bottom) + 292px))}
+ #hud>.actionrow{bottom:max(55px,calc(env(safe-area-inset-bottom) + 52px))}
+ #hud>.actionrow button{height:35px;min-height:34px}
+ #hud .weapon-controls .action{height:31px;min-height:31px}
+ #hud #weapon-sword{height:35px;min-height:35px}
+}
+
 </style></head><body>
 <canvas id="game" aria-label="Mapa limpo das regiões e ilhas do Refúgio Primordial"></canvas><div id="fallback" role="status">O modo 3D precisa de WebGL. Abra o jogo num navegador com aceleração gráfica ativada.</div>
 <div id="hud"><div class="top"><div class="topline"><span class="dot"></span><b>REFÚGIO PRIMORDIAL</b></div><small id="loc">Explore • colete • construa • sobreviva</small></div><button id="voice-resources" class="voice-resource-button" type="button" aria-label="Anúncios falados de recursos" aria-pressed="true">VOZ: LIGADA</button><div class="mapbox"><canvas id="map" width="220" height="220" aria-label="Mapa do refúgio"></canvas></div><div class="maplabel">5 REGIÕES • 8 ILHAS</div><div class="stats" aria-label="Estado do personagem"><div class="barrow"><span class="stat-label">VIDA</span> <span class="bar"><span id="hp" class="fill"></span></span><span id="hpv">100</span></div><div class="barrow"><span class="stat-label">FOME</span> <span class="bar"><span id="food" class="fill hunger"></span></span><span id="foodv">100</span></div><div class="barrow"><span class="stat-label">SEDE</span> <span class="bar"><span id="water" class="fill thirst"></span></span><span id="waterv">100</span></div><div class="barrow"><span class="stat-label">FÔLEGO</span> <span class="bar"><span id="stam" class="fill"></span></span><span id="stamv">100</span></div></div><div class="quest" id="quest">CENÁRIO COMPLETO<br>Sobrevivente visível, sem veículos no mapa.</div><button id="viewBtn" class="action" aria-label="Alternar câmera">CÂMERA: GTA</button><div id="joystick" class="controls" aria-label="Analógico virtual"><div id="joybase" class="joybase"><div id="joyknob" aria-hidden="true"></div></div></div><div class="turns" aria-label="Ações rápidas"><button id="jump" class="action" aria-label="Pular">⤴</button><button id="sprint" class="action" aria-label="Correr enquanto segura">⚡</button></div><div class="actionrow" role="toolbar" aria-label="Ações do jogador"><button id="interact" class="action">USAR</button><button id="consume" class="action">COMER</button><button id="craft" class="action">CRIAR</button><button id="build" class="action">OBRA</button><button id="bag" class="action">ITENS</button></div><div class="weapon-info" id="weapon-info" aria-live="polite">Sem arma equipada</div><div class="weapon-controls" aria-label="Armas e coleta"><button id="weapon-sword" class="action" aria-label="Pegar ou guardar a espada">PEGAR ESPADA</button><button id="weapon-toggle" class="action" aria-label="Sacar ou guardar arma">SACAR</button><button id="weapon-cycle" class="action" aria-label="Trocar ferramenta">TROCAR</button><button id="weapon-grip" class="action" aria-label="Alternar empunhadura">POSTURA</button><button id="weapon-craft" class="action" aria-label="Fabricar próxima ferramenta">FORJAR</button><button id="weapon-attack" class="action" aria-label="Atacar ou disparar">GOLPE</button><button id="weapon-aim" class="action hidden" aria-label="Alternar mira">MIRAR</button><button id="weapon-reload" class="action hidden" aria-label="Recarregar arma">RECARREGAR</button></div><div id="buildpanel" class="panel hidden"><h2>Construção livre</h2><p id="buildinfo">Escolha uma estrutura para ver a prévia no terreno.</p><div class="actionrow" style="position:static;justify-content:center;margin:8px 0"><button class="action" data-buildtype="wall">PAREDE</button><button class="action" data-buildtype="tower">TORRE</button><button class="action" data-buildtype="chest">BAÚ</button><button class="action" data-buildtype="bed">CAMA</button></div><p id="buildcost"></p><button id="rotatebuild" class="action">GIRAR</button><button id="placebuild" class="action">COLOCAR</button><button id="closebuild" class="action">CANCELAR</button></div><div id="inventory" class="panel hidden"><h2>Mochila</h2><p id="invtext"></p><p>Esc ou o botão fechar para voltar à exploração.</p><button id="closebag" class="action">FECHAR</button></div><div id="message" class="toast notification hidden" role="status" aria-live="polite" aria-atomic="true" style="top:38%;max-width:min(84vw,390px)"><p id="msgtext"></p></div><div class="hint">⤴ pular • ⚡ correr • 1 arma • V postura • clique esquerdo / GOLPE coleta</div><div id="intro" class="toast hidden"><h1>Refúgio Primordial</h1><p>Personagem e cenário completo sem veículos, com materiais PBR estáveis.</p><button id="start" class="action">EXPLORAR O CENÁRIO</button><p class="fine">Veículos e carcaças foram removidos; mapa, personagem, vegetação, pontes e fauna permanecem.</p></div><div id="status" class="status">Carregando terreno das regiões e ilhas…</div></div>
