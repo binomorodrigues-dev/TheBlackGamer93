@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Blockout costeiro inspirado no protótipo UE4.27 — mapa ampliado 50% na largura e no comprimento. Prévia independente, não uma compilação da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia HTML do blockout UE4.27: torres, mansões, ruas e ciclovias. O mapa segue ampliado 50% nos dois eixos; não é uma compilação da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Arraste o mouse para girar a câmera · R reiniciar</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Arraste o analógico · arraste a tela para girar</div>
@@ -32,6 +32,48 @@ box(1840,900,26,1400,2600,2,C.water,'Superfície visual de água');box(1380,700,
 const bpos=[[250,650,135,2,1.7,2.2],[690,650,165,2.8,1.8,2.8],[1080,650,120,1.8,2,1.9],[250,-650,150,2.2,1.6,2.5],[720,-650,115,2.6,1.7,1.8],[1110,-650,175,2,1.9,3]];const bcol=['#79583e','#5d6871','#927b58','#5e716b','#7c6853','#6b707b'];bpos.forEach((p,i)=>box(p[0],p[1],p[2],p[3]*100,p[4]*100,p[5]*100,bcol[i],'Bloco de prédio'));
 for(let i=0;i<9;i++){let x=180+i*145,side=i%2===0?1:-1,y=side*(470+(i%3)*35);cylinder(x,y,70,24,24,140,C.trunk,'Tronco');ellipsoid(x,y,195,125,115,155,C.green,'Copa simples')}
 for(let i=0;i<5;i++)cylinder(1180+i*115,900,70,22,22,140,C.wood,'Pilar do píer');
+// Connected avenue grid and clearly painted bicycle lanes.
+box(650,0,27,5000,740,8,'#292d32','Avenida principal ampliada');
+box(650,0,32,5000,110,2,'#d6a22f','Eixo da avenida');
+for(const side of [-1,1]){
+  box(650,side*248,33,5000,112,2,'#286c54','Ciclovia protegida verde');
+  box(650,side*311,34,5000,8,2,'#e5e0ca','Faixa de separação da ciclovia');
+  box(650,side*180,34,5000,6,2,'#d9ddd4','Limite interno da ciclovia');
+  box(650,side*430,35,5000,150,24,C.concrete,'Calçada ampla da avenida');
+}
+for(const streetX of [-1750,2100]){
+  box(streetX,0,28,500,3900,8,C.road,'Rua transversal conectada');
+  for(let i=0;i<9;i++)box(streetX,-1650+i*410,33,12,180,3,C.yellow,'Marcação de rua transversal');
+} 
+// Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
+const towers=[[-200,-1200,940,310,300,'#516a77'],[380,-1350,1220,360,330,'#59616c'],[980,-1200,1010,330,290,'#66736e'],[1650,-1100,790,290,300,'#536b79']];
+for(let i=0;i<towers.length;i++){
+ const [x,y,h,w,d,col]=towers[i];
+ box(x,y,25+h/2,w,d,h,col,'Torre urbana gigante');
+ box(x,y,25+h+20,w*1.12,d*1.12,42,'#343e49','Coroamento da torre');
+ box(x,y,25+h*.72,w+24,d+24,20,'#78898e','Faixa de fachada');
+ for(let row=1;row<5;row++)box(x,y,25+h*row/5,w+12,d+12,10,'#bed3cf','Filete de pavimento envidraçado');
+ for(let colIdx=-1;colIdx<=1;colIdx++){
+  box(x+colIdx*w*.26,y-d/2-4,25+h*.53,24,8,h*.78,'#8eafb2','Coluna de vidro da fachada');
+  box(x+colIdx*w*.26,y+d/2+4,25+h*.53,24,8,h*.78,'#8eafb2','Coluna de vidro da fachada');
+ }
+}
+// Grand residences with broad wings, upper floors, rooflines, porches and private gardens.
+function addMansion(x,y,s=1){
+ const wall='#dfd0af',roof='#584a3d',trim='#b99b67',garden='#53784a';
+ box(x,y,120,430*s,300*s,190*s,wall,'Mansão principal');
+ box(x-245*s,y,92,190*s,260*s,135*s,'#cdbb98','Ala da mansão');
+ box(x+245*s,y,190,190*s,260*s,330*s,'#e7dbc0','Torre residencial');
+ box(x,y,250*s,225*s,210*s,95*s,'#e9dec7','Pavimento superior da mansão');
+ box(x,y,302*s,270*s,248*s,22*s,roof,'Telhado da mansão');
+ box(x-245*s,y,166*s,215*s,282*s,24*s,roof,'Telhado da ala');
+ box(x+245*s,y,365*s,215*s,280*s,24*s,roof,'Telhado da torre');
+ box(x,y-190*s,45,170*s,90*s,18*s,trim,'Pórtico de entrada');
+ for(let p=-1;p<=1;p++)box(x+p*66*s,y-190*s,91*s,14*s,14*s,82*s,'#f0e7d2','Coluna do pórtico');
+ box(x,y+255*s,12,800*s,680*s,18*s,garden,'Jardim da propriedade');
+ box(x,y-360*s,18,180*s,320*s,24*s,'#a38d66','Entrada e driveway');
+}
+addMansion(-1400,-1050,.92);addMansion(-750,-1450,1.05);addMansion(1320,-1450,.9);
 function V(x,y,z){return{x,y,z}}
 function camera(){const target=V(player.x,player.y,player.z+92),dist=650+Math.max(0,camPitch-.32)*360, horiz=Math.cos(camPitch)*dist;const dir=V(Math.cos(camYaw),Math.sin(camYaw),0),pos=V(target.x-dir.x*horiz,target.y-dir.y*horiz,target.z+Math.sin(camPitch)*dist);const f=norm(sub(target,pos)),r=norm(cross(f,V(0,0,1))),u=norm(cross(r,f));return{pos,f,r,u,focal:Math.min(W,H)*.95}}
 function sub(a,b){return{x:a.x-b.x,y:a.y-b.y,z:a.z-b.z}}function dot(a,b){return a.x*b.x+a.y*b.y+a.z*b.z}function cross(a,b){return{x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x}}function norm(a){let l=Math.hypot(a.x,a.y,a.z)||1;return{x:a.x/l,y:a.y/l,z:a.z/l}}
@@ -43,6 +85,16 @@ function shade(hex,m){let h=hex.replace('#','');if(h.length!==6)return hex;let n
 function renderBox(o){if(o.kind==='box')return cubeFaces(o);let p=project(V(o.x,o.y,o.z),CAM);if(!p)return[];let rx=Math.max(2,o.sx*0.5*p.k*CAM.focal/700),ry=Math.max(2,o.sy*0.5*p.k*CAM.focal/700),rz=Math.max(2,o.sz*0.5*p.k*CAM.focal/700);if(o.kind==='ellipsoid'){return[{depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y-rz*.08,rx,Math.max(2,ry*.75),0,0,Math.PI*2);ctx.fillStyle=shade(o.color,.72);ctx.fill();ctx.beginPath();ctx.ellipse(p.x-rx*.14,p.y-rz*.25,rx*.87,Math.max(2,ry*.72),0,0,Math.PI*2);ctx.fillStyle=o.color;ctx.fill()}}]}
 // vertical simple cylinder approximation
 let top=project(V(o.x,o.y,o.z+o.sz/2),CAM),bot=project(V(o.x,o.y,o.z-o.sz/2),CAM);if(!top||!bot)return[];let rad=Math.max(2,(o.sx+o.sy)*.25*top.k*CAM.focal/700);return[{depth:(top.z+bot.z)/2,draw(){ctx.fillStyle=shade(o.color,.72);ctx.beginPath();ctx.moveTo(top.x-rad,top.y);ctx.lineTo(bot.x-rad*.8,bot.y);ctx.ellipse(bot.x,bot.y,rad*.8,rad*.28,0,Math.PI,0,true);ctx.lineTo(top.x+rad,top.y);ctx.ellipse(top.x,top.y,rad,rad*.34,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(top.x,top.y,rad,rad*.34,0,0,Math.PI*2);ctx.fillStyle=shade(o.color,1.15);ctx.fill()}}]}
+function drawBikeLaneMarkings(){
+ // Repeated white bicycle pictograms sit above the green cycle tracks.
+ for(const side of [-1,1])for(let x=-1400;x<3000;x+=760){
+  const y=side*248,z=37,points=[V((x-30)*MAP_SCALE,y*MAP_SCALE,z),V(x*MAP_SCALE,y*MAP_SCALE,z),V((x+30)*MAP_SCALE,y*MAP_SCALE,z),V((x-12)*MAP_SCALE,(y-18)*MAP_SCALE,z),V((x+12)*MAP_SCALE,(y-18)*MAP_SCALE,z),V(x*MAP_SCALE,(y-5)*MAP_SCALE,z),V((x+5)*MAP_SCALE,(y+18)*MAP_SCALE,z)];
+  const p=points.map(q=>project(q,CAM));if(p.some(q=>!q))continue;
+  ctx.save();ctx.strokeStyle='rgba(239,245,235,.9)';ctx.fillStyle='rgba(239,245,235,.9)';ctx.lineWidth=Math.max(1.2,2.8*p[1].k*CAM.focal/700);ctx.lineCap='round';
+  for(const i of [0,2]){ctx.beginPath();ctx.arc(p[i].x,p[i].y,Math.max(2,11*p[i].k*CAM.focal/700),0,Math.PI*2);ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);ctx.lineTo(p[3].x,p[3].y);ctx.lineTo(p[1].x,p[1].y);ctx.lineTo(p[4].x,p[4].y);ctx.lineTo(p[2].x,p[2].y);ctx.moveTo(p[3].x,p[3].y);ctx.lineTo(p[5].x,p[5].y);ctx.lineTo(p[1].x,p[1].y);ctx.lineTo(p[6].x,p[6].y);ctx.moveTo(p[5].x,p[5].y-3);ctx.lineTo(p[5].x+5, p[5].y-3);ctx.stroke();ctx.restore();
+ }
+}
 function drawWaterMotion(){// subtle animated glints on the flat, non-colliding water surface
 for(let i=0;i<16;i++){let x=(1190+((i*173+elapsed*25)%1280))*MAP_SCALE,y=(350+((i*127+Math.sin(elapsed+i)*20)%1100))*MAP_SCALE;let a=project(V(x,y,28),CAM),b=project(V(x+38,y+4,28),CAM);if(!a||!b)continue;ctx.strokeStyle=`rgba(174,225,230,${.10+.12*(.5+.5*Math.sin(elapsed*1.6+i))})`;ctx.lineWidth=Math.max(1,2*a.k*CAM.focal/700);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
@@ -58,7 +110,7 @@ function draw(){let now=performance.now(),dt=Math.min(.04,(now-last)/1000);last=
 // distant haze and horizon
 ctx.fillStyle='#e0c99b';ctx.fillRect(0,H*.55,W,H*.45);
 let items=[];for(const o of boxes){for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
-drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
+drawBikeLaneMarkings();drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
 function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-2100*MAP_SCALE,Math.min(2100*MAP_SCALE,player.x));player.y=Math.max(-2100*MAP_SCALE,Math.min(2100*MAP_SCALE,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
 function startJump(){if(!jumping){jumping=true;player.vz=480}}
