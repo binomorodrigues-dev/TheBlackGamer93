@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ruas com placas numéricas de orientação nos principais cruzamentos; casas e avenida detalhadas. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: quatro abrigos de ônibus com cobertura, banco e placas nos passeios da avenida. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -144,6 +144,18 @@ for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
   box(x-350,y-side*25,85,14,8,66,'#576d70','Arco do bicicletário');
   box(x-350,y+side*25,85,14,8,66,'#576d70','Arco do bicicletário');
   box(x-350,y,117,14,56,8,'#576d70','Topo do bicicletário');
+}
+
+// Four compact bus shelters along the boulevard sidewalks, set between lamp/pocket clusters.
+const busShelterXs=[-4900,4900];
+for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x=busShelterXs[stop],y=side*430;
+ box(x,y,250,360,118,18,'#39484d','Cobertura do abrigo de ônibus');
+ for(const dx of [-162,162])box(x+dx,y,130,16,16,220,'#42565b','Pilar do abrigo de ônibus');
+ box(x,y+side*48,150,300,8,150,'#77a0a0','Painel de vidro do abrigo');
+ box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
+ box(x-22,y-side*25,110,174,10,30,'#806548','Assento do abrigo');
+ box(x+118,y-side*52,204,66,12,64,'#294452','Placa da parada de ônibus');
+ box(x+118,y-side*56,205,42,5,8,'#e8d9a9','Identificação da parada');
 }
 
 // Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
