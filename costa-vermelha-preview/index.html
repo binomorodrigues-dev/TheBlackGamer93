@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: avenida com fachadas detalhadas e postes de iluminação estáticos nas calçadas, entre cruzamentos. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: avenida com postes, canteiros arborizados e bancos em bolsões nas calçadas, mantendo o corredor de pedestres livre. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -116,6 +116,17 @@ for(const x of avenueLampXs)for(const side of [-1,1]){const y=side*468;
   box(x,y-side*31,492,16,78,14,'#394247','Braço do poste da avenida');
   box(x,y-side*65,491,50,46,18,'#ddc991','Luminária da avenida');
   box(x,y-side*65,480,38,34,5,'#f0dfad','Vidro da luminária');
+}
+
+// Boulevard sidewalk pockets: low planters with a small tree and a bench, spaced between lamp poles.
+const pocketXs=[-1850,-1500,0,1800];
+for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
+  box(x,y,44,330,82,18,'#77756b','Mureta do canteiro');box(x,y,55,280,54,12,'#4b7348','Terra do canteiro');
+  box(x,y,115,24,24,112,'#62452f','Tronco da árvore da avenida');
+  ellipsoid(x,y,203,138,138,132,'#3d7947','Copa da árvore da avenida');
+  ellipsoid(x-34,y-18,214,74,70,72,'#4a8a50','Copa iluminada da árvore');
+  box(x+215,y-side*92,38,170,52,18,'#60462f','Banco da avenida');
+  box(x+215,y-side*92,67,144,10,34,'#806144','Assento do banco');
 }
 
 // Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
