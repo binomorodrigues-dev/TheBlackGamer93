@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: avenida com postes, canteiros arborizados e bancos em bolsões nas calçadas, mantendo o corredor de pedestres livre. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: calçadas da avenida com canteiros, bancos, lixeiras e bicicletários, sem bloquear a passagem. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -127,6 +127,15 @@ for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
   ellipsoid(x-34,y-18,214,74,70,72,'#4a8a50','Copa iluminada da árvore');
   box(x+215,y-side*92,38,170,52,18,'#60462f','Banco da avenida');
   box(x+215,y-side*92,67,144,10,34,'#806144','Assento do banco');
+}
+
+// Street furniture beside each planter: compact waste bin and a small inverted-U cycle stand.
+for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
+  box(x+340,y,62,54,48,58,'#47575a','Lixeira da avenida');box(x+340,y,94,60,52,8,'#627376','Tampa da lixeira');
+  box(x-350,y,48,16,54,44,'#4d6061','Pé do bicicletário');
+  box(x-350,y-side*25,85,14,8,66,'#576d70','Arco do bicicletário');
+  box(x-350,y+side*25,85,14,8,66,'#576d70','Arco do bicicletário');
+  box(x-350,y,117,14,56,8,'#576d70','Topo do bicicletário');
 }
 
 // Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
