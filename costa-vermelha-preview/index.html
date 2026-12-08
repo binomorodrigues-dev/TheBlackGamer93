@@ -230,6 +230,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  for(const [dx,dz,col] of [[-78,174,'#d5664f'],[-42,174,'#d5664f'],[-20,188,'#f1e5c8'],[12,188,'#4f87a7'],[38,202,'#d5ad4f'],[78,202,'#d5ad4f']])ellipsoid(x+dx,mapY-side*2,dz,9,6,9,col,'Estação do mapa da parada');
 
  box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
+ // Two slim bench supports descend from the existing frame to the pavement, without changing the seat footprint.
+ for(const supportOffset of [-70,70])box(x-22+supportOffset,y-side*25,49,8,8,74,'#594934','Pé de apoio do banco do abrigo');
+
  box(x-22,y-side*25,110,174,10,30,'#806548','Assento do abrigo');
  // Fine wooden seat slats, kept flush with the existing bench footprint.
  for(const slatOffset of [-54,-18,18,54])box(x-22,y-side*25+slatOffset,116,104,3,2,'#9a7d58','Ripa do banco do abrigo');
