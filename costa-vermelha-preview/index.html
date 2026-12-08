@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: semáforos de blockout em quatro cruzamentos da avenida, além dos abrigos e mapas de rotas. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: travessias zebras e piso tátil nos três cruzamentos reais da avenida, com semáforos alinhados. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -116,8 +116,18 @@ for(let row=0;row<signStreetYs.length;row++){const x=-3850,y=signStreetYs[row]+3
  for(let di=0;di<2;di++){const cx=x+(di===0?-13:13),cy=y-8,cz=270;for(const seg of signDigits[Number(n[di])]){const horizontal='adg'.includes(seg),upper='fb'.includes(seg);let px=cx,pz=cz;if(horizontal){pz+=seg==='a'?9:seg==='d'?-9:0;box(px,cy,pz,8,3,2,'#e5d6a8','Número da placa de orientação')}else{px+=seg==='f'||seg==='e'?-3.5:3.5;pz+=upper?4.5:-4.5;box(px,cy,pz,2,3,7,'#e5d6a8','Número da placa de orientação')}}}
 }
 
-// Static blockout traffic lights at four main-boulevard crossings, mirrored on both sidewalks.
-const signalCrossingXs=[-4200,-800,1000,4200];
+// Zebra crossings span the main boulevard and protected cycle tracks at real grid junctions.
+const boulevardCrossingXs=[-800,1000,2800];
+for(const x of boulevardCrossingXs){
+ for(let stripe=-3;stripe<=3;stripe++)box(x+stripe*28,0,38,14,680,4,'#e8e5d8','Faixa de pedestres da avenida');
+ for(const side of [-1,1]){
+  box(x,side*370,48,130,30,4,'#d5bf8d','Piso tátil de aproximação');
+  for(let i=-2;i<=2;i++)box(x+i*20,side*370,51,5,18,3,'#887d63','Ranhura tátil da calçada');
+ }
+}
+
+// Static traffic lights at the three real boulevard/grid junctions, mirrored on both sidewalks.
+const signalCrossingXs=[-800,1000,2800];
 for(let crossing=0;crossing<signalCrossingXs.length;crossing++)for(const side of [-1,1]){const x=signalCrossingXs[crossing]+260,y=side*430;
  box(x,y,210,22,22,420,'#344044','Poste do semáforo');
  box(x-42,y,380,84,28,24,'#344044','Braço do semáforo');
