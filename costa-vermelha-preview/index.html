@@ -203,6 +203,9 @@ for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
 const busShelterXs=[-4900,4900];
 for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x=busShelterXs[stop],y=side*430;
  box(x,y,250,360,118,18,'#39484d','Cobertura do abrigo de ônibus');
+ // Compact fascia end caps finish the two short canopy edges without changing the roof footprint.
+ for(const fasciaX of [x-176,x+176])box(fasciaX,y,242,8,106,16,'#536366','Acabamento lateral da cobertura do abrigo');
+
  // Static roof-edge gutters and slim downpipes, kept within the shelter canopy footprint.
  for(const gutterSide of [-1,1])box(x,y+gutterSide*55,243,352,7,5,'#596a6a','Calha do abrigo');
  for(const pipeX of [x-174,x+174])box(pipeX,y+side*55,139,4,4,206,'#667676','Tubo de descida do abrigo');
