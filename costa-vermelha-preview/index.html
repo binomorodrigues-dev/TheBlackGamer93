@@ -262,6 +262,13 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  box(x+118,y-side*52,204,66,12,64,'#294452','Placa da parada de ônibus');
  box(x+118,y-side*56,205,42,5,8,'#e8d9a9','Identificação da parada');
+ // Compact two-compartment waste bin tucked beside the outer bench end, outside the accessible waiting bay.
+ box(x-130,y-side*14,34,30,28,64,'#3d4948','Corpo da lixeira da parada');
+ box(x-138,y-side*14,68,12,25,8,'#39714e','Tampa verde da lixeira');
+ box(x-122,y-side*14,68,12,25,8,'#45677a','Tampa azul da lixeira');
+ box(x-138,y-side*14,42,3,17,4,'#d9dfd4','Abertura da lixeira');
+ box(x-122,y-side*14,42,3,17,4,'#d9dfd4','Abertura da lixeira');
+
  // Distinct two-digit stop number, rendered as small seven-segment strokes on the sign face.
  const stopDigits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
  for(let di=0;di<2;di++){const digit=di===0?0:stop+1,cx=x+118+(di===0?-8:8),cy=y-side*59,cz=205;
