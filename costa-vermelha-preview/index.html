@@ -243,6 +243,10 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  for(const supportOffset of [-70,70])box(x-22+supportOffset,y-side*25,49,8,8,74,'#594934','Pé de apoio do banco do abrigo');
 
  box(x-22,y-side*25,110,174,10,30,'#806548','Assento do abrigo');
+ // Simple slatted-back silhouette with two uprights, set behind the seat toward the glazed shelter wall.
+ box(x-22,y-side*17,145,174,8,66,'#806548','Encosto do banco do abrigo');
+ for(const backSupportX of [x-92,x+48])box(backSupportX,y-side*17,123,8,8,38,'#594934','Suporte do encosto do banco');
+
  // Low armrests at both bench ends; the accessible waiting bay remains outside the bench footprint.
  for(const armX of [x-105,x+61]){
   box(armX,y-side*25,126,8,8,36,'#594934','Suporte do braço do banco');
