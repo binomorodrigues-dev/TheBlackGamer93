@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: eixo de baixo para cima ampliado para 4×; torres, prédios, mansões e casas ampliados outra vez, com piso e bairro estendidos. Cena visual independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: eixo de baixo para cima 4×; casas ampliadas mais 41% na planta e 25% na altura, espaçadas com piso lateral mais largo. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Arraste o mouse para girar a câmera · R reiniciar</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -25,7 +25,7 @@ function box(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'box',x:x*MAP_SCALE_
 function ellipsoid(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'ellipsoid',x:x*MAP_SCALE_X,y:y*MAP_SCALE_Y,z,sx:sx*MAP_SCALE_X,sy:sy*MAP_SCALE_Y,sz,color,name})}
 function cylinder(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'cylinder',x:x*MAP_SCALE_X,y:y*MAP_SCALE_Y,z,sx:sx*MAP_SCALE_X,sy:sy*MAP_SCALE_Y,sz,color,name})}
 // Emulates the dimensions and placements in CostaVermelhaPrototypeWorld.cpp (UE units converted for drawing).
-box(0,0,-25,6800,7000,50,C.sand,'Piso amplo');
+box(0,0,-25,9600,7000,50,C.sand,'Piso amplo');
 // Legacy narrow road removed: the expanded boulevard below replaces it to avoid coplanar overlaps.
 box(1840,900,26,1400,2600,2,C.water,'Superfície visual de água');box(1380,700,39,1400,800,24,C.wood,'Passarela costeira');
 const bpos=[[250,650,135,2,1.7,2.2],[690,650,165,2.8,1.8,2.8],[1080,650,120,1.8,2,1.9],[250,-650,150,2.2,1.6,2.5],[720,-650,115,2.6,1.7,1.8],[1110,-650,175,2,1.9,3]];const bcol=['#79583e','#5d6871','#927b58','#5e716b','#7c6853','#6b707b'];bpos.forEach((p,i)=>box(p[0],p[1],p[2],p[3]*100,p[4]*100,p[5]*100,bcol[i],'Bloco de prédio'));
@@ -115,7 +115,7 @@ const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f7
 for(let i=0;i<midRise.length;i++){const [x,y,baseH,baseW,baseD,col]=midRise[i],h=baseH*3.2,w=baseW*2.0,d=baseD*2.0;box(x,y,25+h/2,w,d,h,col,'Prédio urbano alto');box(x,y,25+h+22,w*1.08,d*1.08,40,'#3f4b54','Cobertura do prédio');for(let floor=1;floor<5;floor++)box(x,y,25+h*floor/5,w+22,d+22,12,'#a9c3c0','Faixa de janelas')}
 // Detached large homes: garage, porch, roof, windows and front yard.
 function addHouse(x,y,s=1,tone='#d7c7a5'){
- const footprint=s*2.2,height=s*3.2;
+ const footprint=s*3.1,height=s*4.0;
  box(x,y,88*height,260*footprint,230*footprint,126*height,tone,'Casa ampla ampliada');
  box(x,y,160*height,150*footprint,185*footprint,34*height,'#55483d','Telhado da casa');
  box(x-105*footprint,y-127*footprint,48*height,78*footprint,96*footprint,58*height,'#bda882','Garagem ampliada');
@@ -124,7 +124,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  for(const side of [-1,1])box(x+side*75*footprint,y-116*footprint,92*height,38*footprint,10*height,42*height,'#9cb4b5','Janela frontal');
  box(x,y+238*footprint,12*height,280*footprint,260*footprint,14*height,'#6c8152','Quintal ampliado');
 }
-[[-3000,1850,.82],[-2400,1850,.9],[-1800,1850,.84],[-1200,1850,.96],[-600,1850,.86],[0,1850,1.0],[600,1850,.88],[1200,1850,.98],[1800,1850,.86],[2400,1850,.94],[3000,1850,.82]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
+[[-4200,1850,.82],[-3360,1850,.9],[-2520,1850,.84],[-1680,1850,.96],[-840,1850,.86],[0,1850,1.0],[840,1850,.88],[1680,1850,.98],[2520,1850,.86],[3360,1850,.94],[4200,1850,.82]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
 function cbox(center,sx,sy,sz,color){let o={kind:'box',x:center.x,y:center.y,z:center.z,sx,sy,sz,color};parts.push(...cubeFaces(o))}
 function sphere(center,sx,sy,sz,color){let p=project(center,CAM);if(!p)return;let rx=sx*.5*p.k*CAM.focal/700,ry=sy*.5*p.k*CAM.focal/700;parts.push({depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(2,rx),Math.max(3,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#252b31';ctx.lineWidth=1;ctx.stroke()}})}
@@ -150,7 +150,7 @@ for(const o of boxes)if(road(o)&&/Ciclovia protegida|Calçada ampla da avenida/.
 for(const o of boxes)if(road(o)&&/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|BoulevardDash_/.test(o.name))drawSurfaceTop(o);
 drawBikeLaneMarkings();drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
-function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-3100*MAP_SCALE_X,Math.min(3100*MAP_SCALE_X,player.x));player.y=Math.max(-3200*MAP_SCALE_Y,Math.min(3200*MAP_SCALE_Y,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
+function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-4700*MAP_SCALE_X,Math.min(4700*MAP_SCALE_X,player.x));player.y=Math.max(-3200*MAP_SCALE_Y,Math.min(3200*MAP_SCALE_Y,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
 function startJump(){if(!jumping){jumping=true;player.vz=480}}
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='KeyR'){player.x=-650*MAP_SCALE_X;player.y=0;player.z=0;camYaw=-.22;camPitch=.37}if(e.code==='Space')startJump()});addEventListener('keyup',e=>{keys[e.code]=false});
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){let dx=e.clientX-drag.x,dy=e.clientY-drag.y;camYaw-=dx*.006;camPitch=Math.max(.12,Math.min(.85,camPitch+dy*.003));drag.x=e.clientX;drag.y=e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
