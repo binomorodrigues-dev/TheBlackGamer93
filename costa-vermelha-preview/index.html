@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: prédios médios com coberturas detalhadas, painéis solares, ventilação e saídas de ar; avenida mobiliada. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: casas com caixas-d’água nos telhados; prédios médios e avenida detalhados. Cena independente da Unreal. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -266,6 +266,10 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  box(x,y,178*height,140*footprint,10,8*height,'#6b5140','Cumeeira do telhado');
  box(x+55*footprint,y+36*footprint,194*height,26*footprint,24*footprint,40*height,'#8b7766','Chaminé da casa');
  box(x+55*footprint,y+36*footprint,216*height,32*footprint,30*footprint,8*height,'#5e5148','Topo da chaminé');
+ // A compact rooftop water tank with a shallow service pad and lid.
+ box(x+38*footprint,y+42*footprint,177.3*height,42*footprint,42*footprint,60*height,'#64777a','Caixa-d’água da casa');
+ box(x+38*footprint,y+42*footprint,207.6*height,48*footprint,48*footprint,8*height,'#87979a','Tampa da caixa-d’água');
+ box(x+38*footprint,y+42*footprint,213.2*height,12*footprint,12*footprint,4*height,'#4d6265','Respiro da caixa-d’água');
  // Narrow side-wall windows make the houses read as full 3D homes from street approaches.
  for(const side of [-1,1]){const wx=x+side*133*footprint;box(wx,y+8*footprint,92*height,8,48*footprint,58*height,'#eee3ce','Moldura da janela lateral');box(wx+side*5,y+8*footprint,92*height,4,36*footprint,44*height,'#9cb4b5','Vidro da janela lateral');box(wx+side*8,y+8*footprint,92*height,3,4,44*height,'#e7e1d3','Travessa lateral')}
  box(x,y+110*footprint,12*height,120*footprint,120*footprint,14*height,'#6c8152','Quintal ampliado');
