@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: parque monumental, brinquedos e estruturas 1,7× maiores; piso ampliado para 26.000×26.000 unidades-base; casas do bairro sul na escala original. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ruas realinhadas aos quarteirões; casas sem sobreposição e estruturas de apoio do parque ampliadas. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -42,9 +42,9 @@ box(-2100,6900,13,3900,300,14,'#d0c5a5','Caminho do parque');
 box(1800,6900,13,3300,300,14,'#d0c5a5','Caminho do parque');
 box(0,8100,13,4200,260,14,'#d0c5a5','Caminho do parque');
 // Park gateway, ticket booths and turnstiles.
-box(-1200,5700,150,180,100,300,'#b34538','Bilheteria do parque');box(-400,5700,150,180,100,300,'#d9b44a','Bilheteria do parque');box(400,5700,150,180,100,300,'#39749a','Bilheteria do parque');box(1200,5700,150,180,100,300,'#b34538','Bilheteria do parque');
-box(0,5850,240,2800,70,24,'#e9d8ac','Pórtico de entrada do parque');
-for(let i=-5;i<=5;i++)box(i*210,5980,55,35,90,110,'#5a4632','Catraca do parque');
+box(-1800,5700,260,600,300,520,'#b34538','Bilheteria do parque');box(-600,5700,260,600,300,520,'#d9b44a','Bilheteria do parque');box(600,5700,260,600,300,520,'#39749a','Bilheteria do parque');box(1800,5700,260,600,300,520,'#b34538','Bilheteria do parque');
+box(0,5850,300,4400,160,50,'#e9d8ac','Pórtico de entrada do parque');
+for(let i=-5;i<=5;i++)box(i*260,5980,75,90,220,150,'#5a4632','Catraca do parque');
 box(0,5540,12,700,1500,12,'#6b7350','Jardim da entrada');
 for(let i=-3;i<=3;i++){cylinder(i*450,5540,75,25,25,140,'#49321e','Árvore do parque');ellipsoid(i*450,5540,190,120,120,150,'#397047','Copa do parque')}
 // Ferris wheel: supports, hub, spokes, rim segments and gondola cabins.
@@ -69,8 +69,8 @@ ellipsoid(-900,5700,30,1200,850,38,'#546e7e','Pista de carrinhos bate-bate');for
 ellipsoid(1500,5550,25,760,760,34,'#628eaa','Xícaras giratórias');cylinder(1500,5550,150,180,180,270,'#e2b844','Eixo das xícaras');for(let i=0;i<6;i++){let a=i*Math.PI/3,x=1500+Math.cos(a)*280,y=5550+Math.sin(a)*280;ellipsoid(x,y,70,150,130,100,['#e4554b','#4589b1','#e9be45'][i%3],'Xícara giratória')}
 box(3000,7900,90,850,500,180,'#cf8d3e','Playground infantil');box(-3200,7900,120,850,600,240,'#8460a0','Brinquedo infantil');
 // Food court, arcade, toilets, first aid, security, maintenance, lockers and shaded seating.
-const parkBuildings=[[-3300,6000,220,650,420,'#c75443','Lanchonete'],[-3300,6600,230,650,420,'#d39d37','Praça de alimentação'],[-3300,7200,240,650,420,'#54859a','Sorveteria'],[3600,5400,240,750,430,'#526c8b','Fliperama'],[3600,6000,210,750,430,'#6b8e58','Loja de lembranças'],[3600,6600,190,750,430,'#d2c5a2','Banheiros do parque'],[3600,7200,210,750,430,'#c75048','Posto médico'],[-3600,8400,220,850,450,'#687d91','Segurança e achados e perdidos'],[-2300,8400,190,850,450,'#8c7451','Manutenção e depósito'],[2500,8400,200,850,450,'#638c79','Fraldário e descanso'],[3700,8400,190,750,450,'#a37a52','Armários e aluguel de carrinhos']];
-for(const [x,y,h,w,d,col,n] of parkBuildings){box(x,y,h/2,w,d,h,col,n);box(x,y,h+15,w+35,d+35,30,'#4b4740','Telhado do parque');box(x,y-d/2-5,h*.45,w*.32,12,h*.34,'#d6e1de','Vitrine do parque')}
+const parkBuildings=[[-3600,5500,300,760,520,'#c75443','Lanchonete'],[-3600,6500,320,760,520,'#d39d37','Praça de alimentação'],[-3600,7500,300,760,520,'#54859a','Sorveteria'],[3600,5400,320,800,540,'#526c8b','Fliperama'],[3600,6300,290,800,540,'#6b8e58','Loja de lembranças'],[3600,7200,270,800,540,'#d2c5a2','Banheiros do parque'],[3600,8100,300,800,540,'#c75048','Posto médico'],[-4200,8700,300,900,520,'#687d91','Segurança e achados e perdidos'],[-2100,8700,280,900,520,'#8c7451','Manutenção e depósito'],[0,8700,290,900,520,'#638c79','Fraldário e descanso'],[2100,8700,280,900,520,'#a37a52','Armários e aluguel de carrinhos'],[4200,8700,280,900,520,'#637a91','Informações e acessibilidade']];
+for(const [x,y,h,w,d,col,n] of parkBuildings){const serviceSize=1.45;box(x,y,h/2,w*serviceSize,d*serviceSize,h*1.25,col,n);box(x,y,h*1.25+15,w*serviceSize+70,d*serviceSize+70,38,'#4b4740','Telhado do parque');box(x,y-d*serviceSize/2-7,h*.55,w*serviceSize*.38,18,h*.40,'#d6e1de','Vitrine do parque')}
 for(let i=0;i<5;i++){box(-2900+i*500,7600,28,320,100,18,'#64472e','Banco do parque');cylinder(-2900+i*500,7800,90,18,18,170,'#49321e','Poste de iluminação');ellipsoid(-2900+i*500,7800,185,55,55,55,'#f1d786','Luminária do parque')}
 for(let i=0;i<7;i++){let x=-3800+i*1200;cylinder(x,8700,85,25,25,160,'#49321e','Árvore do parque');ellipsoid(x,8700,210,140,140,170,'#397047','Copa do parque')}
 // Monumental pass: make every park structure, ride, path and the park grounds 1.7x larger.
@@ -91,22 +91,21 @@ for(const side of [-1,1]){
   box(650,side*180,34,5000,6,2,'#d9ddd4','Limite interno da ciclovia');
   box(650,side*430,35,5000,150,24,C.concrete,'Calçada ampla da avenida');
 }
-for(const streetX of [-1750,2100]){
-  box(streetX,0,28,500,3900,8,C.road,'Rua transversal conectada');
-  for(let i=0;i<9;i++)box(streetX,-1650+i*410,33,12,180,3,C.yellow,'Marcação de rua transversal');
-}
 // Denser connected grid: long east-west avenues and north-south links form repeated blocks.
+// The old two cross-streets were removed because they cut through the downtown buildings.
 const gridStreetYs=[-11200,-8600,-5600,-4600,-1800,1450,4200],gridStreetXs=[-5600,-4200,-2800,-800,1000,2800,4200,5600];
 for(const streetY of gridStreetYs){
-  box(0,streetY,28,12400,420,8,C.road,'Rua transversal conectada');
-  for(let i=0;i<15;i++)box(-5600+i*800,streetY,33,180,12,3,C.yellow,'Marcação de rua transversal');
+  const runs=streetY===-1800?[[-4750,2200],[4750,2200]]:[[0,12400]];
+  for(const [center,width] of runs){box(center,streetY,28,width,420,8,C.road,'Rua transversal conectada');for(let i=0;i<Math.floor(width/800);i++)box(center-width/2+400+i*800,streetY,33,180,12,3,C.yellow,'Marcação de rua transversal')}
 }
-for(const streetX of gridStreetXs){
-  box(streetX,-3500,28,420,16000,8,C.road,'Rua transversal conectada');
-  for(let i=0;i<31;i++)box(streetX,-11000+i*500,33,12,140,3,C.yellow,'Marcação de rua transversal');
+// North-south roads are restricted to residential blocks; they no longer cut through the downtown.
+const housingStreetBands=[[-9900,2600],[-7100,3000],[-3200,2800],[2825,2750]];
+for(const streetX of gridStreetXs)for(const [center,length] of housingStreetBands){
+  box(streetX,center,28,420,length,8,C.road,'Rua transversal conectada');
+  for(let i=0;i<Math.floor(length/500);i++)box(streetX,center-length/2+250+i*500,33,12,140,3,C.yellow,'Marcação de rua transversal');
 }
-// Zebra crossings mark the major four-way intersections.
-for(const streetY of [-8600,-5600,-1800,1450])for(const streetX of [-4200,-800,1000,4200]){
+// Zebra crossings mark selected four-way residential intersections.
+for(const streetY of [-8600,-5600,-4600,1450,4200])for(const streetX of [-4200,-800,1000,4200]){
   for(let i=-3;i<=3;i++)box(streetX+i*42,streetY,34,22,330,4,'#e8e5d8','Faixa de pedestres');
   for(let i=-3;i<=3;i++)box(streetX,streetY+i*42,34,330,22,4,'#e8e5d8','Faixa de pedestres');
 }
@@ -135,10 +134,10 @@ function addMansion(x,y,s=1){
  box(x+245*s,y,365*s,215*s,280*s,24*s,roof,'Telhado da torre');
  box(x,y-190*s,45,170*s,90*s,18*s,trim,'Pórtico de entrada');
  for(let p=-1;p<=1;p++)box(x+p*66*s,y-190*s,91*s,14*s,14*s,82*s,'#f0e7d2','Coluna do pórtico');
- box(x,y+255*s,12,800*s,680*s,18*s,garden,'Jardim da propriedade');
+ box(x,y+900*s,12,500*s,420*s,18*s,garden,'Jardim da propriedade');
  box(x,y-360*s,18,180*s,320*s,24*s,'#a38d66','Entrada e driveway');
 }
-addMansion(-1600,-1300,2.72);addMansion(-750,-1750,2.98);addMansion(1450,-1750,2.68);
+addMansion(6800,-2600,2.72);addMansion(8500,-2600,2.98);addMansion(10200,-2600,2.68);
 function V(x,y,z){return{x,y,z}}
 function camera(){const target=V(player.x,player.y,player.z+92),dist=650+Math.max(0,camPitch-.32)*360, horiz=Math.cos(camPitch)*dist;const dir=V(Math.cos(camYaw),Math.sin(camYaw),0),pos=V(target.x-dir.x*horiz,target.y-dir.y*horiz,target.z+Math.sin(camPitch)*dist);const f=norm(sub(target,pos)),r=norm(cross(f,V(0,0,1))),u=norm(cross(r,f));return{pos,f,r,u,focal:Math.min(W,H)*.95}}
 function sub(a,b){return{x:a.x-b.x,y:a.y-b.y,z:a.z-b.z}}function dot(a,b){return a.x*b.x+a.y*b.y+a.z*b.z}function cross(a,b){return{x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x}}function norm(a){let l=Math.hypot(a.x,a.y,a.z)||1;return{x:a.x/l,y:a.y/l,z:a.z/l}}
@@ -176,21 +175,21 @@ function drawBikeLaneMarkings(){
 function drawWaterMotion(){// subtle animated glints on the flat, non-colliding water surface
 for(let i=0;i<16;i++){let x=(1190+((i*173+elapsed*25)%1280))*MAP_SCALE_X,y=(350+((i*127+Math.sin(elapsed+i)*20)%1100))*MAP_SCALE_Y;let a=project(V(x,y,28),CAM),b=project(V(x+38,y+4,28),CAM);if(!a||!b)continue;ctx.strokeStyle=`rgba(174,225,230,${.10+.12*(.5+.5*Math.sin(elapsed*1.6+i))})`;ctx.lineWidth=Math.max(1,2*a.k*CAM.focal/700);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
 // More city blocks: mid-rise offices around the extended street grid.
-const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f79'],[-200,1050,610,320,290,'#7c756b'],[450,1050,500,280,270,'#61756f'],[1050,1050,640,320,280,'#6c7584'],[1650,1050,540,300,270,'#7b776f'],[1850,1050,680,350,300,'#5c707b'],[-4400,-1900,560,300,270,'#687881'],[-2900,-1900,650,330,290,'#77746d'],[3200,-1900,720,350,300,'#586e7a'],[4800,-1900,590,310,280,'#6b756e'],[-4400,-4200,620,330,290,'#65727b'],[-2900,-4200,520,290,260,'#827764'],[3200,-4200,680,340,300,'#5d707a'],[4800,-4200,560,300,270,'#747872'],[-4900,-3300,560,300,270,'#6a7780'],[-3500,-3300,680,340,300,'#5e707b'],[-1800,-3300,620,320,280,'#7b766c'],[100,-3300,540,290,270,'#66786f'],[1900,-3300,700,340,300,'#5d6c79'],[3500,-3300,590,310,270,'#77756d'],[4900,-3300,640,320,290,'#68757c'],[-4900,500,610,310,280,'#66757e'],[-3500,500,550,300,270,'#7b766c'],[-1800,500,680,340,290,'#5e727b'],[3500,500,620,320,280,'#69766f'],[4900,500,570,300,270,'#767367']];
+const midRise=[[-5100,-950,560,230,185,'#6a7780'],[-3700,-950,650,240,190,'#686f79'],[-2000,-950,720,220,180,'#7c756b'],[-100,-950,610,230,190,'#61756f'],[1700,-950,540,210,175,'#6c7584'],[3300,-950,680,240,190,'#7b776f'],[4700,-950,590,220,180,'#5c707b'],[-4700,-950,620,230,185,'#687881'],[-3300,-950,520,210,175,'#77746d'],[-1600,-950,700,230,190,'#586e7a'],[300,-950,570,220,180,'#6b756e'],[2100,-950,640,240,190,'#65727b'],[3700,-950,550,210,175,'#827764'],[5100,-950,660,230,185,'#5d707a'],[-5100,900,560,230,185,'#6a7780'],[-3700,900,650,240,190,'#686f79'],[-2000,900,720,220,180,'#7c756b'],[-100,900,610,230,190,'#61756f'],[1700,900,540,210,175,'#6c7584'],[3300,900,680,240,190,'#7b776f'],[4700,900,590,220,180,'#5c707b'],[-4700,900,620,230,185,'#687881'],[-3300,900,520,210,175,'#77746d'],[-1600,900,700,230,190,'#586e7a'],[300,900,570,220,180,'#6b756e'],[2100,900,640,240,190,'#65727b'],[3700,900,550,210,175,'#827764']];
 // Townhouse row aligns with residential block but stays clear of existing mansion plots.
-for(let i=0;i<midRise.length;i++){const [x,y,baseH,baseW,baseD,col]=midRise[i],h=baseH*3.8,w=baseW*2.3,d=baseD*2.3;box(x,y,25+h/2,w,d,h,col,'Prédio urbano alto');box(x,y,25+h+22,w*1.08,d*1.08,40,'#3f4b54','Cobertura do prédio');for(let floor=1;floor<5;floor++)box(x,y,25+h*floor/5,w+22,d+22,12,'#a9c3c0','Faixa de janelas')}
+for(let i=0;i<midRise.length;i++){const [x,y,baseH,baseW,baseD,col]=midRise[i],h=baseH*3.8,w=baseW*1.0,d=baseD*1.0;box(x,y,25+h/2,w,d,h,col,'Prédio urbano alto');box(x,y,25+h+22,w*1.08,d*1.08,40,'#3f4b54','Cobertura do prédio');for(let floor=1;floor<5;floor++)box(x,y,25+h*floor/5,w+22,d+22,12,'#a9c3c0','Faixa de janelas')}
 // Detached large homes: garage, porch, roof, windows and front yard.
 function addHouse(x,y,s=1,tone='#d7c7a5'){
  const footprint=s*3.8,height=s*4.8;
  box(x,y,88*height,260*footprint,230*footprint,126*height,tone,'Casa ampla ampliada');
  box(x,y,160*height,150*footprint,185*footprint,34*height,'#55483d','Telhado da casa');
  box(x-105*footprint,y-127*footprint,48*height,78*footprint,96*footprint,58*height,'#bda882','Garagem ampliada');
- box(x,y-148*footprint,14*height,300*footprint,120*footprint,18*height,'#637d4e','Jardim frontal');
+ box(x,y-148*footprint,14*height,240*footprint,100*footprint,18*height,'#637d4e','Jardim frontal');
  box(x,y-178*footprint,30*height,100*footprint,64*footprint,10*height,'#9d845e','Varanda de entrada');
  for(const side of [-1,1])box(x+side*75*footprint,y-116*footprint,92*height,38*footprint,10*height,42*height,'#9cb4b5','Janela frontal');
- box(x,y+238*footprint,12*height,280*footprint,260*footprint,14*height,'#6c8152','Quintal ampliado');
+ box(x,y+238*footprint,12*height,220*footprint,230*footprint,14*height,'#6c8152','Quintal ampliado');
 }
-[[-5800,2300,.82],[-4640,2300,.9],[-3480,2300,.84],[-2320,2300,.96],[-1160,2300,.86],[0,2300,1.0],[1160,2300,.88],[2320,2300,.98],[3480,2300,.86],[4640,2300,.94],[5800,2300,.82],[-5200,-6800,.82],[-3500,-6800,.9],[-1800,-6800,.84],[-100,-6800,.96],[1600,-6800,.86],[3300,-6800,.94],[5000,-6800,.82],[-5000,-10200,.86],[-3300,-10200,.94],[-1600,-10200,.82],[100,-10200,.98],[1800,-10200,.88],[3500,-10200,.92],[5200,-10200,.84]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
+[[-4900,2825,0.82,'#d7c7a5'],[-3500,2825,0.90,'#d8d2c2'],[-1800,2825,0.84,'#c6b48e'],[100,2825,0.96,'#ded0b7'],[1900,2825,0.86,'#d7c7a5'],[3500,2825,0.94,'#d8d2c2'],[4900,2825,0.82,'#c6b48e'],[-4900,-3200,0.84,'#d8d2c2'],[-3500,-3200,0.96,'#c6b48e'],[-1800,-3200,0.86,'#ded0b7'],[100,-3200,0.94,'#d7c7a5'],[1900,-3200,0.82,'#d8d2c2'],[3500,-3200,0.82,'#c6b48e'],[4900,-3200,0.90,'#ded0b7'],[-4900,-7100,0.86,'#c6b48e'],[-3500,-7100,0.94,'#ded0b7'],[-1800,-7100,0.82,'#d7c7a5'],[100,-7100,0.82,'#d8d2c2'],[1900,-7100,0.90,'#c6b48e'],[3500,-7100,0.84,'#ded0b7'],[4900,-7100,0.96,'#d7c7a5'],[-3500,-9900,0.82,'#ded0b7'],[-1800,-9900,0.82,'#d7c7a5'],[100,-9900,0.90,'#d8d2c2'],[3500,-9900,0.84,'#c6b48e']].forEach(([x,y,s,tone])=>addHouse(x,y,s,tone));
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
 function cbox(center,sx,sy,sz,color){let o={kind:'box',x:center.x,y:center.y,z:center.z,sx,sy,sz,color};parts.push(...cubeFaces(o))}
 function sphere(center,sx,sy,sz,color){let p=project(center,CAM);if(!p)return;let rx=sx*.5*p.k*CAM.focal/700,ry=sy*.5*p.k*CAM.focal/700;parts.push({depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(2,rx),Math.max(3,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#252b31';ctx.lineWidth=1;ctx.stroke()}})}
@@ -209,12 +208,13 @@ const ground=boxes.find(o=>o.name==='Piso amplo'),parkGround=boxes.find(o=>o.nam
 if(ground)for(const f of renderBox(ground))f.draw?f.draw():poly(f.pts,f.col);
 if(parkGround)for(const f of renderBox(parkGround))f.draw?f.draw():poly(f.pts,f.col);
 const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name);
-let items=[];for(const o of boxes){if(o===ground||o===parkGround||isRoadSurface(o))continue;for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
 function drawSurfaceTop(o){const x=o.x,y=o.y,z=o.z+o.sz/2,sx=o.sx/2,sy=o.sy/2;poly([V(x-sx,y-sy,z),V(x+sx,y-sy,z),V(x+sx,y+sy,z),V(x-sx,y+sy,z)],o.color)}
 const road=isRoadSurface;
+// Paint road surfaces first. The scene/building painter pass comes afterwards so asphalt cannot overlay houses.
 for(const o of boxes)if(road(o)&&/Avenida principal ampliada|Rua transversal conectada/.test(o.name))drawSurfaceTop(o);
 for(const o of boxes)if(road(o)&&/Ciclovia protegida|Calçada ampla da avenida/.test(o.name))drawSurfaceTop(o);
 for(const o of boxes)if(road(o)&&/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name))drawSurfaceTop(o);
+let items=[];for(const o of boxes){if(o===ground||o===parkGround||isRoadSurface(o))continue;for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
 drawBikeLaneMarkings();drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
 function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-12500*MAP_SCALE_X,Math.min(12500*MAP_SCALE_X,player.x));player.y=Math.max(-11800*MAP_SCALE_Y,Math.min(11800*MAP_SCALE_Y,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
