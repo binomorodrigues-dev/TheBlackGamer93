@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: 4 ruas leste-oeste, 8 norte-sul, 8 cruzamentos sinalizados, 27 prédios médios e 25 casas. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: mapa ampliado com parque de diversões completo, atrações e serviços; 27 prédios médios e 25 casas. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -24,8 +24,55 @@ const boxes=[];
 function box(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'box',x:x*MAP_SCALE_X,y:y*MAP_SCALE_Y,z,sx:sx*MAP_SCALE_X,sy:sy*MAP_SCALE_Y,sz,color,name})}
 function ellipsoid(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'ellipsoid',x:x*MAP_SCALE_X,y:y*MAP_SCALE_Y,z,sx:sx*MAP_SCALE_X,sy:sy*MAP_SCALE_Y,sz,color,name})}
 function cylinder(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'cylinder',x:x*MAP_SCALE_X,y:y*MAP_SCALE_Y,z,sx:sx*MAP_SCALE_X,sy:sy*MAP_SCALE_Y,sz,color,name})}
+function beam(a,b,width,color,name=''){boxes.push({kind:'beam',a:V(a[0]*MAP_SCALE_X,a[1]*MAP_SCALE_Y,a[2]),b:V(b[0]*MAP_SCALE_X,b[1]*MAP_SCALE_Y,b[2]),width,color,name})}
 // Emulates the dimensions and placements in CostaVermelhaPrototypeWorld.cpp (UE units converted for drawing).
-box(0,0,-25,13000,9200,50,C.sand,'Piso amplo');
+box(0,0,-25,19000,18000,50,C.sand,'Piso amplo');
+// A new connector leaves the northern city grid and leads to the amusement-park district.
+box(0,5050,28,420,1700,8,C.road,'Acesso ao parque de diversões');
+box(0,5900,31,1400,180,6,C.concrete,'Acesso ao parque de diversões');
+// Dedicated amusement-park grounds, a wide pedestrian promenade and a parking field.
+box(0,6500,3,9000,5000,6,'#477442','Parque de diversões - gramado');
+box(0,5350,34,4200,220,8,'#c5b18a','Praça de entrada do parque');
+box(-6500,6500,4,1800,3000,8,'#777b7c','Estacionamento do parque');
+for(let i=0;i<8;i++)box(-7200+i*200,6500,10,18,2600,4,'#e8e1d3','Vaga do estacionamento');
+// Main promenade branches to each ride area.
+box(0,6450,12,460,4000,14,'#d0c5a5','Caminho principal do parque');
+box(-2100,6900,13,3900,300,14,'#d0c5a5','Caminho do parque');
+box(1800,6900,13,3300,300,14,'#d0c5a5','Caminho do parque');
+box(0,8100,13,4200,260,14,'#d0c5a5','Caminho do parque');
+// Park gateway, ticket booths and turnstiles.
+box(-1200,5700,150,180,100,300,'#b34538','Bilheteria do parque');box(-400,5700,150,180,100,300,'#d9b44a','Bilheteria do parque');box(400,5700,150,180,100,300,'#39749a','Bilheteria do parque');box(1200,5700,150,180,100,300,'#b34538','Bilheteria do parque');
+box(0,5850,240,2800,70,24,'#e9d8ac','Pórtico de entrada do parque');
+for(let i=-5;i<=5;i++)box(i*210,5980,55,35,90,110,'#5a4632','Catraca do parque');
+box(0,5540,12,700,1500,12,'#6b7350','Jardim da entrada');
+for(let i=-3;i<=3;i++){cylinder(i*450,5540,75,25,25,140,'#49321e','Árvore do parque');ellipsoid(i*450,5540,190,120,120,150,'#397047','Copa do parque')}
+// Ferris wheel: supports, hub, spokes, rim segments and gondola cabins.
+const ferris={x:-2450,y:7100,z:1050,r:760};
+beam([ferris.x-280,ferris.y,30],[ferris.x,ferris.y,ferris.z],70,'#485d79','Roda-gigante - suporte');beam([ferris.x+280,ferris.y,30],[ferris.x,ferris.y,ferris.z],70,'#485d79','Roda-gigante - suporte');
+for(let i=0;i<16;i++){let a=i*Math.PI*2/16,b=(i+1)*Math.PI*2/16,p=[ferris.x+Math.cos(a)*ferris.r,ferris.y,ferris.z+Math.sin(a)*ferris.r],q=[ferris.x+Math.cos(b)*ferris.r,ferris.y,ferris.z+Math.sin(b)*ferris.r];beam(p,q,22,'#d64e58','Aro da roda-gigante');beam([ferris.x,ferris.y,ferris.z],p,12,'#e7c44f','Raio da roda-gigante');ellipsoid(p[0],ferris.y,p[2]-70,95,85,110,['#e74c3c','#3d8cb5','#f0be3c','#65a35a'][i%4],'Cabine da roda-gigante')}
+ellipsoid(ferris.x,ferris.y,ferris.z,140,140,140,'#f1cc55','Eixo da roda-gigante');
+// Roller coaster with elevated track, columns, rails and a small train.
+const coaster=[[600,6250,100],[900,6250,500],[1200,6300,1100],[1550,6350,1550],[1900,6450,800],[2200,6600,250],[2550,6800,650],[2800,7050,1250],[3000,7350,500],[2700,7550,120],[2200,7700,450],[1700,7650,950],[1250,7450,260],[950,7150,100]];
+for(let i=0;i<coaster.length;i++){let p=coaster[i],q=coaster[(i+1)%coaster.length];beam(p,q,40,'#b64339','Montanha-russa - trilho');beam([p[0]-70,p[1],p[2]-30],[q[0]-70,q[1],q[2]-30],22,'#e6c34d','Montanha-russa - segundo trilho');beam([p[0],p[1],22],[p[0],p[1],p[2]],18,'#526278','Pilar da montanha-russa')}
+for(let i=0;i<4;i++)box(1100+i*95,6400+i*25,560,110,90,95,['#de4540','#4285ad','#f2c348','#58a55c'][i],'Carrinho da montanha-russa');
+// Drop tower, observation mast and a swinging-ship attraction.
+cylinder(3150,6100,900,170,170,1800,'#465e85','Torre de queda');cylinder(3150,6100,95,420,420,170,'#d95145','Base da torre de queda');box(3150,6100,1180,650,520,130,'#e1b849','Gôndola da torre de queda');
+beam([3150,7600,30],[3150,7600,850],36,'#586a88','Torre de observação');ellipsoid(3150,7600,880,390,390,150,'#5c95aa','Cabine de observação');
+beam([900,8200,260],[2100,8200,260],38,'#a34448','Barco viking - eixo');beam([1100,8200,150],[1900,8200,150],28,'#dba94a','Barco viking');beam([1100,8200,150],[1200,8200,360],22,'#dba94a','Barco viking');beam([1900,8200,150],[1800,8200,360],22,'#dba94a','Barco viking');
+// Splash flume with water channel, elevated lift and log boats.
+box(800,8500,18,1800,260,30,'#24748a','Canal do passeio aquático');box(1550,8350,18,260,900,30,'#24748a','Curva do passeio aquático');box(900,8500,60,700,420,60,'#526d82','Rampa do passeio aquático');beam([900,8300,80],[900,8300,680],38,'#526d82','Elevador do passeio aquático');beam([900,8300,680],[1600,8300,160],38,'#526d82','Descida do passeio aquático');ellipsoid(1050,8500,110,240,105,95,'#8b5a31','Barco do passeio aquático');
+// Carousel, bumper cars, spinning cups, family train and children's playground.
+ellipsoid(0,7100,25,1100,1100,40,'#d8ba63','Plataforma do carrossel');ellipsoid(0,7100,420,900,900,100,'#c65349','Teto do carrossel');cylinder(0,7100,230,85,85,430,'#e2c44b','Eixo do carrossel');
+for(let i=0;i<8;i++){let a=i*Math.PI/4,x=Math.cos(a)*350,y=7100+Math.sin(a)*350;cylinder(x,y,220,18,18,330,'#e9d99d','Coluna do carrossel');beam([x,y,70],[x,y,310],15,'#f0dfad','Cavalo do carrossel');ellipsoid(x,y,330,100,70,70,['#4788a4','#e0a53e','#65a15a','#bd5260'][i%4],'Cavalo do carrossel')}
+ellipsoid(-900,5700,30,1200,850,38,'#546e7e','Pista de carrinhos bate-bate');for(let i=0;i<8;i++)box(-1300+(i%4)*260,5450+Math.floor(i/4)*380,70,130,90,70,['#dc4b43','#3e85b3','#f0c144','#66a45b'][i%4],'Carrinho bate-bate');
+ellipsoid(1500,5550,25,760,760,34,'#628eaa','Xícaras giratórias');cylinder(1500,5550,150,180,180,270,'#e2b844','Eixo das xícaras');for(let i=0;i<6;i++){let a=i*Math.PI/3,x=1500+Math.cos(a)*280,y=5550+Math.sin(a)*280;ellipsoid(x,y,70,150,130,100,['#e4554b','#4589b1','#e9be45'][i%3],'Xícara giratória')}
+box(3000,7900,90,850,500,180,'#cf8d3e','Playground infantil');box(-3200,7900,120,850,600,240,'#8460a0','Brinquedo infantil');
+// Food court, arcade, toilets, first aid, security, maintenance, lockers and shaded seating.
+const parkBuildings=[[-3300,6000,220,650,420,'#c75443','Lanchonete'],[-3300,6600,230,650,420,'#d39d37','Praça de alimentação'],[-3300,7200,240,650,420,'#54859a','Sorveteria'],[3600,5400,240,750,430,'#526c8b','Fliperama'],[3600,6000,210,750,430,'#6b8e58','Loja de lembranças'],[3600,6600,190,750,430,'#d2c5a2','Banheiros do parque'],[3600,7200,210,750,430,'#c75048','Posto médico'],[-3600,8400,220,850,450,'#687d91','Segurança e achados e perdidos'],[-2300,8400,190,850,450,'#8c7451','Manutenção e depósito'],[2500,8400,200,850,450,'#638c79','Fraldário e descanso'],[3700,8400,190,750,450,'#a37a52','Armários e aluguel de carrinhos']];
+for(const [x,y,h,w,d,col,n] of parkBuildings){box(x,y,h/2,w,d,h,col,n);box(x,y,h+15,w+35,d+35,30,'#4b4740','Telhado do parque');box(x,y-d/2-5,h*.45,w*.32,12,h*.34,'#d6e1de','Vitrine do parque')}
+for(let i=0;i<5;i++){box(-2900+i*500,7600,28,320,100,18,'#64472e','Banco do parque');cylinder(-2900+i*500,7800,90,18,18,170,'#49321e','Poste de iluminação');ellipsoid(-2900+i*500,7800,185,55,55,55,'#f1d786','Luminária do parque')}
+for(let i=0;i<7;i++){let x=-3800+i*1200;cylinder(x,8700,85,25,25,160,'#49321e','Árvore do parque');ellipsoid(x,8700,210,140,140,170,'#397047','Copa do parque')}
+//
 // Legacy narrow road removed: the expanded boulevard below replaces it to avoid coplanar overlaps.
 box(1840,900,26,1400,2600,2,C.water,'Superfície visual de água');box(1380,700,39,1400,800,24,C.wood,'Passarela costeira');
 const bpos=[[250,650,135,2,1.7,2.2],[690,650,165,2.8,1.8,2.8],[1080,650,120,1.8,2,1.9],[250,-650,150,2.2,1.6,2.5],[720,-650,115,2.6,1.7,1.8],[1110,-650,175,2,1.9,3]];const bcol=['#79583e','#5d6871','#927b58','#5e716b','#7c6853','#6b707b'];bpos.forEach((p,i)=>box(p[0],p[1],p[2],p[3]*100,p[4]*100,p[5]*100,bcol[i],'Bloco de prédio'));
@@ -109,7 +156,7 @@ function poly(points,color,stroke=null){const clipped=clipCameraPolygon(points,C
 let CAM;
 function cubeFaces(o){let x=o.x,y=o.y,z=o.z,sx=o.sx/2,sy=o.sy/2,sz=o.sz/2;let v=[V(x-sx,y-sy,z-sz),V(x+sx,y-sy,z-sz),V(x+sx,y+sy,z-sz),V(x-sx,y+sy,z-sz),V(x-sx,y-sy,z+sz),V(x+sx,y-sy,z+sz),V(x+sx,y+sy,z+sz),V(x-sx,y+sy,z+sz)];let f=[[0,1,5,4,.78],[1,2,6,5,.68],[2,3,7,6,.83],[3,0,4,7,.73],[4,5,6,7,1.12],[0,1,2,3,.53]];return f.map(a=>{const pts=[v[a[0]],v[a[1]],v[a[2]],v[a[3]]],clipped=clipCameraPolygon(pts,CAM);if(clipped.length<3)return null;return{pts,depth:clipped.reduce((s,p)=>s+p.z,0)/clipped.length,col:shade(o.color,a[4]),obj:o}}).filter(Boolean)}
 function shade(hex,m){let h=hex.replace('#','');if(h.length!==6)return hex;let n=parseInt(h,16),r=Math.min(255,Math.max(0,Math.round((n>>16)*m))),g=Math.min(255,Math.max(0,Math.round(((n>>8)&255)*m))),b=Math.min(255,Math.max(0,Math.round((n&255)*m)));return`rgb(${r},${g},${b})`}
-function renderBox(o){if(o.kind==='box')return cubeFaces(o);let center=cameraPoint(V(o.x,o.y,o.z),CAM),radius=Math.hypot(o.sx,o.sy,o.sz)*.5;if(center.z+radius<NEAR_CLIP)return[];let p=projectCamera({...center,z:Math.max(center.z,NEAR_CLIP)},CAM),rx=Math.max(2,o.sx*0.5*p.k*CAM.focal/700),ry=Math.max(2,o.sy*0.5*p.k*CAM.focal/700),rz=Math.max(2,o.sz*0.5*p.k*CAM.focal/700);if(o.kind==='ellipsoid'){return[{depth:Math.max(NEAR_CLIP,center.z),draw(){ctx.beginPath();ctx.ellipse(p.x,p.y-rz*.08,rx,Math.max(2,ry*.75),0,0,Math.PI*2);ctx.fillStyle=shade(o.color,.72);ctx.fill();ctx.beginPath();ctx.ellipse(p.x-rx*.14,p.y-rz*.25,rx*.87,Math.max(2,ry*.72),0,0,Math.PI*2);ctx.fillStyle=o.color;ctx.fill()}}]}
+function renderBox(o){if(o.kind==='box')return cubeFaces(o);if(o.kind==='beam'){let a=project(o.a,CAM),b=project(o.b,CAM);if(!a||!b)return[];return[{depth:(a.z+b.z)/2,draw(){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=o.color;ctx.lineWidth=Math.max(1,o.width*((a.k+b.k)*.5)*CAM.focal/700);ctx.lineCap='round';ctx.stroke()}}]}let center=cameraPoint(V(o.x,o.y,o.z),CAM),radius=Math.hypot(o.sx,o.sy,o.sz)*.5;if(center.z+radius<NEAR_CLIP)return[];let p=projectCamera({...center,z:Math.max(center.z,NEAR_CLIP)},CAM),rx=Math.max(2,o.sx*0.5*p.k*CAM.focal/700),ry=Math.max(2,o.sy*0.5*p.k*CAM.focal/700),rz=Math.max(2,o.sz*0.5*p.k*CAM.focal/700);if(o.kind==='ellipsoid'){return[{depth:Math.max(NEAR_CLIP,center.z),draw(){ctx.beginPath();ctx.ellipse(p.x,p.y-rz*.08,rx,Math.max(2,ry*.75),0,0,Math.PI*2);ctx.fillStyle=shade(o.color,.72);ctx.fill();ctx.beginPath();ctx.ellipse(p.x-rx*.14,p.y-rz*.25,rx*.87,Math.max(2,ry*.72),0,0,Math.PI*2);ctx.fillStyle=o.color;ctx.fill()}}]}
 // Clip the cylinder's vertical axis against the camera near plane so a nearby trunk won't pop out.
 let top3=cameraPoint(V(o.x,o.y,o.z+o.sz/2),CAM),bot3=cameraPoint(V(o.x,o.y,o.z-o.sz/2),CAM);if(top3.z<NEAR_CLIP&&bot3.z<NEAR_CLIP)return[];if(top3.z<NEAR_CLIP){const t=(NEAR_CLIP-top3.z)/(bot3.z-top3.z);top3={x:top3.x+(bot3.x-top3.x)*t,y:top3.y+(bot3.y-top3.y)*t,z:NEAR_CLIP}}if(bot3.z<NEAR_CLIP){const t=(NEAR_CLIP-bot3.z)/(top3.z-bot3.z);bot3={x:bot3.x+(top3.x-bot3.x)*t,y:bot3.y+(top3.y-bot3.y)*t,z:NEAR_CLIP}}let top=projectCamera(top3,CAM),bot=projectCamera(bot3,CAM),rad=Math.max(2,(o.sx+o.sy)*.25*top.k*CAM.focal/700);return[{depth:(top.z+bot.z)/2,draw(){ctx.fillStyle=shade(o.color,.72);ctx.beginPath();ctx.moveTo(top.x-rad,top.y);ctx.lineTo(bot.x-rad*.8,bot.y);ctx.ellipse(bot.x,bot.y,rad*.8,rad*.28,0,Math.PI,0,true);ctx.lineTo(top.x+rad,top.y);ctx.ellipse(top.x,top.y,rad,rad*.34,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(top.x,top.y,rad,rad*.34,0,0,Math.PI*2);ctx.fillStyle=shade(o.color,1.15);ctx.fill()}}]}
 function drawBikeLaneMarkings(){
@@ -154,10 +201,11 @@ function draw(){let now=performance.now(),dt=Math.min(.04,(now-last)/1000);last=
 ctx.fillStyle='#e0c99b';ctx.fillRect(0,H*.55,W,H*.45);
 // Draw the map-sized floor first. Painter sorting by average depth is not reliable
 // for large coplanar surfaces, so road tops are rendered later in explicit layers.
-const ground=boxes.find(o=>o.name==='Piso amplo');
+const ground=boxes.find(o=>o.name==='Piso amplo'),parkGround=boxes.find(o=>o.name==='Parque de diversões - gramado');
 if(ground)for(const f of renderBox(ground))f.draw?f.draw():poly(f.pts,f.col);
+if(parkGround)for(const f of renderBox(parkGround))f.draw?f.draw():poly(f.pts,f.col);
 const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name);
-let items=[];for(const o of boxes){if(o===ground||isRoadSurface(o))continue;for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
+let items=[];for(const o of boxes){if(o===ground||o===parkGround||isRoadSurface(o))continue;for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
 function drawSurfaceTop(o){const x=o.x,y=o.y,z=o.z+o.sz/2,sx=o.sx/2,sy=o.sy/2;poly([V(x-sx,y-sy,z),V(x+sx,y-sy,z),V(x+sx,y+sy,z),V(x-sx,y+sy,z)],o.color)}
 const road=isRoadSurface;
 for(const o of boxes)if(road(o)&&/Avenida principal ampliada|Rua transversal conectada/.test(o.name))drawSurfaceTop(o);
@@ -165,7 +213,7 @@ for(const o of boxes)if(road(o)&&/Ciclovia protegida|Calçada ampla da avenida/.
 for(const o of boxes)if(road(o)&&/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name))drawSurfaceTop(o);
 drawBikeLaneMarkings();drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
-function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-6500*MAP_SCALE_X,Math.min(6500*MAP_SCALE_X,player.x));player.y=Math.max(-4500*MAP_SCALE_Y,Math.min(4500*MAP_SCALE_Y,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
+function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-9200*MAP_SCALE_X,Math.min(9200*MAP_SCALE_X,player.x));player.y=Math.max(-8800*MAP_SCALE_Y,Math.min(8800*MAP_SCALE_Y,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
 function startJump(){if(!jumping){jumping=true;player.vz=480}}
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='KeyR'){player.x=-650*MAP_SCALE_X;player.y=0;player.z=0;camYaw=-.22;camPitch=.37}if(e.code==='Space')startJump()});addEventListener('keyup',e=>{keys[e.code]=false});
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){let dx=e.clientX-drag.x,dy=e.clientY-drag.y;camYaw-=dx*.006;camPitch=Math.max(.12,Math.min(.85,camPitch+dy*.003));drag.x=e.clientX;drag.y=e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
