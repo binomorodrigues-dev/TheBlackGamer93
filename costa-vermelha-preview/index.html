@@ -223,6 +223,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
   box(panelX,y,265,4,40,2,'#8ba8ac','Divisória do painel solar');
   box(panelX-24,y,265,44,3,2,'#8ba8ac','Divisória do painel solar');
   box(panelX+24,y,265,44,3,2,'#8ba8ac','Divisória do painel solar');
+  // Fine perimeter rails finish the solar module without extending beyond its footprint.
+  for(const railSide of [-1,1])box(panelX,y+railSide*19,265,72,3,2,'#a6b8b8','Moldura do painel solar');
+  for(const railSide of [-1,1])box(panelX+railSide*34,y,265,3,38,2,'#a6b8b8','Moldura do painel solar');
  }
 
  for(const dx of [-162,162])box(x+dx,y,130,16,16,220,'#42565b','Pilar do abrigo de ônibus');
