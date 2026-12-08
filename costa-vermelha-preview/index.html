@@ -231,6 +231,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
  box(x-22,y-side*25,110,174,10,30,'#806548','Assento do abrigo');
+ // Fine wooden seat slats, kept flush with the existing bench footprint.
+ for(const slatOffset of [-54,-18,18,54])box(x-22,y-side*25+slatOffset,116,104,3,2,'#9a7d58','Ripa do banco do abrigo');
+
  // A clear wheelchair waiting bay beside the bench, with a flat pictogram (visual placeholder only).
  box(x+112,y,41,70,72,3,'#7d8b7a','Área reservada acessível da parada');
  ellipsoid(x+112,y-20,44,24,24,4,'#eef0e8','Roda do pictograma acessível');ellipsoid(x+112,y-20,46,14,14,2,'#7d8b7a','Centro da roda do pictograma acessível');
