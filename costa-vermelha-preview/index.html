@@ -199,7 +199,16 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  box(x-105*footprint,y-127*footprint,48*height,78*footprint,96*footprint,58*height,'#bda882','Garagem ampliada');
  box(x,y-148*footprint,14*height,240*footprint,100*footprint,18*height,'#637d4e','Jardim frontal');
  box(x,y-178*footprint,30*height,100*footprint,64*footprint,10*height,'#9d845e','Varanda de entrada');
- for(const side of [-1,1])box(x+side*75*footprint,y-116*footprint,92*height,38*footprint,10*height,42*height,'#9cb4b5','Janela frontal');
+ // Front door, recessed panel, warm metal handle and a small doorstep.
+ box(x,y-122*footprint,55*height,58*footprint,12,112*height,'#eee3ce','Moldura da porta');
+ box(x,y-129*footprint,55*height,46*footprint,6,96*height,'#76523a','Porta frontal');
+ box(x,y-133*footprint,83*height,28*footprint,3,31*height,'#a9cdd0','Vidro da porta');
+ box(x+15*footprint,y-136*footprint,48*height,5,3,5*height,'#d9b354','Maçaneta da porta');
+ box(x,y-197*footprint,17*height,140*footprint,38*footprint,12*height,'#b7ad9a','Degrau da entrada');
+ // Raised surrounds, blue-green glass, crossbars and stone sills on both front windows.
+ for(const side of [-1,1]){const wx=x+side*75*footprint;box(wx,y-122*footprint,92*height,50*footprint,12,58*height,'#eee3ce','Moldura da janela da casa');box(wx,y-129*footprint,92*height,38*footprint,6,44*height,'#9cb4b5','Vidro da janela da casa');box(wx,y-133*footprint,92*height,3*footprint,3,44*height,'#e7e1d3','Travessa da janela');box(wx,y-135*footprint,67*height,57*footprint,24,10*height,'#b7ad9a','Peitoril da janela')}
+ // A continuous cornice traces the visible frontage under the roof line.
+ box(x,y-118*footprint,151*height,246*footprint,20,12*height,'#eee3ce','Friso frontal da casa');
  box(x,y+110*footprint,12*height,120*footprint,120*footprint,14*height,'#6c8152','Quintal ampliado');
 }
 [[-4900,2825,0.82,'#d7c7a5'],[-3500,2825,0.82,'#d8d2c2'],[-1800,2825,0.84,'#c6b48e'],[100,2825,0.96,'#ded0b7'],[1900,2825,0.86,'#d7c7a5'],[3500,2825,0.82,'#d8d2c2'],[4900,2825,0.82,'#c6b48e'],[-4900,-3200,0.82,'#d8d2c2'],[-3500,-3200,0.82,'#c6b48e'],[-1800,-3200,0.86,'#ded0b7'],[100,-3200,0.94,'#d7c7a5'],[1900,-3200,0.82,'#d8d2c2'],[3500,-3200,0.82,'#c6b48e'],[4900,-3200,0.82,'#ded0b7'],[-4900,-6350,0.82,'#c6b48e'],[-3500,-6350,0.82,'#ded0b7'],[-1800,-6350,0.82,'#d7c7a5'],[100,-6350,0.82,'#d8d2c2'],[1900,-6350,0.82,'#c6b48e'],[3500,-6350,0.82,'#ded0b7'],[4900,-6350,0.82,'#d7c7a5'],[-4900,-7540,0.82,'#c6b48e'],[-3500,-7540,0.82,'#ded0b7'],[-1800,-7540,0.82,'#d7c7a5'],[100,-7540,0.82,'#d8d2c2'],[1900,-7540,0.82,'#c6b48e'],[3500,-7540,0.82,'#ded0b7'],[4900,-7540,0.82,'#d7c7a5'],[-4900,-9250,0.82,'#ded0b7'],[-3500,-9250,0.82,'#d7c7a5'],[-1800,-9250,0.82,'#d8d2c2'],[100,-9250,0.82,'#c6b48e'],[1900,-9250,0.82,'#ded0b7'],[3500,-9250,0.82,'#d7c7a5'],[4900,-9250,0.82,'#c6b48e'],[-4900,-10450,0.82,'#ded0b7'],[-3500,-10450,0.82,'#d7c7a5'],[-1800,-10450,0.82,'#d8d2c2'],[100,-10450,0.82,'#c6b48e'],[1900,-10450,0.82,'#ded0b7'],[3500,-10450,0.82,'#d7c7a5'],[4900,-10450,0.82,'#c6b48e'],[-7700,-10450,0.82,'#ded0b7'],[-6300,-10450,0.82,'#c6b48e'],[-7700,-9250,0.82,'#ded0b7'],[-6300,-9250,0.82,'#c6b48e'],[-7700,-7540,0.82,'#c6b48e'],[-6300,-7540,0.82,'#d7c7a5'],[-7700,-6350,0.82,'#c6b48e'],[-6300,-6350,0.82,'#d7c7a5'],[-7700,-3200,0.82,'#d8d2c2'],[-6300,-3200,0.82,'#ded0b7'],[-7700,2825,0.82,'#d7c7a5'],[-6300,2825,0.82,'#c6b48e']].forEach(([x,y,s,tone])=>addHouse(x,y,s,tone));
