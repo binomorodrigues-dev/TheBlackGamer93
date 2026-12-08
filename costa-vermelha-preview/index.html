@@ -245,6 +245,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  box(x-22,y-side*25,110,174,10,30,'#806548','Assento do abrigo');
  // Simple slatted-back silhouette with two uprights, set behind the seat toward the glazed shelter wall.
  box(x-22,y-side*17,145,174,8,66,'#806548','Encosto do banco do abrigo');
+ // Three fine horizontal wood accents across the existing backrest face.
+ for(const backSlatZ of [130,145,160])box(x-22,y-side*21,backSlatZ,148,3,3,'#9a7d58','Ripa horizontal do encosto');
+
  for(const backSupportX of [x-92,x+48])box(backSupportX,y-side*17,123,8,8,38,'#594934','Suporte do encosto do banco');
 
  // Low armrests at both bench ends; the accessible waiting bay remains outside the bench footprint.
