@@ -209,6 +209,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  // Static roof-edge gutters and slim downpipes, kept within the shelter canopy footprint.
  for(const gutterSide of [-1,1])box(x,y+gutterSide*55,243,352,7,5,'#596a6a','Calha do abrigo');
  for(const pipeX of [x-174,x+174])box(pipeX,y+side*55,139,4,4,206,'#667676','Tubo de descida do abrigo');
+ // Tiny static outlet pads sit under each downpipe, fully inside the shelter footprint.
+ for(const pipeSide of [-1,1])box(x+pipeSide*168,y+side*50,3,22,18,4,'#6a706d','Placa de descarga do tubo no piso');
+
  // Narrow retaining bands around each downpipe, tied to its post at three heights.
  for(const pipeX of [x-174,x+174])for(const clampZ of [54,136,218])box(pipeX,y+side*55,clampZ,8,8,6,'#899393','Abraçadeira do tubo de descida');
  // Two slim end collars finish the same downpipes without changing their route.
