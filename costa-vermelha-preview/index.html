@@ -100,13 +100,12 @@ for(const x of bicycleMarkXs)for(const side of [-1,1]){const y=side*248,col='#e1
  box(x-2,y+side*18,48,6,34,4,col,'Pedivela do símbolo de bicicleta');
 }
 
-// Flat directional arrows on each cycle track: opposite flow directions, repeated twice.
-const cycleArrowXs=[-2850,-2200,3100,3750];
-for(const x of cycleArrowXs)for(const side of [-1,1]){const y=side*248,z=38,col='#e1e5d8',dir=side===1?1:-1;
- box(x,y,z,88,12,4,col,'Haste da seta direcional da ciclovia');
- box(x+dir*44,y,z,30,42,4,col,'Ponta da seta direcional da ciclovia');
- box(x+dir*32,y+18,z,22,24,4,col,'Lado esquerdo da seta da ciclovia');
- box(x+dir*32,y-18,z,22,24,4,col,'Lado direito da seta da ciclovia');
+// Flat directional arrows on each protected cycle track: opposite flow directions, repeated twice.
+const cycleArrowXs=[-1300,-1050,2200,2450];
+for(const x of cycleArrowXs)for(const side of [-1,1]){const y=side*248,z=40,dir=side===1?1:-1,col='#e1e5d8';
+ beam([x-dir*36,y,z],[x+dir*44,y,z],12,col,'Haste da seta direcional da ciclovia');
+ beam([x+dir*44,y,z],[x+dir*18,y+24,z],10,col,'Asa da seta direcional da ciclovia');
+ beam([x+dir*44,y,z],[x+dir*18,y-24,z],10,col,'Asa da seta direcional da ciclovia');
 }
 
 // Denser connected grid: long east-west avenues and north-south links form repeated blocks.
