@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: mapa 3,2× mais largo e 5× mais comprido que a base; casas, mansões e prédios ainda maiores, com bairro espaçado. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: mapa 3,2× mais largo e 5× mais comprido; ruas conectam novos quarteirões com 15 prédios médios. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -43,7 +43,16 @@ for(const side of [-1,1]){
 for(const streetX of [-1750,2100]){
   box(streetX,0,28,500,3900,8,C.road,'Rua transversal conectada');
   for(let i=0;i<9;i++)box(streetX,-1650+i*410,33,12,180,3,C.yellow,'Marcação de rua transversal');
-} 
+}
+// New neighborhood grid fills the previously empty northern and southern edges.
+for(const streetY of [-3000,3900]){
+  box(0,streetY,28,12000,420,8,C.road,'Rua transversal conectada');
+  for(let i=0;i<15;i++)box(-5600+i*800,streetY,33,180,12,3,C.yellow,'Marcação de rua transversal');
+}
+for(const streetX of [-5200,-3600,-2200,2400,4000,5600]){
+  box(streetX,-1500,28,420,3000,8,C.road,'Rua transversal conectada');
+  for(let i=0;i<13;i++)box(streetX,-2850+i*225,33,12,120,3,C.yellow,'Marcação de rua transversal');
+}
 // Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
 const towers=[[-200,-1200,940,310,300,'#516a77'],[380,-1350,1220,360,330,'#59616c'],[980,-1200,1010,330,290,'#66736e'],[1650,-1100,790,290,300,'#536b79']];
 for(let i=0;i<towers.length;i++){
@@ -110,7 +119,7 @@ function drawBikeLaneMarkings(){
 function drawWaterMotion(){// subtle animated glints on the flat, non-colliding water surface
 for(let i=0;i<16;i++){let x=(1190+((i*173+elapsed*25)%1280))*MAP_SCALE_X,y=(350+((i*127+Math.sin(elapsed+i)*20)%1100))*MAP_SCALE_Y;let a=project(V(x,y,28),CAM),b=project(V(x+38,y+4,28),CAM);if(!a||!b)continue;ctx.strokeStyle=`rgba(174,225,230,${.10+.12*(.5+.5*Math.sin(elapsed*1.6+i))})`;ctx.lineWidth=Math.max(1,2*a.k*CAM.focal/700);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
 // More city blocks: mid-rise offices around the extended street grid.
-const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f79'],[-200,1050,610,320,290,'#7c756b'],[450,1050,500,280,270,'#61756f'],[1050,1050,640,320,280,'#6c7584'],[1650,1050,540,300,270,'#7b776f'],[1850,1050,680,350,300,'#5c707b']];
+const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f79'],[-200,1050,610,320,290,'#7c756b'],[450,1050,500,280,270,'#61756f'],[1050,1050,640,320,280,'#6c7584'],[1650,1050,540,300,270,'#7b776f'],[1850,1050,680,350,300,'#5c707b'],[-4400,-1900,560,300,270,'#687881'],[-2900,-1900,650,330,290,'#77746d'],[3200,-1900,720,350,300,'#586e7a'],[4800,-1900,590,310,280,'#6b756e'],[-4400,-4200,620,330,290,'#65727b'],[-2900,-4200,520,290,260,'#827764'],[3200,-4200,680,340,300,'#5d707a'],[4800,-4200,560,300,270,'#747872']];
 // Townhouse row aligns with residential block but stays clear of existing mansion plots.
 for(let i=0;i<midRise.length;i++){const [x,y,baseH,baseW,baseD,col]=midRise[i],h=baseH*3.8,w=baseW*2.3,d=baseD*2.3;box(x,y,25+h/2,w,d,h,col,'Prédio urbano alto');box(x,y,25+h+22,w*1.08,d*1.08,40,'#3f4b54','Cobertura do prédio');for(let floor=1;floor<5;floor++)box(x,y,25+h*floor/5,w+22,d+22,12,'#a9c3c0','Faixa de janelas')}
 // Detached large homes: garage, porch, roof, windows and front yard.
