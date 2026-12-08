@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: travessias zebras e piso tátil nos três cruzamentos reais da avenida, com semáforos alinhados. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ciclovias protegidas com símbolos de bicicleta no piso e travessias acessíveis nos cruzamentos. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -91,6 +91,15 @@ for(const side of [-1,1]){
   box(650,side*180,34,5000,6,2,'#d9ddd4','Limite interno da ciclovia');
   box(650,side*430,35,5000,150,24,C.concrete,'Calçada ampla da avenida');
 }
+// Flat bicycle pictograms on both protected cycle tracks; positioned clear of crossings.
+const bicycleMarkXs=[-1500,2000];
+for(const x of bicycleMarkXs)for(const side of [-1,1]){const y=side*248,col='#e1e5d8';
+ ellipsoid(x-48,y,38,44,44,4,col,'Roda do símbolo de bicicleta');ellipsoid(x+48,y,38,44,44,4,col,'Roda do símbolo de bicicleta');ellipsoid(x-48,y,40,26,26,2,'#286c54','Centro do símbolo de bicicleta');ellipsoid(x+48,y,40,26,26,2,'#286c54','Centro do símbolo de bicicleta');
+ box(x,y,40,76,6,4,col,'Quadro do símbolo de bicicleta');box(x-20,y+side*24,40,44,6,4,col,'Quadro inclinado do símbolo de bicicleta');
+ box(x-25,y+side*35,43,28,6,4,col,'Selim do símbolo de bicicleta');box(x+34,y+side*32,48,26,6,4,col,'Guidão do símbolo de bicicleta');
+ box(x-2,y+side*18,48,6,34,4,col,'Pedivela do símbolo de bicicleta');
+}
+
 // Denser connected grid: long east-west avenues and north-south links form repeated blocks.
 // The old two cross-streets were removed because they cut through the downtown buildings.
 const gridStreetYs=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800],gridStreetXs=[-8400,-7000,-5600,-4200,-2800,-800,1000,2800,4200,5600];
