@@ -26,8 +26,7 @@ function ellipsoid(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'ellipsoid',x:
 function cylinder(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'cylinder',x:x*MAP_SCALE,y:y*MAP_SCALE,z,sx:sx*MAP_SCALE,sy:sy*MAP_SCALE,sz,color,name})}
 // Emulates the dimensions and placements in CostaVermelhaPrototypeWorld.cpp (UE units converted for drawing).
 box(0,0,-25,4400,4400,50,C.sand,'Piso amplo');
-box(650,0,27,3200,560,8,C.road,'Pista');box(650,360,35,3200,140,24,C.concrete,'Calçada norte');box(650,-360,35,3200,140,24,C.concrete,'Calçada sul');
-for(let i=0;i<9;i++)box(10+i*155,0,31,96,10,6,C.yellow,'Faixa da pista');
+// Legacy narrow road removed: the expanded boulevard below replaces it to avoid coplanar overlaps.
 box(1840,900,26,1400,2600,2,C.water,'Superfície visual de água');box(1380,700,39,1400,800,24,C.wood,'Passarela costeira');
 const bpos=[[250,650,135,2,1.7,2.2],[690,650,165,2.8,1.8,2.8],[1080,650,120,1.8,2,1.9],[250,-650,150,2.2,1.6,2.5],[720,-650,115,2.6,1.7,1.8],[1110,-650,175,2,1.9,3]];const bcol=['#79583e','#5d6871','#927b58','#5e716b','#7c6853','#6b707b'];bpos.forEach((p,i)=>box(p[0],p[1],p[2],p[3]*100,p[4]*100,p[5]*100,bcol[i],'Bloco de prédio'));
 for(let i=0;i<9;i++){let x=180+i*145,side=i%2===0?1:-1,y=side*(470+(i%3)*35);cylinder(x,y,70,24,24,140,C.trunk,'Tronco');ellipsoid(x,y,195,125,115,155,C.green,'Copa simples')}
@@ -137,7 +136,11 @@ let moveX=0,moveY=0;
 function draw(){let now=performance.now(),dt=Math.min(.04,(now-last)/1000);last=now;elapsed+=dt;update(dt);ctx.fillStyle='#8ca5b4';ctx.fillRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#647d8d');sky.addColorStop(.44,'#a6b1ad');sky.addColorStop(1,'#bdad89');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);CAM=camera();
 // distant haze and horizon
 ctx.fillStyle='#e0c99b';ctx.fillRect(0,H*.55,W,H*.45);
-let items=[];for(const o of boxes){for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
+// Painter ordering cannot reliably sort a map-sized ground plane against small road faces.
+// Render the base floor once at the back, then depth-sort only the raised world geometry.
+const ground=boxes.find(o=>o.name==='Piso amplo');
+if(ground)for(const f of renderBox(ground))f.draw?f.draw():poly(f.pts,f.col);
+let items=[];for(const o of boxes){if(o===ground)continue;for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
 drawBikeLaneMarkings();drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
 function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-2100*MAP_SCALE,Math.min(2100*MAP_SCALE,player.x));player.y=Math.max(-2100*MAP_SCALE,Math.min(2100*MAP_SCALE,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
