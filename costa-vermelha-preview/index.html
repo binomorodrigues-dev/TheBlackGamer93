@@ -220,6 +220,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  }
 
  for(const dx of [-162,162])box(x+dx,y,130,16,16,220,'#42565b','Pilar do abrigo de ônibus');
+ // Low anchoring plates at the two existing shelter-post feet, flush to the sidewalk surface.
+ for(const dx of [-162,162])box(x+dx,y,8,30,30,16,'#596668','Base de fixação do pilar do abrigo');
+
  box(x,y+side*48,150,300,8,150,'#77a0a0','Painel de vidro do abrigo');
  // A simple color-coded route diagram on the glazed side panel.
  const mapY=y+side*53;
