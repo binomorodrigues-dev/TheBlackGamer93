@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: mapa 3,2× mais largo e 5× mais comprido; ruas conectam novos quarteirões com 15 prédios médios. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: 4 ruas leste-oeste, 8 norte-sul, 8 cruzamentos sinalizados, 27 prédios médios e 25 casas. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -44,14 +44,20 @@ for(const streetX of [-1750,2100]){
   box(streetX,0,28,500,3900,8,C.road,'Rua transversal conectada');
   for(let i=0;i<9;i++)box(streetX,-1650+i*410,33,12,180,3,C.yellow,'Marcação de rua transversal');
 }
-// New neighborhood grid fills the previously empty northern and southern edges.
-for(const streetY of [-3000,3900]){
-  box(0,streetY,28,12000,420,8,C.road,'Rua transversal conectada');
+// Denser connected grid: long east-west avenues and north-south links form repeated blocks.
+const gridStreetYs=[-4600,-1800,1450,4200],gridStreetXs=[-5600,-4200,-2800,-800,1000,2800,4200,5600];
+for(const streetY of gridStreetYs){
+  box(0,streetY,28,12400,420,8,C.road,'Rua transversal conectada');
   for(let i=0;i<15;i++)box(-5600+i*800,streetY,33,180,12,3,C.yellow,'Marcação de rua transversal');
 }
-for(const streetX of [-5200,-3600,-2200,2400,4000,5600]){
-  box(streetX,-1500,28,420,3000,8,C.road,'Rua transversal conectada');
-  for(let i=0;i<13;i++)box(streetX,-2850+i*225,33,12,120,3,C.yellow,'Marcação de rua transversal');
+for(const streetX of gridStreetXs){
+  box(streetX,-200,28,420,9000,8,C.road,'Rua transversal conectada');
+  for(let i=0;i<19;i++)box(streetX,-4350+i*460,33,12,140,3,C.yellow,'Marcação de rua transversal');
+}
+// Zebra crossings mark the major four-way intersections.
+for(const streetY of [-1800,1450])for(const streetX of [-4200,-800,1000,4200]){
+  for(let i=-3;i<=3;i++)box(streetX+i*42,streetY,34,22,330,4,'#e8e5d8','Faixa de pedestres');
+  for(let i=-3;i<=3;i++)box(streetX,streetY+i*42,34,330,22,4,'#e8e5d8','Faixa de pedestres');
 }
 // Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
 const towers=[[-200,-1200,940,310,300,'#516a77'],[380,-1350,1220,360,330,'#59616c'],[980,-1200,1010,330,290,'#66736e'],[1650,-1100,790,290,300,'#536b79']];
@@ -119,7 +125,7 @@ function drawBikeLaneMarkings(){
 function drawWaterMotion(){// subtle animated glints on the flat, non-colliding water surface
 for(let i=0;i<16;i++){let x=(1190+((i*173+elapsed*25)%1280))*MAP_SCALE_X,y=(350+((i*127+Math.sin(elapsed+i)*20)%1100))*MAP_SCALE_Y;let a=project(V(x,y,28),CAM),b=project(V(x+38,y+4,28),CAM);if(!a||!b)continue;ctx.strokeStyle=`rgba(174,225,230,${.10+.12*(.5+.5*Math.sin(elapsed*1.6+i))})`;ctx.lineWidth=Math.max(1,2*a.k*CAM.focal/700);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
 // More city blocks: mid-rise offices around the extended street grid.
-const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f79'],[-200,1050,610,320,290,'#7c756b'],[450,1050,500,280,270,'#61756f'],[1050,1050,640,320,280,'#6c7584'],[1650,1050,540,300,270,'#7b776f'],[1850,1050,680,350,300,'#5c707b'],[-4400,-1900,560,300,270,'#687881'],[-2900,-1900,650,330,290,'#77746d'],[3200,-1900,720,350,300,'#586e7a'],[4800,-1900,590,310,280,'#6b756e'],[-4400,-4200,620,330,290,'#65727b'],[-2900,-4200,520,290,260,'#827764'],[3200,-4200,680,340,300,'#5d707a'],[4800,-4200,560,300,270,'#747872']];
+const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f79'],[-200,1050,610,320,290,'#7c756b'],[450,1050,500,280,270,'#61756f'],[1050,1050,640,320,280,'#6c7584'],[1650,1050,540,300,270,'#7b776f'],[1850,1050,680,350,300,'#5c707b'],[-4400,-1900,560,300,270,'#687881'],[-2900,-1900,650,330,290,'#77746d'],[3200,-1900,720,350,300,'#586e7a'],[4800,-1900,590,310,280,'#6b756e'],[-4400,-4200,620,330,290,'#65727b'],[-2900,-4200,520,290,260,'#827764'],[3200,-4200,680,340,300,'#5d707a'],[4800,-4200,560,300,270,'#747872'],[-4900,-3300,560,300,270,'#6a7780'],[-3500,-3300,680,340,300,'#5e707b'],[-1800,-3300,620,320,280,'#7b766c'],[100,-3300,540,290,270,'#66786f'],[1900,-3300,700,340,300,'#5d6c79'],[3500,-3300,590,310,270,'#77756d'],[4900,-3300,640,320,290,'#68757c'],[-4900,500,610,310,280,'#66757e'],[-3500,500,550,300,270,'#7b766c'],[-1800,500,680,340,290,'#5e727b'],[3500,500,620,320,280,'#69766f'],[4900,500,570,300,270,'#767367']];
 // Townhouse row aligns with residential block but stays clear of existing mansion plots.
 for(let i=0;i<midRise.length;i++){const [x,y,baseH,baseW,baseD,col]=midRise[i],h=baseH*3.8,w=baseW*2.3,d=baseD*2.3;box(x,y,25+h/2,w,d,h,col,'Prédio urbano alto');box(x,y,25+h+22,w*1.08,d*1.08,40,'#3f4b54','Cobertura do prédio');for(let floor=1;floor<5;floor++)box(x,y,25+h*floor/5,w+22,d+22,12,'#a9c3c0','Faixa de janelas')}
 // Detached large homes: garage, porch, roof, windows and front yard.
@@ -133,7 +139,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  for(const side of [-1,1])box(x+side*75*footprint,y-116*footprint,92*height,38*footprint,10*height,42*height,'#9cb4b5','Janela frontal');
  box(x,y+238*footprint,12*height,280*footprint,260*footprint,14*height,'#6c8152','Quintal ampliado');
 }
-[[-5800,2300,.82],[-4640,2300,.9],[-3480,2300,.84],[-2320,2300,.96],[-1160,2300,.86],[0,2300,1.0],[1160,2300,.88],[2320,2300,.98],[3480,2300,.86],[4640,2300,.94],[5800,2300,.82]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
+[[-5800,2300,.82],[-4640,2300,.9],[-3480,2300,.84],[-2320,2300,.96],[-1160,2300,.86],[0,2300,1.0],[1160,2300,.88],[2320,2300,.98],[3480,2300,.86],[4640,2300,.94],[5800,2300,.82],[-4900,3550,.38],[-3500,3550,.42],[-1800,3550,.40],[100,3550,.44],[1900,3550,.39],[3500,3550,.42],[4900,3550,.38],[-4900,-700,.40],[-3500,-700,.44],[-1800,-700,.39],[100,-700,.42],[1900,-700,.38],[3500,-700,.44],[4900,-700,.40]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
 function cbox(center,sx,sy,sz,color){let o={kind:'box',x:center.x,y:center.y,z:center.z,sx,sy,sz,color};parts.push(...cubeFaces(o))}
 function sphere(center,sx,sy,sz,color){let p=project(center,CAM);if(!p)return;let rx=sx*.5*p.k*CAM.focal/700,ry=sy*.5*p.k*CAM.focal/700;parts.push({depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(2,rx),Math.max(3,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#252b31';ctx.lineWidth=1;ctx.stroke()}})}
@@ -150,13 +156,13 @@ ctx.fillStyle='#e0c99b';ctx.fillRect(0,H*.55,W,H*.45);
 // for large coplanar surfaces, so road tops are rendered later in explicit layers.
 const ground=boxes.find(o=>o.name==='Piso amplo');
 if(ground)for(const f of renderBox(ground))f.draw?f.draw():poly(f.pts,f.col);
-const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|BoulevardDash_/.test(o.name);
+const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name);
 let items=[];for(const o of boxes){if(o===ground||isRoadSurface(o))continue;for(const f of renderBox(o))items.push(f)}items.sort((a,b)=>b.depth-a.depth);for(const f of items)f.draw?f.draw():poly(f.pts,f.col);
 function drawSurfaceTop(o){const x=o.x,y=o.y,z=o.z+o.sz/2,sx=o.sx/2,sy=o.sy/2;poly([V(x-sx,y-sy,z),V(x+sx,y-sy,z),V(x+sx,y+sy,z),V(x-sx,y+sy,z)],o.color)}
 const road=isRoadSurface;
 for(const o of boxes)if(road(o)&&/Avenida principal ampliada|Rua transversal conectada/.test(o.name))drawSurfaceTop(o);
 for(const o of boxes)if(road(o)&&/Ciclovia protegida|Calçada ampla da avenida/.test(o.name))drawSurfaceTop(o);
-for(const o of boxes)if(road(o)&&/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|BoulevardDash_/.test(o.name))drawSurfaceTop(o);
+for(const o of boxes)if(road(o)&&/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name))drawSurfaceTop(o);
 drawBikeLaneMarkings();drawWaterMotion();drawCharacter();drawMiniCompass();requestAnimationFrame(draw)}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
 function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?680:420;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-6500*MAP_SCALE_X,Math.min(6500*MAP_SCALE_X,player.x));player.y=Math.max(-4500*MAP_SCALE_Y,Math.min(4500*MAP_SCALE_Y,player.y));status.textContent=`${sprinting?'Correndo':'Caminhando'} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`}
