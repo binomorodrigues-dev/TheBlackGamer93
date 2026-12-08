@@ -8,17 +8,17 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia HTML do blockout UE4.27: torres, mansões, ruas e ciclovias. O mapa segue ampliado 50% nos dois eixos; não é uma compilação da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia HTML do blockout UE4.27: torres, mansões, ruas e ciclovias. Mapa ampliado para 2× nos eixos; eixo vertical do analógico ajustado. Prévia, não compilação da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Arraste o mouse para girar a câmera · R reiniciar</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
-<div class="mobileNote">Arraste o analógico · arraste a tela para girar</div>
+<div class="mobileNote">Analógico corrigido: experimente frente/trás · arraste a tela para girar</div>
 <div class="mobile"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><div class="buttons"><button class="btn run" id="run">CORRER</button><button class="btn jump" id="jump">PULAR</button></div></div>
 <script>
 (()=>{
 'use strict';
 const canvas=document.getElementById('view'),ctx=canvas.getContext('2d',{alpha:false}),status=document.getElementById('status');
 let W=innerWidth,H=innerHeight,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,1.7);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
-const MAP_SCALE=1.5;const player={x:-650*MAP_SCALE,y:0,z:0,vz:0,yaw:0,dir:0};let camYaw=-.22,camPitch=.37,keys={},jumping=false,sprinting=false,runTouch=false,elapsed=0,last=performance.now(),drag=null,joy={x:0,y:0};
+const MAP_SCALE=2.0;const player={x:-650*MAP_SCALE,y:0,z:0,vz:0,yaw:0,dir:0};let camYaw=-.22,camPitch=.37,keys={},jumping=false,sprinting=false,runTouch=false,elapsed=0,last=performance.now(),drag=null,joy={x:0,y:0};
 const C={sand:'#aa8c5b',groundSide:'#746044',road:'#282c31',concrete:'#85857d',white:'#c9c4af',yellow:'#d9a02c',water:'#14546a',water2:'#24748a',wood:'#503a26',green:'#27623c',trunk:'#49321e',skin:'#a96d4a',shirt:'#243e59',pants:'#252c35'};
 const boxes=[];
 function box(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'box',x:x*MAP_SCALE,y:y*MAP_SCALE,z,sx:sx*MAP_SCALE,sy:sy*MAP_SCALE,sz,color,name})}
@@ -97,6 +97,21 @@ function drawBikeLaneMarkings(){
 }
 function drawWaterMotion(){// subtle animated glints on the flat, non-colliding water surface
 for(let i=0;i<16;i++){let x=(1190+((i*173+elapsed*25)%1280))*MAP_SCALE,y=(350+((i*127+Math.sin(elapsed+i)*20)%1100))*MAP_SCALE;let a=project(V(x,y,28),CAM),b=project(V(x+38,y+4,28),CAM);if(!a||!b)continue;ctx.strokeStyle=`rgba(174,225,230,${.10+.12*(.5+.5*Math.sin(elapsed*1.6+i))})`;ctx.lineWidth=Math.max(1,2*a.k*CAM.focal/700);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+// More city blocks: mid-rise offices around the extended street grid.
+const midRise=[[-1350,1050,560,300,270,'#6a7780'],[-800,1050,720,360,310,'#686f79'],[-200,1050,610,320,290,'#7c756b'],[450,1050,500,280,270,'#61756f'],[1050,1050,640,320,280,'#6c7584'],[1650,1050,540,300,270,'#7b776f'],[1850,1050,680,350,300,'#5c707b']];
+// Townhouse row aligns with residential block but stays clear of existing mansion plots.
+for(let i=0;i<midRise.length;i++){const [x,y,h,w,d,col]=midRise[i];box(x,y,25+h/2,w,d,h,col,'Prédio urbano adicional');box(x,y,25+h+18,w*1.08,d*1.08,34,'#3f4b54','Cobertura do prédio');for(let floor=1;floor<4;floor++)box(x,y,25+h*floor/4,w+18,d+18,10,'#a9c3c0','Faixa de janelas')}
+// Detached large homes: garage, porch, roof, windows and front yard.
+function addHouse(x,y,s=1,tone='#d7c7a5'){
+ box(x,y,88,260*s,230*s,126*s,tone,'Casa ampla');
+ box(x,y,160*s,150*s,185*s,34*s,'#55483d','Telhado da casa');
+ box(x-105*s,y-127*s,48*s,78*s,96*s,58*s,'#bda882','Garagem');
+ box(x,y-148*s,14*s,300*s,120*s,18*s,'#637d4e','Jardim frontal');
+ box(x,y-178*s,30*s,100*s,64*s,10*s,'#9d845e','Varanda de entrada');
+ for(const side of [-1,1])box(x+side*75*s,y-116*s,92*s,38*s,10*s,42*s,'#9cb4b5','Janela frontal');
+ box(x,y+238*s,12*s,280*s,260*s,14*s,'#6c8152','Quintal');
+}
+[[-1750,1850,.82],[-1400,1850,.9],[-1050,1850,.84],[-700,1850,.96],[-350,1850,.86],[0,1850,1.0],[350,1850,.88],[700,1850,.98],[1050,1850,.86],[1400,1850,.94],[1750,1850,.82]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
 function cbox(center,sx,sy,sz,color){let o={kind:'box',x:center.x,y:center.y,z:center.z,sx,sy,sz,color};parts.push(...cubeFaces(o))}
 function sphere(center,sx,sy,sz,color){let p=project(center,CAM);if(!p)return;let rx=sx*.5*p.k*CAM.focal/700,ry=sy*.5*p.k*CAM.focal/700;parts.push({depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(2,rx),Math.max(3,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#252b31';ctx.lineWidth=1;ctx.stroke()}})}
@@ -116,7 +131,7 @@ function update(dt){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.Key
 function startJump(){if(!jumping){jumping=true;player.vz=480}}
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='KeyR'){player.x=-650*MAP_SCALE;player.y=0;player.z=0;camYaw=-.22;camPitch=.37}if(e.code==='Space')startJump()});addEventListener('keyup',e=>{keys[e.code]=false});
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){let dx=e.clientX-drag.x,dy=e.clientY-drag.y;camYaw-=dx*.006;camPitch=Math.max(.12,Math.min(.85,camPitch+dy*.003));drag.x=e.clientX;drag.y=e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
-const joyEl=document.getElementById('joy'),knob=document.getElementById('knob');let joyId=null;function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=38,l=Math.hypot(dx,dy);if(l>max){dx*=max/l;dy*=max/l}joy.x=dx/max;joy.y=-dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}joyEl.addEventListener('pointerdown',e=>{joyId=e.pointerId;joyEl.setPointerCapture(joyId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});function joyEnd(){joyId=null;joy.x=joy.y=0;knob.style.transform=''}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+const joyEl=document.getElementById('joy'),knob=document.getElementById('knob');let joyId=null;function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=38,l=Math.hypot(dx,dy);if(l>max){dx*=max/l;dy*=max/l}joy.x=dx/max;joy.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}joyEl.addEventListener('pointerdown',e=>{joyId=e.pointerId;joyEl.setPointerCapture(joyId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});function joyEnd(){joyId=null;joy.x=joy.y=0;knob.style.transform=''}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
 const run=document.getElementById('run');run.addEventListener('pointerdown',e=>{runTouch=true;e.preventDefault()});for(const n of ['pointerup','pointercancel','pointerleave'])run.addEventListener(n,()=>{runTouch=false});const jump=document.getElementById('jump');jump.addEventListener('pointerdown',e=>{startJump();e.preventDefault()});
 let touchLook=null;canvas.addEventListener('touchstart',e=>{if(e.touches.length===1&&e.touches[0].clientX>W*.34){touchLook={x:e.touches[0].clientX,y:e.touches[0].clientY,id:e.touches[0].identifier}}},{passive:true});canvas.addEventListener('touchmove',e=>{if(!touchLook)return;for(let t of e.touches)if(t.identifier===touchLook.id){let dx=t.clientX-touchLook.x,dy=t.clientY-touchLook.y;camYaw-=dx*.006;camPitch=Math.max(.12,Math.min(.85,camPitch+dy*.003));touchLook.x=t.clientX;touchLook.y=t.clientY}},{passive:true});canvas.addEventListener('touchend',e=>{if([...e.changedTouches].some(t=>t.identifier===touchLook?.id))touchLook=null},{passive:true});
 requestAnimationFrame(draw);
