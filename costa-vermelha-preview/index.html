@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ciclovias protegidas com símbolos de bicicleta no piso e travessias acessíveis nos cruzamentos. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ciclovias com pictogramas de bicicleta e setas direcionais pintadas, além das travessias acessíveis. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -98,6 +98,15 @@ for(const x of bicycleMarkXs)for(const side of [-1,1]){const y=side*248,col='#e1
  box(x,y,40,76,6,4,col,'Quadro do símbolo de bicicleta');box(x-20,y+side*24,40,44,6,4,col,'Quadro inclinado do símbolo de bicicleta');
  box(x-25,y+side*35,43,28,6,4,col,'Selim do símbolo de bicicleta');box(x+34,y+side*32,48,26,6,4,col,'Guidão do símbolo de bicicleta');
  box(x-2,y+side*18,48,6,34,4,col,'Pedivela do símbolo de bicicleta');
+}
+
+// Flat directional arrows on each cycle track: opposite flow directions, repeated twice.
+const cycleArrowXs=[-2850,-2200,3100,3750];
+for(const x of cycleArrowXs)for(const side of [-1,1]){const y=side*248,z=38,col='#e1e5d8',dir=side===1?1:-1;
+ box(x,y,z,88,12,4,col,'Haste da seta direcional da ciclovia');
+ box(x+dir*44,y,z,30,42,4,col,'Ponta da seta direcional da ciclovia');
+ box(x+dir*32,y+18,z,22,24,4,col,'Lado esquerdo da seta da ciclovia');
+ box(x+dir*32,y-18,z,22,24,4,col,'Lado direito da seta da ciclovia');
 }
 
 // Denser connected grid: long east-west avenues and north-south links form repeated blocks.
