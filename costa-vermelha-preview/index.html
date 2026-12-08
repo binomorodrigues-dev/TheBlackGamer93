@@ -203,6 +203,14 @@ for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
 const busShelterXs=[-4900,4900];
 for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x=busShelterXs[stop],y=side*430;
  box(x,y,250,360,118,18,'#39484d','Cobertura do abrigo de ônibus');
+ // Compact solar panels mounted flat on the shelter roof, within its outline.
+ for(const panelX of [x-44,x+44]){
+  box(panelX,y,262,72,42,4,'#294653','Painel solar do abrigo');
+  box(panelX,y,265,4,40,2,'#8ba8ac','Divisória do painel solar');
+  box(panelX-24,y,265,44,3,2,'#8ba8ac','Divisória do painel solar');
+  box(panelX+24,y,265,44,3,2,'#8ba8ac','Divisória do painel solar');
+ }
+
  for(const dx of [-162,162])box(x+dx,y,130,16,16,220,'#42565b','Pilar do abrigo de ônibus');
  box(x,y+side*48,150,300,8,150,'#77a0a0','Painel de vidro do abrigo');
  // A simple color-coded route diagram on the glazed side panel.
