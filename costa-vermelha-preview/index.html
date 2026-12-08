@@ -226,6 +226,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  }
 
  for(const dx of [-162,162])box(x+dx,y,130,16,16,220,'#42565b','Pilar do abrigo de ônibus');
+ // A slim tie beam joins both posts just beneath the canopy, within the roof outline.
+ box(x,y,235,324,14,10,'#42565b','Travessa estrutural superior do abrigo');
+
  // Two narrow high-contrast visual bands on the street-facing side of each existing post.
  for(const dx of [-162,162])for(const markerZ of [88,106])box(x+dx,y+side*8.1,markerZ,14,2,5,'#e8d9a9','Faixa refletiva visual do pilar');
 
