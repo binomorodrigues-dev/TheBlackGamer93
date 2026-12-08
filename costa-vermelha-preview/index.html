@@ -272,6 +272,12 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  box(x+118,y-side*52,204,66,12,64,'#294452','Placa da parada de ônibus');
  box(x+118,y-side*56,205,42,5,8,'#e8d9a9','Identificação da parada');
+ // Small bus pictogram at the top of the stop sign, clear of the two-digit identifier below.
+ box(x+118,y-side*59,225,23,2,13,'#34454a','Pictograma de ônibus da parada');
+ box(x+118,y-side*60,226,13,1,5,'#e8d9a9','Janela do pictograma de ônibus');
+ ellipsoid(x+111,y-side*60,217,3,2,3,'#34454a','Roda do pictograma de ônibus');
+ ellipsoid(x+125,y-side*60,217,3,2,3,'#34454a','Roda do pictograma de ônibus');
+
  // Compact two-compartment waste bin tucked beside the outer bench end, outside the accessible waiting bay.
  box(x-130,y-side*14,34,30,28,64,'#3d4948','Corpo da lixeira da parada');
  box(x-138,y-side*14,68,12,25,8,'#39714e','Tampa verde da lixeira');
