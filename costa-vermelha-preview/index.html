@@ -161,6 +161,12 @@ for(let crossing=0;crossing<signalCrossingXs.length;crossing++)for(const side of
  box(x-76,y-side*27,366,28,6,28,'#a4443e','Lente vermelha do semáforo');
  box(x-76,y-side*27,318,28,6,28,'#bc9143','Lente amarela do semáforo');
  box(x-76,y-side*27,270,28,6,28,'#4d8b5d','Lente verde do semáforo');
+ // Static pedestrian signal and non-interactive crossing-request button.
+ box(x+50,y-side*22,332,42,8,76,'#263137','Caixa do sinal de pedestres');
+ ellipsoid(x+50,y-side*28,350,15,6,15,'#e5e5dc','Cabeça do pictograma de pedestre');
+ box(x+50,y-side*28,327,10,6,34,'#e5e5dc','Corpo do pictograma de pedestre');
+ box(x+42,y-side*28,306,8,6,24,'#e5e5dc','Perna do pictograma de pedestre');box(x+58,y-side*28,306,8,6,24,'#e5e5dc','Perna do pictograma de pedestre');
+ box(x+50,y-side*28,294,23,6,7,'#d3a84c','Botão visual de solicitação de travessia');
 }
 
 // Boulevard lighting: static paired poles placed in the outer sidewalk strip, between north-south crossings.
