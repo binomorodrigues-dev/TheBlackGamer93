@@ -140,6 +140,7 @@ for(const x of boulevardCrossingXs){
  for(const side of [-1,1]){
   box(x,side*370,48,130,30,4,'#d5bf8d','Piso tátil de aproximação');
   for(let i=-2;i<=2;i++)box(x+i*20,side*370,51,5,18,3,'#887d63','Ranhura tátil da calçada');
+  for(const dx of [-40,-20,0,20,40])for(const dy of [-8,0,8])ellipsoid(x+dx,side*370+dy,54,7,7,6,'#8b7751','Ponto tátil em relevo');
  }
 }
 
