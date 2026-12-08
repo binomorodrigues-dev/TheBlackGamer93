@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: casas com caminhos de pedras até os jardins, caixas-d’água e calhas; prédios e avenida detalhados. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: casas numeradas com placas de endereço, caminhos de pedras e detalhes de telhado; prédios e avenida detalhados. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -245,7 +245,7 @@ for(const [x,y,baseH,w,d] of midRise){if(!balconyRows.has(x)||!(y===700||y===-70
 // Dense blockout: compact mid-rise rows fill the avenue-side and interior empty blocks while keeping clear of road footprints.
 
 // Detached large homes: garage, porch, roof, windows and front yard.
-function addHouse(x,y,s=1,tone='#d7c7a5'){
+function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  const footprint=s*3.8,height=s*4.8;
  box(x,y,88*height,260*footprint,230*footprint,126*height,tone,'Casa ampla ampliada');
  box(x,y,160*height,150*footprint,185*footprint,34*height,'#55483d','Telhado da casa');
@@ -263,6 +263,17 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  box(x,y-129*footprint,55*height,46*footprint,6,96*height,'#76523a','Porta frontal');
  box(x,y-133*footprint,83*height,28*footprint,3,31*height,'#a9cdd0','Vidro da porta');
  box(x+15*footprint,y-136*footprint,48*height,5,3,5*height,'#d9b354','Maçaneta da porta');
+ // Small numbered address plaque near the front door; deterministic sequence for the preview.
+ box(x-47*footprint,y-137*footprint,65*height,34*footprint,5,22*height,'#34454a','Placa do endereço da casa');
+ box(x-47*footprint,y-140*footprint,65*height,24*footprint,3,12*height,'#e2d7b8','Número do endereço da casa');
+ const addressDigits=String(address).padStart(2,'0').slice(-2),segmentMap={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgecd',7:'abc',8:'abcdefg',9:'abfgcd'};
+ for(let digitIndex=0;digitIndex<2;digitIndex++){const cx=x+(digitIndex===0?-53:-41)*footprint,cz=65*height,cy=y-143*footprint,segments=segmentMap[Number(addressDigits[digitIndex])];
+  for(const seg of segments){const horizontal='adg'.includes(seg),upper='fb'.includes(seg);let px=cx, pz=cz;
+   if(horizontal){pz+=seg==='a'?4*height:seg==='d'?-4*height:0;box(px,cy,pz,4.8*footprint,2,1.1*height,'#d2a847','Traço do número da casa')}
+   else{px+=seg==='f'||seg==='e'?-2.1*footprint:2.1*footprint;pz+=upper?2*height:-2*height;box(px,cy,pz,1.0*footprint,2,3.8*height,'#d2a847','Traço do número da casa')}
+  }
+ }
+
  box(x,y-197*footprint,17*height,140*footprint,38*footprint,12*height,'#b7ad9a','Degrau da entrada');
  // Three inset stepping stones connect the doorstep to the front edge of the yard.
  for(const [index,offset] of [-211,-231,-251].entries())box(x,y+offset*footprint,12*height,40*footprint,18*footprint,5*height,index===1?'#a69c89':'#b7ad9a','Caminho de pedras da entrada');
@@ -282,7 +293,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  for(const side of [-1,1]){const wx=x+side*133*footprint;box(wx,y+8*footprint,92*height,8,48*footprint,58*height,'#eee3ce','Moldura da janela lateral');box(wx+side*5,y+8*footprint,92*height,4,36*footprint,44*height,'#9cb4b5','Vidro da janela lateral');box(wx+side*8,y+8*footprint,92*height,3,4,44*height,'#e7e1d3','Travessa lateral')}
  box(x,y+110*footprint,12*height,120*footprint,120*footprint,14*height,'#6c8152','Quintal ampliado');
 }
-[[-4900,2825,0.82,'#d7c7a5'],[-3500,2825,0.82,'#d8d2c2'],[-1800,2825,0.84,'#c6b48e'],[100,2825,0.96,'#ded0b7'],[1900,2825,0.86,'#d7c7a5'],[3500,2825,0.82,'#d8d2c2'],[4900,2825,0.82,'#c6b48e'],[-4900,-3200,0.82,'#d8d2c2'],[-3500,-3200,0.82,'#c6b48e'],[-1800,-3200,0.86,'#ded0b7'],[100,-3200,0.94,'#d7c7a5'],[1900,-3200,0.82,'#d8d2c2'],[3500,-3200,0.82,'#c6b48e'],[4900,-3200,0.82,'#ded0b7'],[-4900,-6350,0.82,'#c6b48e'],[-3500,-6350,0.82,'#ded0b7'],[-1800,-6350,0.82,'#d7c7a5'],[100,-6350,0.82,'#d8d2c2'],[1900,-6350,0.82,'#c6b48e'],[3500,-6350,0.82,'#ded0b7'],[4900,-6350,0.82,'#d7c7a5'],[-4900,-7540,0.82,'#c6b48e'],[-3500,-7540,0.82,'#ded0b7'],[-1800,-7540,0.82,'#d7c7a5'],[100,-7540,0.82,'#d8d2c2'],[1900,-7540,0.82,'#c6b48e'],[3500,-7540,0.82,'#ded0b7'],[4900,-7540,0.82,'#d7c7a5'],[-4900,-9250,0.82,'#ded0b7'],[-3500,-9250,0.82,'#d7c7a5'],[-1800,-9250,0.82,'#d8d2c2'],[100,-9250,0.82,'#c6b48e'],[1900,-9250,0.82,'#ded0b7'],[3500,-9250,0.82,'#d7c7a5'],[4900,-9250,0.82,'#c6b48e'],[-4900,-10450,0.82,'#ded0b7'],[-3500,-10450,0.82,'#d7c7a5'],[-1800,-10450,0.82,'#d8d2c2'],[100,-10450,0.82,'#c6b48e'],[1900,-10450,0.82,'#ded0b7'],[3500,-10450,0.82,'#d7c7a5'],[4900,-10450,0.82,'#c6b48e'],[-7700,-10450,0.82,'#ded0b7'],[-6300,-10450,0.82,'#c6b48e'],[-7700,-9250,0.82,'#ded0b7'],[-6300,-9250,0.82,'#c6b48e'],[-7700,-7540,0.82,'#c6b48e'],[-6300,-7540,0.82,'#d7c7a5'],[-7700,-6350,0.82,'#c6b48e'],[-6300,-6350,0.82,'#d7c7a5'],[-7700,-3200,0.82,'#d8d2c2'],[-6300,-3200,0.82,'#ded0b7'],[-7700,2825,0.82,'#d7c7a5'],[-6300,2825,0.82,'#c6b48e']].forEach(([x,y,s,tone])=>addHouse(x,y,s,tone));
+[[-4900,2825,0.82,'#d7c7a5'],[-3500,2825,0.82,'#d8d2c2'],[-1800,2825,0.84,'#c6b48e'],[100,2825,0.96,'#ded0b7'],[1900,2825,0.86,'#d7c7a5'],[3500,2825,0.82,'#d8d2c2'],[4900,2825,0.82,'#c6b48e'],[-4900,-3200,0.82,'#d8d2c2'],[-3500,-3200,0.82,'#c6b48e'],[-1800,-3200,0.86,'#ded0b7'],[100,-3200,0.94,'#d7c7a5'],[1900,-3200,0.82,'#d8d2c2'],[3500,-3200,0.82,'#c6b48e'],[4900,-3200,0.82,'#ded0b7'],[-4900,-6350,0.82,'#c6b48e'],[-3500,-6350,0.82,'#ded0b7'],[-1800,-6350,0.82,'#d7c7a5'],[100,-6350,0.82,'#d8d2c2'],[1900,-6350,0.82,'#c6b48e'],[3500,-6350,0.82,'#ded0b7'],[4900,-6350,0.82,'#d7c7a5'],[-4900,-7540,0.82,'#c6b48e'],[-3500,-7540,0.82,'#ded0b7'],[-1800,-7540,0.82,'#d7c7a5'],[100,-7540,0.82,'#d8d2c2'],[1900,-7540,0.82,'#c6b48e'],[3500,-7540,0.82,'#ded0b7'],[4900,-7540,0.82,'#d7c7a5'],[-4900,-9250,0.82,'#ded0b7'],[-3500,-9250,0.82,'#d7c7a5'],[-1800,-9250,0.82,'#d8d2c2'],[100,-9250,0.82,'#c6b48e'],[1900,-9250,0.82,'#ded0b7'],[3500,-9250,0.82,'#d7c7a5'],[4900,-9250,0.82,'#c6b48e'],[-4900,-10450,0.82,'#ded0b7'],[-3500,-10450,0.82,'#d7c7a5'],[-1800,-10450,0.82,'#d8d2c2'],[100,-10450,0.82,'#c6b48e'],[1900,-10450,0.82,'#ded0b7'],[3500,-10450,0.82,'#d7c7a5'],[4900,-10450,0.82,'#c6b48e'],[-7700,-10450,0.82,'#ded0b7'],[-6300,-10450,0.82,'#c6b48e'],[-7700,-9250,0.82,'#ded0b7'],[-6300,-9250,0.82,'#c6b48e'],[-7700,-7540,0.82,'#c6b48e'],[-6300,-7540,0.82,'#d7c7a5'],[-7700,-6350,0.82,'#c6b48e'],[-6300,-6350,0.82,'#d7c7a5'],[-7700,-3200,0.82,'#d8d2c2'],[-6300,-3200,0.82,'#ded0b7'],[-7700,2825,0.82,'#d7c7a5'],[-6300,2825,0.82,'#c6b48e']].forEach(([x,y,s,tone],index)=>addHouse(x,y,s,tone,index+1));
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
 function cbox(center,sx,sy,sz,color){let o={kind:'box',x:center.x,y:center.y,z:center.z,sx,sy,sz,color};parts.push(...cubeFaces(o))}
 function sphere(center,sx,sy,sz,color){let p=project(center,CAM);if(!p)return;let rx=sx*.5*p.k*CAM.focal/700,ry=sy*.5*p.k*CAM.focal/700;parts.push({depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(2,rx),Math.max(3,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#252b31';ctx.lineWidth=1;ctx.stroke()}})}
