@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ciclovias com pictogramas de bicicleta e setas direcionais pintadas, além das travessias acessíveis. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: travessias verdes destacam a ciclovia onde ela cruza as faixas de pedestres. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -142,6 +142,14 @@ for(const x of boulevardCrossingXs){
   box(x,side*370,48,130,30,4,'#d5bf8d','Piso tátil de aproximação');
   for(let i=-2;i<=2;i++)box(x+i*20,side*370,51,5,18,3,'#887d63','Ranhura tátil da calçada');
  }
+}
+
+// Green cycle crossing panels where the protected tracks pass through each zebra crossing.
+for(const x of boulevardCrossingXs)for(const side of [-1,1]){
+ const y=side*248;
+ box(x,y,40,116,108,4,'#31765c','Travessia verde da ciclovia');
+ box(x-58,y,42,4,108,2,'#e4e8dd','Borda da travessia de bicicleta');
+ box(x+58,y,42,4,108,2,'#e4e8dd','Borda da travessia de bicicleta');
 }
 
 // Static traffic lights at the three real boulevard/grid junctions, mirrored on both sidewalks.
