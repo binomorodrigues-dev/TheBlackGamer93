@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: parque monumental, brinquedos e estruturas 1,7× maiores; piso ampliado para 26.000×24.000 unidades-base. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: parque monumental, brinquedos e estruturas 1,7× maiores; piso ampliado para 26.000×26.000 unidades-base; casas do bairro sul na escala original. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -26,7 +26,7 @@ function ellipsoid(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'ellipsoid',x:
 function cylinder(x,y,z,sx,sy,sz,color,name=''){boxes.push({kind:'cylinder',x:x*MAP_SCALE_X,y:y*MAP_SCALE_Y,z,sx:sx*MAP_SCALE_X,sy:sy*MAP_SCALE_Y,sz,color,name})}
 function beam(a,b,width,color,name=''){boxes.push({kind:'beam',a:V(a[0]*MAP_SCALE_X,a[1]*MAP_SCALE_Y,a[2]),b:V(b[0]*MAP_SCALE_X,b[1]*MAP_SCALE_Y,b[2]),width,color,name})}
 // Emulates the dimensions and placements in CostaVermelhaPrototypeWorld.cpp (UE units converted for drawing).
-box(0,0,-25,26000,24000,50,C.sand,'Piso amplo');
+box(0,0,-25,26000,26000,50,C.sand,'Piso amplo');
 const parkStart=boxes.length;
 // A new connector leaves the northern city grid and leads to the amusement-park district.
 box(0,5050,28,420,1700,8,C.road,'Acesso ao parque de diversões');
@@ -96,17 +96,17 @@ for(const streetX of [-1750,2100]){
   for(let i=0;i<9;i++)box(streetX,-1650+i*410,33,12,180,3,C.yellow,'Marcação de rua transversal');
 }
 // Denser connected grid: long east-west avenues and north-south links form repeated blocks.
-const gridStreetYs=[-4600,-1800,1450,4200],gridStreetXs=[-5600,-4200,-2800,-800,1000,2800,4200,5600];
+const gridStreetYs=[-11200,-8600,-5600,-4600,-1800,1450,4200],gridStreetXs=[-5600,-4200,-2800,-800,1000,2800,4200,5600];
 for(const streetY of gridStreetYs){
   box(0,streetY,28,12400,420,8,C.road,'Rua transversal conectada');
   for(let i=0;i<15;i++)box(-5600+i*800,streetY,33,180,12,3,C.yellow,'Marcação de rua transversal');
 }
 for(const streetX of gridStreetXs){
-  box(streetX,-200,28,420,9000,8,C.road,'Rua transversal conectada');
-  for(let i=0;i<19;i++)box(streetX,-4350+i*460,33,12,140,3,C.yellow,'Marcação de rua transversal');
+  box(streetX,-3500,28,420,16000,8,C.road,'Rua transversal conectada');
+  for(let i=0;i<31;i++)box(streetX,-11000+i*500,33,12,140,3,C.yellow,'Marcação de rua transversal');
 }
 // Zebra crossings mark the major four-way intersections.
-for(const streetY of [-1800,1450])for(const streetX of [-4200,-800,1000,4200]){
+for(const streetY of [-8600,-5600,-1800,1450])for(const streetX of [-4200,-800,1000,4200]){
   for(let i=-3;i<=3;i++)box(streetX+i*42,streetY,34,22,330,4,'#e8e5d8','Faixa de pedestres');
   for(let i=-3;i<=3;i++)box(streetX,streetY+i*42,34,330,22,4,'#e8e5d8','Faixa de pedestres');
 }
@@ -190,7 +190,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  for(const side of [-1,1])box(x+side*75*footprint,y-116*footprint,92*height,38*footprint,10*height,42*height,'#9cb4b5','Janela frontal');
  box(x,y+238*footprint,12*height,280*footprint,260*footprint,14*height,'#6c8152','Quintal ampliado');
 }
-[[-5800,2300,.82],[-4640,2300,.9],[-3480,2300,.84],[-2320,2300,.96],[-1160,2300,.86],[0,2300,1.0],[1160,2300,.88],[2320,2300,.98],[3480,2300,.86],[4640,2300,.94],[5800,2300,.82],[-4900,3550,.38],[-3500,3550,.42],[-1800,3550,.40],[100,3550,.44],[1900,3550,.39],[3500,3550,.42],[4900,3550,.38],[-4900,-700,.40],[-3500,-700,.44],[-1800,-700,.39],[100,-700,.42],[1900,-700,.38],[3500,-700,.44],[4900,-700,.40]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
+[[-5800,2300,.82],[-4640,2300,.9],[-3480,2300,.84],[-2320,2300,.96],[-1160,2300,.86],[0,2300,1.0],[1160,2300,.88],[2320,2300,.98],[3480,2300,.86],[4640,2300,.94],[5800,2300,.82],[-5200,-6800,.82],[-3500,-6800,.9],[-1800,-6800,.84],[-100,-6800,.96],[1600,-6800,.86],[3300,-6800,.94],[5000,-6800,.82],[-5000,-10200,.86],[-3300,-10200,.94],[-1600,-10200,.82],[100,-10200,.98],[1800,-10200,.88],[3500,-10200,.92],[5200,-10200,.84]].forEach(([x,y,s],i)=>addHouse(x,y,s,['#d7c7a5','#d8d2c2','#c6b48e','#ded0b7'][i%4]));
 function drawCharacter(){let stride=Math.sin(elapsed*(sprinting?11:7))*(Math.hypot(moveX,moveY)>.05?1:0),x=player.x,y=player.y,z=player.z;let yaw=player.dir;const fw=V(Math.cos(yaw),Math.sin(yaw),0),rt=V(-Math.sin(yaw),Math.cos(yaw),0);function at(f,r,zz){return V(x+fw.x*f+rt.x*r,y+fw.y*f+rt.y*r,z+zz)}const parts=[];
 function cbox(center,sx,sy,sz,color){let o={kind:'box',x:center.x,y:center.y,z:center.z,sx,sy,sz,color};parts.push(...cubeFaces(o))}
 function sphere(center,sx,sy,sz,color){let p=project(center,CAM);if(!p)return;let rx=sx*.5*p.k*CAM.focal/700,ry=sy*.5*p.k*CAM.focal/700;parts.push({depth:p.z,draw(){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(2,rx),Math.max(3,ry),0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#252b31';ctx.lineWidth=1;ctx.stroke()}})}
