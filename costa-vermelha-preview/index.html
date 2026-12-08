@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: casas numeradas com placas de endereço, caminhos de pedras e detalhes de telhado; prédios e avenida detalhados. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: ruas com placas numéricas de orientação nos principais cruzamentos; casas e avenida detalhadas. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -108,6 +108,14 @@ for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const s
   for(let i=-3;i<=3;i++)box(streetX+i*42,streetY,34,22,330,4,'#e8e5d8','Faixa de pedestres');
   for(let i=-3;i<=3;i++)box(streetX,streetY+i*42,34,330,22,4,'#e8e5d8','Faixa de pedestres');
 }
+// Numbered wayfinding blades at one corner of each principal east-west junction.
+const signStreetYs=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800];
+const signDigits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
+for(let row=0;row<signStreetYs.length;row++){const x=-3850,y=signStreetYs[row]+300,n=String(row+1).padStart(2,'0');
+ box(x,y,175,18,18,350,'#3e4b50','Poste da placa de orientação');box(x,y,270,112,14,54,'#294452','Placa numerada de orientação');
+ for(let di=0;di<2;di++){const cx=x+(di===0?-13:13),cy=y-8,cz=270;for(const seg of signDigits[Number(n[di])]){const horizontal='adg'.includes(seg),upper='fb'.includes(seg);let px=cx,pz=cz;if(horizontal){pz+=seg==='a'?9:seg==='d'?-9:0;box(px,cy,pz,8,3,2,'#e5d6a8','Número da placa de orientação')}else{px+=seg==='f'||seg==='e'?-3.5:3.5;pz+=upper?4.5:-4.5;box(px,cy,pz,2,3,7,'#e5d6a8','Número da placa de orientação')}}}
+}
+
 // Boulevard lighting: static paired poles placed in the outer sidewalk strip, between north-south crossings.
 const avenueLampXs=[-1450,-1100,0,1600,2300];
 for(const x of avenueLampXs)for(const side of [-1,1]){const y=side*468;
