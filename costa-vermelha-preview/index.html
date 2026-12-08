@@ -225,6 +225,15 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  box(x+118,y-side*52,204,66,12,64,'#294452','Placa da parada de ônibus');
  box(x+118,y-side*56,205,42,5,8,'#e8d9a9','Identificação da parada');
+ // Distinct two-digit stop number, rendered as small seven-segment strokes on the sign face.
+ const stopDigits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
+ for(let di=0;di<2;di++){const digit=di===0?0:stop+1,cx=x+118+(di===0?-8:8),cy=y-side*59,cz=205;
+  for(const seg of stopDigits[digit]){const horizontal='adg'.includes(seg),upper='fb'.includes(seg);let px=cx,pz=cz;
+   if(horizontal){pz+=seg==='a'?3:seg==='d'?-3:0;box(px,cy,pz,5.8,2,1.2,'#34454a','Número da parada');}
+   else{px+=seg==='f'||seg==='e'?-2.1:2.1;pz+=upper?1.5:-1.5;box(px,cy,pz,1.2,2,2.8,'#34454a','Número da parada');}
+  }
+ }
+
 }
 
 // Oversized towers: broad footprints, tall shafts, roof crowns and glass facade bands.
