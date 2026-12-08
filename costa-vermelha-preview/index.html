@@ -215,6 +215,14 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
  box(x-22,y-side*25,110,174,10,30,'#806548','Assento do abrigo');
+ // A clear wheelchair waiting bay beside the bench, with a flat pictogram (visual placeholder only).
+ box(x+112,y,41,70,72,3,'#7d8b7a','Área reservada acessível da parada');
+ ellipsoid(x+112,y-20,44,24,24,4,'#eef0e8','Roda do pictograma acessível');ellipsoid(x+112,y-20,46,14,14,2,'#7d8b7a','Centro da roda do pictograma acessível');
+ box(x+112,y+3,47,8,8,4,'#eef0e8','Assento do pictograma acessível');
+ box(x+112,y+16,57,8,26,4,'#eef0e8','Encosto do pictograma acessível');
+ box(x+126,y+3,53,24,6,4,'#eef0e8','Apoio do pictograma acessível');
+ box(x+123,y-12,48,6,22,4,'#eef0e8','Perna do pictograma acessível');
+
  box(x+118,y-side*52,204,66,12,64,'#294452','Placa da parada de ônibus');
  box(x+118,y-side*56,205,42,5,8,'#e8d9a9','Identificação da parada');
 }
