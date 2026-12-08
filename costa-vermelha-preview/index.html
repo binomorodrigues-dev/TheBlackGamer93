@@ -203,6 +203,10 @@ for(const x of pocketXs)for(const side of [-1,1]){const y=side*468;
 const busShelterXs=[-4900,4900];
 for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x=busShelterXs[stop],y=side*430;
  box(x,y,250,360,118,18,'#39484d','Cobertura do abrigo de ônibus');
+ // Small static ceiling fixture and diffuser on the underside of the shelter roof.
+ box(x,y,240,34,24,4,'#26373b','Corpo da luminária do abrigo');
+ box(x,y,237,24,14,2,'#e9e4cf','Difusor da luminária do abrigo');
+
  // Compact solar panels mounted flat on the shelter roof, within its outline.
  for(const panelX of [x-44,x+44]){
   box(panelX,y,262,72,42,4,'#294653','Painel solar do abrigo');
