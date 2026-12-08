@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: fachadas dos dois lados da avenida detalhadas com vitrines, janelas em relevo, marquises e platibandas. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: fachadas comerciais dos dois lados da avenida com vitrines, janelas em relevo, marquises, platibandas e sacadas. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -197,6 +197,12 @@ for(const [x,y,baseH,w,d] of midRise){const idx=oppositeShowcaseX.indexOf(x);if(
   box(x,front+19,245,w*.88,34,26,sign,'Marquise sul');box(x,front+7,286,w*.72,8,28,'#eee3c7','Placa da fachada sul');
   for(let floor=1;floor<5;floor++)for(const bay of [-1,0,1]){const wx=x+bay*w*.27,z=25+height*floor/5;box(wx,front+5,z,72,10,92,'#34424a','Moldura da janela sul');box(wx,front+11,z,54,4,72,'#9fc5c8','Vidro da janela sul');box(wx,front+13,z,4,2,68,'#d7e0d9','Montante da janela sul')}
   box(x,front+2,25+height+64,w+36,12,34,'#48545c','Platibanda sul');
+}
+
+// Compact balconies on the two avenue-facing rows; each sits just beyond a window bay and stays behind the sidewalk edge.
+const balconyRows=new Set([-3750,-2300,-1300,-350,1450,2350,3250,-5150,-3750,-2300,-1300,-350,1450,3250,4650]);
+for(const [x,y,baseH,w,d] of midRise){if(!balconyRows.has(x)||!(y===700||y===-700))continue;const height=baseH*3.8,front=y+(y>0?-1:1)*d/2,out=y>0?-1:1;
+  for(const floor of [2,3,4]){const z=25+height*floor/5-38,cy=front+out*18;box(x,cy,z,w*.78,28,8,'#b5a58b','Laje da sacada');box(x,cy+out*12,z+28,w*.78,8,48,'#e7dfcf','Guarda-corpo da sacada')}
 }
 
 // Dense blockout: compact mid-rise rows fill the avenue-side and interior empty blocks while keeping clear of road footprints.
