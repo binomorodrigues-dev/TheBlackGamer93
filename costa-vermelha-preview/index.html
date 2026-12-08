@@ -8,7 +8,7 @@
 @media(max-width:720px){.hint{display:none}.top{top:9px;left:9px;padding:10px 12px}.top strong{font-size:13px}.top span{font-size:11px}.status{left:9px;bottom:9px;font-size:10px}.mobile{display:block}.mobileNote{display:block}}
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
-<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: casas com caixas-d’água, calhas e tubos de descida; prédios médios e avenida detalhados. Cena independente da Unreal.</span></div>
+<div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia: casas com caminhos de pedras até os jardins, caixas-d’água e calhas; prédios e avenida detalhados. Cena independente da Unreal.</span></div>
 <div class="hint">WASD mover · Shift correr · Espaço pular<br>Mouse: girar câmera · Celular: arraste à direita com joystick ativo</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
@@ -264,6 +264,8 @@ function addHouse(x,y,s=1,tone='#d7c7a5'){
  box(x,y-133*footprint,83*height,28*footprint,3,31*height,'#a9cdd0','Vidro da porta');
  box(x+15*footprint,y-136*footprint,48*height,5,3,5*height,'#d9b354','Maçaneta da porta');
  box(x,y-197*footprint,17*height,140*footprint,38*footprint,12*height,'#b7ad9a','Degrau da entrada');
+ // Three inset stepping stones connect the doorstep to the front edge of the yard.
+ for(const [index,offset] of [-211,-231,-251].entries())box(x,y+offset*footprint,12*height,40*footprint,18*footprint,5*height,index===1?'#a69c89':'#b7ad9a','Caminho de pedras da entrada');
  // Raised surrounds, blue-green glass, crossbars and stone sills on both front windows.
  for(const side of [-1,1]){const wx=x+side*75*footprint;box(wx,y-122*footprint,92*height,50*footprint,12,58*height,'#eee3ce','Moldura da janela da casa');box(wx,y-129*footprint,92*height,38*footprint,6,44*height,'#9cb4b5','Vidro da janela da casa');box(wx,y-133*footprint,92*height,3*footprint,3,44*height,'#e7e1d3','Travessa da janela');box(wx,y-135*footprint,67*height,57*footprint,24,10*height,'#b7ad9a','Peitoril da janela')}
  // A continuous cornice traces the visible frontage under the roof line.
