@@ -228,6 +228,15 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  box(x-20,mapY,202,126,4,4,'#d5ad4f','Linha amarela do mapa da parada');
  box(x-20,mapY,188,4,4,32,'#4f87a7','Conexão central do mapa da parada');
  for(const [dx,dz,col] of [[-78,174,'#d5664f'],[-42,174,'#d5664f'],[-20,188,'#f1e5c8'],[12,188,'#4f87a7'],[38,202,'#d5ad4f'],[78,202,'#d5ad4f']])ellipsoid(x+dx,mapY-side*2,dz,9,6,9,col,'Estação do mapa da parada');
+ // A schematic, non-real timetable card on the spare glass panel beside the route diagram.
+ box(x+120,mapY,151,48,5,96,'#34484e','Moldura do quadro esquemático de horários');
+ box(x+120,mapY-side*3,151,40,2,88,'#e6dfc9','Quadro esquemático de horários');
+ for(const [row,z,col] of [[0,114,'#d5664f'],[1,132,'#4f87a7'],[2,150,'#d5ad4f'],[3,168,'#4f87a7'],[4,186,'#d5664f']]){
+  ellipsoid(x+105,mapY-side*5,z,7,4,7,col,'Marcador esquemático de linha');
+  box(x+122,mapY-side*5,z,22,2,3,'#526064','Traço esquemático de horário');
+  box(x+132,mapY-side*5,z-5,8,2,2,'#8b958d','Traço esquemático de horário');
+ }
+
 
  box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
  // Two slim bench supports descend from the existing frame to the pavement, without changing the seat footprint.
