@@ -312,6 +312,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  // A short visual paving approach connects the open side of the shelter to the marked waiting bay.
  box(x+112,y-side*68,3,58,70,4,'#827f73','Pavimento de aproximação da parada');
+ // Thin contrasting edge lines define the same approach strip without reducing its clear width.
+ for(const edgeX of [x+84,x+140])box(edgeX,y-side*68,6,2,70,2,'#d4cbb5','Borda visual do pavimento de aproximação');
+
  for(const jointOffset of [42,60,78,96])box(x+112,y-side*jointOffset,6,54,2,1,'#c4b99d','Junta do pavimento de aproximação');
  // Three shallow transverse tactile-looking bars across the approach strip (visual placeholder only).
  for(const ribOffset of [48,68,88])box(x+112,y-side*ribOffset,6,48,4,2,'#b5ad98','Friso tátil visual da aproximação');
