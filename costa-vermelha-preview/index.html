@@ -254,6 +254,10 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  for(const dx of [-162,162])box(x+dx,y,8,30,30,16,'#596668','Base de fixação do pilar do abrigo');
 
  box(x,y+side*48,150,300,8,150,'#77a0a0','Painel de vidro do abrigo');
+ // Slim perimeter frame on the glass panel, contained within its existing 300×150 outline.
+ for(const edgeZ of [80,220])box(x,y+side*52,edgeZ,292,5,8,'#526569','Moldura do painel de vidro');
+ for(const edgeX of [x-146,x+146])box(edgeX,y+side*52,150,8,5,142,'#526569','Moldura do painel de vidro');
+
  // Two high-contrast visual safety bands on the transparent glazing, below the route map.
  for(const bandZ of [112,128])box(x,y+side*43,bandZ,220,4,5,'#e8d9a9','Faixa de segurança do vidro do abrigo');
 
