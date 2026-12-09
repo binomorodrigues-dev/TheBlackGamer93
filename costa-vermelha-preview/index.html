@@ -121,11 +121,11 @@ for(const streetX of gridStreetXs){
   for(let i=0;i<Math.floor(16150/500);i++)box(streetX,-11350+250+i*500,33,12,140,3,C.yellow,'Marcação de rua transversal');
 }
 // Zebra crossings mark selected four-way residential intersections.
-for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const streetX of [-8400,-7000,-4200,-800,1000,4200]){
+for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const streetX of [-8400,-7000,-5600,-4200,-2800,-800,1000,2800,4200,5600]){
   for(let i=-3;i<=3;i++)box(streetX+i*42,streetY,34,22,330,4,'#e8e5d8','Faixa de pedestres');
   for(let i=-3;i<=3;i++)box(streetX,streetY+i*42,34,330,22,4,'#e8e5d8','Faixa de pedestres');
 }
-for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const streetX of [-8400,-7000,-4200,-800,1000,4200])for(const side of [-1,1]){box(streetX+side*230,streetY,34,8,330,4,C.white,'Linha de retenção cruzamento central');box(streetX,streetY+side*230,34,330,8,4,C.white,'Linha de retenção cruzamento central');box(streetX+side*245,streetY,35,150,42,6,'#d1ae6e','Piso tátil cenográfico central');box(streetX,streetY+side*245,35,42,150,6,'#d1ae6e','Piso tátil cenográfico central');for(let rib=-2;rib<=2;rib++){box(streetX+side*245,streetY+rib*18,39,132,2.5,2,'#8c6b3d','Relevo tátil central');box(streetX+rib*18,streetY+side*245,39,2.5,132,2,'#8c6b3d','Relevo tátil central')}}
+for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const streetX of [-8400,-7000,-5600,-4200,-2800,-800,1000,2800,4200,5600])for(const side of [-1,1]){box(streetX+side*230,streetY,34,8,330,4,C.white,'Linha de retenção cruzamento central');box(streetX,streetY+side*230,34,330,8,4,C.white,'Linha de retenção cruzamento central');box(streetX+side*245,streetY,35,150,42,6,'#d1ae6e','Piso tátil cenográfico central');box(streetX,streetY+side*245,35,42,150,6,'#d1ae6e','Piso tátil cenográfico central');for(let rib=-2;rib<=2;rib++){box(streetX+side*245,streetY+rib*18,39,132,2.5,2,'#8c6b3d','Relevo tátil central');box(streetX+rib*18,streetY+side*245,39,2.5,132,2,'#8c6b3d','Relevo tátil central')}}
 // Numbered wayfinding blades at one corner of each principal east-west junction.
 const signStreetYs=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800];
 const signDigits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
