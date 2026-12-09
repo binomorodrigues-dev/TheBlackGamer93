@@ -252,6 +252,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
  // Low anchoring plates at the two existing shelter-post feet, flush to the sidewalk surface.
  for(const dx of [-162,162])box(x+dx,y,8,30,30,16,'#596668','Base de fixação do pilar do abrigo');
+ // Four small decorative bolt heads on each post base plate, inset from its edges.
+ for(const dx of [-162,162])for(const bx of [-9,9])for(const by of [-9,9])box(x+dx+bx,y+by,17,4,4,2,'#c0c5c0','Cabeça decorativa de parafuso da base');
+
 
  box(x,y+side*48,150,300,8,150,'#77a0a0','Painel de vidro do abrigo');
  // Slim perimeter frame on the glass panel, contained within its existing 300×150 outline.
