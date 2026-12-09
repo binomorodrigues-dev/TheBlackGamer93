@@ -220,6 +220,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
 
 
  // Small static ceiling fixture and diffuser on the underside of the shelter roof.
+
+ // Two slim underside purlins reinforce the canopy visually, clear of the central ceiling fixture and diagonal braces.
+ for(const purlinX of [x-100,x+100])box(purlinX,y,236,8,96,8,'#4a5b5f','Travessa inferior da cobertura do abrigo');
  box(x,y,240,34,24,4,'#26373b','Corpo da luminária do abrigo');
  box(x,y,237,24,14,2,'#e9e4cf','Difusor da luminária do abrigo');
 
