@@ -245,6 +245,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  box(x,y,235,324,14,10,'#42565b','Travessa estrutural superior do abrigo');
  // Small visual splice plates mark each post-to-tie-beam joint, kept inside the canopy outline.
  for(const jointSide of [-1,1])box(x+jointSide*158,y+side*8.2,235,20,2,14,'#849091','Chapa de união da travessa ao pilar');
+ // Tiny decorative rivet pair on each splice plate, sized to fit within its face.
+ for(const jointSide of [-1,1])for(const rivetZ of [232,238])ellipsoid(x+jointSide*158,y+side*9.4,rivetZ,2,1,2,'#d0d3cd','Rebite decorativo da chapa de união');
+
 
  // Short diagonal visual braces connect the post tops to the upper tie beam, contained under the canopy.
  for(const braceSide of [-1,1])beam([x+braceSide*162,y,220],[x+braceSide*130,y,237],8,'#53666a','Escora diagonal do abrigo');
