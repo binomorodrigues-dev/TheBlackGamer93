@@ -17,7 +17,7 @@
 (()=>{
 'use strict';
 const canvas=document.getElementById('view'),ctx=canvas.getContext('2d',{alpha:false}),status=document.getElementById('status');
-let W=innerWidth,H=innerHeight,DPR=1,frameInterval=1000/100;function resize(){DPR=Math.min(devicePixelRatio||1,innerWidth<720?1.1:1.4);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
+let W=innerWidth,H=innerHeight,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,innerWidth<720?1.1:1.4);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
 const MAP_SCALE_X=3.2,MAP_SCALE_Y=5.0;const player={x:-650*MAP_SCALE_X,y:0,z:0,vz:0,yaw:0,dir:0};let camYaw=-.22,camPitch=.37,keys={},jumping=false,sprinting=false,runTouch=false,elapsed=0,last=performance.now(),drag=null,joy={x:0,y:0};
 const C={sand:'#aa8c5b',groundSide:'#746044',road:'#282c31',concrete:'#85857d',white:'#c9c4af',yellow:'#d9a02c',water:'#14546a',water2:'#24748a',wood:'#503a26',green:'#27623c',trunk:'#49321e',skin:'#a96d4a',shirt:'#243e59',pants:'#252c35'};
 const boxes=[];
@@ -518,7 +518,7 @@ for(let s of [-1,1]){let swing=stride*s*13;cbox(at(swing, s*22,47),28,28,84,C.pa
 parts.sort((a,b)=>b.depth-a.depth);for(let f of parts)f.draw?f.draw():poly(f.pts,f.col);
 }
 let moveX=0,moveY=0;
-function draw(){let now=performance.now();if(now-last<frameInterval){requestAnimationFrame(draw);return}let dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;update(dt);ctx.fillStyle='#8ca5b4';ctx.fillRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#647d8d');sky.addColorStop(.44,'#a6b1ad');sky.addColorStop(1,'#bdad89');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);CAM=camera();
+function draw(){let now=performance.now();let dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;update(dt);ctx.fillStyle='#8ca5b4';ctx.fillRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#647d8d');sky.addColorStop(.44,'#a6b1ad');sky.addColorStop(1,'#bdad89');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);CAM=camera();
 // distant haze and horizon
 ctx.fillStyle='#e0c99b';ctx.fillRect(0,H*.55,W,H*.45);
 // Draw the map-sized floor first. Painter sorting by average depth is not reliable
