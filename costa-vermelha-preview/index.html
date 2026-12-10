@@ -379,7 +379,7 @@ function addMansion(x,y,s=1){
  box(x+245*s,y,190,190*s,260*s,330*s,'#e7dbc0','Torre residencial');
  box(x,y,250*s,225*s,210*s,95*s,'#e9dec7','Pavimento superior da mansão');
  box(x,y,302*s,270*s,248*s,22*s,roof,'Telhado da mansão');
- for(const side of [-1,1]){box(x+side*150*s,y+70*s,329*s,36*s,36*s,32*s,'#89745d','Chaminé do telhado principal');box(x+side*150*s,y+70*s,312*s,46*s,46*s,7*s,trim,'Rufo da chaminé');box(x+side*150*s,y+70*s,319*s,40*s,40*s,5*s,trim,'Base da chaminé');box(x+side*150*s,y+70*s,337*s,40*s,40*s,4*s,'#b18d68','Faixa da chaminé');box(x+side*150*s,y+70*s,349*s,48*s,48*s,8*s,trim,'Coroamento da chaminé');box(x+side*150*s,y+70*s,354*s,20*s,20*s,2*s,'#352b25','Abertura da chaminé');box(x+side*150*s,y+70*s,355*s,23*s,4*s,2*s,trim,'Borda da abertura da chaminé');}
+ for(const side of [-1,1]){box(x+side*150*s,y+70*s,329*s,36*s,36*s,32*s,'#89745d','Chaminé do telhado principal');for(const rib of [-1,1])box(x+side*150*s+rib*13*s,y+50*s,329*s,4*s,4*s,24*s,'#b18d68','Nervura vertical da chaminé');box(x+side*150*s,y+70*s,312*s,46*s,46*s,7*s,trim,'Rufo da chaminé');box(x+side*150*s,y+70*s,319*s,40*s,40*s,5*s,trim,'Base da chaminé');box(x+side*150*s,y+70*s,337*s,40*s,40*s,4*s,'#b18d68','Faixa da chaminé');box(x+side*150*s,y+70*s,349*s,48*s,48*s,8*s,trim,'Coroamento da chaminé');box(x+side*150*s,y+70*s,354*s,20*s,20*s,2*s,'#352b25','Abertura da chaminé');box(x+side*150*s,y+70*s,355*s,23*s,4*s,2*s,trim,'Borda da abertura da chaminé');}
  box(x,y,316*s,250*s,10*s,6*s,trim,'Cumeeira telhado principal');
  for(const end of [-1,1])box(x+end*255*s,y,316*s,12*s,16*s,9*s,trim,'Remate ponta cumeeira principal');
  box(x,y-126*s,294*s,270*s,8*s,12*s,trim,'Arremate beiral telhado principal');
