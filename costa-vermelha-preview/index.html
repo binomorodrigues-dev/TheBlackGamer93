@@ -380,8 +380,11 @@ function addMansion(x,y,s=1){
  box(x,y,250*s,225*s,210*s,95*s,'#e9dec7','Pavimento superior da mansão');
  box(x,y,302*s,270*s,248*s,22*s,roof,'Telhado da mansão');
  box(x,y-126*s,294*s,270*s,8*s,12*s,trim,'Arremate beiral telhado principal');
+ for(const sx of [-230,-115,0,115,230])box(x+sx*s,y-130*s,284*s,7*s,9*s,42*s,trim,'Suporte sob beiral principal');
  box(x-245*s,y-143*s,158*s,215*s,8*s,10*s,trim,'Arremate beiral telhado ala');
+ for(const sz of [112,145])box(x-245*s,y-147*s,sz*s,7*s,8*s,22*s,trim,'Suporte beiral da ala');
  box(x+245*s,y-142*s,357*s,215*s,8*s,10*s,trim,'Arremate beiral telhado torre');
+ for(const sz of [320,345])box(x+245*s,y-146*s,sz*s,7*s,8*s,22*s,trim,'Suporte beiral da torre');
  box(x,y-154*s,204*s,348*s,8*s,10*s,trim,'Friso frontal da mansão');
  for(const wx of [-132,-44,44,132])for(const wz of [146,226]){box(x+wx*s,y-153*s,wz*s,48*s,8*s,52*s,trim,'Moldura de janela da mansão');box(x+wx*s,y-158*s,wz*s,36*s,4*s,40*s,'#9cb9bc','Vidro da janela da mansão');box(x+wx*s,y-161*s,wz*s,4*s,3*s,40*s,'#f0e7d2','Montante da janela da mansão')}
  box(x-245*s,y,166*s,215*s,282*s,24*s,roof,'Telhado da ala');
