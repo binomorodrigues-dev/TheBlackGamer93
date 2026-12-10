@@ -380,6 +380,7 @@ function addMansion(x,y,s=1){
  box(x,y,250*s,225*s,210*s,95*s,'#e9dec7','Pavimento superior da mansão');
  box(x,y,302*s,270*s,248*s,22*s,roof,'Telhado da mansão');
  box(x,y,316*s,250*s,10*s,6*s,trim,'Cumeeira telhado principal');
+ for(const end of [-1,1])box(x+end*255*s,y,316*s,12*s,16*s,9*s,trim,'Remate ponta cumeeira principal');
  box(x,y-126*s,294*s,270*s,8*s,12*s,trim,'Arremate beiral telhado principal');
  for(const sx of [-230,-115,0,115,230])box(x+sx*s,y-130*s,284*s,7*s,9*s,42*s,trim,'Suporte sob beiral principal');
  box(x-245*s,y-143*s,158*s,215*s,8*s,10*s,trim,'Arremate beiral telhado ala');
@@ -390,8 +391,10 @@ function addMansion(x,y,s=1){
  for(const wx of [-132,-44,44,132])for(const wz of [146,226]){box(x+wx*s,y-153*s,wz*s,48*s,8*s,52*s,trim,'Moldura de janela da mansão');box(x+wx*s,y-158*s,wz*s,36*s,4*s,40*s,'#9cb9bc','Vidro da janela da mansão');box(x+wx*s,y-161*s,wz*s,4*s,3*s,40*s,'#f0e7d2','Montante da janela da mansão')}
  box(x-245*s,y,166*s,215*s,282*s,24*s,roof,'Telhado da ala');
  box(x-245*s,y,180*s,195*s,12*s,5*s,trim,'Cumeeira telhado da ala');
+ for(const end of [-1,1])box(x-245*s,y,180*s,12*s,16*s,8*s,trim,'Remate ponta cumeeira ala');
  box(x+245*s,y,365*s,215*s,280*s,24*s,roof,'Telhado da torre');
  box(x+245*s,y,379*s,195*s,12*s,5*s,trim,'Cumeeira telhado da torre');
+ for(const end of [-1,1])box(x+245*s,y,379*s,12*s,16*s,8*s,trim,'Remate ponta cumeeira torre');
  // Repeated front-facing windows make the wing and tower read as occupied rooms.
  for(const wx of [-300,-190]){box(x+wx*s,y-134*s,92*s,48*s,8*s,58*s,trim,'Moldura janela ala da mansão');box(x+wx*s,y-139*s,92*s,4*s,44*s,42*s,'#9cb9bc','Vidro janela ala da mansão');box(x+wx*s,y-142*s,92*s,3*s,4*s,42*s,'#f0e7d2','Travessa janela ala da mansão');box(x+wx*s,y-144*s,63*s,56*s,12*s,8*s,trim,'Peitoril janela ala da mansão')}
  for(const wz of [95,185,275]){box(x+245*s,y-134*s,wz*s,54*s,8*s,60*s,trim,'Moldura janela torre da mansão');box(x+245*s,y-139*s,wz*s,48*s,4*s,46*s,'#9cb9bc','Vidro janela torre da mansão');box(x+245*s,y-142*s,wz*s,4*s,3*s,46*s,'#f0e7d2','Travessa janela torre da mansão');box(x+245*s,y-144*s,(wz-29)*s,62*s,12*s,8*s,trim,'Peitoril janela torre da mansão')}
