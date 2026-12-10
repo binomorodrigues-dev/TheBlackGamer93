@@ -379,6 +379,8 @@ function addMansion(x,y,s=1){
  box(x+245*s,y,190,190*s,260*s,330*s,'#e7dbc0','Torre residencial');
  box(x,y,250*s,225*s,210*s,95*s,'#e9dec7','Pavimento superior da mansão');
  box(x,y,302*s,270*s,248*s,22*s,roof,'Telhado da mansão');
+ box(x,y-154*s,204*s,348*s,8*s,10*s,trim,'Friso frontal da mansão');
+ for(const wx of [-132,-44,44,132])for(const wz of [146,226]){box(x+wx*s,y-153*s,wz*s,48*s,8*s,52*s,trim,'Moldura de janela da mansão');box(x+wx*s,y-158*s,wz*s,36*s,4*s,40*s,'#9cb9bc','Vidro da janela da mansão');box(x+wx*s,y-161*s,wz*s,4*s,3*s,40*s,'#f0e7d2','Montante da janela da mansão')}
  box(x-245*s,y,166*s,215*s,282*s,24*s,roof,'Telhado da ala');
  box(x+245*s,y,365*s,215*s,280*s,24*s,roof,'Telhado da torre');
  box(x,y-190*s,45,170*s,90*s,18*s,trim,'Pórtico de entrada');
@@ -479,6 +481,10 @@ function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  box(x-105*footprint,y-127*footprint,48*height,78*footprint,96*footprint,58*height,'#bda882','Garagem ampliada');
  box(x,y-148*footprint,14*height,240*footprint,100*footprint,18*height,'#637d4e','Jardim frontal');
  box(x,y-178*footprint,30*height,100*footprint,64*footprint,10*height,'#9d845e','Varanda de entrada');
+ // A small porch canopy and paired posts give the entrance depth without widening its footprint.
+ for(const postSide of [-1,1])box(x+postSide*46*footprint,y-178*footprint,73*height,8*footprint,8*footprint,78*height,'#eee3ce','Pilar da cobertura da varanda');
+ box(x,y-178*footprint,119*height,126*footprint,70*footprint,10*height,'#55483d','Cobertura da varanda');
+ box(x,y-181*footprint,113*height,112*footprint,63*footprint,3*height,'#b99b67','Forro da varanda');
  // Front door, recessed panel, warm metal handle and a small doorstep.
  box(x,y-122*footprint,55*height,58*footprint,12,112*height,'#eee3ce','Moldura da porta');
  box(x,y-129*footprint,55*height,46*footprint,6,96*height,'#76523a','Porta frontal');
