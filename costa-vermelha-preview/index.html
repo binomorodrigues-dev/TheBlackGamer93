@@ -383,6 +383,9 @@ function addMansion(x,y,s=1){
  for(const wx of [-132,-44,44,132])for(const wz of [146,226]){box(x+wx*s,y-153*s,wz*s,48*s,8*s,52*s,trim,'Moldura de janela da mansão');box(x+wx*s,y-158*s,wz*s,36*s,4*s,40*s,'#9cb9bc','Vidro da janela da mansão');box(x+wx*s,y-161*s,wz*s,4*s,3*s,40*s,'#f0e7d2','Montante da janela da mansão')}
  box(x-245*s,y,166*s,215*s,282*s,24*s,roof,'Telhado da ala');
  box(x+245*s,y,365*s,215*s,280*s,24*s,roof,'Telhado da torre');
+ // Repeated front-facing windows make the wing and tower read as occupied rooms.
+ for(const wx of [-300,-190]){box(x+wx*s,y-134*s,92*s,48*s,8*s,58*s,trim,'Moldura janela ala da mansão');box(x+wx*s,y-139*s,92*s,4*s,44*s,42*s,'#9cb9bc','Vidro janela ala da mansão');box(x+wx*s,y-142*s,92*s,3*s,4*s,42*s,'#f0e7d2','Travessa janela ala da mansão')}
+ for(const wz of [95,185,275]){box(x+245*s,y-134*s,wz*s,54*s,8*s,60*s,trim,'Moldura janela torre da mansão');box(x+245*s,y-139*s,wz*s,48*s,4*s,46*s,'#9cb9bc','Vidro janela torre da mansão');box(x+245*s,y-142*s,wz*s,4*s,3*s,46*s,'#f0e7d2','Travessa janela torre da mansão')}
  box(x,y-190*s,45,170*s,90*s,18*s,trim,'Pórtico de entrada');
  for(let p=-1;p<=1;p++)box(x+p*66*s,y-190*s,91*s,14*s,14*s,82*s,'#f0e7d2','Coluna do pórtico');
  box(x,y+900*s,12,500*s,420*s,18*s,garden,'Jardim da propriedade');
