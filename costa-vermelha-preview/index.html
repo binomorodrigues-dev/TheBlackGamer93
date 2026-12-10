@@ -492,6 +492,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  box(x,y-129*footprint,55*height,46*footprint,6,96*height,'#76523a','Porta frontal');
  box(x,y-133*footprint,83*height,28*footprint,3,31*height,'#a9cdd0','Vidro da porta');
  box(x+15*footprint,y-136*footprint,48*height,5,3,5*height,'#d9b354','Maçaneta da porta');
+ for(const lampSide of [-1,1]){const lampX=x+lampSide*52*footprint;box(lampX,y-137*footprint,112*height,14*footprint,7,18*height,'#303a3c','Arandela da entrada');box(lampX,y-141*footprint,112*height,9*footprint,4,12*height,'#f0d58d','Difusor da arandela');box(lampX,y-142*footprint,126*height,10*footprint,5,3*height,'#66523b','Tampa da arandela')}
  // Small numbered address plaque near the front door; deterministic sequence for the preview.
  box(x-47*footprint,y-137*footprint,65*height,34*footprint,5,22*height,'#34454a','Placa do endereço da casa');
  box(x-47*footprint,y-140*footprint,65*height,24*footprint,3,12*height,'#e2d7b8','Número do endereço da casa');
