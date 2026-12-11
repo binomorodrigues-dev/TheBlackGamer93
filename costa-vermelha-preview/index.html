@@ -295,7 +295,11 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
   box(x+122,mapY-side*5,z,22,2,3,'#526064','Traço esquemático de horário');
   box(x+132,mapY-side*5,z-5,8,2,2,'#8b958d','Traço esquemático de horário');
  }
-
+ // Mini static arrival display; its line art is illustrative, not a timetable or live arrival information.
+ box(x-128,mapY,202,64,5,54,'#2e4045','Moldura painel visual da parada');
+ box(x-128,mapY-side*3,202,52,2,40,'#17282d','Tela painel visual esquemático');
+ box(x-128,mapY-side*5,211,28,2,3,'#69b9ad','Rota esquemática painel da parada');
+ box(x-128,mapY-side*5,194,40,2,2,'#e0ad5b','Aviso ilustrativo painel da parada');
 
  box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
  // Two slim bench supports descend from the existing frame to the pavement, without changing the seat footprint.
