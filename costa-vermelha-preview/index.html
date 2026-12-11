@@ -68,6 +68,8 @@ for(let i=0;i<8;i++){let a=i*Math.PI/4,x=Math.cos(a)*350,y=7100+Math.sin(a)*350;
 ellipsoid(-900,5700,30,1200,850,38,'#546e7e','Pista de carrinhos bate-bate');for(let i=0;i<8;i++)box(-1300+(i%4)*260,5450+Math.floor(i/4)*380,70,130,90,70,['#dc4b43','#3e85b3','#f0c144','#66a45b'][i%4],'Carrinho bate-bate');
 ellipsoid(1500,5550,25,760,760,34,'#628eaa','Xícaras giratórias');cylinder(1500,5550,150,180,180,270,'#e2b844','Eixo das xícaras');for(let i=0;i<6;i++){let a=i*Math.PI/3,x=1500+Math.cos(a)*280,y=5550+Math.sin(a)*280;ellipsoid(x,y,70,150,130,100,['#e4554b','#4589b1','#e9be45'][i%3],'Xícara giratória')}
 box(3000,7900,90,850,500,180,'#cf8d3e','Playground infantil');box(-3200,7900,120,850,600,240,'#8460a0','Brinquedo infantil');
+// Low reflective bollards line both outer edges of the park approach promenade; keep the central walking path open.
+for(let marker=0;marker<8;marker++)for(const side of [-1,1]){const x=side*255,y=4700+marker*500;cylinder(x,y,38,9,9,76,'#404c4e','Balizador baixo do passeio do parque');box(x,y,60,17,17,12,'#d5ad5b','Faixa refletiva do balizador do parque');box(x,y,77,22,22,8,'#4f5e60','Tampa do balizador do parque')}
 // Food court, arcade, toilets, first aid, security, maintenance, lockers and shaded seating.
 const parkBuildings=[[-3600,5500,300,760,520,'#c75443','Lanchonete'],[-3600,6500,320,760,520,'#d39d37','Praça de alimentação'],[-3600,7500,300,760,520,'#54859a','Sorveteria'],[3600,5400,320,800,540,'#526c8b','Fliperama'],[3600,6300,290,800,540,'#6b8e58','Loja de lembranças'],[3600,7200,270,800,540,'#d2c5a2','Banheiros do parque'],[3600,8100,300,800,540,'#c75048','Posto médico'],[-4200,8700,300,900,520,'#687d91','Segurança e achados e perdidos'],[-2100,8700,280,900,520,'#8c7451','Manutenção e depósito'],[0,8700,290,900,520,'#638c79','Fraldário e descanso'],[2100,8700,280,900,520,'#a37a52','Armários e aluguel de carrinhos'],[4200,8700,280,900,520,'#637a91','Informações e acessibilidade']];
 for(const [x,y,h,w,d,col,n] of parkBuildings){const serviceSize=1.45;box(x,y,h/2,w*serviceSize,d*serviceSize,h*1.25,col,n);box(x,y,h*1.25+15,w*serviceSize+70,d*serviceSize+70,38,'#4b4740','Telhado do parque');box(x,y-d*serviceSize/2-7,h*.55,w*serviceSize*.38,18,h*.40,'#d6e1de','Vitrine do parque')}
@@ -300,6 +302,9 @@ for(let stop=0;stop<busShelterXs.length;stop++)for(const side of [-1,1]){const x
  box(x-128,mapY-side*3,202,52,2,40,'#17282d','Tela painel visual esquemático');
  box(x-128,mapY-side*5,211,28,2,3,'#69b9ad','Rota esquemática painel da parada');
  box(x-128,mapY-side*5,194,40,2,2,'#e0ad5b','Aviso ilustrativo painel da parada');
+ for(const fx of [-1,1])for(const fz of [-1,1])ellipsoid(x-128+fx*28,mapY-side*6,202+fz*23,3.5,2.5,3.5,'#b8c2b8','Fixador painel visual da parada');
+ ellipsoid(x-112,mapY-side*6,218,4.5,2.5,4.5,'#57b883','Indicador verde painel ilustrativo');
+ ellipsoid(x-102,mapY-side*6,218,4.5,2.5,4.5,'#e8a957','Indicador âmbar painel ilustrativo');
 
  box(x-22,y-side*25,86,190,48,14,'#594934','Banco do abrigo de ônibus');
  // Two slim bench supports descend from the existing frame to the pavement, without changing the seat footprint.
