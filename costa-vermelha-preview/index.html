@@ -527,7 +527,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  box(x,y-148*footprint,14*height,240*footprint,100*footprint,18*height,'#637d4e','Jardim frontal');
  box(x,y-178*footprint,30*height,100*footprint,64*footprint,10*height,'#9d845e','Varanda de entrada');
  // A small porch canopy and paired posts give the entrance depth without widening its footprint.
- for(const postSide of [-1,1]){const postX=x+postSide*46*footprint;box(postX,y-178*footprint,73*height,8*footprint,8*footprint,78*height,'#eee3ce','Pilar da cobertura da varanda');box(postX,y-178*footprint,35*height,14*footprint,14*footprint,10*height,'#b7ad9a','Base do pilar da varanda');}
+ for(const postSide of [-1,1]){const postX=x+postSide*46*footprint;box(postX,y-178*footprint,73*height,8*footprint,8*footprint,78*height,'#eee3ce','Pilar da cobertura da varanda');box(postX,y-178*footprint,35*height,14*footprint,14*footprint,10*height,'#b7ad9a','Base do pilar da varanda');box(postX,y-178*footprint,112*height,12*footprint,12*footprint,8*height,'#b7ad9a','Capitel do pilar da varanda');}
  box(x,y-178*footprint,119*height,126*footprint,70*footprint,10*height,'#55483d','Cobertura da varanda');
  box(x,y-181*footprint,113*height,112*footprint,63*footprint,3*height,'#b99b67','Forro da varanda');
  // Front door, recessed panel, warm metal handle and a small doorstep.
