@@ -569,6 +569,10 @@ function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
   }
  }
 
+ // Freestanding letterbox with a lifted flag beside the front walk; purely decorative and outside the doorway.
+ const mailboxX=x+150*footprint,mailboxY=y-153*footprint;box(mailboxX,mailboxY,40*height,7*footprint,7*footprint,80*height,'#4d5652','Poste da caixa de correio');box(mailboxX,mailboxY-5*footprint,88*height,42*footprint,27*footprint,30*height,'#3c4b4d','Corpo da caixa de correio');box(mailboxX,mailboxY-6*footprint,105*height,44*footprint,29*footprint,6*height,'#657173','Tampa da caixa de correio');box(mailboxX,mailboxY-20*footprint,88*height,24*footprint,3*footprint,4*height,'#202c2e','Fenda da caixa de correio');box(mailboxX+25*footprint,mailboxY+8*footprint,99*height,3*footprint,3*footprint,24*height,'#ad5145','Haste da bandeirinha do correio');box(mailboxX+25*footprint,mailboxY+8*footprint,111*height,18*footprint,3*footprint,12*height,'#c85e4e','Bandeirinha levantada da caixa de correio');
+ // Two low warm garden lights frame the stepping-stone approach without blocking it.
+ for(const pathLightSide of [-1,1]){const lx=x+pathLightSide*57*footprint,ly=y-238*footprint;box(lx,ly,28*height,9*footprint,9*footprint,56*height,'#3d4847','Balizador do caminho da casa');box(lx,ly,57*height,16*footprint,16*footprint,6*height,'#e4d19c','Difusor do balizador da casa');}
  box(x,y-197*footprint,17*height,140*footprint,38*footprint,12*height,'#b7ad9a','Degrau da entrada');
  // Three inset stepping stones connect the doorstep to the front edge of the yard.
  for(const [index,offset] of [-211,-231,-251].entries())box(x,y+offset*footprint,12*height,40*footprint,18*footprint,5*height,index===1?'#a69c89':'#b7ad9a','Caminho de pedras da entrada');
