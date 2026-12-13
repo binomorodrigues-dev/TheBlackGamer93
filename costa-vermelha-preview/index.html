@@ -523,6 +523,7 @@ function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  }
 
  box(x-105*footprint,y-127*footprint,48*height,78*footprint,96*footprint,58*height,'#bda882','Garagem ampliada');
+ const garageX=x-105*footprint,garageY=y-175*footprint;box(garageX,garageY,48*height,68*footprint,3.5,49*height,'#857a6b','Porta seccionada da garagem');for(const frameSide of [-1,1])box(garageX+frameSide*36*footprint,garageY-3.5,48*height,3.5*footprint,6,56*height,'#e6dac0','Montante moldura garagem');box(garageX,garageY-3.5,48*height+27*height,75*footprint,6,3.5*height,'#e6dac0','Verga moldura garagem');box(garageX,garageY-3.5,48*height-27*height,75*footprint,6,3.5*height,'#e6dac0','Soleira moldura garagem');for(let garageSlat=1;garageSlat<=4;garageSlat++)box(garageX,garageY-6,48*height+(garageSlat-2.5)*9.5*height,63*footprint,2.5,1.2*height,'#b5a994','Friso porta garagem');ellipsoid(garageX+27*footprint,garageY-8,48*height,4.5,3.5,4.5,'#40494a','Puxador porta garagem');
  box(x,y-148*footprint,14*height,240*footprint,100*footprint,18*height,'#637d4e','Jardim frontal');
  box(x,y-178*footprint,30*height,100*footprint,64*footprint,10*height,'#9d845e','Varanda de entrada');
  // A small porch canopy and paired posts give the entrance depth without widening its footprint.
