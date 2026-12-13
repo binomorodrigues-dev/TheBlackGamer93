@@ -437,6 +437,11 @@ function addMansion(x,y,s=1){
  for(let p=-1;p<=1;p++)box(x+p*66*s,y-190*s,91*s,14*s,14*s,82*s,'#f0e7d2','Coluna do pórtico');
  box(x,y+900*s,12,500*s,420*s,18*s,garden,'Jardim da propriedade');
  box(x,y-360*s,18,180*s,320*s,24*s,'#a38d66','Entrada e driveway');
+ // A low ornamental gate defines the front boundary while preserving the central driveway opening.
+ for(const gateSide of [-1,1]){const gx=x+gateSide*240*s,gy=y-500*s;box(gx,gy,78*s,34*s,34*s,156*s,'#b6a17c','Pilar do portão da mansão');box(gx,gy,160*s,48*s,48*s,12*s,'#d0b47d','Capitel do portão da mansão');box(gx,gy,170*s,18*s,18*s,8*s,'#d9c99c','Remate do pilar do portão');box(x+gateSide*178*s,gy,62*s,124*s,10*s,10*s,'#4e5148','Folha lateral do portão');box(x+gateSide*178*s,gy,106*s,118*s,8*s,8*s,'#77745f','Travessa superior do portão');box(x+gateSide*178*s,gy,34*s,118*s,8*s,8*s,'#77745f','Travessa inferior do portão');for(let picket=0;picket<5;picket++)box(x+gateSide*(132+picket*23)*s,gy,69*s,5*s,8*s,68*s,'#aaa184','Barra do portão da mansão');cylinder(gx,gy,218*s,10*s,10*s,46*s,'#49321e','Poste decorativo da entrada');ellipsoid(gx,gy,244*s,20*s,20*s,20*s,'#e7d59a','Luminária do portão da mansão');}
+ // Stone stepping pads form a gentle walk between driveway and portico.
+ for(let step=0;step<6;step++)box(x,y+(-205-step*43)*s,22*s,74*s,32*s,7*s,'#c4b99f','Piso do caminho de entrada da mansão');
+ for(const gardenSide of [-1,1]){box(x+gardenSide*330*s,y-310*s,24*s,128*s,260*s,14*s,'#5b7252','Canteiro frontal da mansão');for(let plant=0;plant<4;plant++)ellipsoid(x+gardenSide*(300+plant*20)*s,y+(-395+plant*54)*s,50*s,46*s,44*s,54*s,['#44764a','#53834e','#d39c54','#658a50'][plant%4],'Arbusto do jardim frontal da mansão');}
 }
 addMansion(6800,-2600,2.72);addMansion(8500,-2600,2.98);addMansion(10200,-2600,2.68);
 function V(x,y,z){return{x,y,z}}
