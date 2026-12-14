@@ -663,6 +663,8 @@ function toneForInterior(index){return index%3===0?'#d8c9ae':index%3===1?'#d6c7b
 function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  const footprint=s*3.8,height=s*4.8;
  addResidentialInterior(x,y,footprint,height,address);
+ const cutawayEnd=boxes.length;
+ for(let k=interiorStart;k<cutawayEnd;k++)boxes[k]._cutawayOnly=true;
  // Solid façade core replaced with a shell and a traversable front doorway.
  box(x,y,30*height,238*footprint,214*footprint,10*height,'#796b56','Piso estrutural interior residencial');
  box(x-90*footprint,y-110*footprint,88*height,78*footprint,10*footprint,126*height,tone,'Parede frontal esquerda interior casa');
