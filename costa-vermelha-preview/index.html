@@ -101,7 +101,8 @@ for(let i=parkStart;i<boxes.length;i++){let o=boxes[i];if(o.kind==='beam'){for(c
 for(const b of interiorBuildings){b.zone='parque';b.x*=PARK_SCALE;b.y=6500+(b.y-6500)*PARK_SCALE;b.dimensions=b.dimensions.map(v=>v*PARK_SCALE);for(const f of b.floors)f.z*=PARK_SCALE;}
 //
 // Legacy narrow road removed: the expanded boulevard below replaces it to avoid coplanar overlaps.
-box(1840,900,26,1400,2600,2,C.water,'Superfície visual de água');for(let band=0;band<4;band++)box(1840,760+band*90,28,1050,7,1.6,['#286c7c','#2b7181','#307889','#347d8d'][band],'Reflexo linear da água costeira');box(1380,700,39,1400,800,24,C.wood,'Passarela costeira');
+// Clip the non-colliding water surface around the full boulevard footprint (y = ±370 logical units).
+box(1840,-385,26,1400,30,2,C.water,'Superfície visual de água · faixa sul');box(1840,1285,26,1400,1830,2,C.water,'Superfície visual de água · faixa norte');for(let band=0;band<4;band++)box(1840,760+band*90,28,1050,7,1.6,['#286c7c','#2b7181','#307889','#347d8d'][band],'Reflexo linear da água costeira');box(1380,700,39,1400,800,24,C.wood,'Passarela costeira');
 const bpos=[[250,650,135,2,1.7,2.2],[690,650,165,2.8,1.8,2.8],[1080,650,120,1.8,2,1.9],[250,-650,150,2.2,1.6,2.5],[720,-650,115,2.6,1.7,1.8],[1110,-650,175,2,1.9,3]];const bcol=['#79583e','#5d6871','#927b58','#5e716b','#7c6853','#6b707b'];bpos.forEach((p,i)=>box(p[0],p[1],p[2],p[3]*100,p[4]*100,p[5]*100,bcol[i],'Bloco de prédio'));
 bpos.forEach((p,i)=>registerInteriorBuilding('bloco comercial inicial',p[0],p[1],[['Térreo comercial',0]], [p[3]*75,p[4]*75],'comercial'));
 
@@ -109,7 +110,7 @@ for(let i=0;i<9;i++){let x=180+i*145,side=i%2===0?1:-1,y=side*(470+(i%3)*35);cyl
 for(let i=0;i<5;i++)cylinder(1180+i*115,900,70,22,22,140,C.wood,'Pilar do píer');
 // Connected avenue grid and clearly painted bicycle lanes.
 box(650,0,27,5000,740,8,'#292d32','Avenida principal ampliada');
-box(650,0,32,5000,110,2,'#d6a22f','Eixo da avenida');
+for(let i=0;i<17;i++)box(-550+i*150,0,31,96,10,6,'#d6a22f','Marca amarela tracejada da avenida');
 for(const side of [-1,1]){
   // Leave a clear, full-width opening in the cycleway/sidewalk overlays at each
   // north-south junction. Asphalt remains underneath; crossings stay open visually.
