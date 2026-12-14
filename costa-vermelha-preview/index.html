@@ -600,7 +600,6 @@ for(const [x,y,baseH,w,d,col] of midRise){if(y!==700||!showcaseX.has(x))continue
 const oppositeShowcaseX=[-5150,-3750,-2300,-1300,-350,1450,3250,4650];
 const oppositeShopColors=['#5790a0','#d9a54c','#c85e4e','#6f9565','#b87955','#617d9b','#d1b96c','#5790a0'];
 for(const [x,y,baseH,w,d] of midRise){const idx=oppositeShowcaseX.indexOf(x);if(y!==-700||idx<0)continue;const southDoorStart=boxes.length,height=baseH*3.8,front=y+d/2,sign=oppositeShopColors[idx];
-  const southDoorStart=boxes.length;
   box(x,front+5,145,w*.82,10,170,'#3e5159','Moldura da vitrine sul');box(x,front+11,145,w*.72,4,142,'#9dc4c6','Vitrine sul');
   box(x,front+15,108,70,8,150,'#29383d','Marco de entrada da loja sul');box(x,front+20,108,54,4,132,'#668487','Porta envidraçada da loja sul');box(x+20,front+23,109,3,3,116,'#e0d6bc','Puxador da porta da loja sul');
   box(x,front+19,245,w*.88,34,26,sign,'Marquise sul');markDoorEntrance(southDoorStart,x,front,1,'Porta da loja sul',70);box(x,front+7,286,w*.72,8,28,'#eee3c7','Placa da fachada sul');
