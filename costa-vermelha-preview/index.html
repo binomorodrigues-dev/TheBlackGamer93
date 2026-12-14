@@ -109,7 +109,7 @@ bpos.forEach((p,i)=>registerInteriorBuilding('bloco comercial inicial',p[0],p[1]
 for(let i=0;i<9;i++){let x=180+i*145,side=i%2===0?1:-1,y=side*(470+(i%3)*35);cylinder(x,y,70,24,24,140,C.trunk,'Tronco');ellipsoid(x,y,195,125,115,155,C.green,'Copa simples')}
 for(let i=0;i<5;i++)cylinder(1180+i*115,900,70,22,22,140,C.wood,'Pilar do píer');
 // Connected avenue grid and clearly painted bicycle lanes.
-box(650,0,27,5000,740,8,'#292d32','Avenida principal ampliada');
+box(-1300,0,27,15000,740,8,'#292d32','Avenida principal ampliada');
 const boulevardCrossingXs=[-800,1000,2800];
 for(let i=0;i<18;i++){const dashX=-700+i*300;if(boulevardCrossingXs.some(x=>Math.abs(dashX-x)<600))continue;box(dashX,0,31,64,2,5,'#d6a22f','Marca amarela tracejada da avenida')}
 for(const side of [-1,1]){
