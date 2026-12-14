@@ -408,10 +408,6 @@ function addCutawayRoom(building,floorIndex,dimensions,roomKind='residencial',fl
  const [w,d]=dimensions,roomStart=boxes.length,x=building.x,y=building.y,z=building.floors[floorIndex].z;
  const edge='#c8b99c',plankA='#96734f',plankB='#aa855d',trim='#e5d8c0';
  box(x,y,z+3,w-22,d-22,6,'#806348',`Piso estrutural ${building.category}`);
- // Every cutaway floor gets its own visible stair connection, aligned in the same stairwell across levels.
- const stairCount=14,stairWidth=Math.max(38,Math.min(92,w*.20)),stairDepth=Math.max(8,Math.min(24,d*.035)),hasUpper=floorIndex<building.floors.length-1,adjacentIndex=hasUpper?floorIndex+1:Math.max(0,floorIndex-1),floorDelta=building.floors.length>1?Math.abs(building.floors[adjacentIndex].z-z):180,stairRise=Math.max(150,floorDelta),stairDirection=hasUpper?1:-1,stairRun=Math.min(d*.48,Math.max(92,stairWidth*2.35)),stairX=x+w*.29,stairStartY=y-d*.31;
- for(let step=0;step<stairCount;step++){const t=(step+.5)/stairCount;box(stairX,stairStartY+stairRun*t,z+stairDirection*stairRise*t+8,stairWidth,stairDepth,12,step%2?'#8b6848':'#a17a54',`Escada ${building.category} · andar ${floorIndex+1} · degrau ${step+1}`)}
- for(const side of [-1,1])for(const post of [0,3,6,9,12,13]){const t=(post+.5)/stairCount;box(stairX+side*(stairWidth*.54),stairStartY+stairRun*t,z+stairDirection*stairRise*t+34,4,4,52,'#70533b',`Corrimão escada ${building.category} · andar ${floorIndex+1}`)}
  // Repeating plank seams and a woven central rug imply wood grain/textile without claiming real texture maps.
  const plankCount=Math.max(5,Math.min(14,Math.floor(w/25)));
  for(let i=0;i<plankCount;i++)box(x-w/2+12+(w-24)*(i+.5)/plankCount,y,z+7,1.5,d-28,2,i%2?plankA:plankB,`Veio/painel piso ${building.category}`);
@@ -444,7 +440,7 @@ function addCutawayRoom(building,floorIndex,dimensions,roomKind='residencial',fl
   for(const side of [-1,1])box(x-w*.30+side*w*.12,y+d*.08,z+28,18,18,8,'#685039',`Cadeira ${building.category}`);
  }
  // Every registered floor receives a stair flight in a consistent corner; single-storey buildings get a short access stair to the roof/mezzanine.
- const stairCount=14,stairWidth=Math.max(38,Math.min(92,w*.20)),stairDepth=Math.max(8,Math.min(24,d*.035)),hasUpper=floorIndex<building.floors.length-1,adjacentIndex=hasUpper?floorIndex+1:Math.max(0,floorIndex-1),stairRise=building.floors.length>1?Math.max(150,Math.abs(building.floors[adjacentIndex].z-z)):180,stairDirection=hasUpper?1:-1,stairRun=Math.min(d*.48,Math.max(92,stairWidth*2.35)),stairX=x+w*.29,stairStartY=y-d*.31;
+ const stairCount=14,stairWidth=Math.max(38,Math.min(92,w*.20)),stairDepth=Math.max(8,Math.min(24,d*.035)),hasUpper=floorIndex<building.floors.length-1,adjacentIndex=hasUpper?floorIndex+1:Math.max(0,floorIndex-1),stairRise=building.floors.length>1?Math.max(150,Math.abs(building.floors[adjacentIndex].z-z)):180,stairDirection=hasUpper||building.floors.length===1?1:-1,stairRun=Math.min(d*.48,Math.max(92,stairWidth*2.35)),stairX=x+w*.29,stairStartY=y-d*.31;
  for(let step=0;step<stairCount;step++){const t=(step+.5)/stairCount,idx=boxes.length;box(stairX,stairStartY+stairRun*t,z+stairDirection*stairRise*t+8,stairWidth,stairDepth,12,step%2?'#8b6848':'#a17a54',`Escada ${building.category} · andar ${floorIndex+1} · degrau ${step+1}`);boxes[idx]._cutawayOnly=true}
  for(const side of [-1,1])for(const post of [0,3,6,9,12,13]){const t=(post+.5)/stairCount,idx=boxes.length;box(stairX+side*(stairWidth*.54),stairStartY+stairRun*t,z+stairDirection*stairRise*t+34,4,4,52,'#70533b',`Corrimão escada ${building.category} · andar ${floorIndex+1}`);boxes[idx]._cutawayOnly=true}
  // Lighting, framed art, plant and radiator/details make the room read as a finished usable interior.
