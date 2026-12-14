@@ -807,11 +807,11 @@ function draw(){let now=performance.now();let dt=Math.min(.05,(now-last)/1000);l
 if(!interiorMode){ctx.fillStyle=mixHex('#101727','#c99c79',dayAmount);ctx.fillRect(0,H*.55,W,H*.45);if(twilightAmount>.01){ctx.fillStyle=`rgba(226,116,71,${.20*twilightAmount})`;ctx.fillRect(0,H*.55,W,H*.17)}}
 // Draw the map-sized floor first. Painter sorting by average depth is not reliable
 // for large coplanar surfaces, so road tops are rendered later in explicit layers.
-if(!interiorMode){
 const ground=boxes.find(o=>o.name==='Piso amplo'),parkGround=boxes.find(o=>o.name==='Parque de diversões - gramado');
+const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name);
+if(!interiorMode){
 if(ground)for(const f of renderBox(ground))f.draw?f.draw():poly(f.pts,f.col);
 if(parkGround)for(const f of renderBox(parkGround))f.draw?f.draw():poly(f.pts,f.col);
-const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name);
 function drawSurfaceTop(o){if(!visibleObject(o,CAM))return;const x=o.x,y=o.y,z=o.z+o.sz/2,sx=o.sx/2,sy=o.sy/2;poly([V(x-sx,y-sy,z),V(x+sx,y-sy,z),V(x+sx,y+sy,z),V(x-sx,y+sy,z)],o.color)}
 const road=isRoadSurface;
 // Paint road surfaces first. The scene/building painter pass comes afterwards so asphalt cannot overlay houses.
