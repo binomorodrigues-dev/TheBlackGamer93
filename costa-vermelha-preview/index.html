@@ -9,9 +9,9 @@
 </style></head><body>
 <canvas id="view" aria-label="Prévia 3D explorável da Costa Vermelha"></canvas><div class="fade"></div>
 <div class="top"><strong>COSTA VERMELHA · PRÉVIA HTML</strong><span>Prévia explorável · manhã, tarde, entardecer e noite em ciclo rápido de 90 s · independente da Unreal.</span></div>
-<div class="hint">WASD mover · Shift correr · Espaço pular · I: vista interna · N outro imóvel · [ / ] pavimento · Esc sair<br>Mouse: girar câmera · No interior: botões de zoom · Celular: arraste à direita</div>
+<div class="hint">WASD mover · Shift correr · Espaço pular · I: vista interna · N outro imóvel · [ / ] pavimento · Esc sair<br>Mouse: girar câmera · Interior: Z aproximar, X afastar, 0 restaurar zoom · Celular: arraste à direita</div>
 <div class="status" id="status">Câmera acompanhando · exploração livre</div>
-<div class="interiorNav" id="interiorNav"><select id="selectCategory" aria-label="Filtrar tipo de imóvel"><option value="todos">Todos os interiores</option><option value="casa">Casas</option><option value="mansao">Mansões</option><option value="predio">Prédios</option><option value="torre">Torres</option><option value="parque">Parque</option><option value="comercial">Comércio inicial</option></select><input id="searchBuilding" class="searchBuilding" type="search" aria-label="Buscar imóvel pelo nome" placeholder="Buscar nome…" autocomplete="off"><select id="selectBuilding" aria-label="Escolher imóvel"></select><button id="prevFloor" aria-label="Andar anterior">− andar</button><button id="nextFloor" aria-label="Próximo andar">+ andar</button><button id="previousBuilding" aria-label="Imóvel anterior">ANTERIOR</button><button id="nextBuilding" aria-label="Próximo imóvel">PRÓXIMO</button><button id="closeInterior" aria-label="Sair do interior">SAIR</button><button id="zoomOut" aria-label="Afastar câmera">− zoom</button><span id="zoomValue" class="zoomValue" aria-live="polite">100%</span><button id="zoomIn" aria-label="Aproximar câmera">+ zoom</button><button id="zoomReset" aria-label="Restaurar distância da câmera">RESTAURAR</button><span id="filterNote" class="filterNote" aria-live="polite"></span></div>
+<div class="interiorNav" id="interiorNav"><select id="selectCategory" aria-label="Filtrar tipo de imóvel"><option value="todos">Todos os interiores</option><option value="casa">Casas</option><option value="mansao">Mansões</option><option value="predio">Prédios</option><option value="torre">Torres</option><option value="parque">Parque</option><option value="comercial">Comércio inicial</option></select><input id="searchBuilding" class="searchBuilding" type="search" aria-label="Buscar imóvel pelo nome" placeholder="Buscar nome…" autocomplete="off"><select id="selectBuilding" aria-label="Escolher imóvel"></select><select id="selectFloor" aria-label="Escolher pavimento"></select><button id="prevFloor" aria-label="Andar anterior">− andar</button><button id="nextFloor" aria-label="Próximo andar">+ andar</button><button id="previousBuilding" aria-label="Imóvel anterior">ANTERIOR</button><button id="nextBuilding" aria-label="Próximo imóvel">PRÓXIMO</button><button id="closeInterior" aria-label="Sair do interior">SAIR</button><button id="zoomOut" aria-label="Afastar câmera">− zoom</button><span id="zoomValue" class="zoomValue" aria-live="polite">100%</span><button id="zoomIn" aria-label="Aproximar câmera">+ zoom</button><button id="zoomReset" aria-label="Restaurar distância da câmera">RESTAURAR</button><span id="filterNote" class="filterNote" aria-live="polite"></span></div>
 <div class="mobileNote">Analógico corrigido: esquerda/direita e frente/trás · arraste a tela para girar</div>
 <div class="mobile"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><div class="buttons"><button class="btn run" id="run">CORRER</button><button class="btn interior" id="interiorButton">INTERIOR</button><button class="btn jump" id="jump">PULAR</button></div></div>
 <script>
@@ -827,7 +827,7 @@ if(!interiorMode){drawNightLighting();drawBikeLaneMarkings();drawWaterMotion();d
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
 function update(dt){if(!interiorMode){let fx=0,side=0;if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyD||keys.ArrowRight)side+=1;if(keys.KeyA||keys.ArrowLeft)side-=1;fx+=joy.y;side+=joy.x;let l=Math.hypot(fx,side);if(l>1){fx/=l;side/=l}moveX=fx;moveY=side;sprinting=!!keys.ShiftLeft||!!keys.ShiftRight||runTouch;let speed=sprinting?1100:700;if(l>.02){let forward=camYaw,dx=Math.cos(forward)*fx-Math.sin(forward)*side,dy=Math.sin(forward)*fx+Math.cos(forward)*side;let n=Math.hypot(dx,dy)||1;player.x+=dx/n*speed*dt;player.y+=dy/n*speed*dt;player.dir=Math.atan2(dy,dx)}if(jumping){player.z+=player.vz*dt;player.vz-=980*dt;if(player.z<=0){player.z=0;player.vz=0;jumping=false}}player.x=Math.max(-12500*MAP_SCALE_X,Math.min(12500*MAP_SCALE_X,player.x));player.y=Math.max(-11800*MAP_SCALE_Y,Math.min(11800*MAP_SCALE_Y,player.y));}else{moveX=moveY=0;}document.getElementById('interiorNav').classList.toggle('visible',interiorMode);document.body.classList.toggle('interior-active',interiorMode);statusElapsed+=dt;if(statusElapsed>=.12){statusElapsed%=.12;const nextStatus=interiorMode?`Corte interior isolado · ${selectedInterior.category} · ${selectedInterior.floors[selectedInterior.floorIndex].label} · materiais aproximados`:`${sprinting?'Correndo':'Caminhando'} · ${timeOfDay} · ${Math.round(player.x)} / ${Math.round(player.y)} uu · água apenas visual`;if(nextStatus!==lastStatusText){status.textContent=nextStatus;lastStatusText=nextStatus}}}
 const buildingSelect=document.getElementById('selectBuilding'),categorySelect=document.getElementById('selectCategory'),searchBuilding=document.getElementById('searchBuilding'),filterNote=document.getElementById('filterNote');
-const prevFloorButton=document.getElementById('prevFloor'),nextFloorButton=document.getElementById('nextFloor');
+const prevFloorButton=document.getElementById('prevFloor'),nextFloorButton=document.getElementById('nextFloor'),floorSelect=document.getElementById('selectFloor');
 const zoomOutButton=document.getElementById('zoomOut'),zoomInButton=document.getElementById('zoomIn'),zoomResetButton=document.getElementById('zoomReset'),zoomValue=document.getElementById('zoomValue');
 function setInteriorZoom(value){interiorZoom=Math.round(Math.max(.6,Math.min(1.6,value))*10)/10;zoomValue.textContent=`${Math.round(interiorZoom*100)}%`;zoomOutButton.disabled=interiorZoom<=.6;zoomInButton.disabled=interiorZoom>=1.6;zoomResetButton.disabled=interiorZoom===1;}
 const categoryCounts={};
@@ -849,11 +849,12 @@ function syncInteriorControls(){
  if(!interiorMode||!selectedInterior)return;
  buildingSelect.value=String(selectedInterior.id);
  const position=visibleBuildings.findIndex(b=>b.id===selectedInterior.id);
- filterNote.textContent=position<0?`${visibleBuildings.length} encontrados`: `${position+1} de ${visibleBuildings.length} · ${selectedInterior.floors[selectedInterior.floorIndex].label}`;
+ filterNote.textContent=position<0?'Nenhum imóvel encontrado · exibindo o último selecionado': `${position+1} de ${visibleBuildings.length} · Pavimento ${selectedInterior.floorIndex+1}/${selectedInterior.floors.length}: ${selectedInterior.floors[selectedInterior.floorIndex].label}`;
+ floorSelect.value=String(selectedInterior.floorIndex);
  prevFloorButton.disabled=selectedInterior.floorIndex===0;
  nextFloorButton.disabled=selectedInterior.floorIndex>=selectedInterior.floors.length-1;
 }
-function chooseInterior(building){if(!building)return;selectedInterior={...building,floorIndex:0};syncInteriorControls();}
+function chooseInterior(building){if(!building)return;selectedInterior={...building,floorIndex:0};floorSelect.replaceChildren();selectedInterior.floors.forEach((floor,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=`${index+1}/${selectedInterior.floors.length} · ${floor.label}`;floorSelect.appendChild(option);});floorSelect.disabled=selectedInterior.floors.length<2;syncInteriorControls();}
 function enterInterior(){
  if(!interiorBuildings.length)return;
  const nearest=interiorBuildings.reduce((best,b)=>{const d=Math.hypot(b.x*MAP_SCALE_X-player.x,b.y*MAP_SCALE_Y-player.y);return !best||d<best.d?{b,d}:best},null);
@@ -866,12 +867,12 @@ function moveBuilding(direction){if(!interiorMode||!selectedInterior||!visibleBu
 function nextBuilding(){moveBuilding(1);}
 function startJump(){if(!interiorMode&&!jumping){jumping=true;player.vz=480}}
 addEventListener('keydown',e=>{
- if(e.target===buildingSelect||e.target===categorySelect||e.target===searchBuilding)return;
+ if(e.target===buildingSelect||e.target===categorySelect||e.target===searchBuilding||e.target===floorSelect||e.ctrlKey||e.altKey||e.metaKey)return;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(e.repeat&&['KeyI','KeyN','BracketLeft','BracketRight','Escape','KeyR'].includes(e.code))return;
  if(e.code==='KeyR'){if(interiorMode)exitInterior();player.x=-650*MAP_SCALE_X;player.y=0;player.z=0;player.vz=0;jumping=false;camYaw=-.22;camPitch=.37;return;}
  if(e.code==='KeyI'){if(interiorMode)exitInterior();else enterInterior();return;}
- if(interiorMode){if(e.code==='KeyN')nextBuilding();else if(e.code==='BracketRight')changeFloor(1);else if(e.code==='BracketLeft')changeFloor(-1);else if(e.code==='Escape')exitInterior();return;}
+ if(interiorMode){if(e.code==='KeyN')nextBuilding();else if(e.code==='BracketRight')changeFloor(1);else if(e.code==='BracketLeft')changeFloor(-1);else if(e.code==='KeyZ')setInteriorZoom(interiorZoom+.1);else if(e.code==='KeyX')setInteriorZoom(interiorZoom-.1);else if(e.code==='Digit0'||e.code==='Numpad0')setInteriorZoom(1);else if(e.code==='Escape')exitInterior();return;}
  keys[e.code]=true;if(e.code==='Space')startJump();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
@@ -881,6 +882,7 @@ function applyBuildingFilter(){const prior=selectedInterior&&selectedInterior.id
 categorySelect.addEventListener('change',applyBuildingFilter);
 searchBuilding.addEventListener('input',applyBuildingFilter);
 buildingSelect.addEventListener('change',()=>chooseInterior(visibleBuildings.find(b=>String(b.id)===buildingSelect.value)));
+floorSelect.addEventListener('change',()=>{if(!interiorMode||!selectedInterior)return;const index=Number(floorSelect.value);if(Number.isInteger(index)&&index>=0&&index<selectedInterior.floors.length){selectedInterior.floorIndex=index;syncInteriorControls();}});
 prevFloorButton.addEventListener('click',()=>changeFloor(-1));nextFloorButton.addEventListener('click',()=>changeFloor(1));
 zoomOutButton.addEventListener('click',()=>setInteriorZoom(interiorZoom-.1));zoomInButton.addEventListener('click',()=>setInteriorZoom(interiorZoom+.1));zoomResetButton.addEventListener('click',()=>setInteriorZoom(1));
 document.getElementById('previousBuilding').addEventListener('click',()=>moveBuilding(-1));document.getElementById('nextBuilding').addEventListener('click',nextBuilding);document.getElementById('closeInterior').addEventListener('click',exitInterior);
