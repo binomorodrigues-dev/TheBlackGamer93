@@ -830,7 +830,8 @@ const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Cic
 const roadPrimary=boxes.filter(o=>/Avenida principal ampliada|Rua transversal conectada/.test(o.name));
 const roadSecondary=boxes.filter(o=>/Ciclovia protegida|Calçada ampla da avenida/.test(o.name));
 const roadDetails=boxes.filter(o=>/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|Marca amarela tracejada da avenida|BoulevardDash_/.test(o.name));
-const exteriorDoorRenderObjects=boxes.filter(o=>!o._cutawayOnly&&/porta|door/i.test(o.name||''));\nconst exteriorRenderObjects=boxes.filter(o=>!o._cutawayOnly&&!/porta|door/i.test(o.name||'')&&o!==ground&&o!==parkGround&&!isWaterSurface(o)&&!isRoadSurface(o)&&!/^Marca amarela tracejada da avenida$/.test(o.name||''));
+const exteriorDoorRenderObjects=boxes.filter(o=>!o._cutawayOnly&&/porta|door/i.test(o.name||''));
+const exteriorRenderObjects=boxes.filter(o=>!o._cutawayOnly&&!/porta|door/i.test(o.name||'')&&o!==ground&&o!==parkGround&&!isWaterSurface(o)&&!isRoadSurface(o)&&!/^Marca amarela tracejada da avenida$/.test(o.name||''));
 // Keep very large and long objects in every neighborhood so a road is not lost when its center is far away.
 const exteriorSpatialBuckets=new Map(),SPATIAL_CELL=3500,SPATIAL_RADIUS=9000,spatialLarge=[];
 const spatialLayers=[roadPrimary,roadSecondary,roadDetails,exteriorRenderObjects];
