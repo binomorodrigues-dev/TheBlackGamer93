@@ -798,9 +798,9 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
     // Split non-colliding water around the boulevard's complete local Y footprint (±370).
     // This prevents the large blue plane from being painter-sorted over road/crosswalk surfaces.
     AddPrimitive(CubeMesh, TEXT("CoastalWaterSouth"), FVector(1840.0f, -385.0f, 26.0f),
-        FVector(7.0f, 0.15f, 0.012f), Water, false);
+        FVector(14.0f, 0.30f, 0.012f), Water, false);
     AddPrimitive(CubeMesh, TEXT("CoastalWaterNorth"), FVector(1840.0f, 1285.0f, 26.0f),
-        FVector(7.0f, 9.15f, 0.012f), Water, false);
+        FVector(14.0f, 18.30f, 0.012f), Water, false);
     for(int32 WaterBand=0;WaterBand<4;++WaterBand)
         AddPrimitive(CubeMesh,*FString::Printf(TEXT("CoastalWaterGlintBand_%02d"),WaterBand+1),FVector(1840.0f,760.0f+WaterBand*90.0f,28.0f),FVector(6.5f,0.07f,0.008f),FLinearColor(0.12f+WaterBand*0.015f,0.38f+WaterBand*0.02f,0.47f+WaterBand*0.02f),false);
     AddPrimitive(CubeMesh, TEXT("BeachBoardwalk"), FVector(1380.0f, 700.0f, 39.0f),
