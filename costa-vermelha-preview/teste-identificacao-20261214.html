@@ -849,7 +849,7 @@ function syncInteriorControls(){
  if(!interiorMode||!selectedInterior)return;
  buildingSelect.value=String(selectedInterior.id);
  const position=visibleBuildings.findIndex(b=>b.id===selectedInterior.id);
- selectedName.textContent=`${selectedInterior.displayLabel} · ${selectedInterior.category}`;
+ selectedName.textContent=`Imóvel: ${selectedInterior.displayLabel}`;
  selectedName.title=selectedName.textContent;
  filterNote.textContent=position<0?'Nenhum imóvel encontrado · exibindo o último selecionado': `${position+1} de ${visibleBuildings.length} · Pavimento ${selectedInterior.floorIndex+1}/${selectedInterior.floors.length}: ${selectedInterior.floors[selectedInterior.floorIndex].label}`;
  floorSelect.value=String(selectedInterior.floorIndex);
