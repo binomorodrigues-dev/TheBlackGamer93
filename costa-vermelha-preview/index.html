@@ -662,6 +662,7 @@ function addResidentialInterior(x,y,footprint,height,index,tone='#d7c7a5'){
 function toneForInterior(index){return index%3===0?'#d8c9ae':index%3===1?'#d6c7b0':'#d5c3a3'}
 function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
  const footprint=s*3.8,height=s*4.8;
+ const interiorStart=boxes.length;
  addResidentialInterior(x,y,footprint,height,address);
  const cutawayEnd=boxes.length;
  for(let k=interiorStart;k<cutawayEnd;k++)boxes[k]._cutawayOnly=true;
