@@ -837,9 +837,10 @@ for(const building of interiorBuildings){
  building.filterGroup=building.zone==='parque'?'parque':building.category==='casa'?'casa':building.category.startsWith('mansão')?'mansao':building.category==='torre urbana'?'torre':building.category.startsWith('prédio')?'predio':'comercial';
 }
 let visibleBuildings=interiorBuildings.slice();
+function normalizeSearch(text){return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');}
 function refreshBuildingOptions(){
- const category=categorySelect.value,query=searchBuilding.value.trim().toLocaleLowerCase('pt-BR');
- visibleBuildings=interiorBuildings.filter(b=>(category==='todos'||b.filterGroup===category)&&(!query||b.displayLabel.toLocaleLowerCase('pt-BR').includes(query)||b.category.toLocaleLowerCase('pt-BR').includes(query)));
+ const category=categorySelect.value,query=normalizeSearch(searchBuilding.value.trim());
+ visibleBuildings=interiorBuildings.filter(b=>(category==='todos'||b.filterGroup===category)&&(!query||normalizeSearch(b.displayLabel).includes(query)||normalizeSearch(b.category).includes(query)));
  buildingSelect.replaceChildren();
  for(const building of visibleBuildings){const option=document.createElement('option');option.value=String(building.id);option.textContent=building.displayLabel;buildingSelect.appendChild(option);}
  buildingSelect.disabled=visibleBuildings.length===0;
@@ -856,7 +857,7 @@ function chooseInterior(building){if(!building)return;selectedInterior={...build
 function enterInterior(){
  if(!interiorBuildings.length)return;
  const nearest=interiorBuildings.reduce((best,b)=>{const d=Math.hypot(b.x*MAP_SCALE_X-player.x,b.y*MAP_SCALE_Y-player.y);return !best||d<best.d?{b,d}:best},null);
- categorySelect.value='todos';refreshBuildingOptions();savedExteriorCamera={yaw:camYaw,pitch:camPitch};keys={};joy.x=joy.y=0;runTouch=false;
+ categorySelect.value='todos';searchBuilding.value='';refreshBuildingOptions();savedExteriorCamera={yaw:camYaw,pitch:camPitch};keys={};joy.x=joy.y=0;runTouch=false;
  document.getElementById('knob').style.transform='';interiorMode=true;setInteriorZoom(1);chooseInterior(nearest.b);camYaw=.25;camPitch=.72;
 }
 function exitInterior(){interiorMode=false;selectedInterior=null;keys={};if(savedExteriorCamera){camYaw=savedExteriorCamera.yaw;camPitch=savedExteriorCamera.pitch;savedExteriorCamera=null;}}
@@ -876,8 +877,9 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false});
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){let dx=e.clientX-drag.x,dy=e.clientY-drag.y;camYaw-=dx*.006;camPitch=Math.max(.12,Math.min(.85,camPitch+dy*.003));drag.x=e.clientX;drag.y=e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 const joyEl=document.getElementById('joy'),knob=document.getElementById('knob');let joyId=null;function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=38,l=Math.hypot(dx,dy);if(l>max){dx*=max/l;dy*=max/l}joy.x=-dx/max;joy.y=-dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}joyEl.addEventListener('pointerdown',e=>{if(interiorMode)return;joyId=e.pointerId;joyEl.setPointerCapture(joyId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(!interiorMode&&e.pointerId===joyId)joyMove(e)});function joyEnd(){joyId=null;joy.x=joy.y=0;knob.style.transform=''}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
-categorySelect.addEventListener('change',()=>{const prior=selectedInterior&&selectedInterior.id;refreshBuildingOptions();const chosen=visibleBuildings.find(b=>b.id===prior)||visibleBuildings[0];chooseInterior(chosen);});
-searchBuilding.addEventListener('input',()=>{const prior=selectedInterior&&selectedInterior.id;refreshBuildingOptions();const chosen=visibleBuildings.find(b=>b.id===prior)||visibleBuildings[0];chooseInterior(chosen);});
+function applyBuildingFilter(){const prior=selectedInterior&&selectedInterior.id;refreshBuildingOptions();const found=visibleBuildings.find(b=>b.id===prior);if(found){syncInteriorControls();}else if(visibleBuildings.length){chooseInterior(visibleBuildings[0]);}else{filterNote.textContent='Nenhum imóvel encontrado · exibindo o último selecionado';}}
+categorySelect.addEventListener('change',applyBuildingFilter);
+searchBuilding.addEventListener('input',applyBuildingFilter);
 buildingSelect.addEventListener('change',()=>chooseInterior(visibleBuildings.find(b=>String(b.id)===buildingSelect.value)));
 prevFloorButton.addEventListener('click',()=>changeFloor(-1));nextFloorButton.addEventListener('click',()=>changeFloor(1));
 zoomOutButton.addEventListener('click',()=>setInteriorZoom(interiorZoom-.1));zoomInButton.addEventListener('click',()=>setInteriorZoom(interiorZoom+.1));zoomResetButton.addEventListener('click',()=>setInteriorZoom(1));
