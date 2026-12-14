@@ -873,7 +873,7 @@ function nextBuilding(){moveBuilding(1);}
 function startJump(){if(!interiorMode&&!jumping){jumping=true;player.vz=480}}
 addEventListener('keydown',e=>{
  if(e.target===buildingSelect||e.target===categorySelect||e.target===searchBuilding||e.target===floorSelect||e.ctrlKey||e.altKey||e.metaKey)return;
- if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.code))e.preventDefault();
+ if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)||(interiorMode&&['Home','End'].includes(e.code)))e.preventDefault();
  if(e.repeat&&['KeyI','KeyN','BracketLeft','BracketRight','Escape','KeyR','KeyC'].includes(e.code))return;
  if(e.code==='KeyR'){if(interiorMode)exitInterior();player.x=-650*MAP_SCALE_X;player.y=0;player.z=0;player.vz=0;jumping=false;camYaw=-.22;camPitch=.37;return;}
  if(e.code==='KeyI'){if(interiorMode)exitInterior();else enterInterior();return;}
