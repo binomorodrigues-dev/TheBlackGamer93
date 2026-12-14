@@ -110,7 +110,8 @@ for(let i=0;i<9;i++){let x=180+i*145,side=i%2===0?1:-1,y=side*(470+(i%3)*35);cyl
 for(let i=0;i<5;i++)cylinder(1180+i*115,900,70,22,22,140,C.wood,'Pilar do píer');
 // Connected avenue grid and clearly painted bicycle lanes.
 box(650,0,27,5000,740,8,'#292d32','Avenida principal ampliada');
-for(let i=0;i<17;i++)box(-550+i*150,0,31,96,10,6,'#d6a22f','Marca amarela tracejada da avenida');
+const boulevardCrossingXs=[-800,1000,2800];
+for(let i=0;i<18;i++){const dashX=-700+i*300;if(boulevardCrossingXs.some(x=>Math.abs(dashX-x)<600))continue;box(dashX,0,31,64,2,5,'#d6a22f','Marca amarela tracejada da avenida')}
 for(const side of [-1,1]){
   // Leave a clear, full-width opening in the cycleway/sidewalk overlays at each
   // north-south junction. Asphalt remains underneath; crossings stay open visually.
@@ -167,14 +168,13 @@ for(let row=0;row<signStreetYs.length;row++){const x=-3850,y=signStreetYs[row]+3
 }
 
 // Zebra crossings span the main boulevard and protected cycle tracks at real grid junctions.
-const boulevardCrossingXs=[-800,1000,2800];
 for(const x of boulevardCrossingXs){
  for(const side of [-1,1])box(x+side*150,0,38,8,660,4,C.white,'Linha de retenção avenida');
- for(let stripe=-3;stripe<=3;stripe++)box(x+stripe*28,0,38,14,680,4,'#e8e5d8','Faixa de pedestres da avenida');
+ for(let stripe=-3;stripe<=3;stripe++)box(x+stripe*42,0,38,8,680,4,'#e8e5d8','Faixa de pedestres da avenida');
  for(const side of [-1,1]){
-  box(x,side*370,48,130,30,4,'#d5bf8d','Piso tátil de aproximação');
-  for(let i=-2;i<=2;i++)box(x+i*20,side*370,51,5,18,3,'#887d63','Ranhura tátil da calçada');
-  for(const dx of [-40,-20,0,20,40])for(const dy of [-8,0,8])ellipsoid(x+dx,side*370+dy,54,7,7,6,'#8b7751','Ponto tátil em relevo');
+  box(x,side*370,48,48,12,4,'#d5bf8d','Piso tátil de aproximação');
+  for(let i=-2;i<=2;i++)box(x+i*8,side*370,51,2,8,2,'#887d63','Ranhura tátil da calçada');
+  for(const dx of [-16,-8,0,8,16])for(const dy of [-3,0,3])ellipsoid(x+dx,side*370+dy,54,3,3,3,'#8b7751','Ponto tátil em relevo');
  }
 }
 
@@ -816,11 +816,16 @@ function updateDayNight(dt){const phase=((performance.now()-dayCycleStart)/1000)
 const nightLampLocal=[];for(const x of avenueLampXs)for(const side of [-1,1])nightLampLocal.push([x,(side*468-side*78),510,1150]);for(const x of busShelterXs)for(const side of [-1,1])nightLampLocal.push([x,side*430,225,480]);for(let i=0;i<8;i++){const x=[9800,11200][Math.floor(i/4)]+(i%2===0?-330:330),y=[-3900,3300][Math.floor((i%4)/2)];nightLampLocal.push([x+102,y,450,900])}for(let i=0;i<7;i++)nightLampLocal.push([-3600+i*1200,8250,270,720]);for(const y of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const x of [-3500,3500])nightLampLocal.push([x+78,y+330,370,720]);for(const collectorY of [-12800,5000])for(let i=0;i<7;i++)for(const side of [-1,1])nightLampLocal.push([-10800+i*3600,collectorY+side*465,440,820]);for(const x of [-9800,-11200,-12600])for(let row=0;row<4;row++){const side=row%2===0?-1:1;nightLampLocal.push([x+340,-9900+row*4200+side*465,440,760])}for(let i=0;i<8;i++){const x=[9800,11200][Math.floor(i/4)]+(i%2===0?-330:330),y=[-3900,3300][Math.floor((i%4)/2)];nightLampLocal.push([x+102,y,125,420])}
 function drawNightLighting(){if(twilightAmount>.01){const warm=ctx.createLinearGradient(0,H*.22,0,H*.72);warm.addColorStop(0,`rgba(239,132,82,${.12*twilightAmount})`);warm.addColorStop(1,'rgba(255,198,126,0)');ctx.fillStyle=warm;ctx.fillRect(0,H*.18,W,H*.6)}if(nightAmount<=.01)return;ctx.fillStyle=`rgba(4,8,22,${.50*nightAmount})`;ctx.fillRect(0,0,W,H);for(const [x,y,z,radius] of nightLampLocal){const p=project(V(x*MAP_SCALE_X,y*MAP_SCALE_Y,z),CAM);if(!p)continue;const r=Math.max(3,Math.min(140,radius*p.k*CAM.focal/700*.42));const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,`rgba(255,219,151,${.48*nightAmount})`);g.addColorStop(.25,`rgba(255,187,93,${.22*nightAmount})`);g.addColorStop(1,'rgba(255,171,78,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.fillStyle=`rgba(255,238,195,${.92*nightAmount})`;ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(1,r*.085),Math.max(1,r*.055),0,0,Math.PI*2);ctx.fill()}}
 const ground=boxes.find(o=>o.name==='Piso amplo'),parkGround=boxes.find(o=>o.name==='Parque de diversões - gramado');
-const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name);
+const isWaterSurface=o=>/^(Superfície visual de água|Reflexo linear da água costeira)/.test(o.name||'');
+const waterRenderObjects=boxes.filter(o=>!o._cutawayOnly&&isWaterSurface(o));
+const avenuePaintObjects=boxes.filter(o=>/^(Marca amarela tracejada da avenida|Linha de retenção avenida|Faixa de pedestres da avenida|Piso tátil de aproximação|Ranhura tátil da calçada|Ponto tátil em relevo)$/.test(o.name||''));
+const isRoadSurface=o=>/Avenida principal ampliada|Rua transversal conectada|Ciclovia protegida|Calçada ampla da avenida|Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|Marca amarela tracejada da avenida|Piso tátil de aproximação|Ranhura tátil da calçada|Ponto tátil em relevo|BoulevardDash_/.test(o.name);
+// Water and its reflections are an underlay, never a late depth-sorted object. This prevents coastal water from painting across streets.
+
 const roadPrimary=boxes.filter(o=>/Avenida principal ampliada|Rua transversal conectada/.test(o.name));
 const roadSecondary=boxes.filter(o=>/Ciclovia protegida|Calçada ampla da avenida/.test(o.name));
-const roadDetails=boxes.filter(o=>/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|BoulevardDash_/.test(o.name));
-const exteriorRenderObjects=boxes.filter(o=>!o._cutawayOnly&&o!==ground&&o!==parkGround&&!isRoadSurface(o));
+const roadDetails=boxes.filter(o=>/Faixa de separação da ciclovia|Limite interno da ciclovia|Eixo da avenida|Marcação de rua transversal|Faixa de pedestres|Marca amarela tracejada da avenida|BoulevardDash_/.test(o.name));
+const exteriorRenderObjects=boxes.filter(o=>!o._cutawayOnly&&o!==ground&&o!==parkGround&&!isWaterSurface(o)&&!isRoadSurface(o)&&!/^Marca amarela tracejada da avenida$/.test(o.name||''));
 // Keep very large and long objects in every neighborhood so a road is not lost when its center is far away.
 const exteriorSpatialBuckets=new Map(),SPATIAL_CELL=3500,SPATIAL_RADIUS=9000,spatialLarge=[];
 const spatialLayers=[roadPrimary,roadSecondary,roadDetails,exteriorRenderObjects];
@@ -841,7 +846,7 @@ if(ground)for(const f of renderBox(ground))paintFace(f);
 if(parkGround)for(const f of renderBox(parkGround))paintFace(f);
 function drawSurfaceTop(o){if(!visibleObject(o,CAM))return;const x=o.x,y=o.y,z=o.z+o.sz/2,sx=o.sx/2,sy=o.sy/2;poly([V(x-sx,y-sy,z),V(x+sx,y-sy,z),V(x+sx,y+sy,z),V(x-sx,y+sy,z)],o.color)}
 // Paint road surfaces first. The scene/building painter pass comes afterwards so asphalt cannot overlay houses.
-nearbyExterior=getNearbyExteriorObjects();for(const o of roadPrimary)drawSurfaceTop(o);for(const o of roadSecondary)drawSurfaceTop(o);for(const o of nearbyExterior[2])drawSurfaceTop(o);
+nearbyExterior=getNearbyExteriorObjects();for(const o of waterRenderObjects)drawSurfaceTop(o);for(const o of roadPrimary)drawSurfaceTop(o);for(const o of roadSecondary)drawSurfaceTop(o);for(const o of nearbyExterior[2])drawSurfaceTop(o);for(const o of avenuePaintObjects)drawSurfaceTop(o);
 }
 // In isolated cutaway mode paint broad room floors before furniture: centroid-depth sorting alone can hide raised objects under a map-scaled slab.
 let items=[],interiorFloors=[];const renderObjects=interiorMode?(interiorRenderObjects.get(`${selectedInterior.id}:${selectedInterior.floorIndex}`)||[]):nearbyExterior[3];if(!interiorMode){const nearSet=getNearObjectSet(nearbyExterior);for(const landmark of distantLandmarks)if(!nearSet.has(landmark)&&visibleObject(landmark,CAM))for(const f of renderBox(landmark))items.push(f)}for(const o of renderObjects){if(!visibleObject(o,CAM))continue;const isInteriorFloor=interiorMode&&/^(Piso estrutural|Veio\/painel piso|Rodape sala|Tapete decorativo|Trama tapete)/.test(o.name);for(const f of renderBox(o))(isInteriorFloor?interiorFloors:items).push(f)}interiorFloors.sort((a,b)=>b.depth-a.depth);for(const f of interiorFloors)paintFace(f);items.sort((a,b)=>b.depth-a.depth);for(const f of items)paintFace(f);
