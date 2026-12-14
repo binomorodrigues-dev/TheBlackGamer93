@@ -889,7 +889,7 @@ buildingSelect.addEventListener('change',()=>chooseInterior(visibleBuildings.fin
 floorSelect.addEventListener('change',()=>{if(!interiorMode||!selectedInterior)return;const index=Number(floorSelect.value);if(Number.isInteger(index)&&index>=0&&index<selectedInterior.floors.length){selectedInterior.floorIndex=index;syncInteriorControls();}});
 prevFloorButton.addEventListener('click',()=>changeFloor(-1));nextFloorButton.addEventListener('click',()=>changeFloor(1));
 zoomOutButton.addEventListener('click',()=>setInteriorZoom(interiorZoom-.1));zoomInButton.addEventListener('click',()=>setInteriorZoom(interiorZoom+.1));zoomResetButton.addEventListener('click',()=>setInteriorZoom(1));
-canvas.addEventListener('wheel',e=>{if(!interiorMode)return;e.preventDefault();setInteriorZoom(interiorZoom+(e.deltaY<0?.1:-.1));},{passive:false});
+canvas.addEventListener('wheel',e=>{if(!interiorMode||e.ctrlKey||e.metaKey||!e.deltaY)return;e.preventDefault();setInteriorZoom(interiorZoom+(e.deltaY<0?.1:-.1));},{passive:false});
 document.getElementById('previousBuilding').addEventListener('click',()=>moveBuilding(-1));document.getElementById('nextBuilding').addEventListener('click',nextBuilding);document.getElementById('closeInterior').addEventListener('click',exitInterior);
 const run=document.getElementById('run');run.addEventListener('pointerdown',e=>{if(!interiorMode)runTouch=true;e.preventDefault()});for(const n of ['pointerup','pointercancel','pointerleave'])run.addEventListener(n,()=>{runTouch=false});
 const interiorButton=document.getElementById('interiorButton');interiorButton.addEventListener('pointerdown',e=>{if(interiorMode)exitInterior();else enterInterior();e.preventDefault()});
