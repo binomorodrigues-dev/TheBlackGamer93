@@ -111,10 +111,15 @@ for(let i=0;i<5;i++)cylinder(1180+i*115,900,70,22,22,140,C.wood,'Pilar do píer'
 box(650,0,27,5000,740,8,'#292d32','Avenida principal ampliada');
 box(650,0,32,5000,110,2,'#d6a22f','Eixo da avenida');
 for(const side of [-1,1]){
-  box(650,side*248,33,5000,112,2,'#286c54','Ciclovia protegida verde');
-  box(650,side*311,34,5000,8,2,'#e5e0ca','Faixa de separação da ciclovia');
-  box(650,side*180,34,5000,6,2,'#d9ddd4','Limite interno da ciclovia');
-  box(650,side*430,35,5000,150,24,C.concrete,'Calçada ampla da avenida');
+  // Leave a clear, full-width opening in the cycleway/sidewalk overlays at each
+  // north-south junction. Asphalt remains underneath; crossings stay open visually.
+  const boulevardRuns=[[-1850,-960],[-640,840],[1160,2640],[2960,3150]];
+  for(const [start,end] of boulevardRuns){const center=(start+end)/2,width=end-start;
+    box(center,side*248,33,width,112,2,'#286c54','Ciclovia protegida verde');
+    box(center,side*311,34,width,8,2,'#e5e0ca','Faixa de separação da ciclovia');
+    box(center,side*180,34,width,6,2,'#d9ddd4','Limite interno da ciclovia');
+    box(center,side*430,35,width,150,24,C.concrete,'Calçada ampla da avenida');
+  }
 }
 // Flat bicycle pictograms on both protected cycle tracks; positioned clear of crossings.
 const bicycleMarkXs=[-1500,2000];
@@ -175,9 +180,9 @@ for(const x of boulevardCrossingXs){
 // Green cycle crossing panels where the protected tracks pass through each zebra crossing.
 for(const x of boulevardCrossingXs)for(const side of [-1,1]){
  const y=side*248;
- box(x,y,40,116,108,4,'#31765c','Travessia verde da ciclovia');
- box(x-58,y,42,4,108,2,'#e4e8dd','Borda da travessia de bicicleta');
- box(x+58,y,42,4,108,2,'#e4e8dd','Borda da travessia de bicicleta');
+ box(x,y,40,320,108,4,'#31765c','Travessia verde da ciclovia');
+ box(x-162,y,42,4,108,2,'#e4e8dd','Borda da travessia de bicicleta');
+ box(x+162,y,42,4,108,2,'#e4e8dd','Borda da travessia de bicicleta');
 }
 
 // Static traffic lights at the three real boulevard/grid junctions, mirrored on both sidewalks.
