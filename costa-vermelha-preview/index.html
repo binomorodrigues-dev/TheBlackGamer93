@@ -161,6 +161,26 @@ for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const s
   for(let i=-3;i<=3;i++)box(streetX,streetY+i*42,34,330,22,4,'#e8e5d8','Faixa de pedestres');
 }
 for(const streetY of [-11350,-8450,-5600,-4600,-1800,1450,4200,4800])for(const streetX of [-8400,-7000,-5600,-4200,-2800,-800,1000,2800,4200,5600])for(const side of [-1,1]){box(streetX+side*150,streetY,34,8,330,4,C.white,'Linha de retenção cruzamento central');box(streetX,streetY+side*150,34,330,8,4,C.white,'Linha de retenção cruzamento central');box(streetX+side*245,streetY,35,150,42,6,'#d1ae6e','Piso tátil cenográfico central');box(streetX,streetY+side*245,35,42,150,6,'#d1ae6e','Piso tátil cenográfico central');for(let rib=-2;rib<=2;rib++){box(streetX+side*245,streetY+rib*18,39,132,2.5,2,'#8c6b3d','Relevo tátil central');box(streetX+rib*18,streetY+side*245,39,2.5,132,2,'#8c6b3d','Relevo tátil central')}}
+// Drainage grates along the neighborhood curb lanes: small repeated details give the broad asphalt ribbons a street-scale read, without blocking or changing the pavement.
+const drainageRows=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800],drainageColumns=[-8400,-7000,-5600,-4200,-2800,-800,1000,2800,4200,5600];
+for(let row=0;row<drainageRows.length;row++){
+ const y=drainageRows[row],xs=y===-1800?[-6000,5000]:[-6200,-2000,2000,5000];
+ for(let slot=0;slot<xs.length;slot++){
+  const x=xs[slot],cy=y+185,id=`EW ${row+1}-${slot+1}`;
+  box(x,cy,34,46,18,2.4,'#3e4849',`Moldura ralo pluvial ${id}`);
+  box(x,cy,35.5,42,14,1.2,'#727b77',`Grade ralo pluvial ${id}`);
+  for(const offset of [-5,0,5])box(x,cy+offset,36.5,40,1.1,1.2,'#303a3b',`Fenda grade ralo pluvial ${id}`);
+ }
+}
+for(let column=0;column<drainageColumns.length;column++){
+ const x=drainageColumns[column]+185,ys=[-9900,-2500,2500];
+ for(let slot=0;slot<ys.length;slot++){
+  const y=ys[slot],id=`NS ${column+1}-${slot+1}`;
+  box(x,y,34,18,46,2.4,'#3e4849',`Moldura ralo pluvial ${id}`);
+  box(x,y,35.5,14,42,1.2,'#727b77',`Grade ralo pluvial ${id}`);
+  for(const offset of [-5,0,5])box(x+offset,y,36.5,1.1,40,1.2,'#303a3b',`Fenda grade ralo pluvial ${id}`);
+ }
+}
 // Numbered wayfinding blades at one corner of each principal east-west junction.
 const signStreetYs=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800];
 const signDigits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
@@ -668,24 +688,23 @@ for(let i=0;i<eastBlocks.length;i++){
  for(const edge of [-1,1])box(x+edge*(w*.5-12),front-4,25+h*.5,12,4,h*.88,'#e2d5bd',`Canto de fachada prédio leste ${i+1}`);
  box(x,front-8,25+h+43,w*1.045,d*1.045,9,'#555d5d',`Arremate platibanda prédio leste ${i+1}`);
 }
-// Add tactile-scale street furniture on twelve selected, already landscaped block corners; road centerlines and building envelopes remain untouched.
+// Human-scale pocket landscaping mirrored in UE4 at the same twelve neighborhood nodes.
 const streetscapeNodes=[[-8400,-9900],[-4200,-7025],[-800,-5100],[2800,-3200],[5600,-180],[-7000,2800],[-2800,2800],[1000,2800],[4200,2800],[-5600,-11800],[4200,-11800],[9800,2500]];
-for(let n=0;n<streetscapeNodes.length;n++){
- const [px,py]=streetscapeNodes[n],sgn=n%2?1:-1;
- box(px,py,13,132,100,12,n%3?'#77725f':'#675f50',`Borda canteiro de rua ${n+1}`);
- box(px,py,20,112,80,5,'#665442',`Terra canteiro de rua ${n+1}`);
- cylinder(px-23,py,88,14,14,136,'#493321',`Tronco árvore de rua ${n+1}`);
- ellipsoid(px-23,py,181,90,88,102,'#397047',`Copa árvore de rua ${n+1}`);
- ellipsoid(px-48,py-12,188,58,55,62,'#4a8250',`Folhagem árvore de rua ${n+1}`);
- ellipsoid(px+3,py+14,194,55,52,60,'#4d8752',`Folhagem árvore de rua ${n+1}`);
- for(let f=0;f<3;f++)ellipsoid(px+23+f*17,py+sgn*20,30,7,7,9,['#d3ad59','#c87966','#e0d2aa'][(f+n)%3],`Flor canteiro de rua ${n+1}`);
- const bx=px+sgn*170,by=py+18;
- box(bx,by,42,112,32,8,'#765a3d',`Assento banco rua ${n+1}`);
- box(bx,by+sgn*15,73,112,7,44,'#70543a',`Encosto banco rua ${n+1}`);
- for(const leg of [-1,1])box(bx+leg*41,by,20,8,24,32,'#394247',`Pé banco rua ${n+1}`);
- cylinder(px+142,py-sgn*25,112,11,11,194,'#394247',`Poste pedestre rua ${n+1}`);
- box(px+142,py-sgn*25,210,42,28,14,'#ddc991',`Luminária pedestre rua ${n+1}`);
- box(px+142,py-sgn*25,202,31,20,4,'#f0dfad',`Difusor luminária pedestre rua ${n+1}`);
+for(let node=0;node<streetscapeNodes.length;node++){
+ const [px,py]=streetscapeNodes[node],side=node%2?1:-1;
+ box(px,py,13,132,100,12,'#6e6858',`Mureta canteiro urbano ${node+1}`);
+ box(px,py,20,116,84,5,'#665442',`Solo canteiro urbano ${node+1}`);
+ cylinder(px-23,py,88,14,14,136,'#493321',`Tronco árvore rua ${node+1}`);
+ ellipsoid(px-23,py,181,90,88,102,'#397047',`Copa árvore rua ${node+1}`);
+ ellipsoid(px-48,py-12,188,58,55,62,'#4a8250',`Folhagem árvore rua ${node+1}`);
+ ellipsoid(px+3,py+14,194,55,52,60,'#4d8752',`Folhagem árvore rua ${node+1}`);
+ const bx=px+side*170,by=py+18;
+ box(bx,by,42,112,32,8,'#765a3d',`Assento banco rua ${node+1}`);
+ box(bx,by+side*15,73,112,7,44,'#70543a',`Encosto banco rua ${node+1}`);
+ for(const leg of [-1,1])box(bx+leg*41,by,20,8,24,32,'#394247',`Pé banco rua ${node+1}`);
+ cylinder(px+142,py-side*25,112,11,11,194,'#394247',`Poste pedestre rua ${node+1}`);
+ box(px+142,py-side*25,210,42,28,14,'#ddc991',`Luminária pedestre rua ${node+1}`);
+ box(px+142,py-side*25,202,31,20,4,'#f0dfad',`Difusor pedestre rua ${node+1}`);
 }
 // Architectural finish pass: give every mid-rise a coherent base, floor rhythm, corner trim and restrained warm accents without moving its massing.
 const facadeFinishPalette=['#d2c3a5','#b9c7c1','#c6b8a4','#aebdc0','#d0c4ad','#bac5b4','#c2b7a8','#c2c9c2'];
@@ -912,6 +931,17 @@ function addHouse(x,y,s=1,tone='#d7c7a5',address=1){
 }
 const residentialHomes=[[-4900,2825,0.82,'#d7c7a5'],[-3500,2825,0.82,'#d8d2c2'],[-1800,2825,0.84,'#c6b48e'],[100,2825,0.96,'#ded0b7'],[1900,2825,0.86,'#d7c7a5'],[3500,2825,0.82,'#d8d2c2'],[4900,2825,0.82,'#c6b48e'],[-4900,-3200,0.82,'#d8d2c2'],[-3500,-3200,0.82,'#c6b48e'],[-1800,-3200,0.86,'#ded0b7'],[100,-3200,0.94,'#d7c7a5'],[1900,-3200,0.82,'#d8d2c2'],[3500,-3200,0.82,'#c6b48e'],[4900,-3200,0.82,'#ded0b7'],[-4900,-6350,0.82,'#c6b48e'],[-3500,-6350,0.82,'#ded0b7'],[-1800,-6350,0.82,'#d7c7a5'],[100,-6350,0.82,'#d8d2c2'],[1900,-6350,0.82,'#c6b48e'],[3500,-6350,0.82,'#ded0b7'],[4900,-6350,0.82,'#d7c7a5'],[-4900,-7540,0.82,'#c6b48e'],[-3500,-7540,0.82,'#ded0b7'],[-1800,-7540,0.82,'#d7c7a5'],[100,-7540,0.82,'#d8d2c2'],[1900,-7540,0.82,'#c6b48e'],[3500,-7540,0.82,'#ded0b7'],[4900,-7540,0.82,'#d7c7a5'],[-4900,-9250,0.82,'#ded0b7'],[-3500,-9250,0.82,'#d7c7a5'],[-1800,-9250,0.82,'#d8d2c2'],[100,-9250,0.82,'#c6b48e'],[1900,-9250,0.82,'#ded0b7'],[3500,-9250,0.82,'#d7c7a5'],[4900,-9250,0.82,'#c6b48e'],[-4900,-10450,0.82,'#ded0b7'],[-3500,-10450,0.82,'#d7c7a5'],[-1800,-10450,0.82,'#d8d2c2'],[100,-10450,0.82,'#c6b48e'],[1900,-10450,0.82,'#ded0b7'],[3500,-10450,0.82,'#d7c7a5'],[4900,-10450,0.82,'#c6b48e'],[-7700,-10450,0.82,'#ded0b7'],[-6300,-10450,0.82,'#c6b48e'],[-7700,-9250,0.82,'#ded0b7'],[-6300,-9250,0.82,'#c6b48e'],[-7700,-7540,0.82,'#c6b48e'],[-6300,-7540,0.82,'#d7c7a5'],[-7700,-6350,0.82,'#c6b48e'],[-6300,-6350,0.82,'#d7c7a5'],[-7700,-3200,0.82,'#d8d2c2'],[-6300,-3200,0.82,'#ded0b7'],[-7700,2825,0.82,'#d7c7a5'],[-6300,2825,0.82,'#c6b48e']];
 residentialHomes.forEach(([x,y,s,tone],index)=>addHouse(x,y,s,tone,index+1));
+// Give every house a continuous front walk to the nearest street-side sidewalk, using the same coordinates in the Unreal source. The narrow pavers fill only the existing green verge and stop at the sidewalk edge.
+const residentialStreetRows=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800];
+for(let homeIndex=0;homeIndex<residentialHomes.length;homeIndex++){
+ const [hx,hy,scale]=residentialHomes[homeIndex],fp=scale*3.8,streetY=residentialStreetRows.filter(y=>y<hy).sort((a,b)=>b-a)[0];
+ if(streetY===undefined)continue;
+ const sidewalkEdge=streetY+270,startY=hy-260*fp,span=startY-sidewalkEdge,steps=Math.max(1,Math.floor(span/130));
+ for(let step=0;step<steps;step++){
+  const py=startY-(step+.5)*span/steps,width=42+(step%2)*4;
+  box(hx+(step%2?3:-3),py,17,width,Math.max(58,span/steps-14),4.5,step%3===0?'#b7ad9a':'#c1b9a8',`Calçada de acesso casa ${homeIndex+1}`);
+ }
+}
 // Paired sidewalk lamps fill the central residential corridor at the clear blocks between crossings.
 const centralLampStreetYs=[-11350,-8450,-5600,-4600,-1800,1450,4200,4800];for(let row=0;row<centralLampStreetYs.length;row++)for(const x of [-3500,3500]){const y=centralLampStreetYs[row]+330;box(x,y,205,24,24,410,'#394247','Poste de luz residencial central');box(x+44,y,405,72,12,10,'#394247','Braço poste residencial central');box(x+78,y,398,48,34,14,'#ddc991','Cabeça LED residencial central');box(x+78,y,388,36,26,4,'#f0dfad','Difusor LED residencial central');box(x,y,12,34,34,20,'#4f5c5e','Base do poste residencial central');box(x,y,82,15,15,6,'#d9b86b','Faixa refletiva do poste residencial central');box(x+12,y-12,35,8,4,20,'#2b383b','Tampa de inspeção do poste residencial central')}
 // Southern collector closes the whole west/east grid and extends every north-south street to it.
