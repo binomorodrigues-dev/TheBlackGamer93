@@ -568,8 +568,113 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                     RoomScale(4.0f, 4.0f, 52.0f), FLinearColor(0.44f,0.32f,0.22f), false);
             }
         }
+        // Six numbered apartment entry doors per upper residential/office floor, three on each corridor side.
+        // They are intentionally non-colliding cutaway details; room selection remains handled by the preview controls.
+        const float ApartmentDoorWidth = FMath::Clamp(W * 0.075f, 34.0f, 66.0f);
+        const float ApartmentDoorHeight = 132.0f;
+        for (int32 Apartment = 0; Apartment < 6; ++Apartment)
+        {
+            const int32 Side = Apartment < 3 ? -1 : 1;
+            const int32 Slot = Apartment % 3;
+            const float DoorX = Center.X + (Slot - 1) * UX * 0.32f;
+            const float DoorY = Center.Y + Side * UY * 0.045f;
+            const float FaceY = DoorY - Side * 4.0f;
+            const FString ApartmentPrefix = FString::Printf(TEXT("ApartmentDoor_%04d_%02d_%02d"), BuildingIndex, FloorIndex + 1, Apartment + 1);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("ApartmentFrame_%04d_%02d_%02d"), BuildingIndex, FloorIndex + 1, Apartment + 1),
+                FVector(DoorX, FaceY, Z + ApartmentDoorHeight * 0.48f),
+                RoomScale(ApartmentDoorWidth + 14.0f, 7.0f, ApartmentDoorHeight + 14.0f), FLinearColor(0.83f,0.78f,0.67f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("ApartmentLeaf_%04d_%02d_%02d"), BuildingIndex, FloorIndex + 1, Apartment + 1),
+                FVector(DoorX, FaceY + Side * 5.0f, Z + ApartmentDoorHeight * 0.48f),
+                RoomScale(ApartmentDoorWidth, 6.0f, ApartmentDoorHeight), FLinearColor(0.42f,0.29f,0.19f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("ApartmentHandle_%04d_%02d_%02d"), BuildingIndex, FloorIndex + 1, Apartment + 1),
+                FVector(DoorX + ApartmentDoorWidth * 0.28f, FaceY + Side * 9.0f, Z + ApartmentDoorHeight * 0.43f),
+                RoomScale(4.0f, 3.0f, 13.0f), FLinearColor(0.84f,0.71f,0.37f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("ApartmentNumberPlate_%04d_%02d_%02d"), BuildingIndex, FloorIndex + 1, Apartment + 1),
+                FVector(DoorX, FaceY + Side * 12.0f, Z + ApartmentDoorHeight + 18.0f),
+                RoomScale(ApartmentDoorWidth * 0.72f, 3.0f, 22.0f), FLinearColor(0.12f,0.23f,0.28f), false);
+        }
         AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorFloor_%04d_%02d"), BuildingIndex, FloorIndex + 1),
             FVector(Center.X, Center.Y, Z + 4.0f), RoomScale(W - 22.0f, D - 22.0f, 8.0f), FLinearColor(0.48f,0.34f,0.22f), false);
+        // Shared interior finish pass: windows, wall art, warm ceiling lamps and floor plant.
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorWindowFrame_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+            FVector(Center.X - UX * 0.29f, Center.Y + UY * 0.35f, Z + 104.0f),
+            RoomScale(W * 0.20f, 5.0f, 78.0f), FLinearColor(0.91f,0.86f,0.73f), false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorWindowGlass_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+            FVector(Center.X - UX * 0.29f, Center.Y + UY * 0.35f - 3.0f, Z + 104.0f),
+            RoomScale(W * 0.17f, 3.0f, 64.0f), FLinearColor(0.42f,0.61f,0.64f), false);
+        if (!bCommercial && !bOffice)
+        {
+            // A wide private balcony with a parapet and glazed guardrail extends the residential floor plate.
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBalconySlab_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X, Center.Y + UY * 0.60f, Z + 2.0f), RoomScale(W * 0.84f, D * 0.22f, 6.0f), FLinearColor(0.65f,0.59f,0.48f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBalconyParapet_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X, Center.Y + UY * 0.70f, Z + 31.0f), RoomScale(W * 0.84f, 4.0f, 56.0f), FLinearColor(0.82f,0.80f,0.73f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBalconyGlassRail_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X, Center.Y + UY * 0.70f - 3.0f, Z + 48.0f), RoomScale(W * 0.78f, 3.0f, 34.0f), FLinearColor(0.47f,0.65f,0.67f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBalconyBench_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.25f, Center.Y + UY * 0.61f, Z + 20.0f), RoomScale(W * 0.16f, D * 0.08f, 5.0f), FLinearColor(0.42f,0.31f,0.20f), false);
+            // Compact washroom fixtures for residential interiors, kept at the rear corner so the cutaway stays readable.
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathTileFloor_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.34f, Center.Y + UY * 0.30f, Z + 9.0f), RoomScale(W * 0.18f, D * 0.18f, 3.0f), FLinearColor(0.77f,0.78f,0.74f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathPartition_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.17f, Center.Y + UY * 0.30f, Z + 74.0f), RoomScale(4.0f, D * 0.18f, 138.0f), FLinearColor(0.72f,0.68f,0.59f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathShowerTray_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.37f, Center.Y + UY * 0.37f, Z + 20.0f), RoomScale(W * 0.13f, D * 0.07f, 7.0f), FLinearColor(0.88f,0.89f,0.85f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathGlass_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.45f, Center.Y + UY * 0.37f, Z + 76.0f), RoomScale(3.0f, D * 0.07f, 108.0f), FLinearColor(0.52f,0.71f,0.73f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathToilet_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.25f, Center.Y + UY * 0.25f, Z + 26.0f), RoomScale(W * 0.07f, D * 0.05f, 28.0f), FLinearColor(0.91f,0.90f,0.85f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathVanity_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.42f, Center.Y + UY * 0.19f, Z + 41.0f), RoomScale(W * 0.10f, D * 0.06f, 8.0f), FLinearColor(0.48f,0.35f,0.23f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathMirror_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.42f, Center.Y + UY * 0.19f, Z + 83.0f), RoomScale(W * 0.10f, 3.0f, 34.0f), FLinearColor(0.48f,0.64f,0.66f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathShowerHead_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.34f, Center.Y + UY * 0.32f, Z + 138.0f), RoomScale(12.0f, 12.0f, 4.0f), FLinearColor(0.60f,0.66f,0.66f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorKitchenSink_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X - UX * 0.27f, Center.Y + UY * 0.29f, Z + 66.0f), RoomScale(W * 0.045f, D * 0.05f, 4.0f), FLinearColor(0.48f,0.62f,0.64f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorKitchenBacksplash_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X - UX * 0.27f, Center.Y + UY * 0.22f, Z + 48.0f), RoomScale(W * 0.16f, 3.0f, 26.0f), FLinearColor(0.68f,0.75f,0.71f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBedroomDivider_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.02f, Center.Y - UY * 0.02f, Z + 48.0f), RoomScale(4.0f, D * 0.22f, 76.0f), FLinearColor(0.67f,0.60f,0.48f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBathTowel_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.22f, Center.Y + UY * 0.40f, Z + 58.0f), RoomScale(W * 0.08f, 3.0f, 24.0f), FLinearColor(0.52f,0.67f,0.65f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorKitchenTap_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X - UX * 0.27f, Center.Y + UY * 0.28f, Z + 73.0f), RoomScale(3.0f, 3.0f, 12.0f), FLinearColor(0.62f,0.67f,0.65f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBedsideTable_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X - UX * 0.39f, Center.Y - UY * 0.17f, Z + 34.0f), RoomScale(W * 0.09f, D * 0.08f, 30.0f), FLinearColor(0.41f,0.29f,0.19f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorBedsideLamp_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X - UX * 0.39f, Center.Y - UY * 0.17f, Z + 60.0f), RoomScale(12.0f, 12.0f, 26.0f), FLinearColor(0.89f,0.75f,0.49f), false);
+        }
+        if (bCommercial)
+        {
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorWaitingBench_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.02f, Center.Y - UY * 0.02f, Z + 30.0f), RoomScale(W * 0.12f, D * 0.08f, 8.0f), FLinearColor(0.27f,0.36f,0.38f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorCounterSign_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X - UX * 0.22f, Center.Y + UY * 0.12f, Z + 130.0f), RoomScale(W * 0.18f, 3.0f, 18.0f), FLinearColor(0.84f,0.75f,0.50f), false);
+        }
+        if (bOffice)
+        {
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorMeetingTable_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.10f, Center.Y + UY * 0.16f, Z + 42.0f), RoomScale(W * 0.20f, D * 0.10f, 7.0f), FLinearColor(0.47f,0.32f,0.19f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorOfficeNoticeBoard_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+                FVector(Center.X + UX * 0.31f, Center.Y + UY * 0.03f, Z + 100.0f), RoomScale(W * 0.18f, 4.0f, 50.0f), FLinearColor(0.32f,0.40f,0.42f), false);
+        }
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorWallArtFrame_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+            FVector(Center.X + UX * 0.31f, Center.Y - UY * 0.35f, Z + 102.0f),
+            RoomScale(48.0f, 5.0f, 52.0f), FLinearColor(0.35f,0.25f,0.17f), false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorWallArt_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+            FVector(Center.X + UX * 0.31f, Center.Y - UY * 0.35f - 3.0f, Z + 102.0f),
+            RoomScale(38.0f, 3.0f, 40.0f), FLinearColor(0.39f,0.58f,0.55f), false);
+        for (int32 Lamp = 0; Lamp < 2; ++Lamp)
+        {
+            const float LampX = Center.X + (Lamp == 0 ? -UX * 0.24f : UX * 0.24f);
+            AddPrimitive(CylinderMesh, *FString::Printf(TEXT("InteriorCeilingLamp_%04d_%02d_%d"), BuildingIndex, FloorIndex + 1, Lamp + 1),
+                FVector(LampX, Center.Y, Z + 165.0f), FVector(0.12f,0.12f,0.035f), FLinearColor(0.92f,0.81f,0.56f), false);
+        }
+        AddPrimitive(CylinderMesh, *FString::Printf(TEXT("InteriorPlantPot_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+            FVector(Center.X - UX * 0.36f, Center.Y + UY * 0.22f, Z + 23.0f), FVector(0.12f,0.12f,0.28f), FLinearColor(0.42f,0.31f,0.21f), false);
+        AddPrimitive(SphereMesh, *FString::Printf(TEXT("InteriorPlantLeaves_%04d_%02d"), BuildingIndex, FloorIndex + 1),
+            FVector(Center.X - UX * 0.36f, Center.Y + UY * 0.22f, Z + 44.0f), FVector(0.30f,0.30f,0.30f), FLinearColor(0.23f,0.42f,0.24f), false);
         for (int32 Board = 0; Board < 6; ++Board)
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("InteriorFloorGrain_%04d_%02d_%d"), BuildingIndex, FloorIndex + 1, Board + 1),
                 FVector(Center.X, Center.Y - UY * 0.35f + Board * UY * 0.14f, Z + 9.0f), RoomScale(W * 0.82f, 3.0f, 1.8f), Board % 2 ? FLinearColor(0.58f,0.42f,0.28f) : FLinearColor(0.66f,0.49f,0.32f), false);
@@ -1775,6 +1880,48 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
         {  6250.0f, -4750.0f, 590.0f, 420.0f, 280.0f, FLinearColor(0.54f,0.63f,0.64f) },
         {  7700.0f, -4750.0f, 650.0f, 420.0f, 280.0f, FLinearColor(0.68f,0.59f,0.49f) }
     };
+    // Architectural finish pass for every mid-rise: a stronger base, floor cornices, facade rhythm, warm entry lights and capped parapets. Surface detail only; building envelopes and street alignment remain unchanged.
+    const FLinearColor MidRiseTrim[] = { FLinearColor(0.82f,0.76f,0.65f),FLinearColor(0.73f,0.78f,0.74f),FLinearColor(0.78f,0.72f,0.64f),FLinearColor(0.67f,0.75f,0.77f),FLinearColor(0.81f,0.76f,0.67f),FLinearColor(0.72f,0.77f,0.69f),FLinearColor(0.76f,0.72f,0.67f),FLinearColor(0.75f,0.79f,0.76f) };
+    const FLinearColor MidRiseAccent[] = { FLinearColor(0.78f,0.56f,0.26f),FLinearColor(0.72f,0.31f,0.27f),FLinearColor(0.29f,0.51f,0.57f),FLinearColor(0.38f,0.52f,0.32f),FLinearColor(0.65f,0.40f,0.28f),FLinearColor(0.34f,0.45f,0.60f),FLinearColor(0.70f,0.61f,0.32f),FLinearColor(0.32f,0.49f,0.44f) };
+    for(int32 Index=0;Index<UE_ARRAY_COUNT(MidRise);++Index)
+    {
+        const FMidRiseSpec& B=MidRise[Index]; const float H=B.Height*3.8f,W=B.Width,D=B.Depth,Out=B.Y>=0.0f?-1.0f:1.0f,Front=B.Y+Out*(D*0.5f+3.0f);
+        const FLinearColor Trim=MidRiseTrim[Index%UE_ARRAY_COUNT(MidRiseTrim)],Accent=MidRiseAccent[Index%UE_ARRAY_COUNT(MidRiseAccent)];
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("StreetFinishBaseCourse_%02d"),Index+1),FVector(B.X,Front,48.0f),FVector(W*0.98f/100.0f,0.05f,0.38f),FLinearColor(0.39f,0.36f,0.31f),false);
+        for(int32 Floor=1;Floor<=4;++Floor)
+        {
+            const float Z=25.0f+H*Floor/5.0f;
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseCornice_%02d_%02d"),Index+1,Floor),FVector(B.X,Front+Out*2.0f,Z),FVector(W*1.015f/100.0f,0.04f,0.09f),Trim,false);
+            for(int32 Bay=-2;Bay<=2;++Bay){const float WX=B.X+Bay*W*0.18f;AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseSpandrel_%02d_%02d_%d"),Index+1,Floor,Bay+3),FVector(WX,Front+Out*2.0f,Z+H*0.054f),FVector(W*0.128f/100.0f,0.03f,H*0.014f/100.0f),Index%2?FLinearColor(0.70f,0.77f,0.75f):FLinearColor(0.76f,0.81f,0.77f),false);AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseMullion_%02d_%02d_%d"),Index+1,Floor,Bay+3),FVector(WX,Front+Out*3.0f,Z+H*0.072f),FVector(W*0.012f/100.0f,0.02f,H*0.12f/100.0f),Trim,false);}
+        }
+        for(int32 Edge : {-1,1})
+        {
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseCornerTrim_%02d_%d"),Index+1,Edge),FVector(B.X+Edge*(W*0.5f-12.0f),Front+Out*3.0f,25.0f+H*0.5f),FVector(0.12f,0.04f,H*0.88f/100.0f),Trim,false);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseAccentStrip_%02d_%d"),Index+1,Edge),FVector(B.X+Edge*(W*0.5f-34.0f),Front+Out*2.0f,25.0f+H*0.48f),FVector(W*0.045f/100.0f,0.03f,H*0.82f/100.0f),Index%2?FLinearColor(0.51f,0.59f,0.60f):FLinearColor(0.54f,0.54f,0.49f),false);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseWallSconce_%02d_%d"),Index+1,Edge),FVector(B.X+Edge*W*0.39f,Front+Out*6.0f,116.0f),FVector(0.10f,0.05f,0.22f),FLinearColor(0.20f,0.25f,0.26f),false);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseSconceGlass_%02d_%d"),Index+1,Edge),FVector(B.X+Edge*W*0.39f,Front+Out*8.0f,116.0f),FVector(0.06f,0.02f,0.14f),FLinearColor(0.94f,0.82f,0.57f),false);
+        }
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseSignBand_%02d"),Index+1),FVector(B.X,Front+Out*5.0f,215.0f),FVector(W*0.68f/100.0f,0.08f,0.30f),Accent,false);
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseCanopyFinish_%02d"),Index+1),FVector(B.X,Front+Out*14.0f,185.0f),FVector(W*0.76f/100.0f,0.26f,0.08f),FLinearColor(0.29f,0.33f,0.33f),false);
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("ArchFinishMidRiseRoofCopingFinish_%02d"),Index+1),FVector(B.X,B.Y,25.0f+H+43.0f),FVector(W*1.045f/100.0f,D*1.045f/100.0f,0.09f),FLinearColor(0.33f,0.36f,0.36f),false);
+    }
+    // Small human-scale planted corners repeat in the neighborhood and add shade, seating and pedestrian light.
+    const FVector StreetscapeNodes[] = { FVector(-8400,-9900,0),FVector(-4200,-7025,0),FVector(-800,-5100,0),FVector(2800,-3200,0),FVector(5600,-180,0),FVector(-7000,2800,0),FVector(-2800,2800,0),FVector(1000,2800,0),FVector(4200,2800,0),FVector(-5600,-11800,0),FVector(4200,-11800,0),FVector(9800,2500,0) };
+    for(int32 Node=0;Node<UE_ARRAY_COUNT(StreetscapeNodes);++Node)
+    {
+        const FVector P=StreetscapeNodes[Node]; const int32 Side=Node%2?1:-1;
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("StreetscapePlanter_%02d"),Node+1),FVector(P.X,P.Y,13.0f),FVector(1.32f,1.00f,0.12f),FLinearColor(0.43f,0.40f,0.33f),false);
+        AddPrimitive(CylinderMesh,*FString::Printf(TEXT("StreetscapeTreeTrunk_%02d"),Node+1),FVector(P.X-23.0f,P.Y,88.0f),FVector(0.14f,0.14f,1.36f),Trunk,false);
+        AddPrimitive(SphereMesh,*FString::Printf(TEXT("StreetscapeTreeCrown_%02d"),Node+1),FVector(P.X-23.0f,P.Y,181.0f),FVector(0.90f,0.88f,1.02f),Green,false);
+        AddPrimitive(SphereMesh,*FString::Printf(TEXT("StreetscapeTreeLeafL_%02d"),Node+1),FVector(P.X-48.0f,P.Y-12.0f,188.0f),FVector(0.58f,0.55f,0.62f),FLinearColor(0.29f,0.51f,0.31f),false);
+        AddPrimitive(SphereMesh,*FString::Printf(TEXT("StreetscapeTreeLeafR_%02d"),Node+1),FVector(P.X+3.0f,P.Y+14.0f,194.0f),FVector(0.55f,0.52f,0.60f),FLinearColor(0.30f,0.53f,0.32f),false);
+        const float BX=P.X+Side*170.0f,BY=P.Y+18.0f;
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("StreetscapeBenchSeat_%02d"),Node+1),FVector(BX,BY,42.0f),FVector(1.12f,0.32f,0.08f),FLinearColor(0.46f,0.35f,0.24f),false);
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("StreetscapeBenchBack_%02d"),Node+1),FVector(BX,BY+Side*15.0f,73.0f),FVector(1.12f,0.07f,0.44f),FLinearColor(0.44f,0.33f,0.23f),false);
+        AddPrimitive(CylinderMesh,*FString::Printf(TEXT("StreetscapePedLamp_%02d"),Node+1),FVector(P.X+142.0f,P.Y-Side*25.0f,112.0f),FVector(0.11f,0.11f,1.94f),FLinearColor(0.22f,0.25f,0.26f),false);
+        AddPrimitive(SphereMesh,*FString::Printf(TEXT("StreetscapePedLampHead_%02d"),Node+1),FVector(P.X+142.0f,P.Y-Side*25.0f,210.0f),FVector(0.42f,0.28f,0.14f),FLinearColor(0.87f,0.79f,0.57f),false);
+    }
+
     // Rooftop service details on all mid-rise buildings: solar modules, HVAC and a capped exhaust vent.
     for (int32 Index = 0; Index < UE_ARRAY_COUNT(MidRise); ++Index)
     {
