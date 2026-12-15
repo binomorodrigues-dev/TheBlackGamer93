@@ -889,6 +889,39 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
         }
     }
 
+    // Road-edge drainage grates repeat at the same neighborhood coordinates as the HTML preview; visual-only and non-colliding.
+    const float DrainRows[] = { -11350.0f,-8450.0f,-5600.0f,-4600.0f,-1800.0f,1450.0f,4200.0f,4800.0f };
+    const float DrainColumns[] = { -8400.0f,-7000.0f,-5600.0f,-4200.0f,-2800.0f,-800.0f,1000.0f,2800.0f,4200.0f,5600.0f };
+    for(int32 Row=0;Row<UE_ARRAY_COUNT(DrainRows);++Row)
+    {
+        const float Y=DrainRows[Row];
+        const float DrainXsSplit[]={-6000.0f,5000.0f};
+        const float DrainXsFull[]={-6200.0f,-2000.0f,2000.0f,5000.0f};
+        const bool bSplitDrainRow=FMath::IsNearlyEqual(Y,-1800.0f);
+        const int32 DrainCount=bSplitDrainRow?UE_ARRAY_COUNT(DrainXsSplit):UE_ARRAY_COUNT(DrainXsFull);
+        for(int32 Slot=0;Slot<DrainCount;++Slot)
+        {
+            const float X=bSplitDrainRow?DrainXsSplit[Slot]:DrainXsFull[Slot],CY=Y+185.0f;
+            const FString Id=FString::Printf(TEXT("EW_%02d_%02d"),Row+1,Slot+1);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("NeighborhoodDrainFrame_EW_%s"),*Id),FVector(X,CY,34.0f),FVector(0.46f,0.18f,0.024f),FLinearColor(0.24f,0.28f,0.29f),false);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("NeighborhoodDrainPlate_EW_%s"),*Id),FVector(X,CY,35.5f),FVector(0.42f,0.14f,0.012f),FLinearColor(0.45f,0.49f,0.47f),false);
+            for(int32 SlotBar=-1;SlotBar<=1;++SlotBar)AddPrimitive(CubeMesh,*FString::Printf(TEXT("NeighborhoodDrainSlot_EW_%s_%d"),*Id,SlotBar+2),FVector(X,CY+SlotBar*5.0f,36.5f),FVector(0.40f,0.011f,0.012f),FLinearColor(0.19f,0.23f,0.24f),false);
+        }
+    }
+    for(int32 Column=0;Column<UE_ARRAY_COUNT(DrainColumns);++Column)
+    {
+        const float X=DrainColumns[Column]+185.0f;
+        const float DrainYs[]={-9900.0f,-2500.0f,2500.0f};
+        for(int32 Slot=0;Slot<UE_ARRAY_COUNT(DrainYs);++Slot)
+        {
+            const float Y=DrainYs[Slot];
+            const FString Id=FString::Printf(TEXT("NS_%02d_%02d"),Column+1,Slot+1);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("NeighborhoodDrainFrame_NS_%s"),*Id),FVector(X,Y,34.0f),FVector(0.18f,0.46f,0.024f),FLinearColor(0.24f,0.28f,0.29f),false);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("NeighborhoodDrainPlate_NS_%s"),*Id),FVector(X,Y,35.5f),FVector(0.14f,0.42f,0.012f),FLinearColor(0.45f,0.49f,0.47f),false);
+            for(int32 SlotBar=-1;SlotBar<=1;++SlotBar)AddPrimitive(CubeMesh,*FString::Printf(TEXT("NeighborhoodDrainSlot_NS_%s_%d"),*Id,SlotBar+2),FVector(X+SlotBar*5.0f,Y,36.5f),FVector(0.011f,0.40f,0.012f),FLinearColor(0.19f,0.23f,0.24f),false);
+        }
+    }
+
     // Expanded southern/northern bounds include the new amusement-park district.
     // Its uniform spatial scale is applied by AddPrimitive before each Static component is registered.
     bScalingParkComponents = true;
@@ -2812,6 +2845,24 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             FVector(X, Y, 70.0f), FVector(0.24f, 0.24f, 1.4f), Trunk);
         AddPrimitive(SphereMesh, *FString::Printf(TEXT("TreeCrown_%02d"), Index + 1),
             FVector(X, Y, 195.0f), FVector(1.25f, 1.15f, 1.55f), Green, false);
+    }
+
+    // Continuous front walks connect every residential lot to its nearest lower street-side sidewalk; visual-only pavers follow HTML coordinates and stop at the curb approach.
+    const float HomeWalkStreetRows[]={-11350.0f,-8450.0f,-5600.0f,-4600.0f,-1800.0f,1450.0f,4200.0f,4800.0f};
+    for(int32 HomeIndex=0;HomeIndex<UE_ARRAY_COUNT(Houses);++HomeIndex)
+    {
+        const FHouseSpec& Home=Houses[HomeIndex]; const float Footprint=Home.Scale*3.8f,StartY=Home.Y-260.0f*Footprint;
+        float StreetY=-1.0e9f;
+        for(float Candidate:HomeWalkStreetRows)if(Candidate<Home.Y&&Candidate>StreetY)StreetY=Candidate;
+        if(StreetY<-1.0e8f)continue;
+        const float SidewalkEdge=StreetY+270.0f,Span=StartY-SidewalkEdge;
+        const int32 Steps=FMath::Max(1,FMath::FloorToInt(Span/130.0f));
+        for(int32 Step=0;Step<Steps;++Step)
+        {
+            const float PY=StartY-(Step+0.5f)*Span/Steps,Width=42.0f+(Step%2)*4.0f;
+            const FLinearColor Paver=(Step%3)==0?FLinearColor(0.72f,0.68f,0.58f):FLinearColor(0.76f,0.73f,0.66f);
+            AddPrimitive(CubeMesh,*FString::Printf(TEXT("ResidentialStreetWalk_%02d_%02d"),HomeIndex+1,Step+1),FVector(Home.X+(Step%2?3.0f:-3.0f),PY,17.0f),FVector(Width/100.0f,FMath::Max(58.0f,Span/Steps-14.0f)/100.0f,0.045f),Paver,false);
+        }
     }
 
     // Paired neighborhood street lamps fill the central residential corridor without occupying junction ramps.
