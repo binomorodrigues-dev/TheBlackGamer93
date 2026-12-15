@@ -445,6 +445,9 @@ function addCutawayRoom(building,floorIndex,dimensions,roomKind='residencial',fl
   for(let shelf=0;shelf<3;shelf++)box(x+w*.28,y-d*.18+ shelf*0,z+35+shelf*30,w*.34,8,5,'#987754',`Prateleira ${building.category}`);
   for(let item=0;item<4;item++)box(x+w*(.16+item*.075),y-d*.18,z+48,8,10,18+item%2*9,['#c78045','#639093','#b75e4d','#d5c391'][item],`Produto exposto ${building.category}`);
   box(x+w*.18,y+d*.23,z+39,42,42,5,'#76583c',`Mesa atendimento ${building.category}`);
+  box(x-w*.22,y+d*.12,z+130,w*.28,3,18,'#273f4b',`Letreiro balcão ${building.category}`);
+  box(x-w*.22,y+d*.12,z+130,w*.18,2,8,'#e0c983',`Texto balcão ${building.category}`);
+  box(x+w*.02,y-d*.02,z+30,w*.12,d*.08,6,'#53666a',`Banco espera ${building.category}`);
   for(const side of [-1,1])box(x+w*.18+side*28,y+d*.23,z+27,18,18,8,'#53666a',`Assento atendimento ${building.category}`);
  }else if(roomKind==='escritorio'){
   box(x-w*.22,y-d*.12,z+40,w*.34,d*.20,8,'#76583c',`Mesa de trabalho ${building.category}`);
@@ -452,6 +455,12 @@ function addCutawayRoom(building,floorIndex,dimensions,roomKind='residencial',fl
   box(x-w*.22,y+d*.02,z+25,18,18,38,'#4b5558',`Cadeira escritorio ${building.category}`);
   for(let shelf=0;shelf<3;shelf++)box(x+w*.30,y-d*.20,z+34+shelf*34,w*.30,10,5,'#806143',`Estante de arquivo ${building.category}`);
   for(let book=0;book<5;book++)box(x+w*(.19+book*.045),y-d*.20,z+48,7,7,20+book%2*5,['#a45e4c','#658092','#b89859'][book%3],`Pasta arquivo ${building.category}`);
+  box(x-w*.22,y-d*.12,z+47,w*.13,d*.07,5,'#9c825c',`Teclado escritório ${building.category}`);
+  box(x-w*.22,y-d*.12,z+76,w*.09,3,3,'#d3d8d5',`Tela acesa escritório ${building.category}`);
+  box(x+w*.10,y+d*.16,z+42,w*.20,d*.10,7,'#78583a',`Mesa reunião ${building.category}`);
+  for(const seat of [-1,1])for(const row of [-1,1])box(x+w*(.10+seat*.13),y+d*(.16+row*.10),z+25,20,20,8,'#4d5f64',`Cadeira reunião ${building.category}`);
+  box(x+w*.31,y+d*.03,z+100,w*.23,4,50,'#52666c',`Quadro avisos escritório ${building.category}`);
+  for(let note=0;note<3;note++)box(x+w*(.24+note*.06),y+d*.03-3,z+91+(note%2)*18,13,2,12,['#d5c483','#bb7663','#88a5a2'][note],`Aviso ${note+1} escritório ${building.category}`);
  }else{
   box(x+w*.20,y-d*.16,z+43,w*.32,d*.18,9,'#64462f',`Sofa ${building.category}`);
   box(x+w*.20,y-d*.24,z+63,w*.35,5,28,'#d3c5ac',`Encosto sofa ${building.category}`);
@@ -484,6 +493,10 @@ function addCutawayRoom(building,floorIndex,dimensions,roomKind='residencial',fl
  box(x,y-d*.46,z+22,w*.92,3,4,trim,`Rodapé frontal acabamento ${building.category}`);
  box(x+w*.02,y-d*.47,z+136,Math.max(40,w*.14),4,22,'#273f4b',`Placa do andar ${floorIndex+1} · ${floorLabel}`);
  box(x+w*.02,y-d*.47-3,z+136,Math.max(32,w*.11),2,12,'#d9c69a',`Texto placa andar ${floorIndex+1}`);
+ box(x-w*.04,y-d*.46,z+110,38,4,42,'#384a50',`Quadro de avisos andar ${floorIndex+1}`);
+ box(x-w*.04,y-d*.46-3,z+118,28,2,6,'#d6bd75',`Aviso horário andar ${floorIndex+1}`);
+ box(x-w*.04,y-d*.46-3,z+105,22,2,5,'#91aaa1',`Aviso saída andar ${floorIndex+1}`);
+ box(x+w*.40,y+d*.20,z+42,18,18,42,'#b24d3b',`Extintor interno ${building.category}`);
  cylinder(x-w*.36,y+d*.22,z+23,12,12,28,'#76583b',`Vaso corredor ${building.category}`);
  ellipsoid(x-w*.36,y+d*.22,z+43,20,18,24,'#557650',`Planta corredor ${building.category}`);
  for(let k=roomStart;k<boxes.length;k++){boxes[k]._interiorBuilding=building.id;boxes[k]._interiorFloor=floorIndex;}
