@@ -930,15 +930,20 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  const aptData=apartmentDoors.find(d=>d.buildingId===building.id&&d.floorIndex===floorIndex&&d.apartment===apartment);if(!aptData)return;
  const key=`${building.id}:${floorIndex}:${apartment}`,cacheKey=`${building.id}:${floorIndex}`;let floorList=interiorRenderObjects.get(cacheKey)||[];
  if(floorList.some(o=>o._apartmentKey===key))return;
- const [w,d]=building.dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,roomW=w*.15,roomD=d*.32,side=aptData.side,roomCenter=apartmentRoomCenter(building,aptData),baseX=roomCenter.x,baseY=roomCenter.y,paint=['#9b7652','#a17b57','#8e6c4d','#a68460','#96714e','#ab8964'][(apartment-1)%6];
+ const [w,d]=building.dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,roomW=w*.15,roomD=d*.32,side=aptData.side,roomCenter=apartmentRoomCenter(building,aptData),baseX=roomCenter.x,baseY=roomCenter.y,paint=['#9b7652','#a17b57','#8e6c4d','#a68460','#96714e','#ab8964'][(apartment-1)%6],accent=['#668c92','#8c6a78','#788d67','#b17d55','#6e7797','#9a8050'][(apartment-1)%6],tile=['#c9d8d4','#d7c9c5','#d0d9c4','#e2d0bb','#c9cfe0','#ddd6bc'][(apartment-1)%6];
  const add=(xx,yy,zz,sx,sy,sz,color,name)=>{box(xx,yy,zz,sx,sy,sz,color,name);const o=boxes[boxes.length-1];o._interiorBuilding=building.id;o._interiorFloor=floorIndex;o._apartmentKey=key;floorList.push(o)};
  add(baseX,baseY,z+3,roomW,roomD,6,paint,`Piso apartamento ${apartment}`);
  add(baseX,baseY+roomD*.48,z+85,roomW,6,170,'#d8c9ae',`Parede apartamento ${apartment}`);
  add(baseX-roomW*.49,baseY,z+85,6,roomD,170,'#d8c9ae',`Parede lateral apartamento ${apartment}`);
  add(baseX+roomW*.49,baseY,z+85,6,roomD,170,'#d8c9ae',`Parede lateral apartamento ${apartment}`);
  add(baseX-roomW*.18,baseY-roomD*.17,z+35,roomW*.36,roomD*.18,12,'#72553e',`Cama apartamento ${apartment}`);
- add(baseX-roomW*.18,baseY-roomD*.17,z+45,roomW*.34,roomD*.16,8,paint,`Colcha apartamento ${apartment}`);
+ add(baseX-roomW*.18,baseY-roomD*.17,z+45,roomW*.34,roomD*.16,8,accent,`Colcha apartamento ${apartment}`);
  add(baseX-roomW*.29,baseY-roomD*.17,z+50,roomW*.10,roomD*.12,7,'#e8dfcb',`Travesseiro apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY-roomD*.17,z+28,roomW*.10,roomD*.09,32,'#70533a',`Criado mudo apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY-roomD*.17,z+46,roomW*.09,roomD*.08,4,'#c9b48b',`Tampo criado mudo apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY-roomD*.17,z+62,roomW*.035,roomD*.03,25,'#d6bf82',`Abajur quarto apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY-roomD*.17,z+76,roomW*.07,roomD*.07,3,'#eadcae',`Cúpula abajur apartamento ${apartment}`);
+ add(baseX-roomW*.17,baseY-roomD*.17,z+50,roomW*.09,roomD*.10,7,'#e8dfcb',`Segundo travesseiro apartamento ${apartment}`);
  add(baseX+roomW*.18,baseY+roomD*.12,z+36,roomW*.32,roomD*.14,10,'#624a34',`Mesa apartamento ${apartment}`);
  add(baseX+roomW*.25,baseY-roomD*.28,z+42,roomW*.24,roomD*.08,8,'#8b6848',`Armário apartamento ${apartment}`);
  add(baseX+roomW*.25,baseY-roomD*.28,z+74,roomW*.22,4,48,'#594631',`Portas do armário apartamento ${apartment}`);
@@ -949,7 +954,7 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX-roomW*.39,baseY+roomD*.29,z+54,roomW*.07,roomD*.08,28,'#71868b',`Geladeira apartamento ${apartment}`);
  add(baseX-roomW*.31,baseY+roomD*.29,z+68,roomW*.035,roomD*.06,4,'#2f3436',`Fogão apartamento ${apartment}`);
  add(baseX-roomW*.27,baseY+roomD*.22,z+39,roomW*.16,roomD*.025,22,'#d9d2c2',`Revestimento cozinha apartamento ${apartment}`);
- add(baseX-roomW*.27,baseY+roomD*.18,z+39,roomW*.16,roomD*.025,22,'#b7c9c4',`Azulejo cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.18,z+39,roomW*.16,roomD*.025,22,tile,`Azulejo cozinha apartamento ${apartment}`);
  add(baseX-roomW*.27,baseY+roomD*.29,z+68,roomW*.045,roomD*.05,4,'#718b8e',`Pia cozinha apartamento ${apartment}`);
  add(baseX-roomW*.27,baseY+roomD*.29,z+73,roomW*.008,roomD*.012,12,'#777f7a',`Torneira cozinha apartamento ${apartment}`);
  add(baseX-roomW*.38,baseY+roomD*.29,z+28,roomW*.06,roomD*.09,34,'#85745e',`Armário inferior cozinha apartamento ${apartment}`);
@@ -957,7 +962,7 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX-roomW*.24,baseY+roomD*.14,z+30,roomW*.13,roomD*.10,8,'#586a67',`Cadeira apartamento ${apartment}`);
  add(baseX-roomW*.24,baseY+roomD*.14,z+56,roomW*.025,roomD*.025,42,'#6d5238',`Abajur apartamento ${apartment}`);
  // Compact bathroom zone: tiled wet-room floor, privacy partition, shower, toilet, vanity and mirror.
- add(baseX+roomW*.33,baseY+roomD*.31,z+8,roomW*.30,roomD*.34,4,'#d7d2c7',`Piso azulejado banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.33,baseY+roomD*.31,z+8,roomW*.30,roomD*.34,4,tile,`Piso azulejado banheiro apartamento ${apartment}`);
  add(baseX+roomW*.17,baseY+roomD*.31,z+77,4,roomD*.34,150,'#d8c9ae',`Divisória banheiro apartamento ${apartment}`);
  add(baseX+roomW*.33,baseY+roomD*.47,z+78,roomW*.30,4,154,'#d8c9ae',`Parede fundo banheiro apartamento ${apartment}`);
  add(baseX+roomW*.34,baseY+roomD*.42,z+24,roomW*.24,roomD*.15,8,'#eef1ed',`Base box banheiro apartamento ${apartment}`);
@@ -973,6 +978,10 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX+roomW*.28,baseY+roomD*.28,z+53,roomW*.10,roomD*.025,18,'#f1eee6',`Caixa acoplada vaso apartamento ${apartment}`);
  add(baseX+roomW*.41,baseY+roomD*.20,z+67,roomW*.13,roomD*.08,4,'#ded8c9',`Prateleira banheiro apartamento ${apartment}`);
  add(baseX+roomW*.41,baseY+roomD*.20,z+78,roomW*.05,roomD*.04,10,'#7c9b95',`Frasco banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.22,baseY+roomD*.40,z+58,roomW*.10,roomD*.018,32,'#eee7d9',`Toalheiro banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.22,baseY+roomD*.40-3,z+58,roomW*.08,3,24,accent,`Toalha banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20,z+77,roomW*.035,roomD*.03,12,'#d0a96b',`Sabonete banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.30,baseY+roomD*.46,z+22,roomW*.07,roomD*.035,2,'#b8c6c1',`Ralo box apartamento ${apartment}`);
  add(baseX-roomW*.45,baseY+roomD*.17,z+58,roomW*.08,4,36,'#758d8f',`Janela apartamento ${apartment}`);
  add(baseX-roomW*.45,baseY+roomD*.17-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
  // Entry wall is split into two jambs so every apartment reads as a separate room with a clear doorway.
@@ -986,6 +995,8 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX+roomW*.02,baseY-roomD*.02,z+84,roomD*.24,4,4,'#8c7457',`Tampo divisória apartamento ${apartment}`);
  add(baseX-roomW*.05,baseY+roomD*.06,z+13,roomW*.40,roomD*.22,2,'#b59a73',`Tapete sala apartamento ${apartment}`);
  add(baseX-roomW*.05,baseY+roomD*.06,z+15,2,roomD*.18,1,'#e0c99d',`Borda tapete apartamento ${apartment}`);
+ add(baseX+roomW*.02,baseY-roomD*.02,z+86,roomW*.018,4,5,'#c8b38a',`Tampo divisória quarto apartamento ${apartment}`);
+ add(baseX-roomW*.04,baseY+roomD*.06,z+16,roomW*.025,roomD*.14,1,'#d7c4a1',`Faixa tapete sala apartamento ${apartment}`);
  add(baseX+roomW*.05,baseY-roomD*.06,z+166,24,24,5,'#ead8a9',`Luz teto apartamento ${apartment}`);
  add(baseX,baseY-roomD*.48,z+36,roomW*.24,7,70,'#7a573a',`Porta de entrada apartamento ${apartment}`);
  add(baseX,baseY-roomD*.48-4,z+110,roomW*.22,4,18,'#273f4b',`Número apartamento ${apartment}`);
