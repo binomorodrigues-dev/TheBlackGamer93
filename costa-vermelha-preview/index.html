@@ -634,6 +634,92 @@ const midRise=[[-5150,700,540,420,280,'#6a7780'],[-3750,700,620,420,290,'#686f79
 // Townhouse row aligns with residential block but stays clear of existing mansion plots.
 for(let i=0;i<midRise.length;i++){const [x,y,baseH,baseW,baseD,col]=midRise[i],h=baseH*3.8,w=baseW*1.0,d=baseD*1.0,out=y>=0?-1:1,frontY=y+out*(d/2+5);box(x,y,25+h/2,w,d,h,col,'Prédio urbano alto');if(!((y===700&&[-3750,-2300,-1300,-350,1450,2350,3250].includes(x))||(y===-700&&[-5150,-3750,-2300,-1300,-350,1450,3250,4650].includes(x))))addFacadeDoor(x,frontY,105,out,68,160,`Entrada prédio urbano ${i+1}`,'#51463d');box(x,y,25+h+22,w*1.08,d*1.08,40,'#3f4b54','Cobertura do prédio');for(const edge of [-1,1]){box(x,y+edge*d*.52,25+h+45,w*1.06,8,16,'#788687','Platibanda lateral cobertura prédio');box(x+edge*w*.52,y,25+h+45,8,d*1.06,16,'#788687','Platibanda frontal cobertura prédio')}box(x,frontY,25+h+47,w+28,10,18,'#48545c','Moldura superior prédio urbano');for(const edge of [-1,1])box(x+edge*(w/2-10),frontY,25+h/2,14,8,h-30,'#b5a58b','Fascia vertical prédio urbano');for(let floor=1;floor<5;floor++){const z=25+h*floor/5;box(x,y,z,w+22,d+22,12,'#a9c3c0','Faixa de janelas');for(let bay=-2;bay<=2;bay++){const wx=x+bay*w*.18;box(wx,frontY+out*5,z,w*.16,9,h*.13,'#29383e','Moldura janela prédio');box(wx,frontY+out*10,z,w*.125,4,h*.10,'#8bb7bd','Vidro janela prédio');box(wx,frontY+out*13,z,w*.018,2.5,h*.095,'#dbe2d7','Montante janela prédio');box(wx,frontY+out*13,z,w*.125,2.5,h*.012,'#dbe2d7','Travessa janela prédio');box(wx,frontY+out*14,z-h*.065,w*.18,12,.07,'#b8aa91','Peitoril janela prédio');box(wx,frontY+out*18,z+h*.095,w*.19,18,.045,'#9e8e75','Pequena cobertura janela prédio');box(wx,frontY+out*10,z+h*.078,w*.14,8,.035,'#616e6e','Suporte cobertura janela prédio')}}if(i%8===0){for(const balconyFloor of [2,4]){const bz=25+h*balconyFloor/5,by=frontY+out*42;box(x,by,bz-8,w*.34,42,8,'#9e9580','Piso varanda prédio');box(x,by+out*20,bz+22,w*.34,7,38,'#576e73','Guarda corpo frontal varanda prédio');for(let baluster=-2;baluster<=2;baluster++)box(x+baluster*w*.055,by+out*20,bz+7,3.5,3.5,24,'#aabbb3','Montante guarda corpo varanda prédio');for(const railSide of [-1,1])box(x+railSide*w*.17,by-out*8,bz+22,7,25,38,'#576e73','Guarda corpo lateral varanda prédio');box(x,by+out*3,bz+3,w*.24,14,10,'#6b4d38','Jardineira da varanda');for(let plant=0;plant<3;plant++)ellipsoid(x+(plant-1)*w*.065,by+out*5,bz+15,11,10,20,'#407a4f','Folhagem da jardineira varanda')}}} 
 registerMidRiseInteriors();
+// Street-facing architectural pass: a distinct base course, floor cornices, vertical bays, warm shopfront bands and crisp roof copings across the full mid-rise set. These are surface details only; building footprints and heights stay unchanged.
+const facadeFinishPalette=['#d2c3a5','#b9c7c1','#c6b8a4','#aebdc0','#d0c4ad','#bac5b4','#c2b7a8','#c2c9c2'];
+const facadeAccentPalette=['#c88f43','#b9594e','#4e8290','#648454','#a76848','#587294','#b49a52','#537d70'];
+for(let buildingIndex=0;buildingIndex<midRise.length;buildingIndex++){
+ const [fx,fy,baseH,fw,fd]=midRise[buildingIndex],fh=baseH*3.8,out=fy>=0?-1:1,frontY=fy+out*(fd*.5+3),trim=facadeFinishPalette[buildingIndex%8],accent=facadeAccentPalette[buildingIndex%8];
+ box(fx,frontY,48,fw*.98,5,38,'#6b6256',`Embasamento arquitetônico prédio ${buildingIndex+1}`);
+ box(fx,frontY+out*2,70,fw*.96,3,5,trim,`Filete base prédio ${buildingIndex+1}`);
+ for(let floor=1;floor<=4;floor++){
+  const z=25+fh*floor/5;
+  box(fx,frontY+out*2,z,fw*1.015,4,9,trim,`Cornija entre pavimentos prédio ${buildingIndex+1} andar ${floor}`);
+  for(const bay of [-2,-1,0,1,2]){const wx=fx+bay*fw*.18;box(wx,frontY+out*2,z+fh*.054,fw*.128,3,fh*.014,buildingIndex%2?'#b9c9c6':'#c4d0ca',`Painel de peitoril prédio ${buildingIndex+1} andar ${floor}`);box(wx,frontY+out*3,z+fh*.072,fw*.012,2,fh*.12,trim,`Montante vertical prédio ${buildingIndex+1} andar ${floor}`)}
+ }
+ for(const edge of [-1,1]){
+  box(fx+edge*(fw*.5-12),frontY+out*3,25+fh*.5,12,4,fh*.88,trim,`Pilastra de canto prédio ${buildingIndex+1}`);
+  box(fx+edge*(fw*.5-34),frontY+out*2,25+fh*.48,fw*.045,3,fh*.82,buildingIndex%2?'#82969a':'#8a8b82',`Faixa vertical colorida prédio ${buildingIndex+1}`);
+  box(fx+edge*fw*.39,frontY+out*6,116,10,5,22,'#334044',`Arandela fachada prédio ${buildingIndex+1}`);
+  box(fx+edge*fw*.39,frontY+out*8,116,6,2,14,'#efd39a',`Difusor arandela prédio ${buildingIndex+1}`);
+ }
+ box(fx,frontY+out*5,215,fw*.68,8,30,accent,`Faixa comercial prédio ${buildingIndex+1}`);
+ box(fx,frontY+out*8,229,fw*.48,3,4,'#f2e5c8',`Filete luminoso letreiro prédio ${buildingIndex+1}`);
+ box(fx,frontY+out*14,185,fw*.76,26,8,'#4b5454',`Marquise térreo prédio ${buildingIndex+1}`);
+ for(const bracket of [-1,1])box(fx+bracket*fw*.34,frontY+out*14,176,5,7,15,'#625542',`Mão francesa marquise prédio ${buildingIndex+1}`);
+ box(fx,fy,25+fh+43,fw*1.045,fd*1.045,9,'#555d5d',`Arremate superior platibanda prédio ${buildingIndex+1}`);
+ for(const ex of [-1,1])for(const ey of [-1,1])box(fx+ex*fw*.49,fy+ey*fd*.49,25+fh+52,18,18,8,trim,`Remate canto platibanda prédio ${buildingIndex+1}`);
+}
+// Finish existing lower-rise east-district blocks with continuous base bands, individual shop piers and parapet caps.
+for(let i=0;i<eastBlocks.length;i++){
+ const [x,y,height,wall,accent]=eastBlocks[i],w=440,d=300,h=height*3.4,front=y-d*.5;
+ box(x,front-3,42,w*.98,5,34,'#625b50',`Base mineral prédio leste ${i+1}`);
+ box(x,front-5,60,w*.94,3,5,'#d7c6a5',`Filete base prédio leste ${i+1}`);
+ for(let floor=1;floor<=4;floor++){const z=25+h*floor/5;box(x,front-3,z,w*1.015,4,8,'#d0c2a7',`Cornija prédio leste ${i+1} andar ${floor}`);for(let bay=-1;bay<=1;bay++)box(x+bay*125,front-4,z+h*.06,10,3,h*.10,'#e2d5bd',`Montante prédio leste ${i+1}`)}
+ for(const edge of [-1,1])box(x+edge*(w*.5-12),front-4,25+h*.5,12,4,h*.88,'#e2d5bd',`Canto de fachada prédio leste ${i+1}`);
+ box(x,front-8,25+h+43,w*1.045,d*1.045,9,'#555d5d',`Arremate platibanda prédio leste ${i+1}`);
+}
+// Add tactile-scale street furniture on twelve selected, already landscaped block corners; road centerlines and building envelopes remain untouched.
+const streetscapeNodes=[[-8400,-9900],[-4200,-7025],[-800,-5100],[2800,-3200],[5600,-180],[-7000,2800],[-2800,2800],[1000,2800],[4200,2800],[-5600,-11800],[4200,-11800],[9800,2500]];
+for(let n=0;n<streetscapeNodes.length;n++){
+ const [px,py]=streetscapeNodes[n],sgn=n%2?1:-1;
+ box(px,py,13,132,100,12,n%3?'#77725f':'#675f50',`Borda canteiro de rua ${n+1}`);
+ box(px,py,20,112,80,5,'#665442',`Terra canteiro de rua ${n+1}`);
+ cylinder(px-23,py,88,14,14,136,'#493321',`Tronco árvore de rua ${n+1}`);
+ ellipsoid(px-23,py,181,90,88,102,'#397047',`Copa árvore de rua ${n+1}`);
+ ellipsoid(px-48,py-12,188,58,55,62,'#4a8250',`Folhagem árvore de rua ${n+1}`);
+ ellipsoid(px+3,py+14,194,55,52,60,'#4d8752',`Folhagem árvore de rua ${n+1}`);
+ for(let f=0;f<3;f++)ellipsoid(px+23+f*17,py+sgn*20,30,7,7,9,['#d3ad59','#c87966','#e0d2aa'][(f+n)%3],`Flor canteiro de rua ${n+1}`);
+ const bx=px+sgn*170,by=py+18;
+ box(bx,by,42,112,32,8,'#765a3d',`Assento banco rua ${n+1}`);
+ box(bx,by+sgn*15,73,112,7,44,'#70543a',`Encosto banco rua ${n+1}`);
+ for(const leg of [-1,1])box(bx+leg*41,by,20,8,24,32,'#394247',`Pé banco rua ${n+1}`);
+ cylinder(px+142,py-sgn*25,112,11,11,194,'#394247',`Poste pedestre rua ${n+1}`);
+ box(px+142,py-sgn*25,210,42,28,14,'#ddc991',`Luminária pedestre rua ${n+1}`);
+ box(px+142,py-sgn*25,202,31,20,4,'#f0dfad',`Difusor luminária pedestre rua ${n+1}`);
+}
+// Architectural finish pass: give every mid-rise a coherent base, floor rhythm, corner trim and restrained warm accents without moving its massing.
+const facadeFinishPalette=['#d2c3a5','#b9c7c1','#c6b8a4','#aebdc0','#d0c4ad','#bac5b4','#c2b7a8','#c2c9c2'];
+for(let buildingIndex=0;buildingIndex<midRise.length;buildingIndex++){
+ const [fx,fy,baseH,fw,fd,wallColor]=midRise[buildingIndex],fh=baseH*3.8,frontOut=fy>=0?-1:1,frontY=fy+frontOut*(fd*.5+3),trim=facadeFinishPalette[buildingIndex%facadeFinishPalette.length],sign=['#c88f43','#b9594e','#4e8290','#648454','#a76848','#587294','#b49a52','#537d70'][buildingIndex%8];
+ // A darker street-level plinth and finely stepped cornices break up the untextured slab faces.
+ box(fx,frontY,48,fw*.98,5,38,'#6b6256',`Rodapé arquitetônico prédio ${buildingIndex+1}`);
+ box(fx,frontY+frontOut*2,70,fw*.96,3,5,trim,`Friso de embasamento prédio ${buildingIndex+1}`);
+ for(let floor=1;floor<=4;floor++){
+  const z=25+fh*floor/5;
+  box(fx,frontY+frontOut*2,z,fw*1.015,4,9,trim,`Cornija entre pavimentos prédio ${buildingIndex+1} andar ${floor}`);
+  // Narrow vertical bays and recessed-looking spandrels add facade depth while staying flush to the original envelope.
+  for(const bay of [-2,-1,0,1,2]){
+   const wx=fx+bay*fw*.18;
+   box(wx,frontY+frontOut*2,z+fh*.054,fw*.128,3,fh*.014,buildingIndex%2?'#b9c9c6':'#c4d0ca',`Painel opaco sob janela prédio ${buildingIndex+1} andar ${floor}`);
+   box(wx,frontY+frontOut*3,z+fh*.072,fw*.012,2,fh*.12,trim,`Montante vertical de fachada prédio ${buildingIndex+1} andar ${floor}`);
+  }
+ }
+ for(const edge of [-1,1]){
+  box(fx+edge*(fw*.5-12),frontY+frontOut*3,25+fh*.5,12,4,fh*.88,trim,`Pilastra de canto prédio ${buildingIndex+1}`);
+  box(fx+edge*(fw*.5-34),frontY+frontOut*2,25+fh*.48,fw*.045,3,fh*.82,buildingIndex%2?'#82969a':'#8a8b82',`Faixa vertical colorida prédio ${buildingIndex+1}`);
+  // Small warm wall sconces sit between the ground-floor entry and storefront glazing.
+  box(fx+edge*(fw*.39),frontY+frontOut*6,116,10,5,22,'#334044',`Arandela fachada prédio ${buildingIndex+1}`);
+  box(fx+edge*(fw*.39),frontY+frontOut*8,116,6,2,14,'#efd39a',`Difusor arandela prédio ${buildingIndex+1}`);
+ }
+ // Distinct ground-floor sign band and shallow canopy establish a finished street frontage.
+ box(fx,frontY+frontOut*5,215,fw*.68,8,30,sign,`Faixa comercial colorida prédio ${buildingIndex+1}`);
+ box(fx,frontY+frontOut*8,229,fw*.48,3,4,'#f2e5c8',`Filete letreiro prédio ${buildingIndex+1}`);
+ box(fx,frontY+frontOut*14,185,fw*.76,26,8,'#4b5454',`Marquise acabamento térreo prédio ${buildingIndex+1}`);
+ for(const bracket of [-1,1])box(fx+bracket*fw*.34,frontY+frontOut*14,176,5,7,15,'#625542',`Suporte marquise prédio ${buildingIndex+1}`);
+ // Roof-edge coping with four discreet rooftop corner caps finishes the silhouette.
+ box(fx,fy,25+fh+43,fw*1.045,fd*1.045,9,'#555d5d',`Arremate platibanda superior prédio ${buildingIndex+1}`);
+ for(const edgeX of [-1,1])for(const edgeY of [-1,1])box(fx+edgeX*(fw*.49),fy+edgeY*(fd*.49),25+fh+52,18,18,8,trim,`Remate canto platibanda prédio ${buildingIndex+1}`);
+}
 // Rooftop service details on every mid-rise: three solar modules, two HVAC boxes and an exhaust vent.
 for(let i=0;i<midRise.length;i++){const [x,y,baseH,w,d]=midRise[i],height=baseH*3.8,roofZ=25+height+42;
   for(const dx of [-.22,0,.22]){const px=x+dx*w,py=y-d*.22;box(px,py,roofZ+7,w*.18,d*.30,5,'#263f50','Painel solar do prédio');box(px,py,roofZ+10,w*.15,d*.23,2,'#64899a','Células do painel solar')}
