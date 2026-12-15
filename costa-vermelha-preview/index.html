@@ -948,6 +948,12 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX-roomW*.27,baseY+roomD*.29,z+62,roomW*.16,roomD*.10,6,'#e4ddd0',`Tampo cozinha apartamento ${apartment}`);
  add(baseX-roomW*.39,baseY+roomD*.29,z+54,roomW*.07,roomD*.08,28,'#71868b',`Geladeira apartamento ${apartment}`);
  add(baseX-roomW*.31,baseY+roomD*.29,z+68,roomW*.035,roomD*.06,4,'#2f3436',`Fogão apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.22,z+39,roomW*.16,roomD*.025,22,'#d9d2c2',`Revestimento cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.18,z+39,roomW*.16,roomD*.025,22,'#b7c9c4',`Azulejo cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.29,z+68,roomW*.045,roomD*.05,4,'#718b8e',`Pia cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.29,z+73,roomW*.008,roomD*.012,12,'#777f7a',`Torneira cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.38,baseY+roomD*.29,z+28,roomW*.06,roomD*.09,34,'#85745e',`Armário inferior cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.38,baseY+roomD*.29,z+28,roomW*.05,roomD*.012,28,'#c1aa83',`Frente armário cozinha apartamento ${apartment}`);
  add(baseX-roomW*.24,baseY+roomD*.14,z+30,roomW*.13,roomD*.10,8,'#586a67',`Cadeira apartamento ${apartment}`);
  add(baseX-roomW*.24,baseY+roomD*.14,z+56,roomW*.025,roomD*.025,42,'#6d5238',`Abajur apartamento ${apartment}`);
  // Compact bathroom zone: tiled wet-room floor, privacy partition, shower, toilet, vanity and mirror.
@@ -961,6 +967,12 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX+roomW*.41,baseY+roomD*.20,z+42,roomW*.13,roomD*.10,8,'#8d7357',`Gabinete banheiro apartamento ${apartment}`);
  add(baseX+roomW*.41,baseY+roomD*.20,z+57,roomW*.14,roomD*.11,6,'#e9e6dc',`Pia banheiro apartamento ${apartment}`);
  add(baseX+roomW*.41,baseY+roomD*.20,z+90,roomW*.13,4,34,'#829b9d',`Espelho banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20-3,z+90,roomW*.025,2,30,'#d9e2df',`Reflexo espelho banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.34,baseY+roomD*.32,z+142,roomW*.06,3,10,'#c6b99f',`Chuveiro banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.34,baseY+roomD*.32,z+132,roomW*.10,3,3,'#9aadb0',`Ducha banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.28,baseY+roomD*.28,z+53,roomW*.10,roomD*.025,18,'#f1eee6',`Caixa acoplada vaso apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20,z+67,roomW*.13,roomD*.08,4,'#ded8c9',`Prateleira banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20,z+78,roomW*.05,roomD*.04,10,'#7c9b95',`Frasco banheiro apartamento ${apartment}`);
  add(baseX-roomW*.45,baseY+roomD*.17,z+58,roomW*.08,4,36,'#758d8f',`Janela apartamento ${apartment}`);
  add(baseX-roomW*.45,baseY+roomD*.17-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
  // Entry wall is split into two jambs so every apartment reads as a separate room with a clear doorway.
@@ -969,6 +981,11 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX,baseY-roomD*.48,z+155,roomW*.36,6,26,'#d8c9ae',`Verga entrada apartamento ${apartment}`);
  add(baseX-roomW*.37,baseY-roomD*.47,z+104,roomW*.20,4,42,'#71543d',`Quadro apartamento ${apartment}`);
  add(baseX-roomW*.39,baseY-roomD*.32-3,z+104,roomW*.14,2,34,'#88a3a0',`Imagem quadro apartamento ${apartment}`);
+ // Short open divider subtly zones sleeping and living spaces without closing the walk path.
+ add(baseX+roomW*.02,baseY-roomD*.02,z+42,4,roomD*.24,78,'#c6b89d',`Divisória baixa quarto e sala apartamento ${apartment}`);
+ add(baseX+roomW*.02,baseY-roomD*.02,z+84,roomD*.24,4,4,'#8c7457',`Tampo divisória apartamento ${apartment}`);
+ add(baseX-roomW*.05,baseY+roomD*.06,z+13,roomW*.40,roomD*.22,2,'#b59a73',`Tapete sala apartamento ${apartment}`);
+ add(baseX-roomW*.05,baseY+roomD*.06,z+15,2,roomD*.18,1,'#e0c99d',`Borda tapete apartamento ${apartment}`);
  add(baseX+roomW*.05,baseY-roomD*.06,z+166,24,24,5,'#ead8a9',`Luz teto apartamento ${apartment}`);
  add(baseX,baseY-roomD*.48,z+36,roomW*.24,7,70,'#7a573a',`Porta de entrada apartamento ${apartment}`);
  add(baseX,baseY-roomD*.48-4,z+110,roomW*.22,4,18,'#273f4b',`Número apartamento ${apartment}`);
