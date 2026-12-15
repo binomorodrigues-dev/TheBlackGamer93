@@ -917,7 +917,7 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  const aptData=apartmentDoors.find(d=>d.buildingId===building.id&&d.floorIndex===floorIndex&&d.apartment===apartment);if(!aptData)return;
  const key=`${building.id}:${floorIndex}:${apartment}`,cacheKey=`${building.id}:${floorIndex}`;let floorList=interiorRenderObjects.get(cacheKey)||[];
  if(floorList.some(o=>o._apartmentKey===key))return;
- const [w,d]=building.dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,roomW=w*.24,roomD=d*.32,side=aptData.side,roomCenter=apartmentRoomCenter(building,aptData),baseX=roomCenter.x,baseY=roomCenter.y,paint=['#9b7652','#a17b57','#8e6c4d','#a68460','#96714e','#ab8964'][(apartment-1)%6];
+ const [w,d]=building.dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,roomW=w*.15,roomD=d*.32,side=aptData.side,roomCenter=apartmentRoomCenter(building,aptData),baseX=roomCenter.x,baseY=roomCenter.y,paint=['#9b7652','#a17b57','#8e6c4d','#a68460','#96714e','#ab8964'][(apartment-1)%6];
  const add=(xx,yy,zz,sx,sy,sz,color,name)=>{box(xx,yy,zz,sx,sy,sz,color,name);const o=boxes[boxes.length-1];o._interiorBuilding=building.id;o._interiorFloor=floorIndex;o._apartmentKey=key;floorList.push(o)};
  add(baseX,baseY,z+3,roomW,roomD,6,paint,`Piso apartamento ${apartment}`);
  add(baseX,baseY+roomD*.48,z+85,roomW,6,170,'#d8c9ae',`Parede apartamento ${apartment}`);
@@ -933,9 +933,17 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX+roomW*.10,baseY+roomD*.02,z+28,roomW*.18,roomD*.12,6,'#9a7552',`Mesa de centro apartamento ${apartment}`);
  add(baseX-roomW*.27,baseY+roomD*.29,z+38,roomW*.16,roomD*.10,44,'#d6c6a7',`Bancada cozinha apartamento ${apartment}`);
  add(baseX-roomW*.27,baseY+roomD*.29,z+62,roomW*.16,roomD*.10,6,'#e4ddd0',`Tampo cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY+roomD*.29,z+54,roomW*.07,roomD*.08,28,'#71868b',`Geladeira apartamento ${apartment}`);
+ add(baseX-roomW*.31,baseY+roomD*.29,z+68,roomW*.035,roomD*.06,4,'#2f3436',`Fogão apartamento ${apartment}`);
+ add(baseX-roomW*.24,baseY+roomD*.14,z+30,roomW*.13,roomD*.10,8,'#586a67',`Cadeira apartamento ${apartment}`);
+ add(baseX-roomW*.24,baseY+roomD*.14,z+56,roomW*.025,roomD*.025,42,'#6d5238',`Abajur apartamento ${apartment}`);
  add(baseX+roomW*.37,baseY+roomD*.27,z+58,roomW*.12,4,36,'#758d8f',`Janela apartamento ${apartment}`);
  add(baseX+roomW*.37,baseY+roomD*.27-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
- add(baseX-roomW*.39,baseY-roomD*.32,z+104,roomW*.18,4,44,'#71543d',`Quadro apartamento ${apartment}`);
+ // Entry wall is split into two jambs so every apartment reads as a separate room with a clear doorway.
+ add(baseX-roomW*.34,baseY-roomD*.48,z+82,roomW*.32,6,164,'#d8c9ae',`Parede entrada esquerda apartamento ${apartment}`);
+ add(baseX+roomW*.34,baseY-roomD*.48,z+82,roomW*.32,6,164,'#d8c9ae',`Parede entrada direita apartamento ${apartment}`);
+ add(baseX,baseY-roomD*.48,z+155,roomW*.36,6,26,'#d8c9ae',`Verga entrada apartamento ${apartment}`);
+ add(baseX-roomW*.37,baseY-roomD*.47,z+104,roomW*.20,4,42,'#71543d',`Quadro apartamento ${apartment}`);
  add(baseX-roomW*.39,baseY-roomD*.32-3,z+104,roomW*.14,2,34,'#88a3a0',`Imagem quadro apartamento ${apartment}`);
  add(baseX+roomW*.05,baseY-roomD*.06,z+166,24,24,5,'#ead8a9',`Luz teto apartamento ${apartment}`);
  add(baseX,baseY-roomD*.48,z+36,roomW*.24,7,70,'#7a573a',`Porta de entrada apartamento ${apartment}`);
@@ -943,7 +951,7 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  interiorRenderObjects.set(cacheKey,floorList);
 }
 function getNearbyApartmentDoor(){return nearestApartmentDoor()}
-function apartmentRoomCenter(building,apt){const [w,d]=building.dimensions,slot=(apt.apartment-1)%3-1;return{x:building.x+slot*w*.27,y:building.y+apt.side*(d*.075)-apt.side*(d*.32*.58)}}
+function apartmentRoomCenter(building,apt){const [w,d]=building.dimensions,slot=apt.apartment-3.5;return{x:building.x+slot*w*.16,y:building.y+apt.side*(d*.075)-apt.side*(d*.32*.58)}}
 function enterApartment(apt=nearbyApartmentDoor){if(!apt||!selectedInterior||apt.buildingId!==selectedInterior.id||apt.floorIndex!==selectedInterior.floorIndex)return false;ensureApartmentRoom(selectedInterior,selectedInterior.floorIndex,apt.apartment);apartmentView={buildingId:apt.buildingId,floorIndex:apt.floorIndex,apartment:apt.apartment,savedX:interiorActor.x,savedY:interiorActor.y,savedZ:interiorActor.z};const room=apartmentRoomCenter(selectedInterior,apt);interiorActor.x=room.x*MAP_SCALE_X;interiorActor.y=room.y*MAP_SCALE_Y;interiorActor.z=selectedInterior.floors[selectedInterior.floorIndex].z+4;nearbyApartmentDoor=null;syncInteriorControls();return true}
 function exitApartment(){if(!apartmentView)return;interiorActor.x=apartmentView.savedX;interiorActor.y=apartmentView.savedY;interiorActor.z=apartmentView.savedZ;apartmentView=null;nearbyApartmentDoor=null;syncInteriorControls()}
 function getStairGeometry(){const [w,d]=selectedInterior.dimensions,index=selectedInterior.floorIndex,run=Math.min(d*.48,Math.max(92,Math.max(38,Math.min(92,w*.20))*2.35))*MAP_SCALE_Y,lowerY=(selectedInterior.y-d*.31)*MAP_SCALE_Y,upperY=lowerY+run,stairX=(selectedInterior.x+w*.29)*MAP_SCALE_X,startY=index%2===0?lowerY:upperY,endY=index%2===0?upperY:lowerY;return{upX:stairX,lowerY,upperY,upStartY:startY,upEndY:endY,run}}
@@ -976,7 +984,7 @@ function syncInteriorControls(){
  if(!interiorMode||!selectedInterior)return;
  buildingSelect.value=String(selectedInterior.id);
  const position=visibleBuildings.findIndex(b=>b.id===selectedInterior.id);
- selectedName.textContent=`Imóvel: ${selectedInterior.displayLabel}`;if(apartmentView)selectedName.textContent=`Apartamento ${apartmentView.apartment} · ${selectedInterior.displayLabel}`;
+ selectedName.textContent=`Imóvel: ${selectedInterior.displayLabel}`;if(apartmentView)selectedName.textContent=`Apartamento ${apartmentView.apartment} · andar ${apartmentView.floorIndex+1} · ${selectedInterior.displayLabel}`;
  selectedName.title=selectedName.textContent;
  filterNote.textContent=position<0?'Nenhum imóvel encontrado · exibindo o último selecionado': `${position+1} de ${visibleBuildings.length} · Pavimento ${selectedInterior.floorIndex+1}/${selectedInterior.floors.length}: ${selectedInterior.floors[selectedInterior.floorIndex].label}`;
  floorSelect.value=String(selectedInterior.floorIndex);
