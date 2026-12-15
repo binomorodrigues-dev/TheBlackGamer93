@@ -2276,13 +2276,22 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             FVector(House.X, House.Y, 88.0f * Height), FVector(2.6f * Footprint, 2.3f * Footprint, 1.26f * Height), House.Wall);
         AddFacadeDoor(FString::Printf(TEXT("ResidentialRearDoor_%02d"), Index + 1), House.X, House.Y + 1.15f*Footprint*100.0f, 50.0f*Height, 42.0f*Footprint, 100.0f*Height, 1.0f, FLinearColor(0.46f,0.32f,0.23f));
         AddFurnishedRoom(2000 + Index, 0, FVector(House.X,House.Y,0.0f), 2.35f*Footprint*100.0f, 2.05f*Footprint*100.0f, 25.0f * Height, false, false);
-        AddPrimitive(CubeMesh, *FString::Printf(TEXT("ResidentialRoof_%02d"), Index + 1),
-            FVector(House.X, House.Y, 160.0f * Height), FVector(1.5f * Footprint, 1.85f * Footprint, 0.34f * Height),
-            FLinearColor(0.33f, 0.27f, 0.23f), false);
-        for (int32 RoofCourse = 0; RoofCourse < 4; ++RoofCourse)
-            AddPrimitive(CubeMesh, *FString::Printf(TEXT("ResidentialRoofCourse_%02d_%d"), Index + 1, RoofCourse + 1),
-                FVector(House.X, House.Y + (-62.0f + RoofCourse * 42.0f) * Footprint, 161.0f * Height),
-                FVector(1.36f * Footprint,0.018f * Footprint,0.018f * Height), FLinearColor(0.48f,0.39f,0.32f), false);
+        // Two restrained sloped roof planes replace the old flat block and meet at a central ridge.
+        for (int32 RoofSide = -1; RoofSide <= 1; RoofSide += 2)
+        {
+            const float RoofRoll = RoofSide < 0 ? 18.0f : -18.0f;
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("ResidentialRoofSlope_%02d_%d"), Index + 1, RoofSide),
+                FVector(House.X, House.Y + RoofSide * 0.46f * Footprint * 100.0f, 151.0f * Height),
+                FVector(1.5f * Footprint, 0.94f * Footprint, 0.12f * Height), FLinearColor(0.33f, 0.27f, 0.23f), false, FRotator(0.0f, 0.0f, RoofRoll));
+            for (int32 RoofCourse = 0; RoofCourse < 4; ++RoofCourse)
+            {
+                const float CourseOffset = -62.0f + RoofCourse * 42.0f;
+                const float CourseHeight = 143.0f + (92.0f - FMath::Abs(CourseOffset)) / 92.0f * 34.0f;
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("ResidentialRoofCourse_%02d_%d_%d"), Index + 1, RoofSide, RoofCourse + 1),
+                    FVector(House.X, House.Y + CourseOffset * Footprint, CourseHeight * Height),
+                    FVector(1.36f * Footprint, 0.018f * Footprint, 0.018f * Height), FLinearColor(0.48f, 0.39f, 0.32f), false, FRotator(0.0f, 0.0f, RoofRoll));
+            }
+        }
         // A low stone plinth and slim front corner trims articulate the facade without changing the house volume.
         AddPrimitive(CubeMesh, *FString::Printf(TEXT("ResidentialFacadePlinth_%02d"), Index + 1),
             FVector(House.X, House.Y - 1.16f * Footprint * 100.0f, 31.0f * Height), FVector(2.48f * Footprint,0.08f,0.10f * Height), FLinearColor(0.65f,0.61f,0.53f), false);
