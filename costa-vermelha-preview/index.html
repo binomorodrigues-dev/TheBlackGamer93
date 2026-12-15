@@ -411,7 +411,7 @@ function addRoomStairs(building,floorIndex,dimensions){
 }
 function addApartmentDoors(building,floorIndex,dimensions){
  if(!/casa|torre|prédio|mansão/i.test(building.category))return;
- const [w,d]=dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,doorW=Math.max(38,Math.min(76,w*.095)),doorH=142,spacing=w*.16,faceY=y+d*.31;
+ const [w,d]=dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,doorW=Math.max(38,Math.min(76,w*.095)),doorH=142,spacing=w*.16,faceY=y-d*.25;
  for(let apt=0;apt<6;apt++){const doorX=x+(apt-2.5)*spacing,side=1;
   const frame=boxes.length;box(doorX,faceY,z+doorH*.48,doorW+22,9,doorH+20,'#f2e8d4',`Moldura porta apartamento ${apt+1} · andar ${floorIndex+1}`);
   box(doorX,faceY-side*6,z+doorH*.48,doorW,7,doorH,'#39566a',`Porta apartamento ${apt+1} · andar ${floorIndex+1}`);
@@ -472,6 +472,20 @@ function addCutawayRoom(building,floorIndex,dimensions,roomKind='residencial',fl
   box(x,y+d/2-9,z+48,w*.30,4,70,'#9fc4c1',`Vitrine interior ${building.category}`);
   box(x,y+d/2-12,z+48,w*.34,3,76,'#4e6264',`Moldura vitrine interior ${building.category}`);
  }
+ // Consistent finishing pass: clear windows, framed art, ceiling lights, floor number and trim on every interior.
+ const windowW=Math.max(34,w*.18),windowH=66,windowX=x-w*.29,windowY=y+d*.35;
+ box(windowX,windowY,z+104,windowW+12,5,windowH+12,'#f0e6d1',`Moldura janela interior ${building.category}`);
+ box(windowX,windowY-4,z+104,windowW,4,windowH,'#83aeb5',`Janela interior ${building.category}`);
+ box(windowX,windowY-7,z+104,3,3,windowH,'#e6ddc9',`Divisória janela interior ${building.category}`);
+ box(windowX,windowY-7,z+104,windowW,3,3,'#e6ddc9',`Travessa janela interior ${building.category}`);
+ box(x+w*.31,y-d*.35,z+102,44,4,48,'#71543d',`Moldura quadro ${building.category}`);
+ box(x+w*.31,y-d*.35-3,z+102,36,3,39,'#829998',`Quadro interior ${building.category}`);
+ for(const lightX of [-.24,.24]){box(x+lightX*w,y,z+168,24,24,5,'#ead8a9',`Luminária de teto ${building.category}`);box(x+lightX*w,y,z+150,3,3,31,'#63513d',`Haste luminária ${building.category}`)}
+ box(x,y-d*.46,z+22,w*.92,3,4,trim,`Rodapé frontal acabamento ${building.category}`);
+ box(x+w*.02,y-d*.47,z+136,Math.max(40,w*.14),4,22,'#273f4b',`Placa do andar ${floorIndex+1} · ${floorLabel}`);
+ box(x+w*.02,y-d*.47-3,z+136,Math.max(32,w*.11),2,12,'#d9c69a',`Texto placa andar ${floorIndex+1}`);
+ cylinder(x-w*.36,y+d*.22,z+23,12,12,28,'#76583b',`Vaso corredor ${building.category}`);
+ ellipsoid(x-w*.36,y+d*.22,z+43,20,18,24,'#557650',`Planta corredor ${building.category}`);
  for(let k=roomStart;k<boxes.length;k++){boxes[k]._interiorBuilding=building.id;boxes[k]._interiorFloor=floorIndex;}
 }
 function registerInteriorBuilding(category,x,y,floorSpecs,dimensions,roomKind='residencial'){
@@ -887,8 +901,17 @@ function drawSurfaceTop(o){if(!visibleObject(o,CAM))return;const x=o.x,y=o.y,z=o
 nearbyExterior=getNearbyExteriorObjects();for(const o of waterRenderObjects)drawSurfaceTop(o);for(const o of roadPrimary)drawSurfaceTop(o);for(const o of roadSecondary)drawSurfaceTop(o);for(const o of nearbyExterior[2])drawSurfaceTop(o);for(const o of avenuePaintObjects)drawSurfaceTop(o);
 }
 // In isolated cutaway mode paint broad room floors before furniture: centroid-depth sorting alone can hide raised objects under a map-scaled slab.
-let items=[],interiorFloors=[];const renderObjects=interiorMode?(interiorRenderObjects.get(`${selectedInterior.id}:${selectedInterior.floorIndex}`)||[]):nearbyExterior[3];if(!interiorMode){const nearSet=getNearObjectSet(nearbyExterior);for(const landmark of distantLandmarks)if(!nearSet.has(landmark)&&visibleObject(landmark,CAM))for(const f of renderBox(landmark))items.push(f)}for(const o of renderObjects){if(interiorMode&&(apartmentView?o._apartmentKey!==`${apartmentView.buildingId}:${apartmentView.floorIndex}:${apartmentView.apartment}`:!!o._apartmentKey))continue;if(!visibleObject(o,CAM))continue;const isInteriorFloor=interiorMode&&/^(Piso estrutural|Veio\/painel piso|Rodape sala|Tapete decorativo|Trama tapete|Porta apartamento|Moldura porta apartamento|Maçaneta apartamento)/.test(o.name);for(const f of renderBox(o))(isInteriorFloor?interiorFloors:items).push(f)}interiorFloors.sort((a,b)=>b.depth-a.depth);for(const f of interiorFloors)paintFace(f);items.sort((a,b)=>b.depth-a.depth);for(const f of items)paintFace(f);if(interiorMode&&!apartmentView){const doorFaces=[];for(const o of renderObjects)if(o._apartmentDoorForeground&&visibleObject(o,CAM))doorFaces.push(...renderBox(o));doorFaces.sort((a,b)=>b.depth-a.depth);for(const f of doorFaces)paintFace(f)}if(!interiorMode){const entryFaces=[];for(const o of exteriorDoorRenderObjects){const dx=o.x-player.x,dy=o.y-player.y;if(dx*dx+dy*dy>(SPATIAL_RADIUS*1.25)**2||!visibleObject(o,CAM))continue;entryFaces.push(...renderBox(o))}entryFaces.sort((a,b)=>b.depth-a.depth);for(const f of entryFaces)if(!f.obj||!f.obj._entryForeground)paintFace(f);for(const f of entryFaces)if(f.obj&&f.obj._entryForeground)paintFace(f)}
+let items=[],interiorFloors=[];const renderObjects=interiorMode?(interiorRenderObjects.get(`${selectedInterior.id}:${selectedInterior.floorIndex}`)||[]):nearbyExterior[3];if(!interiorMode){const nearSet=getNearObjectSet(nearbyExterior);for(const landmark of distantLandmarks)if(!nearSet.has(landmark)&&visibleObject(landmark,CAM))for(const f of renderBox(landmark))items.push(f)}for(const o of renderObjects){if(interiorMode&&(apartmentView?o._apartmentKey!==`${apartmentView.buildingId}:${apartmentView.floorIndex}:${apartmentView.apartment}`:!!o._apartmentKey))continue;if(!visibleObject(o,CAM))continue;const isInteriorFloor=interiorMode&&/^(Piso estrutural|Veio\/painel piso|Rodape sala|Tapete decorativo|Trama tapete|Porta apartamento|Moldura porta apartamento|Maçaneta apartamento)/.test(o.name);for(const f of renderBox(o))(isInteriorFloor?interiorFloors:items).push(f)}interiorFloors.sort((a,b)=>b.depth-a.depth);for(const f of interiorFloors)paintFace(f);items.sort((a,b)=>b.depth-a.depth);for(const f of items)paintFace(f);if(interiorMode&&!apartmentView){const doorFaces=[];for(const o of renderObjects)if(o._apartmentDoorForeground&&visibleObject(o,CAM))doorFaces.push(...renderBox(o));doorFaces.sort((a,b)=>b.depth-a.depth);for(const f of doorFaces)paintFace(f);drawInteriorWayfinding()}if(!interiorMode){const entryFaces=[];for(const o of exteriorDoorRenderObjects){const dx=o.x-player.x,dy=o.y-player.y;if(dx*dx+dy*dy>(SPATIAL_RADIUS*1.25)**2||!visibleObject(o,CAM))continue;entryFaces.push(...renderBox(o))}entryFaces.sort((a,b)=>b.depth-a.depth);for(const f of entryFaces)if(!f.obj||!f.obj._entryForeground)paintFace(f);for(const f of entryFaces)if(f.obj&&f.obj._entryForeground)paintFace(f)}
 if(!interiorMode){drawNightLighting();drawBikeLaneMarkings();drawWaterMotion();drawMiniCompass()}drawCharacter();requestAnimationFrame(draw)}
+function drawInteriorWayfinding(){
+ if(!interiorMode||!selectedInterior||apartmentView)return;
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 11px system-ui';
+ for(const d of apartmentDoors){if(d.buildingId!==selectedInterior.id||d.floorIndex!==selectedInterior.floorIndex)continue;
+  const p=project(V(d.x*MAP_SCALE_X,d.y*MAP_SCALE_Y,d.z+166),CAM);if(!p)continue;
+  const width=24,height=17;ctx.fillStyle='#172832';ctx.fillRect(p.x-width/2,p.y-height/2,width,height);ctx.strokeStyle='#eedbac';ctx.lineWidth=1;ctx.strokeRect(p.x-width/2,p.y-height/2,width,height);ctx.fillStyle='#fff4d9';ctx.fillText(String(d.apartment),p.x,p.y+.5);
+ }
+ ctx.restore();
+}
 function drawMiniCompass(){let x=W-40,y=H-38;ctx.fillStyle='#07111c99';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.stroke();ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('N',x,y-27);let a=player.dir;ctx.fillStyle='#ffc96a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+2.4)*8,y-Math.sin(a+2.4)*8);ctx.lineTo(x+Math.cos(a-2.4)*8,y-Math.sin(a-2.4)*8);ctx.closePath();ctx.fill()}
 function ensureApartmentRoom(building,floorIndex,apartment){
  const aptData=apartmentDoors.find(d=>d.buildingId===building.id&&d.floorIndex===floorIndex&&d.apartment===apartment);if(!aptData)return;
@@ -901,15 +924,28 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX-roomW*.49,baseY,z+85,6,roomD,170,'#d8c9ae',`Parede lateral apartamento ${apartment}`);
  add(baseX+roomW*.49,baseY,z+85,6,roomD,170,'#d8c9ae',`Parede lateral apartamento ${apartment}`);
  add(baseX-roomW*.18,baseY-roomD*.17,z+35,roomW*.36,roomD*.18,12,'#72553e',`Cama apartamento ${apartment}`);
+ add(baseX-roomW*.18,baseY-roomD*.17,z+45,roomW*.34,roomD*.16,8,paint,`Colcha apartamento ${apartment}`);
+ add(baseX-roomW*.29,baseY-roomD*.17,z+50,roomW*.10,roomD*.12,7,'#e8dfcb',`Travesseiro apartamento ${apartment}`);
  add(baseX+roomW*.18,baseY+roomD*.12,z+36,roomW*.32,roomD*.14,10,'#624a34',`Mesa apartamento ${apartment}`);
  add(baseX+roomW*.25,baseY-roomD*.28,z+42,roomW*.24,roomD*.08,8,'#8b6848',`Armário apartamento ${apartment}`);
+ add(baseX+roomW*.25,baseY-roomD*.28,z+74,roomW*.22,4,48,'#594631',`Portas do armário apartamento ${apartment}`);
+ add(baseX-roomW*.18,baseY+roomD*.23,z+31,roomW*.30,roomD*.13,8,'#526b73',`Sofá apartamento ${apartment}`);
+ add(baseX+roomW*.10,baseY+roomD*.02,z+28,roomW*.18,roomD*.12,6,'#9a7552',`Mesa de centro apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.29,z+38,roomW*.16,roomD*.10,44,'#d6c6a7',`Bancada cozinha apartamento ${apartment}`);
+ add(baseX-roomW*.27,baseY+roomD*.29,z+62,roomW*.16,roomD*.10,6,'#e4ddd0',`Tampo cozinha apartamento ${apartment}`);
+ add(baseX+roomW*.37,baseY+roomD*.27,z+58,roomW*.12,4,36,'#758d8f',`Janela apartamento ${apartment}`);
+ add(baseX+roomW*.37,baseY+roomD*.27-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY-roomD*.32,z+104,roomW*.18,4,44,'#71543d',`Quadro apartamento ${apartment}`);
+ add(baseX-roomW*.39,baseY-roomD*.32-3,z+104,roomW*.14,2,34,'#88a3a0',`Imagem quadro apartamento ${apartment}`);
+ add(baseX+roomW*.05,baseY-roomD*.06,z+166,24,24,5,'#ead8a9',`Luz teto apartamento ${apartment}`);
  add(baseX,baseY-roomD*.48,z+36,roomW*.24,7,70,'#7a573a',`Porta de entrada apartamento ${apartment}`);
+ add(baseX,baseY-roomD*.48-4,z+110,roomW*.22,4,18,'#273f4b',`Número apartamento ${apartment}`);
  interiorRenderObjects.set(cacheKey,floorList);
 }
 function getNearbyApartmentDoor(){return nearestApartmentDoor()}
 function apartmentRoomCenter(building,apt){const [w,d]=building.dimensions,slot=(apt.apartment-1)%3-1;return{x:building.x+slot*w*.27,y:building.y+apt.side*(d*.075)-apt.side*(d*.32*.58)}}
-function enterApartment(apt=nearbyApartmentDoor){if(!apt||!selectedInterior||apt.buildingId!==selectedInterior.id||apt.floorIndex!==selectedInterior.floorIndex)return false;ensureApartmentRoom(selectedInterior,selectedInterior.floorIndex,apt.apartment);apartmentView={buildingId:apt.buildingId,floorIndex:apt.floorIndex,apartment:apt.apartment,savedX:interiorActor.x,savedY:interiorActor.y,savedZ:interiorActor.z};const room=apartmentRoomCenter(selectedInterior,apt);interiorActor.x=room.x*MAP_SCALE_X;interiorActor.y=room.y*MAP_SCALE_Y;interiorActor.z=selectedInterior.floors[selectedInterior.floorIndex].z+4;nearbyApartmentDoor=null;return true}
-function exitApartment(){if(!apartmentView)return;interiorActor.x=apartmentView.savedX;interiorActor.y=apartmentView.savedY;interiorActor.z=apartmentView.savedZ;apartmentView=null;nearbyApartmentDoor=null}
+function enterApartment(apt=nearbyApartmentDoor){if(!apt||!selectedInterior||apt.buildingId!==selectedInterior.id||apt.floorIndex!==selectedInterior.floorIndex)return false;ensureApartmentRoom(selectedInterior,selectedInterior.floorIndex,apt.apartment);apartmentView={buildingId:apt.buildingId,floorIndex:apt.floorIndex,apartment:apt.apartment,savedX:interiorActor.x,savedY:interiorActor.y,savedZ:interiorActor.z};const room=apartmentRoomCenter(selectedInterior,apt);interiorActor.x=room.x*MAP_SCALE_X;interiorActor.y=room.y*MAP_SCALE_Y;interiorActor.z=selectedInterior.floors[selectedInterior.floorIndex].z+4;nearbyApartmentDoor=null;syncInteriorControls();return true}
+function exitApartment(){if(!apartmentView)return;interiorActor.x=apartmentView.savedX;interiorActor.y=apartmentView.savedY;interiorActor.z=apartmentView.savedZ;apartmentView=null;nearbyApartmentDoor=null;syncInteriorControls()}
 function getStairGeometry(){const [w,d]=selectedInterior.dimensions,index=selectedInterior.floorIndex,run=Math.min(d*.48,Math.max(92,Math.max(38,Math.min(92,w*.20))*2.35))*MAP_SCALE_Y,lowerY=(selectedInterior.y-d*.31)*MAP_SCALE_Y,upperY=lowerY+run,stairX=(selectedInterior.x+w*.29)*MAP_SCALE_X,startY=index%2===0?lowerY:upperY,endY=index%2===0?upperY:lowerY;return{upX:stairX,lowerY,upperY,upStartY:startY,upEndY:endY,run}}
 function getStairLanding(){if(!interiorMode||!selectedInterior||!interiorActor||stairTraversal)return null;if(selectedInterior.floors.length<2)return null;const g=getStairGeometry(),up=selectedInterior.floorIndex<selectedInterior.floors.length-1&&Math.hypot(interiorActor.x-g.upX,interiorActor.y-g.upStartY)<210,down=selectedInterior.floorIndex>0&&Math.hypot(interiorActor.x-g.upX,interiorActor.y-g.upStartY)<210;return up||down?{...g,up,down}:null}
 function useStairs(direction){const stair=getStairLanding();if(!stair||direction>0&&!stair.up||direction<0&&!stair.down)return false;const from=selectedInterior.floorIndex,to=from+direction;if(to<0||to>=selectedInterior.floors.length)return false;stairTraversal={from,to,elapsed:0,duration:Math.max(1.2,Math.min(3,stair.run/310)),fromX:stair.upX,fromY:stair.upStartY,toX:stair.upX,toY:stair.upEndY,fromZ:selectedInterior.floors[from].z+4,toZ:selectedInterior.floors[to].z+4};interiorActor.x=stairTraversal.fromX;interiorActor.y=stairTraversal.fromY;interiorActor.dir=direction>0?Math.PI/2:-Math.PI/2;nearbyStair=null;return true}
@@ -940,7 +976,7 @@ function syncInteriorControls(){
  if(!interiorMode||!selectedInterior)return;
  buildingSelect.value=String(selectedInterior.id);
  const position=visibleBuildings.findIndex(b=>b.id===selectedInterior.id);
- selectedName.textContent=`Imóvel: ${selectedInterior.displayLabel}`;
+ selectedName.textContent=`Imóvel: ${selectedInterior.displayLabel}`;if(apartmentView)selectedName.textContent=`Apartamento ${apartmentView.apartment} · ${selectedInterior.displayLabel}`;
  selectedName.title=selectedName.textContent;
  filterNote.textContent=position<0?'Nenhum imóvel encontrado · exibindo o último selecionado': `${position+1} de ${visibleBuildings.length} · Pavimento ${selectedInterior.floorIndex+1}/${selectedInterior.floors.length}: ${selectedInterior.floors[selectedInterior.floorIndex].label}`;
  floorSelect.value=String(selectedInterior.floorIndex);
