@@ -412,14 +412,20 @@ function addRoomStairs(building,floorIndex,dimensions){
 }
 function addApartmentDoors(building,floorIndex,dimensions){
  if(!/casa|torre|prédio|mansão/i.test(building.category))return;
- const [w,d]=dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,doorW=Math.max(42,Math.min(90,w*.10)),doorH=156,spacing=w*.32;
- for(let apt=0;apt<6;apt++){const column=apt%3-1,side=apt<3?-1:1,doorX=x+column*spacing,doorY=y+side*d*.045,faceY=doorY-side*4;
-  const frame=boxes.length;box(doorX,faceY,z+doorH*.48,doorW+22,9,doorH+20,'#f2e8d4',`Moldura porta apartamento ${apt+1} · andar ${floorIndex+1}`);
-  box(doorX,faceY-side*6,z+doorH*.48,doorW,7,doorH,'#39566a',`Porta apartamento ${apt+1} · andar ${floorIndex+1}`);
-  box(doorX-doorW*.30,faceY-side*11,z+doorH*.68,doorW*.23,4,doorH*.30,'#9bc1cb',`Visor porta apartamento ${apt+1} · andar ${floorIndex+1}`);
-  box(doorX+doorW*.31,faceY-side*13,z+doorH*.42,5,4,16,'#e5c25e',`Maçaneta apartamento ${apt+1} · andar ${floorIndex+1}`);
-  box(doorX,faceY-side*15,z+doorH+19,doorW*.72,5,22,'#243f4b',`Placa apartamento ${apt+1} · andar ${floorIndex+1}`);
-  const aptDoor={buildingId:building.id,floorIndex,apartment:apt+1,x:doorX,y:faceY+side*8,z:z+4,side};apartmentDoors.push(aptDoor);
+ const [w,d]=dimensions,x=building.x,y=building.y,z=building.floors[floorIndex].z,unitW=w*.32,unitD=d*.70,doorH=156;
+ for(let apt=0;apt<6;apt++){
+  const column=apt%3-1,side=apt<3?-1:1,cx=x+column*w*.32,cy=y+side*(d*.045+d*.29),wallY=cy-side*unitD*.48,doorW=Math.max(42,Math.min(90,unitW*.20)),wallThickness=6,gap=doorW+10;
+  const frame=boxes.length;
+  // Build a real perimeter wall around the doorway. Door leaf, frame, sign and wall share the same plane.
+  box(cx-(unitW+gap)*.25,wallY,z+118,(unitW-gap)*.5,wallThickness,236,'#d8c9ae',`Parede entrada esquerda apartamento ${apt+1}`);
+  box(cx+(unitW+gap)*.25,wallY,z+118,(unitW-gap)*.5,wallThickness,236,'#d8c9ae',`Parede entrada direita apartamento ${apt+1}`);
+  box(cx,wallY,z+225,gap,wallThickness,22,'#d8c9ae',`Verga porta apartamento ${apt+1}`);
+  box(cx,wallY-side*5,z+doorH*.48,doorW+14,8,doorH+18,'#f2e8d4',`Moldura porta apartamento ${apt+1} · andar ${floorIndex+1}`);
+  box(cx,wallY-side*10,z+doorH*.48,doorW,7,doorH,'#39566a',`Porta apartamento ${apt+1} · andar ${floorIndex+1}`);
+  box(cx-doorW*.30,wallY-side*14,z+doorH*.68,doorW*.23,4,doorH*.30,'#9bc1cb',`Visor porta apartamento ${apt+1} · andar ${floorIndex+1}`);
+  box(cx+doorW*.31,wallY-side*16,z+doorH*.42,5,4,16,'#e5c25e',`Maçaneta apartamento ${apt+1} · andar ${floorIndex+1}`);
+  box(cx,wallY-side*18,z+doorH+19,doorW*.72,5,22,'#243f4b',`Placa apartamento ${apt+1} · andar ${floorIndex+1}`);
+  const aptDoor={buildingId:building.id,floorIndex,apartment:apt+1,x:cx,y:wallY+side*18,z:z+4,side};apartmentDoors.push(aptDoor);
   for(let k=frame;k<boxes.length;k++){boxes[k]._cutawayOnly=true;boxes[k]._interiorApartmentDoor=aptDoor;boxes[k]._interiorBuilding=building.id;boxes[k]._interiorFloor=floorIndex;boxes[k]._apartmentDoorForeground=true;}
  }
 }
@@ -954,7 +960,7 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(sideWallX,baseY-roomD*.45,z+118,6,roomD*.10,236,'#d8c9ae',`Parede lateral entrada frente apartamento ${apartment}`);
  add(sideWallX,baseY+roomD*.13,z+118,6,roomD*.74,236,'#d8c9ae',`Parede lateral entrada fundo apartamento ${apartment}`);
  add(baseX+roomW*.49,baseY,z+118,6,roomD,236,'#d8c9ae',`Parede lateral apartamento ${apartment}`);
- // The entrance is a clear opening in the perimeter wall; its open leaf lies flat against the wall, outside the walking path.
+ // Side-wall entrance precisely occupies the wall gap; the open leaf is parallel to the wall and does not obstruct the room.
  add(sideWallX+roomW*.09,entryY-side*entryWidth*.40,z+79,5,entryWidth*.72,154,'#76553a',`Porta de entrada lateral aberta apartamento ${apartment}`);
  add(sideWallX+roomW*.09,entryY-side*entryWidth*.40,z+79,3,entryWidth*.60,142,'#9bc1cb',`Painel porta de entrada lateral apartamento ${apartment}`);
  add(baseX-roomW*.18,baseY-roomD*.17,z+35,roomW*.40,roomD*.20,12,'#72553e',`Cama apartamento ${apartment}`);
@@ -1020,8 +1026,15 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX+roomW*.30,baseY+roomD*.46,z+22,roomW*.07,roomD*.035,2,'#b8c6c1',`Ralo box apartamento ${apartment}`);
  add(baseX-roomW*.45,baseY+roomD*.17,z+58,roomW*.08,4,36,'#758d8f',`Janela apartamento ${apartment}`);
  add(baseX-roomW*.45,baseY+roomD*.17-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
- // Keep the front boundary visually continuous; the only entrance is in the side wall above.
- add(baseX,baseY-roomD*.48,z+118,roomW,6,236,'#d8c9ae',`Parede frontal contínua apartamento ${apartment}`);
+ // True corridor-facing entry set into a wall: left/right wall sections frame a clear doorway opening.
+ const entryDoorW=Math.max(42,Math.min(90,roomW*.20));
+ add(baseX-(roomW+entryDoorW+10)*.25,baseY-roomD*.48,z+118,(roomW-entryDoorW-10)*.5,6,236,'#d8c9ae',`Parede entrada esquerda apartamento ${apartment}`);
+ add(baseX+(roomW+entryDoorW+10)*.25,baseY-roomD*.48,z+118,(roomW-entryDoorW-10)*.5,6,236,'#d8c9ae',`Parede entrada direita apartamento ${apartment}`);
+ add(baseX,baseY-roomD*.48,z+225,entryDoorW+10,6,22,'#d8c9ae',`Verga entrada apartamento ${apartment}`);
+ add(baseX,baseY-roomD*.48+side*10,z+79,entryDoorW,7,154,'#76553a',`Porta entrada apartamento ${apartment}`);
+ add(baseX-entryDoorW*.30,baseY-roomD*.48+side*14,z+108,entryDoorW*.23,4,42,'#9bc1cb',`Visor porta apartamento ${apartment}`);
+ add(baseX+entryDoorW*.31,baseY-roomD*.48+side*16,z+65,5,4,14,'#e5c25e',`Maçaneta apartamento ${apartment}`);
+ add(baseX,baseY-roomD*.48+side*18,z+175,entryDoorW*.72,5,22,'#243f4b',`Placa apartamento ${apartment}`);
  add(baseX-roomW*.37,baseY-roomD*.47,z+104,roomW*.20,4,42,'#71543d',`Quadro apartamento ${apartment}`);
  add(baseX-roomW*.39,baseY-roomD*.32-3,z+104,roomW*.14,2,34,'#88a3a0',`Imagem quadro apartamento ${apartment}`);
  // Short open divider subtly zones sleeping and living spaces without closing the walk path.
