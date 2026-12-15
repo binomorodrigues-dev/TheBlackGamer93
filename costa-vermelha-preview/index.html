@@ -950,8 +950,19 @@ function ensureApartmentRoom(building,floorIndex,apartment){
  add(baseX-roomW*.31,baseY+roomD*.29,z+68,roomW*.035,roomD*.06,4,'#2f3436',`Fogão apartamento ${apartment}`);
  add(baseX-roomW*.24,baseY+roomD*.14,z+30,roomW*.13,roomD*.10,8,'#586a67',`Cadeira apartamento ${apartment}`);
  add(baseX-roomW*.24,baseY+roomD*.14,z+56,roomW*.025,roomD*.025,42,'#6d5238',`Abajur apartamento ${apartment}`);
- add(baseX+roomW*.37,baseY+roomD*.27,z+58,roomW*.12,4,36,'#758d8f',`Janela apartamento ${apartment}`);
- add(baseX+roomW*.37,baseY+roomD*.27-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
+ // Compact bathroom zone: tiled wet-room floor, privacy partition, shower, toilet, vanity and mirror.
+ add(baseX+roomW*.33,baseY+roomD*.31,z+8,roomW*.30,roomD*.34,4,'#d7d2c7',`Piso azulejado banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.17,baseY+roomD*.31,z+77,4,roomD*.34,150,'#d8c9ae',`Divisória banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.33,baseY+roomD*.47,z+78,roomW*.30,4,154,'#d8c9ae',`Parede fundo banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.34,baseY+roomD*.42,z+24,roomW*.24,roomD*.15,8,'#eef1ed',`Base box banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.44,baseY+roomD*.42,z+82,4,roomD*.15,108,'#9fc4c8',`Vidro box banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.29,baseY+roomD*.28,z+30,roomW*.12,roomD*.10,24,'#f0eee8',`Vaso sanitário banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.29,baseY+roomD*.28,z+43,roomW*.13,roomD*.11,5,'#f5f3ee',`Assento vaso banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20,z+42,roomW*.13,roomD*.10,8,'#8d7357',`Gabinete banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20,z+57,roomW*.14,roomD*.11,6,'#e9e6dc',`Pia banheiro apartamento ${apartment}`);
+ add(baseX+roomW*.41,baseY+roomD*.20,z+90,roomW*.13,4,34,'#829b9d',`Espelho banheiro apartamento ${apartment}`);
+ add(baseX-roomW*.45,baseY+roomD*.17,z+58,roomW*.08,4,36,'#758d8f',`Janela apartamento ${apartment}`);
+ add(baseX-roomW*.45,baseY+roomD*.17-3,z+58,3,3,34,'#e5decf',`Caixilho janela apartamento ${apartment}`);
  // Entry wall is split into two jambs so every apartment reads as a separate room with a clear doorway.
  add(baseX-roomW*.34,baseY-roomD*.48,z+82,roomW*.32,6,164,'#d8c9ae',`Parede entrada esquerda apartamento ${apartment}`);
  add(baseX+roomW*.34,baseY-roomD*.48,z+82,roomW*.32,6,164,'#d8c9ae',`Parede entrada direita apartamento ${apartment}`);
