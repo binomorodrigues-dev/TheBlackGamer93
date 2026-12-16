@@ -2070,6 +2070,25 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                     FVector(WindowX, FacadeY + FacadeOutward * 10.0f, WindowZ + Height * 0.078f / 100.0f), FVector(Width * 0.14f / 100.0f, 0.08f, 0.035f), FLinearColor(0.38f,0.43f,0.43f), false);
             }
         }
+        // Restrained paired windows articulate both side elevations without changing the established footprint.
+        for (int32 SideSign : { -1, 1 })
+        {
+            const float SideFaceX = Building.X + SideSign * (Width * 0.5f + 5.0f);
+            for (int32 SideFloor = 1; SideFloor < 5; ++SideFloor)
+            {
+                const float SideWindowZ = 25.0f + Height * SideFloor / 5.0f;
+                for (int32 SideBay = -1; SideBay <= 1; SideBay += 2)
+                {
+                    const float SideWindowY = Building.Y + SideBay * Depth * 0.22f;
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSideWindowFrame_%02d_%02d_%d_%d"), Index + 1, SideFloor, SideSign, SideBay),
+                        FVector(SideFaceX, SideWindowY, SideWindowZ), FVector(0.08f, Depth * 0.18f / 100.0f, Height * 0.13f / 100.0f), FLinearColor(0.22f,0.29f,0.32f), false);
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSideWindowGlass_%02d_%02d_%d_%d"), Index + 1, SideFloor, SideSign, SideBay),
+                        FVector(SideFaceX + SideSign * 4.0f, SideWindowY, SideWindowZ), FVector(0.04f, Depth * 0.14f / 100.0f, Height * 0.10f / 100.0f), FLinearColor(0.54f,0.72f,0.75f), false);
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSideWindowSill_%02d_%02d_%d_%d"), Index + 1, SideFloor, SideSign, SideBay),
+                        FVector(SideFaceX + SideSign * 6.0f, SideWindowY, SideWindowZ - Height * 0.055f / 100.0f), FVector(0.04f, Depth * 0.20f / 100.0f, 0.03f), FLinearColor(0.72f,0.66f,0.55f), false);
+                }
+            }
+        }
         // A few mid-rises receive small ornamental balconies on two floors, placed only at the center bay.
         if (Index % 8 == 0)
         {
