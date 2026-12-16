@@ -1698,6 +1698,24 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                 AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerVerticalPilaster_%02d_%d_%d"), Index + 1, TowerSide, TowerEdge),
                     FVector(Tower.X + TowerEdge * (Width * 0.5f - 14.0f), Tower.Y + TowerSide * (Depth * 0.5f + 8.0f), BaseZ + Height * 0.5f),
                     FVector(0.18f, 0.08f, Height * 0.92f / 100.0f), FLinearColor(0.61f,0.68f,0.66f), false);
+        for (int32 TowerSide : { -1, 1 })
+        {
+            const float SideFaceX = Tower.X + TowerSide * (Width * 0.5f + 9.0f);
+            for (int32 Floor = 1; Floor < 7; ++Floor)
+            {
+                const float SideWindowZ = BaseZ + Height * (Floor - 0.5f) / 7.0f;
+                for (int32 Bay = -1; Bay <= 1; ++Bay)
+                {
+                    const float SideWindowY = Tower.Y + Bay * Depth * 0.22f;
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowFrame_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
+                        FVector(SideFaceX,SideWindowY,SideWindowZ),FVector(0.10f,Depth*0.13f/100.0f,Height*0.055f/100.0f),FLinearColor(0.20f,0.27f,0.29f),false);
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowGlass_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
+                        FVector(SideFaceX+TowerSide*5.0f,SideWindowY,SideWindowZ),FVector(0.04f,Depth*0.105f/100.0f,Height*0.040f/100.0f),FLinearColor(0.44f,0.62f,0.65f),false);
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowSill_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
+                        FVector(SideFaceX+TowerSide*7.0f,SideWindowY,SideWindowZ-Height*0.025f/100.0f),FVector(0.04f,Depth*0.15f/100.0f,0.04f),FLinearColor(0.65f,0.72f,0.68f),false);
+                }
+            }
+        }
         for (int32 Floor = 1; Floor < 7; ++Floor)
         {
             for (int32 Face : { -1, 1 })
