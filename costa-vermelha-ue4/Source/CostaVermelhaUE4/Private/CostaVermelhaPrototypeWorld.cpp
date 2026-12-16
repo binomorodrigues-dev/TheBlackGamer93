@@ -1970,7 +1970,7 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarPanel_%02d_%02d"), Index + 1, Panel + 1),
                 FVector(PanelX, PanelY, RoofZ + 7.0f), FVector(Width * 0.18f / 100.0f, Depth * 0.30f / 100.0f, 0.05f), FLinearColor(0.15f, 0.25f, 0.31f), false);
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarCells_%02d_%02d"), Index + 1, Panel + 1),
-                FVector(PanelX, PanelY, RoofZ + 10.0f), FVector(Width * 0.15f / 100.0f, Depth * 0.23f / 100.0f, 0.02f), FLinearColor(0.39f, 0.54f, 0.60f), false);
+                FVector(PanelX, PanelY, RoofZ + 10.0f), FVector(Width * 0.15f / 100.0f, Depth * 0.23f / 100.0f, 0.02f), FLinearColor(0.39f, 0.54f, 0.60f), false);\n            for (int32 RailSide : { -1, 1 })\n                AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarMountRail_%02d_%02d_%d"), Index + 1, Panel + 1, RailSide),\n                    FVector(PanelX, PanelY + RailSide * Depth * 0.13f, RoofZ + 4.0f), FVector(Width * 0.19f / 100.0f, 0.02f, 0.03f), FLinearColor(0.55f, 0.59f, 0.56f), false);
         }
         for (int32 SideIndex = 0; SideIndex < 2; ++SideIndex)
         {
@@ -1981,11 +1981,26 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                 FVector(UnitX, UnitY, RoofZ + 31.0f), FVector(0.70f, 0.62f, 0.54f), FLinearColor(0.34f, 0.38f, 0.40f), false);
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseHVACCover_%02d_%d"), Index + 1, Side),
                 FVector(UnitX, UnitY, RoofZ + 59.0f), FVector(0.56f, 0.48f, 0.04f), FLinearColor(0.53f, 0.57f, 0.58f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseHVACGrille_%02d_%d"), Index + 1, Side),
+                FVector(UnitX, UnitY - Depth * 0.045f, RoofZ + 28.0f), FVector(0.58f, 0.03f, 0.42f), FLinearColor(0.19f, 0.23f, 0.24f), false);
+            for (int32 Fin = -2; Fin <= 2; ++Fin)
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseHVACGrilleFin_%02d_%d_%d"), Index + 1, Side, Fin + 3),
+                    FVector(UnitX + Fin * 9.0f, UnitY - Depth * 0.049f, RoofZ + 28.0f), FVector(0.03f, 0.02f, 0.36f), FLinearColor(0.65f, 0.68f, 0.65f), false);
+            for (int32 Foot : { -1, 1 })
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseHVACFoot_%02d_%d_%d"), Index + 1, Side, Foot),
+                    FVector(UnitX + Foot * 24.0f, UnitY, RoofZ + 2.0f), FVector(0.06f, 0.08f, 0.04f), FLinearColor(0.39f, 0.42f, 0.40f), false);
         }
         AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseRoofVent_%02d"), Index + 1),
             FVector(Building.X, Building.Y + Depth * 0.06f, RoofZ + 25.0f), FVector(0.28f, 0.28f, 0.42f), FLinearColor(0.44f, 0.47f, 0.48f), false);
         AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseRoofVentCap_%02d"), Index + 1),
             FVector(Building.X, Building.Y + Depth * 0.06f, RoofZ + 47.0f), FVector(0.42f, 0.42f, 0.05f), FLinearColor(0.31f, 0.35f, 0.36f), false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseRoofVentGrille_%02d"), Index + 1),
+            FVector(Building.X, Building.Y + Depth * 0.06f - 15.0f, RoofZ + 25.0f), FVector(0.03f, 0.30f, 0.30f), FLinearColor(0.27f, 0.30f, 0.31f), false);
+        for (int32 Fin = -1; Fin <= 1; ++Fin)
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseRoofVentFin_%02d_%d"), Index + 1, Fin + 2),
+                FVector(Building.X + Fin * 7.0f, Building.Y + Depth * 0.06f - 15.0f, RoofZ + 25.0f), FVector(0.02f, 0.02f, 0.26f), FLinearColor(0.64f, 0.67f, 0.65f), false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseRoofVentCapEdge_%02d"), Index + 1),
+            FVector(Building.X, Building.Y + Depth * 0.06f, RoofZ + 50.0f), FVector(0.46f, 0.46f, 0.03f), FLinearColor(0.24f, 0.27f, 0.28f), false);
     }
 
     const float ShowcaseX[] = { -3750.0f, -2300.0f, -1300.0f, -350.0f, 1450.0f, 2350.0f, 3250.0f };
