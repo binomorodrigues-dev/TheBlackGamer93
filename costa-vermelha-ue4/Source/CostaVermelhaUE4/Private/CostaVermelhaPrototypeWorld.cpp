@@ -1725,6 +1725,8 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                         FVector(SideFaceX+TowerSide*7.0f,SideWindowY,SideWindowZ),FVector(0.04f,0.03f,Height*0.043f/100.0f),FLinearColor(0.65f,0.73f,0.69f),false);
                     AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowTransom_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
                         FVector(SideFaceX+TowerSide*7.0f,SideWindowY,SideWindowZ),FVector(0.04f,Depth*0.11f/100.0f,0.03f),FLinearColor(0.65f,0.73f,0.69f),false);
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowApron_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
+                        FVector(SideFaceX+TowerSide*8.0f,SideWindowY,SideWindowZ-Height*0.04f/100.0f),FVector(0.04f,Depth*0.17f/100.0f,0.05f),FLinearColor(0.56f,0.62f,0.60f),false);
                 }
             }
         }
