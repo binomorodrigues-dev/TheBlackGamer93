@@ -562,6 +562,7 @@ for(let i=0;i<towers.length;i++){
  box(x,y,25+h*.72,w+30,d+30,26,'#78898e','Faixa de fachada');
  for(let row=1;row<7;row++)box(x,y,25+h*row/7,w+16,d+16,12,'#bed3cf','Filete de pavimento envidraçado');
  for(const side of [-1,1])for(const edge of [-1,1])box(x+edge*(w*.5-14),y+side*(d*.5+8),25+h*.5,18,8,h*.92,'#9caeaa',`Pilastra vertical torre ${i+1}`);
+ for(let floor=1;floor<7;floor++)for(const side of [-1,1])for(let bay=-1;bay<=1;bay++){const wz=25+h*(floor-.5)/7,wx=y;const faceX=x+side*(w*.5+9);box(faceX,wx+bay*d*.22,wz,10,d*.13,h*.055,'#34464a',`Moldura janela lateral torre ${i+1}`);box(faceX+side*5,wx+bay*d*.22,wz,4,d*.105,h*.040,'#8eafb2',`Vidro janela lateral torre ${i+1}`);box(faceX+side*7,wx+bay*d*.22,wz-h*.025,4,d*.15,4,'#c3d0ca',`Peitoril janela lateral torre ${i+1}`)}
  for(let floor=1;floor<7;floor++)for(const face of [-1,1])for(let colIdx=-1;colIdx<=1;colIdx++){const wx=x+colIdx*w*.26;box(wx,y+face*(d*.5+12),25+h*floor/7,w*.225,4,5,'#d3ded8',`Travessa envidraçada torre ${i+1}`);box(wx-w*.105,y+face*(d*.5+12),25+h*(floor-.5)/7,4,4,h/7*.72,'#aebfba',`Montante vidro torre ${i+1}`);box(wx+w*.105,y+face*(d*.5+12),25+h*(floor-.5)/7,4,4,h/7*.72,'#aebfba',`Montante vidro torre ${i+1}`)}
  for(let colIdx=-1;colIdx<=1;colIdx++){
   box(x+colIdx*w*.26,y-d/2-5,25+h*.53,30,10,h*.78,'#8eafb2','Coluna de vidro da fachada');
