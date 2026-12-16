@@ -515,10 +515,13 @@ const FAC=[0,1,2,3,4,5].map(()=>{const m=document.createElement('canvas'),e=docu
 const tc={};
 function tx(p,w,h,e){const rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.round(h/14)),k=p+'|'+rw+'|'+rh+'|'+e;if(!tc[k]){const t=FAC[p][e].clone();t.repeat.set(rw,rh);t.needsUpdate=true;tc[k]=t}return tc[k]}
 const TINT=[0xffd6c0,0xffe8c0,0xc0f0ea,0xdccaf0,0xf0e8d8,0xc8d8f5,0xf5b8a0,0xb8d8a8],ROOF=L(0x4a4452),CITY_CORE_BOX=new T.BoxGeometry(1,1,1);
+// Hybrid realista + low-poly suave: city massing gets tiny one-segment chamfers,
+// so broad PBR facades catch light on readable facets without changing bounds.
+const CITY_BEVELED_BOX=(()=>{const c=.018,shape=new T.Shape();shape.moveTo(-.5+c,-.5);shape.lineTo(.5-c,-.5);shape.lineTo(.5,-.5+c);shape.lineTo(.5,.5-c);shape.lineTo(.5-c,.5);shape.lineTo(-.5+c,.5);shape.lineTo(-.5,.5-c);shape.lineTo(-.5,-.5+c);shape.closePath();const g=new T.ExtrudeGeometry(shape,{depth:.964,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.018,bevelThickness:.018,curveSegments:1});g.translate(0,0,-.482);return g})();
 const BX_MATERIALS=new Map(),BX_MATERIAL_ARRAYS=new Map(),BX_SOLID_MATERIALS=new Map();
 function bx(w,h,d,x,y,z,tint,win=true,col){
-  let m;if(win){const p=(Math.random()*FAC.length)|0,rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.round(h/14)),key=`${tint}|${p}|${rw}|${rh}`;let mat=BX_MATERIALS.get(key);if(!mat){mat=addSurfaceShaderDetail(L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),normalMap:tx(p,w,h,2),normalScale:new T.Vector2(.52,.52),emissive:0xffffff,emissiveIntensity:0,roughness:.87}),'facade');BX_MATERIALS.set(key,mat);NIGHT.win.push(mat)}m=BX_MATERIAL_ARRAYS.get(key);if(!m){m=[mat,mat,ROOF,ROOF,mat,mat];BX_MATERIAL_ARRAYS.set(key,m)}}else{m=BX_SOLID_MATERIALS.get(col);if(!m){m=L(col);BX_SOLID_MATERIALS.set(col,m)}}
-  const o=mk(CITY_CORE_BOX,m);o.scale.set(w,h,d);o.receiveShadow=true;o.position.set(x,y+h/2,z);S.add(o);return o
+  let m;if(win){const p=(Math.random()*FAC.length)|0,rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.round(h/14)),key=`${tint}|${p}|${rw}|${rh}`;let mat=BX_MATERIALS.get(key);if(!mat){mat=addSurfaceShaderDetail(L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),normalMap:tx(p,w,h,2),normalScale:new T.Vector2(.52,.52),emissive:0xffffff,emissiveIntensity:0,roughness:.87,flatShading:true}),'facade');BX_MATERIALS.set(key,mat);NIGHT.win.push(mat)}m=BX_MATERIAL_ARRAYS.get(key);if(!m){m=[mat,mat,ROOF,ROOF,mat,mat];BX_MATERIAL_ARRAYS.set(key,m)}}else{m=BX_SOLID_MATERIALS.get(col);if(!m){m=L(col);BX_SOLID_MATERIALS.set(col,m)}}
+  const o=mk(CITY_BEVELED_BOX,m);o.scale.set(w,h,d);o.receiveShadow=true;o.position.set(x,y+h/2,z);S.add(o);return o
 }
 const ARCH={
  frame:surfaceMaterial('plaster',0x77777a,1,1,.78),dark:surfaceMaterial('concrete',0x20252d,1.6,1.6,.92),metal:L(0x9b9b96,{roughness:.34,metalness:.62}),paintBand:[0x315b70,0x8e563d,0x987b42,0x536b54,0x626078].map(c=>surfaceMaterial('plaster',c,1,1,.76,.02)),paintLight:[0xc9b99f,0xb8c5c1,0xd5b8a8,0xaebbd0].map(c=>surfaceMaterial('plaster',c,1,1,.78)),glass:new T.MeshStandardMaterial({color:0x29475b,emissive:0x102635,emissiveIntensity:.04,roughness:.22,metalness:.22,envMapIntensity:.8}),
