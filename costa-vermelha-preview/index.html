@@ -558,6 +558,7 @@ for(let i=0;i<towers.length;i++){
  box(x,y,25+h/2,w,d,h,col,'Torre urbana colossal');
  addFacadeDoor(x,y-d/2-5,90,-1,92,180,`Porta torre urbana ${i+1}`,'#34474b');
  box(x,y,25+h+24,w*1.12,d*1.12,52,'#343e49','Coroamento da torre');
+ const roofZ=25+h+52;for(const dx of [-.24,0,.24]){const px=x+dx*w,py=y-d*.22;box(px,py,roofZ+7,w*.13,d*.20,5,'#263f50',`Painel solar torre ${i+1}`);box(px,py,roofZ+10,w*.105,d*.15,2,'#64899a',`Células solares torre ${i+1}`);for(const railSide of [-1,1])box(px,py+railSide*d*.09,roofZ+4,w*.14,2,3,'#8c9692',`Trilho painel torre ${i+1}`)}for(const side of [-1,1]){const ux=x+side*w*.27,uy=y+d*.24;box(ux,uy,roofZ+32,86,78,56,'#576167',`Unidade HVAC torre ${i+1}`);box(ux,uy,roofZ+62,72,64,4,'#879194',`Tampa HVAC torre ${i+1}`);box(ux,uy-d*.035,roofZ+29,70,3,44,'#303a3d',`Grelha HVAC torre ${i+1}`);for(const fin of [-2,-1,0,1,2])box(ux+fin*12,uy-d*.039,roofZ+29,3,2,38,'#a6ada8',`Aleta HVAC torre ${i+1}`)}box(x,y+d*.03,roofZ+24,36,36,42,'#70777a',`Respiro torre ${i+1}`);box(x,y+d*.03,roofZ+48,52,52,5,'#50585b',`Chapéu respiro torre ${i+1}`);box(x,y+d*.03,roofZ+51,56,56,3,'#3e4647',`Borda chapéu respiro torre ${i+1}`);
  box(x,y,25+h*.72,w+30,d+30,26,'#78898e','Faixa de fachada');
  for(let row=1;row<7;row++)box(x,y,25+h*row/7,w+16,d+16,12,'#bed3cf','Filete de pavimento envidraçado');
  for(let colIdx=-1;colIdx<=1;colIdx++){
