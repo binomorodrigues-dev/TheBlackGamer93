@@ -1662,6 +1662,28 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             FVector(Tower.X,Tower.Y+Depth*0.03f,RoofZ+48.0f),FVector(0.52f,0.52f,0.05f),FLinearColor(0.31f,0.35f,0.36f),false);
         AddPrimitive(CubeMesh,*FString::Printf(TEXT("TowerRoofVentCapEdge_%02d"),Index+1),
             FVector(Tower.X,Tower.Y+Depth*0.03f,RoofZ+51.0f),FVector(0.56f,0.56f,0.03f),FLinearColor(0.24f,0.27f,0.28f),false);
+        for (int32 TowerSide : { -1, 1 })
+            for (int32 TowerEdge : { -1, 1 })
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerVerticalPilaster_%02d_%d_%d"), Index + 1, TowerSide, TowerEdge),
+                    FVector(Tower.X + TowerEdge * (Width * 0.5f - 14.0f), Tower.Y + TowerSide * (Depth * 0.5f + 8.0f), BaseZ + Height * 0.5f),
+                    FVector(0.18f, 0.08f, Height * 0.92f / 100.0f), FLinearColor(0.61f,0.68f,0.66f), false);
+        for (int32 Floor = 1; Floor < 7; ++Floor)
+        {
+            for (int32 Face : { -1, 1 })
+            {
+                for (int32 Column = -1; Column <= 1; ++Column)
+                {
+                    const float WindowX = Tower.X + Column * Width * 0.26f;
+                    const float WindowZ = BaseZ + Height * Floor / 7.0f;
+                    AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerGlazingTransom_%02d_%02d_%d_%d"), Index + 1, Floor, Face, Column + 2),
+                        FVector(WindowX, Tower.Y + Face * (Depth * 0.5f + 12.0f), WindowZ), FVector(Width * 0.225f / 100.0f, 0.04f, 0.05f), FLinearColor(0.83f,0.87f,0.84f), false);
+                    for (int32 MullionSide : { -1, 1 })
+                        AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerGlazingMullion_%02d_%02d_%d_%d_%d"), Index + 1, Floor, Face, Column + 2, MullionSide),
+                            FVector(WindowX + MullionSide * Width * 0.105f, Tower.Y + Face * (Depth * 0.5f + 12.0f), BaseZ + Height * (Floor - 0.5f) / 7.0f),
+                            FVector(0.04f,0.04f,Height * 0.72f / 7.0f / 100.0f), FLinearColor(0.68f,0.75f,0.72f), false);
+                }
+            }
+        }
         for (int32 Column = -1; Column <= 1; ++Column)
         {
             for (int32 FaceIndex = 0; FaceIndex < 2; ++FaceIndex)
