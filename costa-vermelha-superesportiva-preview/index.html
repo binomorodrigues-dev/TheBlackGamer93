@@ -321,6 +321,15 @@ button:focus-visible{outline:3px solid #bde8ed!important;outline-offset:3px!impo
  #bP{width:33px!important;height:33px!important;min-width:33px!important}
  #villainStartButton,#zombieBossStartButton{width:76px!important;padding:6px 4px!important;font-size:7px!important}
 }
+/* Libera os atalhos da missão: trilhas de poder começam abaixo do cartão e podem rolar. */
+@media(max-width:760px),(pointer:coarse){
+ #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 275px)!important;bottom:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 295px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;align-content:flex-start!important;scrollbar-width:thin}
+ body.godzilla-mode #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 275px)!important;bottom:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 295px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;align-content:start!important}
+ #missionHud{z-index:26!important}
+}
+@media(max-width:760px) and (max-height:520px){
+ #kiTouchRow,body.godzilla-mode #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 258px)!important;bottom:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 274px)!important}
+}
 </style>
 </head>
 <body>
