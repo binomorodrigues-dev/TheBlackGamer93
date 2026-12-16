@@ -330,6 +330,34 @@ button:focus-visible{outline:3px solid #bde8ed!important;outline-offset:3px!impo
 @media(max-width:760px) and (max-height:520px){
  #kiTouchRow,body.godzilla-mode #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 258px)!important;bottom:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 274px)!important}
 }
+/* Compactação extra validada pela captura: trilha Godzilla não pode cobrir o joystick nem as missões. */
+@media(max-width:760px),(pointer:coarse){
+ /* Mantenha a trilha abaixo do cartão da missão e compacta o suficiente para terminar antes do joystick. */
+ body.godzilla-mode #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 258px)!important;bottom:auto!important;left:max(7px,env(safe-area-inset-left))!important;width:88px!important;max-width:88px!important;max-height:min(35dvh,230px)!important;height:auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(34px,38px))!important;grid-auto-rows:28px!important;align-content:start!important;justify-content:start!important;align-items:stretch!important;gap:3px!important;padding:4px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ body.godzilla-mode #kiTouchRow .ki-touch{position:relative!important;width:38px!important;min-width:34px!important;max-width:38px!important;height:28px!important;min-height:28px!important;max-height:28px!important;flex:0 0 28px!important;padding:1px!important;border-radius:7px!important;font-size:6.5px!important;line-height:1!important;white-space:nowrap!important}
+ body.godzilla-mode #kiTouchRow #kiTouchGodzillaForm,body.godzilla-mode #kiTouchRow #kiTouchTransform.godzilla-power,body.godzilla-mode #kiTouchRow #kiTouchMegaGZ.godzilla-power,body.godzilla-mode #kiTouchRow #kiTouchSmegaGZ.godzilla-power{grid-column:1/-1!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:23px!important;min-height:23px!important;max-height:23px!important;flex-basis:23px!important;font-size:7.5px!important}
+ /* Reduce the right-side action stack and let additional controls scroll instead of overlapping. */
+ #touch>#touchActions{width:41px!important;height:auto!important;min-height:0!important;max-height:min(32dvh,210px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 105px)!important;gap:1px!important;padding:2px!important;overflow-x:hidden!important;overflow-y:auto!important;justify-content:flex-end!important}
+ #touch>#touchActions>.b{width:35px!important;min-width:35px!important;height:23px!important;min-height:23px!important;flex:0 0 23px!important;padding:0!important;border-radius:7px!important;font-size:6.5px!important;line-height:1!important}
+ #touch>#touchActions>#bL,#touch>#touchActions>#bR{font-size:10px!important}
+ #teleportHome{width:68px!important;height:24px!important;min-height:24px!important;right:max(8px,env(safe-area-inset-right))!important;bottom:calc(env(safe-area-inset-bottom,0px) + min(32dvh,210px) + 118px)!important;font-size:7px!important;z-index:20!important}
+}
+@media(max-width:420px){
+ body.godzilla-mode #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 250px)!important;width:82px!important;max-width:82px!important;grid-template-columns:repeat(2,minmax(32px,35px))!important;grid-auto-rows:26px!important;max-height:min(33dvh,205px)!important;padding:3px!important;gap:2px!important}
+ body.godzilla-mode #kiTouchRow .ki-touch{width:35px!important;min-width:32px!important;max-width:35px!important;height:26px!important;min-height:26px!important;max-height:26px!important;flex-basis:26px!important;font-size:6px!important}
+ body.godzilla-mode #kiTouchRow #kiTouchGodzillaForm,body.godzilla-mode #kiTouchRow #kiTouchTransform.godzilla-power,body.godzilla-mode #kiTouchRow #kiTouchMegaGZ.godzilla-power,body.godzilla-mode #kiTouchRow #kiTouchSmegaGZ.godzilla-power{width:70px!important;min-width:70px!important;max-width:70px!important;height:21px!important;min-height:21px!important;max-height:21px!important;flex-basis:21px!important;font-size:6.5px!important}
+ #touch>#touchActions{width:38px!important;max-height:min(31dvh,190px)!important}
+ #touch>#touchActions>.b{width:32px!important;min-width:32px!important;height:21px!important;min-height:21px!important;flex-basis:21px!important;font-size:6px!important}
+ #teleportHome{width:64px!important;height:23px!important;bottom:calc(env(safe-area-inset-bottom,0px) + min(31dvh,190px) + 114px)!important}
+}
+@media(max-width:760px) and (max-height:500px){
+ body.godzilla-mode #kiTouchRow{top:calc(env(safe-area-inset-top,0px) + 225px)!important;max-height:min(32dvh,140px)!important;grid-auto-rows:22px!important;gap:2px!important}
+ body.godzilla-mode #kiTouchRow .ki-touch{height:22px!important;min-height:22px!important;max-height:22px!important;flex-basis:22px!important;font-size:6px!important}
+ body.godzilla-mode #kiTouchRow #kiTouchGodzillaForm,body.godzilla-mode #kiTouchRow #kiTouchTransform.godzilla-power,body.godzilla-mode #kiTouchRow #kiTouchMegaGZ.godzilla-power,body.godzilla-mode #kiTouchRow #kiTouchSmegaGZ.godzilla-power{height:19px!important;min-height:19px!important;max-height:19px!important;flex-basis:19px!important}
+ #touch>#touchActions{max-height:min(30dvh,130px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important}
+ #touch>#touchActions>.b{height:19px!important;min-height:19px!important;flex-basis:19px!important;font-size:5.5px!important}
+ #teleportHome{bottom:calc(env(safe-area-inset-bottom,0px) + min(30dvh,130px) + 94px)!important;height:21px!important}
+}
 </style>
 </head>
 <body>
