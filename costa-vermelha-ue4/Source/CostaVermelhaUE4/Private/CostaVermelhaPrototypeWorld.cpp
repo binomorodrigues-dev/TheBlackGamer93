@@ -1619,7 +1619,24 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
         AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTower_%02d"), Index + 1),
             FVector(Tower.X, Tower.Y, BaseZ + Height * 0.5f),
             FVector(Width / 100.0f, Depth / 100.0f, Height / 100.0f), Tower.Color);
-        AddFacadeDoor(FString::Printf(TEXT("GiantTowerDoor_%02d"), Index + 1), Tower.X, Tower.Y - Depth*0.5f - 5.0f, 90.0f, 92.0f, 180.0f, -1.0f, FLinearColor(0.22f,0.30f,0.34f));
+        const float TowerEntryFrontY = Tower.Y - Depth * 0.5f - 5.0f;
+        AddFacadeDoor(FString::Printf(TEXT("GiantTowerDoor_%02d"), Index + 1), Tower.X, TowerEntryFrontY, 90.0f, 92.0f, 180.0f, -1.0f, FLinearColor(0.22f,0.30f,0.34f));
+        for (int32 JambSide : { -1, 1 })
+        {
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalJamb_%02d_%d"), Index + 1, JambSide),
+                FVector(Tower.X + JambSide * 66.0f, TowerEntryFrontY - 8.0f, 115.0f), FVector(0.18f,0.12f,2.30f), FLinearColor(0.61f,0.68f,0.64f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalBase_%02d_%d"), Index + 1, JambSide),
+                FVector(Tower.X + JambSide * 66.0f, TowerEntryFrontY - 8.0f, 18.0f), FVector(0.30f,0.14f,0.12f), FLinearColor(0.35f,0.42f,0.41f), false);
+        }
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalLintel_%02d"), Index + 1),
+            FVector(Tower.X,TowerEntryFrontY-8.0f,232.0f),FVector(1.58f,0.14f,0.18f),FLinearColor(0.76f,0.70f,0.56f),false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalCanopy_%02d"), Index + 1),
+            FVector(Tower.X,TowerEntryFrontY-37.0f,207.0f),FVector(1.70f,0.66f,0.12f),FLinearColor(0.28f,0.34f,0.36f),false);
+        for (int32 BracketSide : { -1, 1 })
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalCanopyBracket_%02d_%d"),Index+1,BracketSide),
+                FVector(Tower.X+BracketSide*54.0f,TowerEntryFrontY-30.0f,191.0f),FVector(0.08f,0.28f,0.25f),FLinearColor(0.70f,0.60f,0.42f),false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalSill_%02d"),Index+1),
+            FVector(Tower.X,TowerEntryFrontY-8.0f,29.0f),FVector(1.28f,0.14f,0.06f),FLinearColor(0.75f,0.69f,0.54f),false);
         for (int32 InteriorFloor=0; InteriorFloor<7; ++InteriorFloor)
             AddFurnishedRoom(4000 + Index, InteriorFloor, FVector(Tower.X,Tower.Y,0.0f), Width*0.76f, Depth*0.72f,
                 BaseZ + Height * (InteriorFloor + 0.5f) / 7.0f, false, true, Height / 7.0f);
