@@ -1700,6 +1700,10 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                     FVector(0.18f, 0.08f, Height * 0.92f / 100.0f), FLinearColor(0.61f,0.68f,0.66f), false);
         for (int32 TowerSide : { -1, 1 })
         {
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerFrontPlinth_%02d_%d"), Index + 1, TowerSide),
+                FVector(Tower.X,Tower.Y+TowerSide*(Depth*0.5f+10.0f),BaseZ+18.0f),FVector(Width*1.02f/100.0f,0.07f,0.36f),FLinearColor(0.35f,0.41f,0.40f),false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerFrontPlinthMoulding_%02d_%d"), Index + 1, TowerSide),
+                FVector(Tower.X,Tower.Y+TowerSide*(Depth*0.5f+14.0f),BaseZ+37.0f),FVector(Width*1.04f/100.0f,0.03f,0.04f),FLinearColor(0.62f,0.67f,0.64f),false);
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSidePlinth_%02d_%d"), Index + 1, TowerSide),
                 FVector(Tower.X+TowerSide*(Width*0.5f+10.0f),Tower.Y,BaseZ+18.0f),FVector(0.07f,Depth*1.02f/100.0f,0.36f),FLinearColor(0.35f,0.41f,0.40f),false);
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSidePlinthMoulding_%02d_%d"), Index + 1, TowerSide),
