@@ -1709,6 +1709,9 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                 AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideFloorBand_%02d_%d_%d"), Index + 1, TowerSide, Floor),
                     FVector(SideFaceX,Tower.Y,BaseZ+Height*Floor/7.0f),FVector(0.05f,Depth*1.02f/100.0f,0.06f),FLinearColor(0.68f,0.75f,0.72f),false);
             }
+            for (int32 Seam = -1; Seam <= 1; Seam += 2)
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideVerticalSeam_%02d_%d_%d"), Index + 1, TowerSide, Seam),
+                    FVector(Tower.X+TowerSide*(Width*0.5f+11.0f),Tower.Y+Seam*Depth*0.11f,BaseZ+Height*0.5f),FVector(0.06f,0.05f,Height*0.86f/100.0f),FLinearColor(0.47f,0.55f,0.53f),false);
             for (int32 Floor = 1; Floor < 7; ++Floor)
             {
                 const float SideWindowZ = BaseZ + Height * (Floor - 0.5f) / 7.0f;
