@@ -562,7 +562,7 @@ for(let i=0;i<towers.length;i++){
  box(x,y,25+h*.72,w+30,d+30,26,'#78898e','Faixa de fachada');
  for(let row=1;row<7;row++)box(x,y,25+h*row/7,w+16,d+16,12,'#bed3cf','Filete de pavimento envidraçado');
  for(const side of [-1,1])for(const edge of [-1,1])box(x+edge*(w*.5-14),y+side*(d*.5+8),25+h*.5,18,8,h*.92,'#9caeaa',`Pilastra vertical torre ${i+1}`);
- for(const side of [-1,1]){box(x+side*(w*.5+10),y,25+18,7,d*1.02,36,'#596967',`Embasamento lateral torre ${i+1}`);box(x+side*(w*.5+14),y,25+37,3,d*1.04,4,'#9eaaa3',`Friso embasamento lateral torre ${i+1}`)}
+ for(const side of [-1,1]){box(x+side*(w*.5+10),y,25+18,7,d*1.02,36,'#596967',`Embasamento lateral torre ${i+1}`);box(x+side*(w*.5+14),y,25+37,3,d*1.04,4,'#9eaaa3',`Friso embasamento lateral torre ${i+1}`);box(x+side*(w*.5+12),y,25+h+20,8,d*1.08,12,'#56676a',`Cornija lateral superior torre ${i+1}`);box(x+side*(w*.5+17),y,25+h+27,3,d*1.10,3,'#aebdb8',`Filete cornija lateral torre ${i+1}`)}
  for(const side of [-1,1])for(const edge of [-1,1])box(x+side*(w*.5+8),y+edge*(d*.5-14),25+h*.5,8,18,h*.92,'#9caeaa',`Pilastra de canto lateral torre ${i+1}`);
  for(let floor=1;floor<7;floor++)for(const side of [-1,1])box(x+side*(w*.5+10),y,25+h*floor/7,5,d*1.02,6,'#aebfba',`Faixa pavimento lateral torre ${i+1}`);
  for(const side of [-1,1])for(const seam of [-1,1])box(x+side*(w*.5+11),y+seam*d*.11,25+h*.5,6,5,h*.86,'#788b88',`Nervura vertical lateral torre ${i+1}`);
