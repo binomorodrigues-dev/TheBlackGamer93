@@ -1700,6 +1700,9 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                     FVector(0.18f, 0.08f, Height * 0.92f / 100.0f), FLinearColor(0.61f,0.68f,0.66f), false);
         for (int32 TowerSide : { -1, 1 })
         {
+            for (int32 TowerEdge : { -1, 1 })
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideCornerPilaster_%02d_%d_%d"), Index + 1, TowerSide, TowerEdge),
+                    FVector(Tower.X+TowerSide*(Width*0.5f+8.0f),Tower.Y+TowerEdge*(Depth*0.5f-14.0f),BaseZ+Height*0.5f),FVector(0.08f,0.18f,Height*0.92f/100.0f),FLinearColor(0.61f,0.68f,0.66f),false);
             const float SideFaceX = Tower.X + TowerSide * (Width * 0.5f + 9.0f);
             for (int32 Floor = 1; Floor < 7; ++Floor)
             {
