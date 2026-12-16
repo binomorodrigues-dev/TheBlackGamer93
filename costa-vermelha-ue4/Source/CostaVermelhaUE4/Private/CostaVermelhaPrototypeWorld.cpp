@@ -1637,6 +1637,20 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                 FVector(Tower.X+BracketSide*54.0f,TowerEntryFrontY-30.0f,191.0f),FVector(0.08f,0.28f,0.25f),FLinearColor(0.70f,0.60f,0.42f),false);
         AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalSill_%02d"),Index+1),
             FVector(Tower.X,TowerEntryFrontY-8.0f,29.0f),FVector(1.28f,0.14f,0.06f),FLinearColor(0.75f,0.69f,0.54f),false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalAccessPlaque_%02d"),Index+1),
+            FVector(Tower.X,TowerEntryFrontY-8.0f,261.0f),FVector(1.76f,0.12f,0.24f),FLinearColor(0.20f,0.28f,0.29f),false);
+        AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalPlaqueLine_%02d"),Index+1),
+            FVector(Tower.X,TowerEntryFrontY-16.0f,261.0f),FVector(1.32f,0.04f,0.03f),FLinearColor(0.72f,0.62f,0.40f),false);
+        for (int32 LampSide : { -1, 1 })
+        {
+            const float LampX = Tower.X + LampSide * 116.0f;
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalSconce_%02d_%d"),Index+1,LampSide),
+                FVector(LampX,TowerEntryFrontY-8.0f,142.0f),FVector(0.18f,0.10f,0.48f),FLinearColor(0.23f,0.28f,0.28f),false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalSconceDiffuser_%02d_%d"),Index+1,LampSide),
+                FVector(LampX,TowerEntryFrontY-15.0f,142.0f),FVector(0.11f,0.04f,0.30f),FLinearColor(0.84f,0.76f,0.55f),false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("GiantTowerPortalSconceCap_%02d_%d"),Index+1,LampSide),
+                FVector(LampX,TowerEntryFrontY-8.0f,170.0f),FVector(0.24f,0.12f,0.05f),FLinearColor(0.62f,0.53f,0.37f),false);
+        }
         for (int32 InteriorFloor=0; InteriorFloor<7; ++InteriorFloor)
             AddFurnishedRoom(4000 + Index, InteriorFloor, FVector(Tower.X,Tower.Y,0.0f), Width*0.76f, Depth*0.72f,
                 BaseZ + Height * (InteriorFloor + 0.5f) / 7.0f, false, true, Height / 7.0f);
