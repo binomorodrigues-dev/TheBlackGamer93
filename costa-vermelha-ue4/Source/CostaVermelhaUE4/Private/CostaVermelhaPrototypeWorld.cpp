@@ -1703,7 +1703,12 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             for (int32 TowerEdge : { -1, 1 })
                 AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideCornerPilaster_%02d_%d_%d"), Index + 1, TowerSide, TowerEdge),
                     FVector(Tower.X+TowerSide*(Width*0.5f+8.0f),Tower.Y+TowerEdge*(Depth*0.5f-14.0f),BaseZ+Height*0.5f),FVector(0.08f,0.18f,Height*0.92f/100.0f),FLinearColor(0.61f,0.68f,0.66f),false);
-            const float SideFaceX = Tower.X + TowerSide * (Width * 0.5f + 9.0f);
+            const float SideFaceX = Tower.X + TowerSide * (Width * 0.5f + 10.0f);
+            for (int32 Floor = 1; Floor < 7; ++Floor)
+            {
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideFloorBand_%02d_%d_%d"), Index + 1, TowerSide, Floor),
+                    FVector(SideFaceX,Tower.Y,BaseZ+Height*Floor/7.0f),FVector(0.05f,Depth*1.02f/100.0f,0.06f),FLinearColor(0.68f,0.75f,0.72f),false);
+            }
             for (int32 Floor = 1; Floor < 7; ++Floor)
             {
                 const float SideWindowZ = BaseZ + Height * (Floor - 0.5f) / 7.0f;
@@ -1711,7 +1716,7 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
                 {
                     const float SideWindowY = Tower.Y + Bay * Depth * 0.22f;
                     AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowFrame_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
-                        FVector(SideFaceX,SideWindowY,SideWindowZ),FVector(0.10f,Depth*0.13f/100.0f,Height*0.055f/100.0f),FLinearColor(0.20f,0.27f,0.29f),false);
+                        FVector(SideFaceX-TowerSide*1.0f,SideWindowY,SideWindowZ),FVector(0.10f,Depth*0.13f/100.0f,Height*0.055f/100.0f),FLinearColor(0.20f,0.27f,0.29f),false);
                     AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowGlass_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
                         FVector(SideFaceX+TowerSide*5.0f,SideWindowY,SideWindowZ),FVector(0.04f,Depth*0.105f/100.0f,Height*0.040f/100.0f),FLinearColor(0.44f,0.62f,0.65f),false);
                     AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSideWindowSill_%02d_%d_%d_%d"), Index + 1, TowerSide, Floor, Bay + 2),
