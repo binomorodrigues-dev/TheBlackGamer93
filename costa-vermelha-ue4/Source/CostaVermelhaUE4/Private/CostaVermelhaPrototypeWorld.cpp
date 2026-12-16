@@ -1627,6 +1627,41 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             FVector(Tower.X, Tower.Y, BaseZ + Height + 24.0f),
             FVector(Width * 1.12f / 100.0f, Depth * 1.12f / 100.0f, 0.52f),
             FLinearColor(0.16f, 0.20f, 0.25f), false);
+        // Compact rooftop plant details follow the crown top; all remain decorative and non-colliding.
+        const float RoofZ = BaseZ + Height + 52.0f;
+        const float SolarOffsets[] = { -0.24f, 0.0f, 0.24f };
+        for (int32 Panel = 0; Panel < UE_ARRAY_COUNT(SolarOffsets); ++Panel)
+        {
+            const float PanelX = Tower.X + SolarOffsets[Panel] * Width;
+            const float PanelY = Tower.Y - Depth * 0.22f;
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSolarPanel_%02d_%02d"), Index + 1, Panel + 1),
+                FVector(PanelX, PanelY, RoofZ + 7.0f), FVector(Width * 0.13f / 100.0f, Depth * 0.20f / 100.0f, 0.05f), FLinearColor(0.15f,0.25f,0.31f), false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSolarCells_%02d_%02d"), Index + 1, Panel + 1),
+                FVector(PanelX, PanelY, RoofZ + 10.0f), FVector(Width * 0.105f / 100.0f, Depth * 0.15f / 100.0f, 0.02f), FLinearColor(0.39f,0.54f,0.60f), false);
+            for (int32 RailSide : { -1, 1 })
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerSolarRail_%02d_%02d_%d"), Index + 1, Panel + 1, RailSide),
+                    FVector(PanelX, PanelY + RailSide * Depth * 0.09f, RoofZ + 4.0f), FVector(Width * 0.14f / 100.0f,0.02f,0.03f), FLinearColor(0.55f,0.59f,0.56f), false);
+        }
+        for (int32 HVACSide : { -1, 1 })
+        {
+            const float UnitX = Tower.X + HVACSide * Width * 0.27f;
+            const float UnitY = Tower.Y + Depth * 0.24f;
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerHVAC_%02d_%d"), Index + 1, HVACSide),
+                FVector(UnitX,UnitY,RoofZ+32.0f),FVector(0.86f,0.78f,0.56f),FLinearColor(0.34f,0.38f,0.40f),false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerHVACCover_%02d_%d"), Index + 1, HVACSide),
+                FVector(UnitX,UnitY,RoofZ+62.0f),FVector(0.72f,0.64f,0.04f),FLinearColor(0.53f,0.57f,0.58f),false);
+            AddPrimitive(CubeMesh, *FString::Printf(TEXT("TowerHVACGrille_%02d_%d"), Index + 1, HVACSide),
+                FVector(UnitX,UnitY-Depth*0.035f,RoofZ+29.0f),FVector(0.70f,0.03f,0.44f),FLinearColor(0.19f,0.23f,0.24f),false);
+            for (int32 Fin=-2; Fin<=2; ++Fin)
+                AddPrimitive(CubeMesh,*FString::Printf(TEXT("TowerHVACGrilleFin_%02d_%d_%d"),Index+1,HVACSide,Fin+3),
+                    FVector(UnitX+Fin*12.0f,UnitY-Depth*0.039f,RoofZ+29.0f),FVector(0.03f,0.02f,0.38f),FLinearColor(0.65f,0.68f,0.65f),false);
+        }
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("TowerRoofVent_%02d"),Index+1),
+            FVector(Tower.X,Tower.Y+Depth*0.03f,RoofZ+24.0f),FVector(0.36f,0.36f,0.42f),FLinearColor(0.44f,0.47f,0.48f),false);
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("TowerRoofVentCap_%02d"),Index+1),
+            FVector(Tower.X,Tower.Y+Depth*0.03f,RoofZ+48.0f),FVector(0.52f,0.52f,0.05f),FLinearColor(0.31f,0.35f,0.36f),false);
+        AddPrimitive(CubeMesh,*FString::Printf(TEXT("TowerRoofVentCapEdge_%02d"),Index+1),
+            FVector(Tower.X,Tower.Y+Depth*0.03f,RoofZ+51.0f),FVector(0.56f,0.56f,0.03f),FLinearColor(0.24f,0.27f,0.28f),false);
         for (int32 Column = -1; Column <= 1; ++Column)
         {
             for (int32 FaceIndex = 0; FaceIndex < 2; ++FaceIndex)
@@ -1970,7 +2005,10 @@ void ACostaVermelhaPrototypeWorld::BuildBlockout()
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarPanel_%02d_%02d"), Index + 1, Panel + 1),
                 FVector(PanelX, PanelY, RoofZ + 7.0f), FVector(Width * 0.18f / 100.0f, Depth * 0.30f / 100.0f, 0.05f), FLinearColor(0.15f, 0.25f, 0.31f), false);
             AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarCells_%02d_%02d"), Index + 1, Panel + 1),
-                FVector(PanelX, PanelY, RoofZ + 10.0f), FVector(Width * 0.15f / 100.0f, Depth * 0.23f / 100.0f, 0.02f), FLinearColor(0.39f, 0.54f, 0.60f), false);\n            for (int32 RailSide : { -1, 1 })\n                AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarMountRail_%02d_%02d_%d"), Index + 1, Panel + 1, RailSide),\n                    FVector(PanelX, PanelY + RailSide * Depth * 0.13f, RoofZ + 4.0f), FVector(Width * 0.19f / 100.0f, 0.02f, 0.03f), FLinearColor(0.55f, 0.59f, 0.56f), false);
+                FVector(PanelX, PanelY, RoofZ + 10.0f), FVector(Width * 0.15f / 100.0f, Depth * 0.23f / 100.0f, 0.02f), FLinearColor(0.39f, 0.54f, 0.60f), false);
+            for (int32 RailSide : { -1, 1 })
+                AddPrimitive(CubeMesh, *FString::Printf(TEXT("MidRiseSolarMountRail_%02d_%02d_%d"), Index + 1, Panel + 1, RailSide),
+                    FVector(PanelX, PanelY + RailSide * Depth * 0.13f, RoofZ + 4.0f), FVector(Width * 0.19f / 100.0f, 0.02f, 0.03f), FLinearColor(0.55f, 0.59f, 0.56f), false);
         }
         for (int32 SideIndex = 0; SideIndex < 2; ++SideIndex)
         {
