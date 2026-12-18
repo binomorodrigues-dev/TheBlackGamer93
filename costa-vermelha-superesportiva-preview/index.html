@@ -411,10 +411,12 @@ button:focus-visible{outline:3px solid #bde8ed!important;outline-offset:3px!impo
    <label class="opt">Passagem do tempo<select id="ts"><option value="1">Normal</option><option value="4">Rápida</option><option value="0">Parada</option></select></label>
    <label class="opt">Sensibilidade da direção<input id="steer" type="range" min="0.65" max="1.65" step="0.05"></label>
    <label class="opt camera-distance-opt"><span class="camera-distance-heading"><strong>Distância da câmera</strong><small>Mais perto ← arraste → mais longe · até 350%</small></span><input id="camdist" type="range" min="0.65" max="3.5" step="0.025" aria-label="Distância da câmera, de mais perto a mais afastada"></label>
+    <label class="opt"><span class="camera-distance-heading"><strong>Sensibilidade da câmera</strong><small>Arraste para girar · mais travada ← → mais rápida</small></span><input id="camsens" type="range" min="0.4" max="2.2" step="0.05" value="1" aria-label="Sensibilidade da câmera ao arrastar"></label>
   </div></section>
   <section class="pause-section"><h2>Preferências</h2><div class="pause-grid preferences-grid">
    <label class="opt">Minimapa na tela<input id="miniOn" type="checkbox"></label>
    <label class="opt">Vibração do controle<input id="vb" type="checkbox"></label>
+   <label class="opt">Vibração no celular<input id="vbTouch" type="checkbox"></label>
   </div></section>
  </div>
  <button id="mapToggle" class="map-open-button" type="button"><span aria-hidden="true">⌖</span><span><strong>Abrir mapa</strong><small>Cidade · fazenda · praia · oceano</small></span><span aria-hidden="true">→</span></button>
@@ -2396,7 +2398,7 @@ const setStick=(e)=>{if(!so||e.pointerId!==so.id)return;e.stopPropagation();cons
 // Touch comfort: left-hand mode, bigger buttons, vibration, drag-to-place layout (persisted).
 const touchComfortState=(()=>{try{return JSON.parse(localStorage.getItem('cd3d_touch_comfort')||'{}')}catch(_){return{}}})();
 function saveTouchComfort(){try{localStorage.setItem('cd3d_touch_comfort',JSON.stringify(touchComfortState))}catch(_){}}
-function tcBuzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms||18)}catch(_){}}
+function tcBuzz(ms){try{if(touchComfortState.touchVib===false)return;if(navigator.vibrate)navigator.vibrate(ms||18)}catch(_){}}
 function applyTouchComfort(){
   const tEl=$('touch');if(tEl)tEl.classList.toggle('touch-left-hand',!!touchComfortState.leftHand);
   const ta=$('touchActions');if(ta)ta.classList.toggle('actions-big',!!touchComfortState.big);
@@ -2438,13 +2440,21 @@ if(touch){
     el.addEventListener('pointerup',endDrag);el.addEventListener('pointercancel',endDrag);
   }
   applyTouchComfort();
+  window.__tcTouchVib=touchComfortState.touchVib!==false;
   // vibration feedback hooks (cheap, event-based)
   const prevMsg=window.__tcPrevMsg;
 }
 // expose buzz for combat hooks inserted below
-function tcBuzzGlobal(ms){try{if(navigator.vibrate)navigator.vibrate(ms||15)}catch(_){}}
+function tcBuzzGlobal(ms){try{if(window.__tcTouchVib===false)return;if(navigator.vibrate)navigator.vibrate(ms||15)}catch(_){}}
+function tcCamSens(){try{return clamp(parseFloat(localStorage.getItem('cd3d_cam_sens')||'1')||1,.4,2.2)}catch(_){return 1}}
+try{
+  const csEl=document.getElementById('camsens'),vbT=document.getElementById('vbTouch');
+  if(csEl){csEl.value=String(tcCamSens());csEl.addEventListener('input',e=>{try{localStorage.setItem('cd3d_cam_sens',String(e.target.value))}catch(_){}})}
+  if(vbT){vbT.checked=window.__tcTouchVib!==false;vbT.addEventListener('change',e=>{window.__tcTouchVib=!!e.target.checked;try{touchComfortState.touchVib=!!e.target.checked;localStorage.setItem('cd3d_touch_comfort',JSON.stringify(touchComfortState))}catch(_){}try{tcBuzzGlobal(20)}catch(_){}})}
+}catch(_){}
 
-const gameCanvas=R.domElement;gameCanvas.addEventListener('pointerdown',e=>{if(cameraDragPointer!==null||!started||paused||(e.pointerType!=='touch'&&e.pointerType!=='pen'))return;e.preventDefault();cameraDragPointer=e.pointerId;cameraDragLastX=e.clientX;cameraDragLastY=e.clientY;try{gameCanvas.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});gameCanvas.addEventListener('pointermove',e=>{if(cameraDragPointer!==e.pointerId)return;e.preventDefault();const dx=e.clientX-cameraDragLastX,dy=e.clientY-cameraDragLastY;cameraDragLastX=e.clientX;cameraDragLastY=e.clientY;cameraYawOffset=wrap(cameraYawOffset-dx*.006);cameraPitchOffset=clamp(cameraPitchOffset-dy*.004,-1.25,1.25)},{passive:false});gameCanvas.addEventListener('pointerup',clearCameraDrag);gameCanvas.addEventListener('pointercancel',clearCameraDrag);gameCanvas.addEventListener('lostpointercapture',clearCameraDrag);
+
+const gameCanvas=R.domElement;gameCanvas.addEventListener('pointerdown',e=>{if(cameraDragPointer!==null||!started||paused||(e.pointerType!=='touch'&&e.pointerType!=='pen'))return;e.preventDefault();cameraDragPointer=e.pointerId;cameraDragLastX=e.clientX;cameraDragLastY=e.clientY;try{gameCanvas.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});gameCanvas.addEventListener('pointermove',e=>{if(cameraDragPointer!==e.pointerId)return;e.preventDefault();const dx=e.clientX-cameraDragLastX,dy=e.clientY-cameraDragLastY;cameraDragLastX=e.clientX;cameraDragLastY=e.clientY;cameraYawOffset=wrap(cameraYawOffset-dx*.006*tcCamSens());cameraPitchOffset=clamp(cameraPitchOffset-dy*.004*tcCamSens(),-1.25,1.25)},{passive:false});gameCanvas.addEventListener('pointerup',clearCameraDrag);gameCanvas.addEventListener('pointercancel',clearCameraDrag);gameCanvas.addEventListener('lostpointercapture',clearCameraDrag);
 $('bE').onpointerdown=()=>eP=true;$('bT').onpointerdown=()=>skip=true;$('bJump').onpointerdown=e=>{e.preventDefault();if(flightActive){flightTouchAscend=true;flightAscend=true;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}}else startPlayerAnimation('jump')};$('bJump').onpointerup=$('bJump').onpointercancel=$('bJump').onlostpointercapture=()=>{flightAscend=false;flightTouchAscend=false};$('bWave').onpointerdown=e=>{e.preventDefault();startPlayerAnimation('wave')};$('bC').onclick=()=>{if(started&&!paused&&!st.inCar&&!st.inBoat&&!playerTransition)togglePlayerCrouch()};$('bD').onpointerdown=()=>{if(started&&!paused&&!st.inCar&&!st.inBoat)rollRequested=true};const runButton=$('bRun'),toggleTouchSprint=()=>{if(!started||paused||st.inCar||st.inBoat||playerTransition||playerCrouched||GP.crouch){setTouchSprint(false);return}setTouchSprint(!touchSprint)};runButton.onpointerdown=e=>{e.preventDefault();toggleTouchSprint()};runButton.onkeydown=e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();toggleTouchSprint()}};$('bL').onpointerdown=()=>toggleSignal(-1);$('bR').onpointerdown=()=>toggleSignal(1);$('bS').onpointerdown=()=>brk=true;$('bS').onpointerup=$('bS').onpointercancel=$('bS').onpointerleave=()=>brk=false;const accelButton=$('bA');accelButton.onpointerdown=e=>{accelerate=true;try{accelButton.setPointerCapture(e.pointerId)}catch(_){}};accelButton.onpointerup=accelButton.onpointercancel=accelButton.onlostpointercapture=()=>accelerate=false;
 const msg=(t,s=2.6)=>{$('msg').textContent=t;$('msg').style.opacity=1;msgT=s};
 function teleportToCharacterHome(){if(!started){msg('Inicie o jogo antes de usar o teleporte',2);return}if(indoorMode)leaveInterior();const entry=INTERIOR_ENTRIES.find(e=>e.type==='home'&&!e.garageAccess);if(!entry){msg('Não encontrei a entrada da sua casa',2);return}clearCameraDrag();gamepadCameraX=gamepadCameraY=0;setTouchSprint(false);spiritBombPlayerKick=null;playerTransition=null;playerRoll=null;rollRequested=false;playerCrouched=false;crouchBlend=0;playerVelocity=0;flightActive=false;flightHeight=0;flightVelocity=0;flightAscend=flightDescend=false;if(st.inCar&&cur){cur.v=0;cur.cruise=0;cur.speed=0;cur.braking=false}st.inCar=false;st.inBoat=false;activeNavigation=null;cameraYawOffset=0;cameraPitchOffset=0;const baseX=entry.x,baseZ=entry.z-2.9,candidates=[[0,0]];for(let ring=1;ring<=12;ring++){const d=ring*.5;for(let i=-ring;i<=ring;i++){const dx=i*.5;candidates.push([dx,-d],[dx,d])}for(let j=-ring+1;j<ring;j++){const dz=j*.5;candidates.push([-d,dz],[d,dz])}}candidates.sort((a,b)=>a[0]*a[0]+a[1]*a[1]-(b[0]*b[0]+b[1]*b[1]));let spot=null;for(const[dx,dz]of candidates){const x=baseX+dx,z=baseZ+dz;if(footOk(x,z)){spot={x,z};break}}if(!spot)spot={x:entry.x,z:entry.z-2.0};st.x=spot.x;st.z=spot.z;st.h=entry.h==null?0:entry.h;if(pl.parent!==S){if(pl.parent)pl.parent.remove(pl);S.add(pl)}pl.visible=true;pl.position.set(st.x,terrainBaseY(st.x,st.z),st.z);pl.rotation.set(0,st.h,0);cam.position.set(st.x-Math.sin(st.h)*5.8,terrainBaseY(st.x,st.z)+2.9,st.z-Math.cos(st.h)*5.8);cam.lookAt(st.x,terrainBaseY(st.x,st.z)+1.4,st.z);if(paused)togglePause();msg('Teletransportado para a frente da sua casa',2.4)}$('teleportHome').addEventListener('click',teleportToCharacterHome);
