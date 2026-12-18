@@ -384,6 +384,12 @@ body.photo-mode #minimap-wrap,body.photo-mode #missionHud,body.photo-mode #econo
 body.photo-mode #photoModeBtn{display:block!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:9999;background:rgba(8,12,18,.85);color:#ffe9a8;border:1px solid rgba(255,215,106,.65);border-radius:999px;padding:10px 18px;font:700 13px system-ui}
 body.photo-mode #mapPanel{display:none!important}
 #pause #photoModeBtn{display:block;position:static;transform:none;margin:8px auto;z-index:auto;background:rgba(8,12,18,.85);color:#ffe9a8;border:1px solid rgba(255,215,106,.65);border-radius:999px;padding:8px 16px;font:700 13px system-ui}
+
+/* Barrinha touch: só Goku (KAMERA, SUPER K, F KAM, ESFERA + Ki Blast via KAMERA rápida) e todo o Godzilla. */
+#kiTouchRow #kiTouchUltra,#kiTouchRow #kiTouchFly,#kiTouchRow #kiTouchFinalFlash{display:none!important}
+
+/* Barrinha mais baixa: encostando no topo do analógico, sem cobrir o botão. */
+#kiTouchRow{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 152px)!important;max-height:38dvh!important}
 </style>
 </head>
 <body>
