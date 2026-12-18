@@ -409,7 +409,7 @@ body.photo-mode #mapPanel{display:none!important}
 <div id="pause" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pauseTitle" aria-describedby="pauseNotice"><button type="button" id="photoModeBtn" style="display:none">📷 FOTO</button><button type="button" id="photoCaptureBtn" style="display:none">📸 TIRAR FOTO</button><div class="card">
  <header class="pause-head"><div><span class="pause-kicker">Costa GTBr 3D · MENU</span><h1 id="pauseTitle">Pausa</h1><p>Configurações da partida</p></div><span class="pause-mark" aria-hidden="true">Ⅱ</span></header>
  <div class="pause-notice" id="pauseNotice"><span aria-hidden="true">⏸</span><div><strong>Partida pausada</strong><small>O mundo fica parado enquanto você ajusta as opções.</small></div></div>
- <div id="weatherCalendarCard" class="pause-notice" style="margin-top:8px"><span aria-hidden="true">📅</span><div><strong id="weatherCalTitle">Calendário de eventos</strong><small id="weatherCalBody">Carregando…</small></div></div><div class="pause-sections">
+ <div id="dailyBonusCard" style="display:none;margin:10px 14px 0;padding:10px 12px;border-radius:10px;background:rgba(255,180,0,.14);border:1px solid rgba(255,200,80,.5)"><div id="dailyBonusText" style="font-weight:700">🎁 Bônus diário disponível</div><button type="button" id="dailyBonusClaimBtn" style="margin-top:6px;padding:6px 14px;border:0;border-radius:8px;background:#ffb020;color:#1a1200;font-weight:700;cursor:pointer">COBRAR AGORA</button></div><div id="weatherCalendarCard" class="pause-notice" style="margin-top:8px"><span aria-hidden="true">📅</span><div><strong id="weatherCalTitle">Calendário de eventos</strong><small id="weatherCalBody">Carregando…</small></div></div><div class="pause-sections">
   <section class="pause-section"><h2>Áudio</h2><div class="pause-grid audio-grid">
    <label class="opt">Volume geral<input id="vm" type="range" min="0" max="100" step="5"></label>
    <label class="opt">Efeitos · motor e buzina<input id="ve" type="range" min="0" max="100" step="5"></label>
@@ -2174,6 +2174,45 @@ function achCheck(){
     try{if((playerStats.breaths||0)>=25)achUnlock('breath_25');if((playerStats.pulses||0)>=10)achUnlock('pulse_10');if((playerStats.kaijuWaves||0)>=5)achUnlock('waves_5');if((playerStats.kaijuKills||0)>=5)achUnlock('kills_5');if((playerStats.alphaRoars||0)>=5)achUnlock('roar_5');if((playerStats.playSec||0)>=3600)achUnlock('play_1h')}catch(_){}
   }catch(_){}
 }
+function dailyBonusClaimable(){
+  try{return localStorage.getItem('cd3d_daily_last')!==new Date().toISOString().slice(0,10)}catch(_){return false}
+}
+function dailyBonusShowReminder(streak){
+  try{
+    const reward=250+Math.min(1250,(Math.max(1,streak||1)-1)*125);
+    setTimeout(()=>{try{msg('🎁 Bônus diário disponível: +R$ '+reward+' (sequência de '+(streak||1)+' dia(s)) — ele cai sozinho em instantes, ou cobre no menu de pausa!',4)}catch(_){}},900);
+    try{
+      const c=document.getElementById('dailyBonusCard');if(c)c.style.display='block';
+      const t=document.getElementById('dailyBonusText');if(t)t.textContent='🎁 Bônus diário: +R$ '+reward+' · sequência de '+(streak||1)+' dia(s)';
+    }catch(_){}
+  }catch(_){}
+}
+function dailyBonusPayNow(){
+  try{
+    const pend=window.__dailyBonusPending;if(!pend)return false;
+    const streak=pend.streak||1;
+    const reward=250+Math.min(1250,(Math.max(1,streak)-1)*125);
+    econMoney(reward,'Recompensa diária · dia '+streak);
+    try{msg('🎁 Bônus diário: +R$ '+reward+' (sequência de '+streak+' dia(s)) — volte amanhã para mais!',3.5)}catch(_){}
+    window.__dailyBonusPending=null;
+    try{const c=document.getElementById('dailyBonusCard');if(c)c.style.display='none'}catch(_){}
+    return true;
+  }catch(_){return false}
+}
+function dailyBonusArmAutoPay(){
+  try{
+    if(window.__dailyBonusTimer)return;
+    let waited=0;
+    window.__dailyBonusTimer=setInterval(()=>{
+      try{
+        if(!window.__dailyBonusPending){clearInterval(window.__dailyBonusTimer);window.__dailyBonusTimer=null;return}
+        if(document.body.classList.contains('playing'))waited++;else waited=0;
+        if(waited>=3){dailyBonusPayNow();clearInterval(window.__dailyBonusTimer);window.__dailyBonusTimer=null}
+      }catch(_){}
+    },1000);
+  }catch(_){}
+}
+document.addEventListener('click',e=>{try{if(e.target&&e.target.id==='dailyBonusClaimBtn')dailyBonusPayNow()}catch(_){}});
 function dailyRewardCheck(){
   try{
     const today=new Date().toISOString().slice(0,10);
@@ -2182,9 +2221,9 @@ function dailyRewardCheck(){
     localStorage.setItem('cd3d_daily_last',today);
     // streak: count consecutive days
     let streak=1;try{const prev=localStorage.getItem('cd3d_daily_prev');const y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(prev===y)streak=(parseInt(localStorage.getItem('cd3d_daily_streak')||'1',10)||1)+1;localStorage.setItem('cd3d_daily_streak',String(streak));localStorage.setItem('cd3d_daily_prev',today)}catch(_){}
-    const reward=250+Math.min(1250,(streak-1)*125);
-    econMoney(reward,'Recompensa diária · dia '+streak);
-    setTimeout(()=>{try{msg('🎁 Bônus diário: +R$ '+reward+' (sequência de '+streak+' dia(s)) — volte amanhã para mais!',3.5)}catch(_){}},600);
+    window.__dailyBonusPending={streak};
+    dailyBonusShowReminder(streak);
+    dailyBonusArmAutoPay();
   }catch(_){}
 }
 addEventListener('load',()=>{setTimeout(()=>{try{dailyRewardCheck();achCheck()}catch(_){}},1200)});
