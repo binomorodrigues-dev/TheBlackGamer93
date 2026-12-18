@@ -381,7 +381,7 @@ button:focus-visible{outline:3px solid #bde8ed!important;outline-offset:3px!impo
 }
 
 body.photo-mode #minimap-wrap,body.photo-mode #missionHud,body.photo-mode #economyPanel,body.photo-mode #arsenal-panel,body.photo-mode #storyDialogue,body.photo-mode #touchActions,body.photo-mode #kiTouchRow,body.photo-mode #stick,body.photo-mode #wanted,body.photo-mode #msg,body.photo-mode #econHud,body.photo-mode #kaijuWaveTimer{display:none!important}
-body.photo-mode #photoModeBtn{display:block!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:9999;background:rgba(8,12,18,.85);color:#ffe9a8;border:1px solid rgba(255,215,106,.65);border-radius:999px;padding:10px 18px;font:700 13px system-ui}
+body.photo-mode #photoCaptureBtn{display:block!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:9999;background:rgba(8,12,18,.9);color:#fff;border:1px solid rgba(255,200,80,.9);border-radius:999px;padding:10px 18px;font:700 13px system-ui} body.photo-mode #photoModeBtn{display:block!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:9999;background:rgba(8,12,18,.85);color:#ffe9a8;border:1px solid rgba(255,215,106,.65);border-radius:999px;padding:10px 18px;font:700 13px system-ui}
 body.photo-mode #mapPanel{display:none!important}
 #pause #photoModeBtn{display:block;position:static;transform:none;margin:8px auto;z-index:auto;background:rgba(8,12,18,.85);color:#ffe9a8;border:1px solid rgba(255,215,106,.65);border-radius:999px;padding:8px 16px;font:700 13px system-ui}
 
@@ -406,7 +406,7 @@ body.photo-mode #mapPanel{display:none!important}
 <div id="zombiePanel" aria-live="polite"><div class="z-title">DISTRITO APOCALÍPTICO</div><div class="z-row"><span id="zombieCount">Ameaças: 0</span><span id="zombieKills">Eliminados: 0</span></div><div class="z-row"><span>SAÚDE</span><span id="zombieHealthText">100%</span></div><div class="z-track"><div id="zombieHealthBar" class="z-fill"></div></div><div class="z-row" id="zombieBossRow" style="display:none"><span id="zombieBossName">CHEFE</span><span id="zombieBossText">100%</span></div><div class="z-track" id="zombieBossTrack" style="display:none"><div id="zombieBossBar" class="z-fill z-boss"></div></div><div class="z-row" id="zombieVillainRow" style="display:none"><span id="zombieVillainName">INVASOR</span><span id="zombieVillainText">100%</span></div><div class="z-track" id="zombieVillainTrack" style="display:none"><div id="zombieVillainBar" class="z-fill" style="background:linear-gradient(90deg,#793fe0,#63e88d)"></div></div></div>
 <button id="villainStartButton" type="button" aria-label="Invocar o vilão recorrente agora">⚡ CHAMAR VILÃO</button>
 <button id="zombieBossStartButton" type="button" aria-label="Invocar o chefe zumbi agora">☣ INVOCAR CHEFE ZUMBI</button>
-<div id="pause" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pauseTitle" aria-describedby="pauseNotice"><button type="button" id="photoModeBtn" style="display:none">📷 FOTO</button><div class="card">
+<div id="pause" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pauseTitle" aria-describedby="pauseNotice"><button type="button" id="photoModeBtn" style="display:none">📷 FOTO</button><button type="button" id="photoCaptureBtn" style="display:none">📸 TIRAR FOTO</button><div class="card">
  <header class="pause-head"><div><span class="pause-kicker">Costa GTBr 3D · MENU</span><h1 id="pauseTitle">Pausa</h1><p>Configurações da partida</p></div><span class="pause-mark" aria-hidden="true">Ⅱ</span></header>
  <div class="pause-notice" id="pauseNotice"><span aria-hidden="true">⏸</span><div><strong>Partida pausada</strong><small>O mundo fica parado enquanto você ajusta as opções.</small></div></div>
  <div id="weatherCalendarCard" class="pause-notice" style="margin-top:8px"><span aria-hidden="true">📅</span><div><strong id="weatherCalTitle">Calendário de eventos</strong><small id="weatherCalBody">Carregando…</small></div></div><div class="pause-sections">
@@ -2326,10 +2326,25 @@ function photoSetMode(on){
   photoMode=!!on;
   document.body.classList.toggle('photo-mode',photoMode);
   const b=document.getElementById('photoModeBtn');if(b)b.textContent=photoMode?'📷 SAIR DA FOTO':'📷 FOTO';
-  if(photoMode){try{msg('📷 Modo foto: arraste para girar · role/pinch aproxima · F9 ou 📷 para sair',2.6)}catch(_){}}
+  if(photoMode){try{msg('📷 Modo foto: arraste para girar · 📸 tira a foto · F9 ou 📷 para sair',2.6)}catch(_){}}
   return photoMode;
 }
 function photoToggle(){photoSetMode(!photoMode)}
+function photoCapture(){
+  try{
+    if(!photoMode)return;
+    // Render one clean frame first so the drawing buffer is current in this same task.
+    R.render(indoorMode?INTERIOR_SCENE:S,cam);
+    const url=R.domElement.toDataURL('image/jpeg',0.85);
+    const a=document.createElement('a');
+    const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+    a.href=url;a.download='costa-gtbr-foto-'+stamp+'.jpg';
+    document.body.appendChild(a);a.click();a.remove();
+    try{msg('📸 Foto salva nos downloads do aparelho!',2.2)}catch(_){}
+    try{statBump('photosTaken')}catch(_){}
+  }catch(e){try{msg('📸 Não deu para salvar a foto agora',2)}catch(_){}}
+}
+document.addEventListener('click',e=>{try{if(e.target&&e.target.id==='photoCaptureBtn')photoCapture()}catch(_){}});
 document.addEventListener('click',e=>{try{if(e.target&&e.target.id==='photoModeBtn'){photoToggle();if(photoMode){try{togglePause()}catch(_){}}}}catch(_){}});
 addEventListener('keydown',e=>{
   try{
