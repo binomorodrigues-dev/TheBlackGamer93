@@ -1465,7 +1465,30 @@ function kaijuWaveBossName(){
     return (villains[0].data&&villains[0].data.label)||villains[0].key||'—';
   }catch(_){return '—'}
 }
-function triggerKaijuWave(){kaijuWave++;kaijuActive=true;try{statBump('kaijuWaves')}catch(_){}try{achUnlock('kaiju_wave')}catch(_){}msg('ONDA KAIJU '+kaijuWave+' · os vilões chegaram para atacar Godzilla!',3.2);if(AC){try{kiTone(58,38,1,'sawtooth',.22);kiNoise(0,.8,.18,700,50)}catch(_){}}const villains=['KingGhidorah','Rodan','SkarKing','Shimo'];villains.forEach((key,i)=>spawnKaiju(key,i/villains.length*PI*2,88));msg('🦍 Kong e 🦋 Mothra chegaram para ajudar Godzilla!',2.8);spawnKaiju('Kong',2.6,38);spawnKaiju('MothraAlly',3.7,38);const reward=600+kaijuWave*250;setTimeout(()=>{try{econMoney(reward,'Onda Kaiju '+kaijuWave)}catch(_){}},4000);msg('Recompensa da onda em 4s: +R$ '+reward,2);try{kaijuWaveSurprise()}catch(_){}}
+const DAILY_WAVE_GOAL_KEY='cd3d_daily_goal_wave';
+function dailyWaveGoalState(){
+  try{
+    const today=new Date().toISOString().slice(0,10);
+    let g=JSON.parse(localStorage.getItem(DAILY_WAVE_GOAL_KEY)||'{}');
+    if(g.date!==today){g={date:today,count:0,paid:false};localStorage.setItem(DAILY_WAVE_GOAL_KEY,JSON.stringify(g))}
+    return g;
+  }catch(_){return{date:'',count:0,paid:false}}
+}
+function dailyWaveGoalOnWave(){
+  try{
+    const g=dailyWaveGoalState();g.count=(g.count||0)+1;
+    const target=2;
+    if(g.count>=target&&!g.paid){
+      g.paid=true;localStorage.setItem(DAILY_WAVE_GOAL_KEY,JSON.stringify(g));
+      econMoney(400,'Objetivo diário · 2 ondas Kaiju');
+      setTimeout(()=>{try{msg('🎯 Objetivo diário completo! +R$ 400 pelas 2 ondas de hoje',3)}catch(_){}},600);
+    }else{
+      localStorage.setItem(DAILY_WAVE_GOAL_KEY,JSON.stringify(g));
+      if(g.count<target)setTimeout(()=>{try{msg('🎯 Objetivo diário: '+g.count+'/2 ondas hoje — falta 1 para +R$ 400',2.2)}catch(_){}},600);
+    }
+  }catch(_){}
+}
+function triggerKaijuWave(){kaijuWave++;kaijuActive=true;try{statBump('kaijuWaves')}catch(_){}try{dailyWaveGoalOnWave()}catch(_){}try{achUnlock('kaiju_wave')}catch(_){}msg('ONDA KAIJU '+kaijuWave+' · os vilões chegaram para atacar Godzilla!',3.2);if(AC){try{kiTone(58,38,1,'sawtooth',.22);kiNoise(0,.8,.18,700,50)}catch(_){}}const villains=['KingGhidorah','Rodan','SkarKing','Shimo'];villains.forEach((key,i)=>spawnKaiju(key,i/villains.length*PI*2,88));msg('🦍 Kong e 🦋 Mothra chegaram para ajudar Godzilla!',2.8);spawnKaiju('Kong',2.6,38);spawnKaiju('MothraAlly',3.7,38);const reward=600+kaijuWave*250;setTimeout(()=>{try{econMoney(reward,'Onda Kaiju '+kaijuWave)}catch(_){}},4000);msg('Recompensa da onda em 4s: +R$ '+reward,2);try{kaijuWaveSurprise()}catch(_){}}
 function stopKaijuWave(){for(const k of [...kaijuUnits])removeKiMesh(k.group);kaijuUnits.length=0;kaijuActive=false;kaijuWave=0;kaijuClock=0;msg('Ciclo Kaiju encerrado',1.8)}
 function toggleKaijuWave(){if(kaijuActive){stopKaijuWave();return}if(!started||paused){msg('Inicie o jogo antes de invocar a onda Kaiju',1.8);return}triggerKaijuWave()}
 // Calendário de eventos Kaiju: ciclo de clima/evento a cada ~60s, sem custo visual novo.
