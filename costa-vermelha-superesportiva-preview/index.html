@@ -403,7 +403,7 @@ body.photo-mode #mapPanel{display:none!important}
 <div id="pause" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pauseTitle" aria-describedby="pauseNotice"><button type="button" id="photoModeBtn" style="display:none">📷 FOTO</button><div class="card">
  <header class="pause-head"><div><span class="pause-kicker">Costa GTBr 3D · MENU</span><h1 id="pauseTitle">Pausa</h1><p>Configurações da partida</p></div><span class="pause-mark" aria-hidden="true">Ⅱ</span></header>
  <div class="pause-notice" id="pauseNotice"><span aria-hidden="true">⏸</span><div><strong>Partida pausada</strong><small>O mundo fica parado enquanto você ajusta as opções.</small></div></div>
- <div class="pause-sections">
+ <div id="weatherCalendarCard" class="pause-notice" style="margin-top:8px"><span aria-hidden="true">📅</span><div><strong id="weatherCalTitle">Calendário de eventos</strong><small id="weatherCalBody">Carregando…</small></div></div><div class="pause-sections">
   <section class="pause-section"><h2>Áudio</h2><div class="pause-grid audio-grid">
    <label class="opt">Volume geral<input id="vm" type="range" min="0" max="100" step="5"></label>
    <label class="opt">Efeitos · motor e buzina<input id="ve" type="range" min="0" max="100" step="5"></label>
@@ -2238,7 +2238,28 @@ function npcOnPath(x0,z0,x1,z1){
   if(d<bd){best=n;bd=d}}
  return best
 }
-function togglePause(){if(!started){if(window.__mainMenuSettingsOpen){window.__mainMenuSettingsOpen=false;const menuPanel=$('pause');menuPanel.style.display='none';menuPanel.setAttribute('aria-hidden','true');$('pauseTitle').textContent='Pausa';menuPanel.querySelector('.pause-kicker').textContent='Costa GTBr 3D · MENU';$('pauseNotice').querySelector('strong').textContent='Partida pausada';$('pauseNotice').querySelector('small').textContent='O mundo fica parado enquanto você ajusta as opções.';$('pc').textContent='Continuar';$('pr').hidden=false;$('menu').style.display='flex';$('mainMenuSettings').focus({preventScroll:true})}return;}paused=!paused;const panel=$('pause');panel.style.display=paused?'flex':'none';panel.setAttribute('aria-hidden',String(!paused));eP=false;skip=false;if(paused){if(godzillaAttack&&godzillaAttack.type==='breath')godzillaBreathAudio.pause();setTouchSprint(false);clearCameraDrag();toggleArsenal(false);$('hr').value=clock;menuI=0;requestAnimationFrame(()=>{const b=$('pc');if(b)b.focus({preventScroll:true})})}else{if(godzillaAttack&&godzillaAttack.type==='breath'){const audioResume=godzillaBreathAudio.play();if(audioResume&&typeof audioResume.catch==='function')audioResume.catch(()=>{})}$('bP').focus({preventScroll:true})}audioUpd()}
+function weatherCalendarText(){
+  try{
+    const cur=WEATHER_EVENTS[weatherState.current]||WEATHER_EVENTS[0];
+    const nxt=WEATHER_EVENTS[(weatherState.current+1)%WEATHER_EVENTS.length]||cur;
+    const left=Math.max(0,Math.ceil(weatherState.duration-weatherState.elapsed));
+    return {title:'📅 Evento atual: '+cur.icon+' '+cur.name+' · faltam '+left+'s',
+            body:'Próximo: '+nxt.icon+' '+nxt.name+' · '+nxt.desc+' (tecla J troca na hora em jogo)'};
+  }catch(_){return {title:'📅 Calendário de eventos',body:'Tempo calmo na cidade.'}}
+}
+function weatherCalendarRefresh(){
+  try{
+    const t=document.getElementById('weatherCalTitle'),b=document.getElementById('weatherCalBody');if(!t||!b)return;
+    const v=weatherCalendarText();t.textContent=v.title;b.textContent=v.body;
+  }catch(_){}
+}
+let __weatherCalTimer=null;
+function weatherCalendarStartTick(){
+  weatherCalendarRefresh();
+  if(__weatherCalTimer)clearInterval(__weatherCalTimer);
+  __weatherCalTimer=setInterval(()=>{try{if(paused)weatherCalendarRefresh()}catch(_){}},1000);
+}
+function togglePause(){if(!started){if(window.__mainMenuSettingsOpen){window.__mainMenuSettingsOpen=false;const menuPanel=$('pause');menuPanel.style.display='none';menuPanel.setAttribute('aria-hidden','true');$('pauseTitle').textContent='Pausa';menuPanel.querySelector('.pause-kicker').textContent='Costa GTBr 3D · MENU';$('pauseNotice').querySelector('strong').textContent='Partida pausada';$('pauseNotice').querySelector('small').textContent='O mundo fica parado enquanto você ajusta as opções.';$('pc').textContent='Continuar';$('pr').hidden=false;$('menu').style.display='flex';$('mainMenuSettings').focus({preventScroll:true})}return;}paused=!paused;const panel=$('pause');panel.style.display=paused?'flex':'none';panel.setAttribute('aria-hidden',String(!paused));eP=false;skip=false;if(paused){if(godzillaAttack&&godzillaAttack.type==='breath')godzillaBreathAudio.pause();setTouchSprint(false);clearCameraDrag();toggleArsenal(false);$('hr').value=clock;menuI=0;try{weatherCalendarStartTick()}catch(_){}requestAnimationFrame(()=>{const b=$('pc');if(b)b.focus({preventScroll:true})})}else{if(godzillaAttack&&godzillaAttack.type==='breath'){const audioResume=godzillaBreathAudio.play();if(audioResume&&typeof audioResume.catch==='function')audioResume.catch(()=>{})}$('bP').focus({preventScroll:true})}audioUpd()}
 $('pause').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=[...$('pause').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),summary')].filter(x=>x.getClientRects().length);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 $('pc').onclick=togglePause;$('bP').onpointerdown=togglePause;
 $('pr').onclick=()=>{st.x=HOME_X;st.z=HOME_Z;st.h=0;st.inCar=false;selectedWeapon=weaponBeforeCar||'revolver';syncWeaponUI();startWeaponAnimation('draw',selectedWeapon);playerTransition=null;playerVelocity=0;playerCrouched=false;playerRoll=null;rollRequested=false;$('bC').textContent='Agachar';$('bC').classList.remove('crouch-on');pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY;S.add(pl);pl.visible=true;cur.v=0;togglePause()};
