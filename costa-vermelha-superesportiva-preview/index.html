@@ -2271,8 +2271,8 @@ function togglePause(){if(!started){if(window.__mainMenuSettingsOpen){window.__m
 $('pause').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=[...$('pause').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),summary')].filter(x=>x.getClientRects().length);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 $('pc').onclick=togglePause;$('bP').onpointerdown=togglePause;
 $('pr').onclick=()=>{st.x=HOME_X;st.z=HOME_Z;st.h=0;st.inCar=false;selectedWeapon=weaponBeforeCar||'revolver';syncWeaponUI();startWeaponAnimation('draw',selectedWeapon);playerTransition=null;playerVelocity=0;playerCrouched=false;playerRoll=null;rollRequested=false;$('bC').textContent='Agachar';$('bC').classList.remove('crouch-on');pl.actionRoot.position.set(0,pl.actionRestY,0);pl.actionRoot.rotation.set(0,0,0);pl.pivot.position.y=pl.restPivotY;S.add(pl);pl.visible=true;cur.v=0;togglePause()};
-addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'){if($('mapPanel').style.display==='grid')closeCityMap();else if($('arsenal-panel').style.display==='block')toggleArsenal(false);else togglePause();return}// Modo foto (tecla F9 / botão no painel): esconde a HUD e libera a câmera (yaw/pitch) para enquadrar.
 let photoMode=false;
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'){if($('mapPanel').style.display==='grid')closeCityMap();else if($('arsenal-panel').style.display==='block')toggleArsenal(false);else togglePause();return}// Modo foto (tecla F9 / botão no painel): esconde a HUD e libera a câmera (yaw/pitch) para enquadrar.
 function photoSetMode(on){
   photoMode=!!on;
   document.body.classList.toggle('photo-mode',photoMode);
