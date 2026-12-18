@@ -1454,6 +1454,17 @@ function kaijuWaveSurprise(){
   }
   try{statBump('waveSurprises')}catch(_){}
 }
+function kaijuWaveBossName(){
+  try{
+    const alive=kaijuUnits.filter(k=>k&&!k.dead);
+    const boss=alive.find(k=>k.waveBoss);
+    if(boss)return (boss.data&&boss.data.label)||'King Ghidorah ALFA';
+    const villains=alive.filter(k=>k.data&&k.data.team==='villain');
+    if(!villains.length)return '—';
+    villains.sort((a,b)=>(b.maxHealth||0)-(a.maxHealth||0));
+    return (villains[0].data&&villains[0].data.label)||villains[0].key||'—';
+  }catch(_){return '—'}
+}
 function triggerKaijuWave(){kaijuWave++;kaijuActive=true;try{statBump('kaijuWaves')}catch(_){}try{achUnlock('kaiju_wave')}catch(_){}msg('ONDA KAIJU '+kaijuWave+' · os vilões chegaram para atacar Godzilla!',3.2);if(AC){try{kiTone(58,38,1,'sawtooth',.22);kiNoise(0,.8,.18,700,50)}catch(_){}}const villains=['KingGhidorah','Rodan','SkarKing','Shimo'];villains.forEach((key,i)=>spawnKaiju(key,i/villains.length*PI*2,88));msg('🦍 Kong e 🦋 Mothra chegaram para ajudar Godzilla!',2.8);spawnKaiju('Kong',2.6,38);spawnKaiju('MothraAlly',3.7,38);const reward=600+kaijuWave*250;setTimeout(()=>{try{econMoney(reward,'Onda Kaiju '+kaijuWave)}catch(_){}},4000);msg('Recompensa da onda em 4s: +R$ '+reward,2);try{kaijuWaveSurprise()}catch(_){}}
 function stopKaijuWave(){for(const k of [...kaijuUnits])removeKiMesh(k.group);kaijuUnits.length=0;kaijuActive=false;kaijuWave=0;kaijuClock=0;msg('Ciclo Kaiju encerrado',1.8)}
 function toggleKaijuWave(){if(kaijuActive){stopKaijuWave();return}if(!started||paused){msg('Inicie o jogo antes de invocar a onda Kaiju',1.8);return}triggerKaijuWave()}
@@ -2751,8 +2762,8 @@ let miniMapLast=0;function drawMiniMap(){const now=performance.now();if(now-mini
      ctx.fillStyle='rgba(32,8,8,.78)';ctx.strokeStyle='#ff7a5c';ctx.lineWidth=1.5;
      ctx.beginPath();ctx.roundRect(cx-58,cy-rad+16,116,18,9);ctx.fill();ctx.stroke();
      ctx.fillStyle='#ffd9c8';ctx.font='900 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-     ctx.fillText('🦖 ONDA '+kaijuWave+' · PRÓXIMA EM '+left+'s',cx,cy-rad+25);
-     if(chip){chip.style.display='block';chip.textContent='🦖 ONDA '+kaijuWave+' · próxima em '+left+'s'}
+     ctx.fillText('🦖 ONDA '+kaijuWave+' · 👑 '+kaijuWaveBossName()+' · '+left+'s',cx,cy-rad+25);
+     if(chip){chip.style.display='block';chip.textContent='🦖 ONDA '+kaijuWave+' · 👑 '+kaijuWaveBossName()+' · '+left+'s'}
    }else if(started){
      const left=Math.max(0,Math.ceil(12-kaijuClock));
      ctx.fillStyle='rgba(10,20,32,.78)';ctx.strokeStyle='#6fd2ff';ctx.lineWidth=1.5;
