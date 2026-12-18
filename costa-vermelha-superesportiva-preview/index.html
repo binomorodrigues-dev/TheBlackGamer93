@@ -2178,7 +2178,13 @@ const ACHIEVEMENTS=[
  {id:'waves_5',icon:'🌊',name:'Sobrevivente de ondas',desc:'Dispute 5 ondas Kaiju.',reward:500},
  {id:'kills_5',icon:'☠️',name:'Predador de Titãs',desc:'Derrote 5 vilões da onda Kaiju.',reward:700},
  {id:'roar_5',icon:'🦁',name:'Rei da zona',desc:'Use 5 Gritos Alfa.',reward:300},
- {id:'play_1h',icon:'⏱️',name:'Maratonista',desc:'Jogue 1 hora no total.',reward:600}
+ {id:'play_1h',icon:'⏱️',name:'Maratonista',desc:'Jogue 1 hora no total.',reward:600},
+ {id:'daily_goal',icon:'🎯',name:'Dia de trabalho',desc:'Complete o objetivo diário de 3 trabalhos civis.',reward:250},
+ {id:'wave_goal',icon:'🦖',name:'Onda do dia',desc:'Complete o objetivo diário de 2 ondas Kaiju.',reward:250},
+ {id:'destroy_goal',icon:'🏙️',name:'Demolidor do dia',desc:'Complete o objetivo diário de 15 estruturas destruídas.',reward:200},
+ {id:'photo_goal',icon:'📸',name:'Fotógrafo da cidade',desc:'Complete o objetivo diário de 3 fotos.',reward:150},
+ {id:'weather_goal',icon:'🌤️',name:'Caçador de clima',desc:'Complete o objetivo diário de 3 eventos climáticos.',reward:150},
+ {id:'perfect_day',icon:'🏆',name:'Dia perfeito',desc:'Feche os objetivos do dia (trabalhos, ondas, estruturas e fotos) no mesmo dia.',reward:500}
 ];
 function achUnlock(id){
   try{
@@ -2217,6 +2223,12 @@ function achProgress(a){
     case 'kills_5':return m(P.kaijuKills,5);
     case 'roar_5':return m(P.alphaRoars,5);
     case 'play_1h':return m(P.playSec,3600);
+    case 'daily_goal':return m((function(){try{return dailyGoalState().count||0}catch(_){return 0}})(),3);
+    case 'wave_goal':return m((function(){try{return dailyWaveGoalState().count||0}catch(_){return 0}})(),2);
+    case 'destroy_goal':return m(destructTodayCount(),15);
+    case 'photo_goal':return m((function(){try{return photoGoalState().count||0}catch(_){return 0}})(),3);
+    case 'weather_goal':return m((function(){try{return weatherGoalState().count||0}catch(_){return 0}})(),3);
+    case 'perfect_day':return m([dailyGoalState().paid||dailyGoalState().count>=3,dailyWaveGoalState().paid||dailyWaveGoalState().count>=2,destructTodayCount()>=15,photoGoalState().paid||photoGoalState().count>=3].filter(Boolean).length,4);
   }
   return 0;
 }
@@ -2231,6 +2243,7 @@ function achCheck(){
     if(typeof storyChapterIndex==='number'){if(storyChapterIndex>=5)achUnlock('story_5');if(storyChapterIndex>=26)achUnlock('story_26')}
     if(economy.xp>=850)achUnlock('xp_850');
     try{if((playerStats.breaths||0)>=25)achUnlock('breath_25');if((playerStats.pulses||0)>=10)achUnlock('pulse_10');if((playerStats.kaijuWaves||0)>=5)achUnlock('waves_5');if((playerStats.kaijuKills||0)>=5)achUnlock('kills_5');if((playerStats.alphaRoars||0)>=5)achUnlock('roar_5');if((playerStats.playSec||0)>=3600)achUnlock('play_1h')}catch(_){}
+    try{if((dailyGoalState().count||0)>=3)achUnlock('daily_goal');if((dailyWaveGoalState().count||0)>=2)achUnlock('wave_goal');if(destructTodayCount()>=15)achUnlock('destroy_goal');if((photoGoalState().count||0)>=3)achUnlock('photo_goal');if((weatherGoalState().count||0)>=3)achUnlock('weather_goal');if(perfectDayState().paid)achUnlock('perfect_day')}catch(_){}
   }catch(_){}
 }
 function dailyBonusClaimable(){
