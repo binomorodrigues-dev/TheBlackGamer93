@@ -1345,21 +1345,21 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
  const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
  for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
-   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(13,.18,D),dirtMat);d1.position.set(x,.04,CZ);d1.receiveShadow=true;S.add(d1);
+   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(13,.18,D),dirtMat);d1.position.set(x,.10,CZ);d1.receiveShadow=true;S.add(d1);
      for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*6.2,.06,CZ);S.add(eg)}}
-   else{const r1=mk(new T.BoxGeometry(13,.18,D),roadMat);r1.position.set(x,.04,CZ);r1.receiveShadow=true;S.add(r1);
+   else{const r1=mk(new T.BoxGeometry(13,.18,D),roadMat);r1.position.set(x,.10,CZ);r1.receiveShadow=true;S.add(r1);
      for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),lineMat);eg.position.set(x+sd*6.2,.06,CZ);S.add(eg)}
-     const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.20,CZ);S.add(ln)}}
+     const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.60,CZ);S.add(ln)}}
  for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;
-   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.18,13),dirtMat);d2.position.set(CX,.04,z);d2.receiveShadow=true;S.add(d2);
+   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.18,13),dirtMat);d2.position.set(CX,.28,z);d2.receiveShadow=true;S.add(d2);
      for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.06,z+sd*6.2);S.add(eg)}}
-   else{const r2=mk(new T.BoxGeometry(W,.18,13),roadMat);r2.position.set(CX,.04,z);r2.receiveShadow=true;S.add(r2);
+   else{const r2=mk(new T.BoxGeometry(W,.18,13),roadMat);r2.position.set(CX,.28,z);r2.receiveShadow=true;S.add(r2);
      for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),lineMat);eg.position.set(CX,.06,z+sd*6.2);S.add(eg)}
-     const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.20,z);S.add(ln2)}}
+     const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.78,z);S.add(ln2)}}
  // arteriais: avenida central asfaltada (mais longa) + pavimentacao extra nas esquinas
  const artMat=L(0x2e3338,{roughness:.95});
- const artV=mk(new T.BoxGeometry(18,.2,D-40),artMat);artV.position.set(CX,.12,CZ);artV.receiveShadow=true;S.add(artV);
- const artH=mk(new T.BoxGeometry(W-40,.2,18),artMat);artH.position.set(CX,.12,CZ);artH.receiveShadow=true;S.add(artH);
+ const artV=mk(new T.BoxGeometry(18,.2,D-40),artMat);artV.position.set(CX,.46,CZ);artV.receiveShadow=true;S.add(artV);
+ const artH=mk(new T.BoxGeometry(W-40,.2,18),artMat);artH.position.set(CX,.64,CZ);artH.receiveShadow=true;S.add(artH);
  const act=mk(new T.CylinderGeometry(20,20,.14,24),L(0x9aa0a4,{roughness:.95}));act.position.set(CX,.12,CZ);act.receiveShadow=true;S.add(act);
  
  // faixa costeira + letreiro do nome da cidade (visivel do mar)
