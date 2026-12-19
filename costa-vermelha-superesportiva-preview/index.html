@@ -4388,7 +4388,7 @@ function findSpot(cx,cz,rad){
   return{x:clampN(cx+rad,b.minX+10,b.maxX-10),z:cz};
 }
 function ensureEventZombies(){
-  // 300 infectados do evento surgem NA CIDADE, ao redor da casa, e cacam a pe
+  // 10 infectados do evento (+chefe) surgem NA CIDADE, ao redor da casa, e cacam a pe
   try{
     const list=(typeof cityZombies!=='undefined')?cityZombies:null;
     if(!list)return 0;
@@ -4397,7 +4397,7 @@ function ensureEventZombies(){
     let n=0;
     for(const z of list){
       if(!z||z.type==='boss'||z.type==='recurringVillain')continue;
-      if(n>=300)break;
+      if(n>=10)break;
       const spot=findSpot(home.x,home.z,26+((n*37)%120));
       z.x=spot.x;z.z=spot.z;z.evElite=true;z.dead=false;z.hp=z.maxHp;z.mode='alert';z.aggro=1800;z.think=0;z.attackCooldown=.8;
       if(z.g){z.g.visible=true;z.g.position.set(z.x,0,z.z);z.g.rotation.y=Math.atan2(home.x-z.x,home.z-z.z)}
@@ -4442,7 +4442,7 @@ function beginAssault(){
   ensureEventZombies();
   try{if(typeof spawnInfectedBoss==='function')spawnInfectedBoss()}catch(e){}
   try{showHud()}catch(e){}
-  msgSafe('☣ CHEFE ZUMBI + 300 infectados! Elimine todos com o Leon!');
+  msgSafe('☣ CHEFE ZUMBI + 10 infectados! Elimine todos com o Leon!');
 }
 function leonShootOnce(){
   if(!leon||!leon.root||!leon.root.visible)return;
