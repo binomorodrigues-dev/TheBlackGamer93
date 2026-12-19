@@ -391,6 +391,18 @@ body.photo-mode #mapPanel{display:none!important}
 /* Barrinha mais baixa: encostando no topo do analógico, sem cobrir o botão. */
 #kiTouchRow{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 152px)!important;max-height:38dvh!important}
 </style>
+<style id="pause-mobile-fix">
+/* Mobile pause: single column, whole overlay scrolls (no clipped top, no sideways overflow) */
+@media (max-width:600px){
+ #pause{overflow-y:auto!important;overflow-x:hidden!important;align-items:flex-start!important;-webkit-overflow-scrolling:touch}
+ #pause .card{width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;margin:0 auto!important}
+ #pause .pause-sections{grid-template-columns:minmax(0,1fr)!important}
+ #pause .pause-section:first-child .pause-grid{grid-template-columns:minmax(0,1fr)!important}
+ #pause .pause-grid{grid-template-columns:minmax(0,1fr)!important}
+ #pause .pause-actions{display:flex!important;flex-wrap:wrap!important;gap:8px}
+ #pause button{max-width:100%}
+}
+</style>
 </head>
 <body>
 <script>
