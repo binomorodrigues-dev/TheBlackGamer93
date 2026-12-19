@@ -1278,6 +1278,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
    if(info.kind==='park'||info.kind==='special'){
      // base do quarteirao
      const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?grassMat:pathMat);lawn.position.set(cx,.1,cz);lawn.receiveShadow=true;S.add(lawn);
+     if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),L(0x8d9296,{roughness:.97}));spv.position.set(cx,.11,cz);spv.receiveShadow=true;S.add(spv)}
      if(info.kind==='park'){
        isleAddBlocker(cx,cz,50,50);
        const cross1=mk(new T.BoxGeometry(52,.2,5),pathMat);cross1.position.set(cx,.16,cz);cross1.receiveShadow=true;S.add(cross1);
@@ -1344,14 +1345,16 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
  const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
  for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
-   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(11,.12,D),dirtMat);d1.position.set(x,.07,CZ);d1.receiveShadow=true;S.add(d1);
-     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*5.2,.09,CZ);S.add(eg)}}
+   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(13,.12,D),dirtMat);d1.position.set(x,.07,CZ);d1.receiveShadow=true;S.add(d1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*6.2,.09,CZ);S.add(eg)}}
    else{const r1=mk(new T.BoxGeometry(13,.1,D),roadMat);r1.position.set(x,.06,CZ);r1.receiveShadow=true;S.add(r1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),lineMat);eg.position.set(x+sd*6.2,.09,CZ);S.add(eg)}
      const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.09,CZ);S.add(ln)}}
  for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;
-   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.12,11),dirtMat);d2.position.set(CX,.07,z);d2.receiveShadow=true;S.add(d2);
-     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.09,z+sd*5.2);S.add(eg)}}
+   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.12,13),dirtMat);d2.position.set(CX,.07,z);d2.receiveShadow=true;S.add(d2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.09,z+sd*6.2);S.add(eg)}}
    else{const r2=mk(new T.BoxGeometry(W,.1,13),roadMat);r2.position.set(CX,.06,z);r2.receiveShadow=true;S.add(r2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),lineMat);eg.position.set(CX,.09,z+sd*6.2);S.add(eg)}
      const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.09,z);S.add(ln2)}}
  // arteriais: avenida central asfaltada (mais longa) + pavimentacao extra nas esquinas
  const artMat=L(0x2e3338,{roughness:.95});
@@ -3505,7 +3508,7 @@ function drawCityMap3D(ctx,to,size,pad,span,scale){
    const vDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===colsI);
    const vDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rowsI);
    ctx.lineCap='round';
-   ctx.strokeStyle='#454e55';ctx.lineWidth=Math.max(3,9*scale);
+   ctx.strokeStyle='#454e55';ctx.lineWidth=Math.max(3,13*scale);
    for(let i=0;i<=colsI;i++){if(vDirtX(i))continue;const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
    for(let j=0;j<=rowsI;j++){if(vDirtZ(j))continue;const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
    ctx.strokeStyle='rgba(255,224,130,.85)';ctx.lineWidth=Math.max(1,1.3*scale);ctx.setLineDash([6*scale,6*scale]);
@@ -3519,7 +3522,7 @@ function drawCityMap3D(ctx,to,size,pad,span,scale){
    ctx.fillStyle='#9aa0a4';{const[cx2,cy2]=to((bounds.minX+bounds.maxX)/2,(bounds.minZ+bounds.maxZ)/2);ctx.beginPath();ctx.ellipse(cx2,cy2,20*scale,11*scale,0,0,TAU2);ctx.fill()}
    ctx.fillStyle='#8d9296';for(let i=0;i<=colsI;i+=2)for(let j=0;j<=rowsI;j+=2){const[qx,qy]=to(bounds.minX+i*PD+10,bounds.minZ+j*PD+10);ctx.fillRect(qx-8.5*scale,qy-8.5*scale,17*scale,17*scale)}
    if(isle==='vale'){
-     ctx.strokeStyle='#a67c52';ctx.lineWidth=Math.max(3,8*scale);
+     ctx.strokeStyle='#a67c52';ctx.lineWidth=Math.max(3,12*scale);
      for(let i=0;i<=colsI;i++){if(!vDirtX(i))continue;const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
      for(let j=0;j<=rowsI;j++){if(!vDirtZ(j))continue;const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
      ctx.strokeStyle='#c9a877';ctx.lineWidth=Math.max(1,1.6*scale);ctx.setLineDash([4*scale,5*scale]);
