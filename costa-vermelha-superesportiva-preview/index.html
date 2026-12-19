@@ -774,7 +774,7 @@ function house(cx,cz,seed,isPlayerHome=false){
  for(let k=0;k<4;k++)detailBox(1.5,.09,1.45,cx+.34,.10,front-3.8-k*1.25,HOUSE_MAT.path);
  for(const side of[-1,1]){for(let k=0;k<5;k++){const x=cx+side*(w*.50+k*.02);detailBox(.12,.85,.12,x,.48,front-6.8,ARCH.metal)}detailBox(w*.28,.12,.12,cx+side*w*.35,.75,front-6.8,ARCH.metal);detailBox(w*.28,.12,.12,cx+side*w*.35,.37,front-6.8,ARCH.metal)}
  // Low ornamental shrubs along the side garden (batched foliage).
- for(const side of[-1,1])for(let k=0;k<3;k++){const x=cx+side*(w*.5+2.4),z=cz-6+k*5.4,mi=Math.abs(seed+k)%3;HOUSE_BUSH[mi].push([x,.62,z,1.1,.72,1.15]);FLOWER.push([cx+side*(w*.5+1.35),.02,z+.7,.60+hash(seed,k)*.30,0,hash(k,seed)*PI*2])}
+ for(const side of[-1,1])for(let k=0;k<3;k++){const _bx=cx+side*(w*.5+2.4),x=clamp(_bx,((cx/80)|0)*80+26.5,((cx/80)|0)*80+73.5),z=cz-6+k*5.4,mi=Math.abs(seed+k)%3;HOUSE_BUSH[mi].push([x,.62,z,1.1,.72,1.15]);FLOWER.push([clamp(cx+side*(w*.5+1.35),((cx/80)|0)*80+26,((cx/80)|0)*80+74),.02,z+.7,.60+hash(seed,k)*.30,0,hash(k,seed)*PI*2])} // shrubs clamped inside the lot, never on sidewalk/road
  // Exterior porch sconce and two emissive front windows.
  detailBox(.18,.58,.12,cx-w*.31,3.2,front-.18,ARCH.lit[(seed+1)%3]);
  if(isPlayerHome){INTERIOR_ENTRIES.push({type:'home',label:'CASA DO PERSONAGEM',x:cx+.34,z:front-2.05,h:0,mapHidden:true});createHomeGarage(cx,cz,w,d,seed);INTERIOR_ENTRIES.push({type:'garage',label:'GARAGEM',x:HOME_GARAGE.x,z:HOME_GARAGE.approach.z,h:0,mapHidden:true});INTERIOR_ENTRIES.push({type:'home',label:'CASA · ACESSO PELA GARAGEM',x:HOME_GARAGE.access.x,z:HOME_GARAGE.access.z,h:HOME_GARAGE.access.h,interiorSpawn:HOME_GARAGE.access.interiorSpawn,garageAccess:true,mapHidden:true})}
@@ -793,7 +793,7 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     for(const q of[0,1]){const pa=new T.Mesh(new T.PlaneGeometry(q?50:4,q?4:50),L(0xcdb98f));pa.rotation.x=-PI/2;pa.position.set(cx,.07,cz);S.add(pa)}
     for(let t=0;t<15;t++){const x=cx-21+hash(i+t,j*3)*42,z=cz-21+hash(j+t*2,i)*42;if(Math.abs(x-cx)<4||Math.abs(z-cz)<4)continue;
       if(t<3)PM.push([x,0,z,.9+hash(t,i+j)*.4,0,0]);else if(t<8)TR.push([x,0,z,.9+hash(t+3,j)*.5,0,0]);else if(t<12)BU.push([x,0,z,1.0+hash(t,j)*.55,0,0]);else FLOWER.push([x,.02,z,.72+hash(t,i)*.55,0,hash(t,j)*PI*2])}
-    for(let t=0;t<11;t++)BU.push([cx-22+hash(t*3,i+j)*44,0,cz-22+hash(i,t*5+j)*44,.8+hash(t,j)*.8,0,0]);
+    for(let t=0;t<11;t++)BU.push([cx-16+hash(t*3,i+j)*32,0,cz-16+hash(i,t*5+j)*32,.8+hash(t,j)*.8,0,0]); // pulled inward: park bushes never on the sidewalk edge
     const wood=ARCH.paintBand[(i+j)%ARCH.paintBand.length];for(const side of[-1,1]){const bx0=cx+side*7.2,bz0=cz+3;detailBox(2.25,.16,.58,bx0,.57,bz0,wood);detailBox(2.25,.12,.12,bx0,1.02,bz0-.22,ARCH.metal);for(const q of[-.85,.85]){detailBox(.12,.55,.12,bx0+q,.30,bz0,ARCH.metal);detailBox(.10,.46,.10,bx0+q,.86,bz0-.22,ARCH.metal)}}detailBox(.58,.82,.58,cx-4.6,.41,cz-5.2,ARCH.dark);detailBox(.62,.12,.62,cx-4.6,.86,cz-5.2,ARCH.paintLight[(i+j)%ARCH.paintLight.length]);
     for(let t=0;t<24;t++){const x=cx-22+hash(t*7+i,j*4)*44,z=cz-22+hash(i*3,j+t*5)*44;if(Math.abs(x-cx)<3||Math.abs(z-cz)<3)continue;const size=.62+hash(t,i+j)*.72;(t%4===0?TUFT:FLOWER).push([x,.02,z,size,0,hash(t*2,j)*PI*2])}
     continue;
@@ -823,6 +823,8 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
 function clearHomeGaragePlants(arrays){const g=HOME_GARAGE;if(!g)return 0;let removed=0;for(const arr of arrays){const before=arr.length;for(let i=arr.length-1;i>=0;i--){const a=arr[i];if(Math.abs(a[0]-g.x)<g.width/2+1.5&&a[2]>g.front-18&&a[2]<g.back+2)arr.splice(i,1)}removed+=before-arr.length}return removed}
 // Preserve the actual vehicle bay, shutter opening, and driveway line of sight from all planted meshes.
 clearHomeGaragePlants([TR,PM,BU,FLOWER,TUFT,...HOUSE_BUSH]);
+// No bush/flower/tuft may sit on asphalt or on the pedestrian sidewalk inside the city grid (parks/houses lots only).
+for(const arr of[BU,FLOWER,TUFT,...HOUSE_BUSH])for(let i=arr.length-1;i>=0;i--){const a=arr[i],mx=((a[0]%80)+80)%80,mz=((a[2]%80)+80)%80;if(a[0]>=0&&a[0]<WS&&a[2]>=0&&a[2]<WS&&(mx<25.5||mx>74.5||mz<25.5||mz>74.5))arr.splice(i,1)}
 for(let m=0;m<HOUSE_BUSH.length;m++)if(HOUSE_BUSH[m].length){const mesh=new T.InstancedMesh(HOUSE_BUSH_GEO,HOUSE_MAT.bush[m],HOUSE_BUSH[m].length);for(let q=0;q<HOUSE_BUSH[m].length;q++){const a=HOUSE_BUSH[m][q];D.position.set(a[0],a[1],a[2]);D.scale.set(a[3],a[4],a[5]);D.updateMatrix();mesh.setMatrixAt(q,D.matrix)}S.add(mesh)}
 flushArchitecture();
 {const mh=new T.CylinderGeometry(.44,.44,.024,24);mh.translate(0,.012,0);const mr=new T.TorusGeometry(.425,.014,6,24);mr.rotateX(PI/2);inst(mh,new T.MeshStandardMaterial({color:0x34383a,metalness:.72,roughness:.52}),MANHOLE,false);inst(mr,new T.MeshStandardMaterial({color:0x858b8d,metalness:.84,roughness:.32}),MANHOLE,false)}
