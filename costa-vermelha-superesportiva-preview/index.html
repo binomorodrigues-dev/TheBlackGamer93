@@ -1322,10 +1322,10 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
        const shell=bx(w,h,d,x,0,cz,tint);
        registerKiStructure(x,cz,w+1.4,d+1.4,0,h+3.4,'house',[shell]);isleAddBlocker(x,cz,w+1,d+1);
        // faixa do 2o andar + beiral
-       const band=mk(CITY_CORE_BOX,L(0x6b5a48,{roughness:.85}));band.scale.set(w+.5,.45,d+.5);band.position.set(x,6.1,cz);band.castShadow=true;S.add(band);
-       const roofS=mk(new T.ConeGeometry(Math.max(w,d)*.62,3.4,4),L(0x8a5a44,{roughness:.9}));roofS.position.set(x,h+1.7,cz);roofS.rotation.y=PI/4;roofS.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofS.castShadow=true;S.add(roofS);
+       const band=mk(CITY_CORE_BOX,ARCH.entryDoor[0]);band.scale.set(w+.5,.45,d+.5);band.position.set(x,6.1,cz);band.castShadow=true;S.add(band);
+       const roofS=mk(new T.ConeGeometry(Math.max(w,d)*.62,3.4,4),ARCH.paintBand[1]);roofS.position.set(x,h+1.7,cz);roofS.rotation.y=PI/4;roofS.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofS.castShadow=true;S.add(roofS);
        // varanda do andar superior
-       const balc=mk(new T.BoxGeometry(6,.22,1.6),L(0x7a5a3a,{roughness:.85}));balc.position.set(x+(sd<0?w/2+.7:-w/2-.7),6.4,cz-4);balc.castShadow=true;S.add(balc);
+       const balc=mk(new T.BoxGeometry(6,.22,1.6),ARCH.entryDoor[0]);balc.position.set(x+(sd<0?w/2+.7:-w/2-.7),6.4,cz-4);balc.castShadow=true;S.add(balc);
        if(hash(seed+sd,8)>.5)isleTree(x-w/2-3.2,cz+hash(seed,4)*d*.6-d*.3,5.5,seed+sd)}
    }else{ // casa
      const tint=info.tint;
@@ -1333,7 +1333,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
        const w=18+hash(seed+sd,1)*3,d=23+hash(seed+sd,2)*5,h=7.2+hash(seed+sd,3)*1.4;
        const shell=bx(w,h,d,x,0,cz,tint);
        registerKiStructure(x,cz,w+1.4,d+1.4,0,h+3,'house',[shell]);isleAddBlocker(x,cz,w+1,d+1);
-       const roofH=mk(new T.ConeGeometry(Math.max(w,d)*.62,h*.55,4),L(0x9a5a44,{roughness:.9}));roofH.position.set(x,h+h*.27,cz);roofH.rotation.y=PI/4;roofH.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofH.castShadow=true;S.add(roofH);
+       const roofH=mk(new T.ConeGeometry(Math.max(w,d)*.62,h*.55,4),ARCH.paintBand[1]);roofH.position.set(x,h+h*.27,cz);roofH.rotation.y=PI/4;roofH.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofH.castShadow=true;S.add(roofH);
        if(hash(seed+sd,8)>.55)isleTree(x-w/2-3.2,cz+hash(seed,4)*d*.6-d*.3,5.5,seed+sd)}
    }
    // arvores de calcada do quarteirao (nunca no asfalto)
@@ -1377,10 +1377,23 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  // farol na ponta
  const farol=mk(new T.CylinderGeometry(2.3,3.4,17,10),ARCH.paintLight[0]);farol.position.set(bounds.maxX-16,8.5,bounds.maxZ+14);farol.castShadow=true;S.add(farol);
  const ftop=mk(new T.CylinderGeometry(2.7,2.7,2.6,10),L(coneColor,{roughness:.5,emissive:0xffd98a,emissiveIntensity:.7}));ftop.position.set(bounds.maxX-16,18.3,bounds.minZ+16);S.add(ftop);
- const fcone=mk(new T.ConeGeometry(3.4,3,10),L(0xc24a3a,{roughness:.8}));fcone.position.set(bounds.maxX-16,21,bounds.minZ+16);fcone.castShadow=true;S.add(fcone);
+ const fcone=mk(new T.ConeGeometry(3.4,3,10),ARCH.paintBand[1]);fcone.position.set(bounds.maxX-16,21,bounds.minZ+16);fcone.castShadow=true;S.add(fcone);
+ // postes de luz iguais aos da cidade principal (mesmas geometrias/materiais, instanciados)
+ {const ILP=[];
+  for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++){const hx=bounds.minX+i*PD+10,hz=bounds.minZ+j*PD+10;
+    ILP.push([hx-9.5,.13,hz-9.5]);ILP.push([hx+9.5,.13,hz-9.5]);ILP.push([hx-9.5,.13,hz+9.5]);ILP.push([hx+9.5,.13,hz+9.5])}
+  const mkLamp=(geo,mat,yawFn)=>{const m=new T.InstancedMesh(geo,mat,ILP.length);
+    for(let k=0;k<ILP.length;k++){const a=ILP[k],mx=((a[0]-bounds.minX)%PD+PD)%PD,mz=((a[2]-bounds.minZ)%PD+PD)%PD;
+      const dx=mx<50?-1:1,dz=mz<50?-1:1;D.rotation.set(0,yawFn?Math.atan2(-dz,dx):0,0);D.position.set(a[0],a[1],a[2]);D.scale.set(1,1,1);D.updateMatrix();m.setMatrixAt(k,D.matrix)}
+    m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;S.add(m);return m};
+  mkLamp(ilhaPoleGeo,ilhaLampSteel,false);
+  mkLamp(ilhaArmGeo,ilhaLampSteel,true);
+  mkLamp(ilhaHeadGeo,ilhaLampSteel,true);
+  mkLamp(ilhaPrismGeo,ilhaLensMat,true)}
  return{cols,rows};
 }
 /* Corredor dos Anjos: leste, turistica (cinema, fast food, quadras, pracinha, hotel) */
+const ilhaLampSteel=new T.MeshStandardMaterial({color:0x71808a,metalness:.58,roughness:.42}),ilhaLensMat=new T.MeshStandardMaterial({color:0xffe1a0,emissive:0xffbd63,emissiveIntensity:1.15,roughness:.32});const ilhaPoleGeo=new T.CylinderGeometry(.15,.23,7,10);ilhaPoleGeo.translate(0,3.5,0);const ilhaArmGeo=new T.BoxGeometry(2.05,.14,.14);ilhaArmGeo.translate(1.02,6.27,0);const ilhaHeadGeo=new T.BoxGeometry(.92,.20,.46);ilhaHeadGeo.translate(1.86,6.22,0);const ilhaPrismGeo=new T.BoxGeometry(.55,.045,.32);ilhaPrismGeo.translate(1.86,6.105,0);
 buildNewCityIsland('anjos',ANJOS_BOUNDS,7,.14,'CORREDOR DOS ANJOS',0xffb020,false);
 /* Vale Divino: sudoeste, natureza (mais parques, animais, lago, mirante, fonte, capela) */
 buildNewCityIsland('vale',VALE_BOUNDS,23,.38,'VALE DIVINO',0x7fe0c8,true);
