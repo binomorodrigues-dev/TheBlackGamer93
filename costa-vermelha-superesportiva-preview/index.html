@@ -1341,7 +1341,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  }
  // ruas entre quarteiroes (malha, mesma linguagem da cidade principal)
  const roadMat=rm,lineMat=L(0xd8c98a,{roughness:.9});
- const dirtMat=farmRoadMat,dirtEdge=farmRoadEdge;
+ const dirtMat=L(0x987d52,{roughness:.98}),dirtEdge=L(0x594c35,{roughness:.99});
  const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
  const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
  for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
