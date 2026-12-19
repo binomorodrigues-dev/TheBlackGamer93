@@ -689,8 +689,8 @@ body.photo-mode #mapPanel{display:none!important}
 #cgtbrCreatorSplash img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 @media(prefers-reduced-motion:reduce){#cgtbrCreatorSplash{transition:none}}
 </style><style id="intro-video-v33">
-#introVideoWrap{position:fixed;inset:0;z-index:301;display:none;place-items:center;background:#000;cursor:pointer}
-#introVideoWrap.show{display:grid}
+#introVideoWrap{position:fixed;inset:0;z-index:301;display:grid;place-items:center;background:#000;cursor:pointer}
+#introVideoWrap.gone{display:none}
 #introVideo{width:100%;height:100%;object-fit:contain;background:#000}
 #introSkip{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:8px 14px;border:1px solid #ffffff66;border-radius:999px;background:#00000088;color:#fff;font:700 13px system-ui,sans-serif}
 </style>
@@ -4248,19 +4248,18 @@ bar.addEventListener('touchend',()=>{drag=false},{passive:true});
 
 
 <script id="intro-video-chain">
-/* Video de abertura antes da tela de creditos: toca, depois segue a abertura normal */
+/* Video de abertura antes dos creditos: segura a splash ate o video acabar */
 (()=>{const wrap=document.getElementById('introVideoWrap'),vid=document.getElementById('introVideo'),skip=document.getElementById('introSkip');if(!wrap||!vid)return;
+vid.muted=true;vid.playsInline=true;
 let done=false;const splash=document.getElementById('cgtbrCreatorSplash');
-function finish(){if(done)return;done=true;wrap.classList.remove('show');try{vid.pause()}catch(e){}wrap.remove();if(splash){splash.style.display=''}}
-function playIntro(){
-  wrap.classList.add('show');if(splash)splash.style.display='none';
-  const tryPlay=()=>{try{const r=vid.play();if(r&&r.catch)r.catch(finish)}catch(e){finish()}};
-  tryPlay();
-}
+function release(){if(splash){splash.style.display='';splash.classList.remove('is-leaving');splash.style.opacity=''}}
+function finish(){if(done)return;done=true;wrap.classList.add('gone');try{vid.pause()}catch(e){}setTimeout(()=>wrap.remove(),80);release()}
+function holdSplash(){if(!splash)return;const iv=setInterval(()=>{splash.style.display='none';if(!document.body.contains(splash)){clearInterval(iv)}},120);const iv2=setInterval(()=>{splash.classList.remove('is-leaving');splash.style.opacity='1';if(done||!document.body.contains(splash)){clearInterval(iv2)}},120)}
+function playIntro(){holdSplash();wrap.classList.remove('gone');const go=()=>{try{const r=vid.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}};if(vid.readyState>=2)go();else{vid.addEventListener('canplay',go,{once:true});setTimeout(go,2500)}}
 vid.addEventListener('ended',finish);
-vid.addEventListener('error',finish);
-wrap.addEventListener('click',e=>{if(e.target===skip||e.target===wrap||e.target===vid)finish()});
-setTimeout(finish,12000);
+wrap.addEventListener('click',e=>{if(e.target===skip){vid.muted=false;try{vid.currentTime=0;vid.play()}catch(_){}return}if(e.target===wrap)finish()});
+wrap.addEventListener('pointerdown',()=>{try{vid.muted=false}catch(e){}},{once:true});
+setTimeout(finish,15000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',playIntro);else playIntro();
 })();
 </script>
