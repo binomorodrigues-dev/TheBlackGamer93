@@ -1092,21 +1092,21 @@ const shoreLine=new T.Mesh(new T.PlaneGeometry(WS+138,.9),new T.MeshBasicMateria
 const surfCanvas=document.createElement('canvas');surfCanvas.width=512;surfCanvas.height=64;{const g=surfCanvas.getContext('2d'),pts=[];for(let x=0;x<=512;x+=4){const y=33+Math.sin(x/512*PI*8)*3.2+Math.sin(x/512*PI*16)*1.15;pts.push([x,y])}for(const [w,c]of[[15,'rgba(95,202,210,.14)'],[9,'rgba(225,250,244,.30)'],[3,'rgba(255,255,255,.62)']]){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.stroke()}let seed=48127;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};for(let i=0;i<170;i++){const x=rand()*512,y=26+rand()*16,r=.4+rand()*2.2;g.fillStyle=`rgba(255,255,255,${.10+rand()*.34})`;g.beginPath();g.ellipse(x,y,r,r*.48,0,0,PI*2);g.fill()}}const surfTex=new T.CanvasTexture(surfCanvas);surfTex.colorSpace=T.SRGBColorSpace;surfTex.wrapS=T.RepeatWrapping;surfTex.wrapT=T.ClampToEdgeWrapping;surfTex.repeat.set(4,1);surfTex.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());const surfFoam=new T.Mesh(new T.PlaneGeometry(WS+120,18),new T.MeshBasicMaterial({map:surfTex,color:0xe9ffff,transparent:true,opacity:.72,depthWrite:false,side:T.DoubleSide,toneMapped:false}));surfFoam.rotation.x=-PI/2;surfFoam.position.set(WS*.5,.044,WS+130);surfFoam.renderOrder=2;surfFoam.userData.oceanKeep=true;S.add(surfFoam);
 // Expose the beachhead as a named map destination near the shore end of the city road.
 const BEACH_ENTRY={type:'beach',label:'Início da praia / ponte',x:ROAD_LANE(COAST_X+35),z:WS+6,mapHidden:false};INTERIOR_ENTRIES.push(BEACH_ENTRY);
-INTERIOR_ENTRIES.push({type:'anjos',label:'Corredor dos Anjos',x:WS+600,z:320,mapHidden:false});
-INTERIOR_ENTRIES.push({type:'vale',label:'Vale Divino',x:-240,z:-240,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'anjos',label:'Corredor dos Anjos',x:WS+760,z:280,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'vale',label:'Vale Divino',x:-480,z:-440,mapHidden:false});
 INTERIOR_ENTRIES.push({type:'cinema',label:'Cinema (Corredor dos Anjos)',x:WS+360+1*80+50,z:120+1*80+50,mapHidden:false});
 INTERIOR_ENTRIES.push({type:'fastfood',label:'Fast Food (Corredor dos Anjos)',x:WS+360+4*80+50,z:120+1*80+50,mapHidden:false});
 INTERIOR_ENTRIES.push({type:'courts',label:'Quadras de Esporte (Corredor dos Anjos)',x:WS+360+2*80+50,z:120+3*80+50,mapHidden:false});
-INTERIOR_ENTRIES.push({type:'valePark',label:'Parque dos Animais (Vale Divino)',x:-400+2*80+50,z:-400+2*80+50,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'valePark',label:'Parque dos Animais (Vale Divino)',x:-880+2*80+50,z:-800+2*80+50,mapHidden:false});
 
 const pierMat=L(0x70533c,{roughness:.92}),pierRail=L(0x453c34,{roughness:.86});for(let k=0;k<24;k++){const z=WS+12+k*9.0,deck=new T.Mesh(new T.BoxGeometry(5.4,.22,8.6),pierMat);deck.position.set(COAST_X+148,.18,z);deck.receiveShadow=true;deck.userData.oceanKeep=true;S.add(deck);if(k%2===0)for(const x of[COAST_X+145.3,COAST_X+150.7]){const post=new T.Mesh(new T.BoxGeometry(.22,1.1,.22),pierRail);post.position.set(x,.40,z);post.userData.oceanKeep=true;S.add(post)}}
 const coastVessels=[];
 const oceanBridgeMat=L(0x806343,{roughness:.92}),oceanRailMat=L(0x554431,{roughness:.94}),oceanPierMat=L(0x493a2e,{roughness:1});
 function buildOceanBridge(x0,z0,x1,z1,width=7){const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz),heading=Math.atan2(dx,dz),root=new T.Group();root.position.set((x0+x1)/2,.24,(z0+z1)/2);root.rotation.y=heading;root.userData.oceanBridge={x0,z0,x1,z1,width};const mesh=(geo,mat,x,y,z)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.userData.oceanKeep=true;m.castShadow=false;m.receiveShadow=true;root.add(m);return m};mesh(new T.BoxGeometry(width,.34,len),oceanBridgeMat,0,0,0);for(const side of[-1,1]){mesh(new T.BoxGeometry(.24,.22,len),oceanRailMat,side*(width/2-.2),.32,0);for(let z=-len/2;z<=len/2;z+=Math.max(12,len/9))mesh(new T.BoxGeometry(.20,1.18,.20),oceanRailMat,side*(width/2-.2),.64,z);for(let z=-len/2;z<=len/2;z+=24)mesh(new T.BoxGeometry(.42,1.65,.42),oceanPierMat,side*(width/2-.55),-.68,z)}S.add(root);return root}
 // Raised, rail-protected pedestrian bridges link city-edge streets to surrounding shore and water; the main south bridge joins its road exit and the beach marker exactly.
-const SOUTH_BRIDGE_X=ROAD_LANE(COAST_X+35),SOUTH_BRIDGE_LANDING_Z=WS+166,ZOMBIE_CITY_X=Math.round(WS*.52),ZOMBIE_CITY_Z0=WS+286,ZOMBIE_CITY_Z1=WS+706,ZOMBIE_CITY_CENTER_Z=WS+496,ZOMBIE_TOWN_BOUNDS={minX:WS*.25,maxX:WS*.78,minZ:ZOMBIE_CITY_Z0,maxZ:ZOMBIE_CITY_Z1},ZOMBIE_CITY_ENTRY={type:'zombie',label:'Distrito dos infectados',x:ZOMBIE_CITY_X,z:ZOMBIE_CITY_Z0+22,mapHidden:false},ZOMBIE_ACCESS_START={type:'zombieGate',label:'Acesso à ponte do distrito',x:SOUTH_BRIDGE_X,z:WS-34,mapHidden:false},FARM_CENTER_X=ROAD_LANE(WS*.5),FARM_BOUNDS={minX:FARM_CENTER_X-320,maxX:FARM_CENTER_X+320,minZ:-397,maxZ:-18},FARM_ENTRY={type:'farm',label:'Fazenda Campos do Vale',x:FARM_CENTER_X,z:-200,mapHidden:false},FARM_GATE_ENTRY={type:'farmGate',label:'Entrada da Fazenda Campos do Vale',x:FARM_CENTER_X,z:-28,mapHidden:false},ANJOS_BOUNDS={minX:WS+360,maxX:WS+840,minZ:120,maxZ:520},VALE_BOUNDS={minX:-400,maxX:-80,minZ:-400,maxZ:-80},ANJOS_SPECIALS={'1,1':'cinema','4,1':'fastfood','5,3':'fastfood','2,3':'courts','3,2':'playground','0,3':'hotel'},VALE_SPECIALS={'1,1':'fountain','2,1':'animals','2,2':'animals','0,3':'pond','3,0':'mirante','1,3':'capela'},islandBlockAt=(isle,i,j)=>{const sp=(isle==='anjos'?ANJOS_SPECIALS:VALE_SPECIALS)[i+','+j];if(sp)return{kind:'special',special:sp};const salt=isle==='anjos'?7:23;if(hash(i*3+salt,j*5+salt)<(isle==='anjos'?.14:.38))return{kind:'park'};const r=hash(i*5+1+salt,j*3+2+salt),tint=TINT[(hash(i*3+salt,j*7+salt)*8)|0];if(isle==='anjos'&&r<.18)return{kind:'tower',h:48+hash(j,i*2+salt)*62,tint};if(r<.48)return{kind:'mid',h:16+hash(i,j*3+salt)*26,tint};if(r<.66)return{kind:'shop',h:7+hash(i+3,j)*6,tint};return{kind:'house',tint}},newCityContains=(x,z)=>(x>=ANJOS_BOUNDS.minX&&x<=ANJOS_BOUNDS.maxX&&z>=ANJOS_BOUNDS.minZ&&z<=ANJOS_BOUNDS.maxZ)||(x>=VALE_BOUNDS.minX&&x<=VALE_BOUNDS.maxX&&z>=VALE_BOUNDS.minZ&&z<=VALE_BOUNDS.maxZ),
+const SOUTH_BRIDGE_X=ROAD_LANE(COAST_X+35),SOUTH_BRIDGE_LANDING_Z=WS+166,ZOMBIE_CITY_X=Math.round(WS*.52),ZOMBIE_CITY_Z0=WS+286,ZOMBIE_CITY_Z1=WS+706,ZOMBIE_CITY_CENTER_Z=WS+496,ZOMBIE_TOWN_BOUNDS={minX:WS*.25,maxX:WS*.78,minZ:ZOMBIE_CITY_Z0,maxZ:ZOMBIE_CITY_Z1},ZOMBIE_CITY_ENTRY={type:'zombie',label:'Distrito dos infectados',x:ZOMBIE_CITY_X,z:ZOMBIE_CITY_Z0+22,mapHidden:false},ZOMBIE_ACCESS_START={type:'zombieGate',label:'Acesso à ponte do distrito',x:SOUTH_BRIDGE_X,z:WS-34,mapHidden:false},FARM_CENTER_X=ROAD_LANE(WS*.5),FARM_BOUNDS={minX:FARM_CENTER_X-320,maxX:FARM_CENTER_X+320,minZ:-397,maxZ:-18},FARM_ENTRY={type:'farm',label:'Fazenda Campos do Vale',x:FARM_CENTER_X,z:-200,mapHidden:false},FARM_GATE_ENTRY={type:'farmGate',label:'Entrada da Fazenda Campos do Vale',x:FARM_CENTER_X,z:-28,mapHidden:false},ANJOS_BOUNDS={minX:WS+360,maxX:WS+1160,minZ:-40,maxZ:600},VALE_BOUNDS={minX:-880,maxX:-80,minZ:-800,maxZ:-80},ANJOS_SPECIALS={'1,1':'cinema','4,1':'fastfood','5,3':'fastfood','2,3':'courts','3,2':'playground','0,3':'hotel'},VALE_SPECIALS={'1,1':'fountain','2,1':'animals','2,2':'animals','0,3':'pond','3,0':'mirante','1,3':'capela'},islandBlockAt=(isle,i,j)=>{const sp=(isle==='anjos'?ANJOS_SPECIALS:VALE_SPECIALS)[i+','+j];if(sp)return{kind:'special',special:sp};const salt=isle==='anjos'?7:23;if(hash(i*3+salt,j*5+salt)<(isle==='anjos'?.14:.38))return{kind:'park'};const r=hash(i*5+1+salt,j*3+2+salt),tint=TINT[(hash(i*3+salt,j*7+salt)*8)|0];if(isle==='anjos'&&r<.18)return{kind:'tower',h:48+hash(j,i*2+salt)*62,tint};if(r<.48)return{kind:'mid',h:16+hash(i,j*3+salt)*26,tint};if(r<.66)return{kind:'shop',h:7+hash(i+3,j)*6,tint};if(r<.82)return{kind:'sobrado',tint};return{kind:'house',tint}},newCityContains=(x,z)=>(x>=ANJOS_BOUNDS.minX&&x<=ANJOS_BOUNDS.maxX&&z>=ANJOS_BOUNDS.minZ&&z<=ANJOS_BOUNDS.maxZ)||(x>=VALE_BOUNDS.minX&&x<=VALE_BOUNDS.maxX&&z>=VALE_BOUNDS.minZ&&z<=VALE_BOUNDS.maxZ),
 // Layout deterministico das duas cidades-ilha (usado pelo 3D e pelo mapa 3D -- mesma fonte)
-oceanBridgePaths=[[SOUTH_BRIDGE_X,WS-36,SOUTH_BRIDGE_X,SOUTH_BRIDGE_LANDING_Z,12],[WS-24,ROAD_LANE(WS*.53),WS+176,ROAD_LANE(WS*.53),12],[ROAD_LANE(WS*.46),18,ROAD_LANE(WS*.46),-176,12],[18,ROAD_LANE(WS*.53),-176,ROAD_LANE(WS*.53),12],[COAST_X+148,WS+219,COAST_X+45,WS+374,12],[SOUTH_BRIDGE_X,WS-34,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,18],[ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0+22,18],[FARM_CENTER_X,12,FARM_CENTER_X,-27,14],[WS+176,ROAD_LANE(WS*.53),WS+360,ROAD_LANE(WS*.53),12],[-176,ROAD_LANE(WS*.53),-80,-240,12]],oceanBridges=oceanBridgePaths.map(p=>buildOceanBridge(...p));
+oceanBridgePaths=[[SOUTH_BRIDGE_X,WS-36,SOUTH_BRIDGE_X,SOUTH_BRIDGE_LANDING_Z,12],[WS-24,ROAD_LANE(WS*.53),WS+176,ROAD_LANE(WS*.53),12],[ROAD_LANE(WS*.46),18,ROAD_LANE(WS*.46),-176,12],[18,ROAD_LANE(WS*.53),-176,ROAD_LANE(WS*.53),12],[COAST_X+148,WS+219,COAST_X+45,WS+374,12],[SOUTH_BRIDGE_X,WS-34,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,18],[ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0+22,18],[FARM_CENTER_X,12,FARM_CENTER_X,-27,14],[WS+176,ROAD_LANE(WS*.53),WS+360,ROAD_LANE(WS*.53),12],[-176,ROAD_LANE(WS*.53),-80,-240,12],[-160,-240,-80,-240,12]],oceanBridges=oceanBridgePaths.map(p=>buildOceanBridge(...p));
 const sandAccessMat=L(0xd2bb8c,{roughness:1}),sandAccesses=beachAccessXs.map(x=>{const m=new T.Mesh(new T.PlaneGeometry(13,166),sandAccessMat);m.rotation.x=-PI/2;m.position.set(x,.035,WS+49);m.userData.oceanKeep=true;m.receiveShadow=true;S.add(m);return m});
 
 /* ============================================================
@@ -1299,6 +1299,18 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
        const awning=mk(CITY_CORE_BOX,L(pick([0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff])));awning.scale.set(23,.5,3.4);awning.position.set(x,4.2,cz-25.4);awning.castShadow=true;S.add(awning);
        sign(x,5.9,cz-25.2,13,2,seed+sd,sd>0?'FAST FOOD':'LOJA');
        decorateBuilding(x,cz,23,48,h,'shop',seed+sd,null)}
+   }else if(info.kind==='sobrado'){
+     const tint=info.tint;
+     for(const sd of[-1,1]){const x=cx+sd*13;
+       const w=19+hash(seed+sd,1)*3,d=24+hash(seed+sd,2)*4,h=11.5+hash(seed+sd,3)*1.6;
+       const shell=bx(w,h,d,x,0,cz,tint);
+       registerKiStructure(x,cz,w+1.4,d+1.4,0,h+3.4,'house',[shell]);isleAddBlocker(x,cz,w+1,d+1);
+       // faixa do 2o andar + beiral
+       const band=mk(CITY_CORE_BOX,L(0x6b5a48,{roughness:.85}));band.scale.set(w+.5,.45,d+.5);band.position.set(x,6.1,cz);band.castShadow=true;S.add(band);
+       const roofS=mk(new T.ConeGeometry(Math.max(w,d)*.62,3.4,4),L(0x8a5a44,{roughness:.9}));roofS.position.set(x,h+1.7,cz);roofS.rotation.y=PI/4;roofS.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofS.castShadow=true;S.add(roofS);
+       // varanda do andar superior
+       const balc=mk(new T.BoxGeometry(6,.22,1.6),L(0x7a5a3a,{roughness:.85}));balc.position.set(x+(sd<0?w/2+.7:-w/2-.7),6.4,cz-4);balc.castShadow=true;S.add(balc);
+       if(hash(seed+sd,8)>.5)isleTree(x-w/2-3.2,cz+hash(seed,4)*d*.6-d*.3,5.5,seed+sd)}
    }else{ // casa
      const tint=info.tint;
      for(const sd of[-1,1]){const x=cx+sd*13;
@@ -1313,10 +1325,19 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  }
  // ruas entre quarteiroes (malha, mesma linguagem da cidade principal)
  const roadMat=L(0x3c4147,{roughness:.97}),lineMat=L(0xd8c98a,{roughness:.9});
- for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;const r1=mk(new T.BoxGeometry(13,.1,D),roadMat);r1.position.set(x,.06,CZ);r1.receiveShadow=true;S.add(r1);
-   const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.09,CZ);S.add(ln)}
- for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;const r2=mk(new T.BoxGeometry(W,.1,13),roadMat);r2.position.set(CX,.06,z);r2.receiveShadow=true;S.add(r2);
-   const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.09,z);S.add(ln2)}
+ const dirtMat=L(0xa67c52,{roughness:1}),dirtEdge=L(0x7a5f3d,{roughness:1});
+ const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
+ const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
+ for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
+   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(11,.12,D),dirtMat);d1.position.set(x,.07,CZ);d1.receiveShadow=true;S.add(d1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*5.2,.09,CZ);S.add(eg)}}
+   else{const r1=mk(new T.BoxGeometry(13,.1,D),roadMat);r1.position.set(x,.06,CZ);r1.receiveShadow=true;S.add(r1);
+     const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.09,CZ);S.add(ln)}}
+ for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;
+   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.12,11),dirtMat);d2.position.set(CX,.07,z);d2.receiveShadow=true;S.add(d2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.09,z+sd*5.2);S.add(eg)}}
+   else{const r2=mk(new T.BoxGeometry(W,.1,13),roadMat);r2.position.set(CX,.06,z);r2.receiveShadow=true;S.add(r2);
+     const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.09,z);S.add(ln2)}}
  // faixa costeira + letreiro do nome da cidade (visivel do mar)
  const signBase=mk(new T.BoxGeometry(64,10,3),L(0x2b3a42,{roughness:.8}));signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
  sign(CX,11,bounds.minZ-28,58,9,seedSalt,label);
@@ -3458,14 +3479,26 @@ function drawCityMap3D(ctx,to,size,pad,span,scale){
    ctx.fillStyle='#dec084';ctx.fillRect(mx0,my0,mx1-mx0,my1-my0);
    ctx.fillStyle=isle==='vale'?'#3f6b4a':'#46524b';ctx.fillRect(mx0+24*scale,my0+24*scale,(mx1-mx0)-48*scale,(my1-my0)-48*scale);
    const colsI=Math.floor((bounds.maxX-bounds.minX)/PD),rowsI=Math.floor((bounds.maxZ-bounds.minZ)/PD);
-   // ruas
-   ctx.strokeStyle='#454e55';ctx.lineWidth=Math.max(3,9*scale);ctx.lineCap='round';
-   for(let i=0;i<=colsI;i++){const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
-   for(let j=0;j<=rowsI;j++){const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
+   // ruas (Vale Divino: mistura asfalto + estrada de saibro/chão batido)
+   const vDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===colsI);
+   const vDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rowsI);
+   ctx.lineCap='round';
+   ctx.strokeStyle='#454e55';ctx.lineWidth=Math.max(3,9*scale);
+   for(let i=0;i<=colsI;i++){if(vDirtX(i))continue;const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
+   for(let j=0;j<=rowsI;j++){if(vDirtZ(j))continue;const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
    ctx.strokeStyle='rgba(255,224,130,.85)';ctx.lineWidth=Math.max(1,1.3*scale);ctx.setLineDash([6*scale,6*scale]);
-   for(let i=0;i<=colsI;i++){const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
-   for(let j=0;j<=rowsI;j++){const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
+   for(let i=0;i<=colsI;i++){if(vDirtX(i))continue;const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
+   for(let j=0;j<=rowsI;j++){if(vDirtZ(j))continue;const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
    ctx.setLineDash([]);
+   if(isle==='vale'){
+     ctx.strokeStyle='#a67c52';ctx.lineWidth=Math.max(3,8*scale);
+     for(let i=0;i<=colsI;i++){if(!vDirtX(i))continue;const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
+     for(let j=0;j<=rowsI;j++){if(!vDirtZ(j))continue;const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
+     ctx.strokeStyle='#c9a877';ctx.lineWidth=Math.max(1,1.6*scale);ctx.setLineDash([4*scale,5*scale]);
+     for(let i=0;i<=colsI;i++){if(!vDirtX(i))continue;const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
+     for(let j=0;j<=rowsI;j++){if(!vDirtZ(j))continue;const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
+     ctx.setLineDash([]);
+   }
    // quarteiroes (predios 3D/agua/areas especiais nas mesmas formulas)
    for(let i=0;i<colsI;i++)for(let j=0;j<rowsI;j++){
      const bx0=bounds.minX+i*PD,bz0=bounds.minZ+j*PD,cx=bx0+50,cz=bz0+50,info=islandBlockAt(isle,i,j);
@@ -3490,6 +3523,7 @@ function drawCityMap3D(ctx,to,size,pad,span,scale){
        if(info.kind==='tower'){polyIsShadow(cx,cz,50,50,9+info.h+16);drawItem(cx,cz,50,50,9,tintC);drawItem(cx,cz,34,34,9+info.h,tintC);drawItem(cx,cz,22,22,9+info.h+16,tintC)}
        else if(info.kind==='mid'){polyIsShadow(cx,cz,48,48,info.h);drawItem(cx,cz,48,48,info.h,tintC)}
        else if(info.kind==='shop'){for(const sd of[-1,1]){const h=info.h*(sd>0?1:.85),x=cx+sd*12.5;polyIsShadow(x,cz,23,48,h);drawItem(x,cz,23,48,h,tintC)}}
+       else if(info.kind==='sobrado'){for(const sd of[-1,1]){const seed=i*73+j*19+(sd>0?7:3)+salt;const w=19+hash(seed,1)*3,d=24+hash(seed,2)*4,h=11.5+hash(seed,3)*1.6;polyIsShadow(cx+sd*13,cz,w,d,h);drawItem(cx+sd*13,cz,w,d,h,tintC)}}
        else{for(const sd of[-1,1]){const seed=i*73+j*19+(sd>0?7:3)+salt;const w=18+hash(seed,1)*3,d=23+hash(seed,2)*5,h=7.2+hash(seed,3)*1.4;polyIsShadow(cx+sd*13,cz,w,d,h);drawItem(cx+sd*13,cz,w,d,h,tintC)}}
      }
    }
