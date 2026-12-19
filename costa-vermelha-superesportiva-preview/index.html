@@ -688,15 +688,15 @@ body.photo-mode #mapPanel{display:none!important}
 #cgtbrCreatorSplash.is-leaving{opacity:0;pointer-events:none}
 #cgtbrCreatorSplash img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 @media(prefers-reduced-motion:reduce){#cgtbrCreatorSplash{transition:none}}
-</style>
-<style id="left-bar-bottom-v24">
-/* Barra da esquerda no inferior, encostada no fim da tela, junto do analogico; direita restaurada */
+</style><style id="right-actions-one-row-v25">
+/* Barra da direita (#touchActions) em uma fileira horizontal so */
 @media(max-width:760px),(pointer:coarse){
- #kiTouchRow{top:auto!important;bottom:max(6px,env(safe-area-inset-bottom))!important;left:max(8px,env(safe-area-inset-left))!important;right:auto!important;width:auto!important;max-width:48vw!important;height:auto!important;max-height:none!important;flex-direction:row!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start!important}
- #kiTouchRow .ki-touch{flex:0 0 auto!important;width:auto!important;min-width:44px!important;height:28px!important;min-height:28px!important}
- body.godzilla-mode #kiTouchRow{display:flex!important;flex-wrap:wrap!important}
+ #touch>#touchActions{position:fixed!important;right:max(6px,env(safe-area-inset-right))!important;left:auto!important;top:calc(env(safe-area-inset-top,0px) + 118px)!important;bottom:auto!important;width:auto!important;max-width:calc(100vw - 16px)!important;height:38px!important;max-height:38px!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;align-items:center!important;padding:2px!important}
+ #touch>#touchActions>.b{flex:0 0 auto!important;width:auto!important;min-width:52px!important;height:32px!important;min-height:32px!important}
 }
 </style>
+
+
 
 
 
