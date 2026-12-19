@@ -546,6 +546,17 @@ body.photo-mode #mapPanel{display:none!important}
 #pause .pause-bottom .pause-actions{gap:6px!important}
 #pause *{box-sizing:border-box!important}
 </style>
+<style id="pause-map-in-controls-place-v13">
+/* v13: no lugar do 'Ver controles' da pausa entra o botao do MAPA; detalhes de comandos foram pro menu principal */
+#pause .card>details{display:none!important}
+#pause .pause-bottom #mapToggle{display:flex!important;position:absolute!important;top:36px!important;right:10px!important;width:auto!important;max-width:150px!important;height:auto!important;min-height:0!important;margin:0!important;padding:4px 10px!important;font-size:10px!important;gap:5px!important;justify-content:flex-end!important;z-index:6!important}
+#pause .pause-bottom #mapToggle>span:first-child{width:18px!important;height:18px!important;min-width:18px!important;border-radius:5px!important;font-size:11px!important;line-height:1!important}
+#pause .pause-bottom #mapToggle>span:last-child{display:none!important}
+#pause .pause-bottom #mapToggle small{display:none!important}
+#pause .pause-bottom #mapToggle strong{font-size:10px!important;font-weight:800!important;white-space:nowrap}
+#pause .pause-bottom #economyPauseOpen{display:none!important}
+#pause .pause-head{padding-right:118px!important}
+</style>
 </head>
 <body>
 <script>
@@ -623,6 +634,8 @@ body.photo-mode #mapPanel{display:none!important}
     <button type="button" class="mainMenuButton" data-menu-view="extras"><span class="mainMenuIcon" aria-hidden="true">✦</span><span>Extras</span></button>
     <button type="button" class="mainMenuButton" data-menu-view="credits"><span class="mainMenuIcon" aria-hidden="true">✧</span><span>Créditos</span></button>
     <button type="button" class="mainMenuButton" data-menu-view="conditions"><span class="mainMenuIcon" aria-hidden="true">ⓘ</span><span>Condições</span></button>
+    <button type="button" class="mainMenuButton" id="mainMenuJobs"><span class="mainMenuIcon" aria-hidden="true">💼</span><span>Empregos</span></button>
+    <button type="button" class="mainMenuButton" data-menu-view="controls"><span class="mainMenuIcon" aria-hidden="true">🎮</span><span>Controles</span></button>
     <button type="button" class="mainMenuButton" id="mainMenuSettings"><span class="mainMenuIcon" aria-hidden="true">⚙</span><span>Configurações</span></button>
    </nav>
    <section id="menuInfoPanel" aria-live="polite" hidden>
@@ -3558,11 +3571,13 @@ $('play').onclick=()=>{$('menu').style.display='none';if(!OCEAN_ONLY){const spaw
   load:{kicker:'PROGRESSO LOCAL',title:'Carregar jogo',body:'<p>Carreira, saldo, propriedades, roupas e preferências salvos neste aparelho são carregados automaticamente.</p><p><strong>Observação:</strong> esta versão não salva a posição exata do personagem. Ao continuar, você começa no ponto inicial e mantém os dados locais existentes.</p>',action:'Continuar com progresso local',run:()=>document.getElementById('play').click()},
   extras:{kicker:'EXTRAS',title:'Explore Costa GTBr',body:'<ul><li>Cidade, garagem, praias, pontes, fazenda e oceano.</li><li>Veículos, lojas, empregos, propriedades e carreira.</li><li>Personagens, armas e poderes; Godzilla e encontros especiais.</li><li>Mapa, minimapa e controles para toque, teclado e gamepad.</li></ul><p>Abra Configurações para consultar os controles completos e ajustar áudio, gráficos e preferências.</p>'},
   credits:{kicker:'CRÉDITOS',title:'Quem criou o jogo',body:'<p><strong>Criador do jogo:</strong><br>Daniel Rodrigues (TheBlackGamer93)</p><p>Esse game foi criado no intuito de introduzir um pouco de cultura pop, ação e terror e uma pegada de jogos de tiro.</p><p><strong>Criado em:</strong> TheBlackGamer93/oficinadeapps<br><strong>Ano:</strong> 11/2026</p>'},
-  conditions:{kicker:'CONDIÇÕES E AVISOS',title:'Antes de jogar',body:'<ul><li>Jogo fictício, criado para entretenimento; personagens, combates e situações são simulados.</li><li>Os dados de carreira e preferências são armazenados localmente neste aparelho/navegador.</li><li>Apagar os dados do navegador pode remover o progresso local.</li><li>Controles, áudio, qualidade visual e preferências podem ser ajustados no menu Configurações.</li></ul><p>Use Configurações para ver a lista completa de controles e opções já disponíveis na pausa.</p>'}
+  conditions:{kicker:'CONDIÇÕES E AVISOS',title:'Antes de jogar',body:'<ul><li>Jogo fictício, criado para entretenimento; personagens, combates e situações são simulados.</li><li>Os dados de carreira e preferências são armazenados localmente neste aparelho/navegador.</li><li>Apagar os dados do navegador pode remover o progresso local.</li><li>Controles, áudio, qualidade visual e preferências podem ser ajustados no menu Configurações.</li></ul><p>Use Configurações para ver a lista completa de controles e opções já disponíveis na pausa.</p>'},
+  controls:{kicker:'COMANDOS COMPLETOS',title:'Controles',body:'<p><strong>Teclado e tela:</strong> W/A/S/D movem; Shift corre/nada rápido; E entra/sai; Espaço pula (e freia no carro); G acena; J gira; C agacha; Q rola; 1–4 selecionam armas; F usa/ataca; B abre o arsenal; H buzina; T avança 1 hora; vírgula/ponto acionam setas; Home teleporta para a casa; X Super Saiyajin; M Instinto Superior; Y voo; Espaço/Ctrl sobem/descem no voo; R Kameramera; Shift+R Final Kameramera; U Super Kameramera; Z Spirit Bomb; N Final Flash; V Godzilla; 6 bafo atômico; 7 pulso nuclear; 8 pisão; 9 golpe de cauda; 0 rugido; − investida; Esc/P pausa. No celular, o botão 🏠 CASA teleporta; arraste o direcional CÂMERA para olhar.</p><p><strong>PS3/PS4/Xbox (layout padrão reconhecido pelo navegador):</strong> analógico esquerdo move/pilota; analógico direito controla a câmera; R2/RT acelera; L2/LT freia/dá ré; A/✕ ataca; B/○ freia; X/□ buzina; Y/△ entra/sai; Select/Share avança 1 hora; Start/Menu pausa; L3 (pressionar analógico esquerdo) alterna corrida; R3 teleporta para casa; direcional ↑ pula ou sobe em voo, ↓ acena ou desce, ←/→ setas do carro. L1/LB sozinho agacha ao soltar; R1/RB sozinho rola ao soltar. </p><p><strong>Segure L1/LB:</strong> A/✕ Super Saiyajin, B/○ Instinto Superior, X/□ voo, Y/△ Spirit Bomb. </p><p><strong>Segure R1/RB:</strong> A/✕ Kameramera, B/○ Kameramera rápida, X/□ Super Kameramera, Y/△ Final Flash. L1+R1: A/✕ abre arsenal; Y/△ Final Kameramera. Na pausa, direcional navega, ✕/A confirma, ○/B volta; no mapa, o direcional percorre os destino</p><p><strong>Celular:</strong> direcional esquerdo move; arraste o direcional CÂMERA para olhar; botão 🏠 CASA teleporta para a casa.</p>'}
  };
  const openPage=id=>{const data=pages[id];if(!data)return;nav.hidden=true;panel.hidden=false;kicker.textContent=data.kicker;title.textContent=data.title;body.innerHTML=data.body;action.hidden=!data.action;if(data.action){action.textContent=data.action;action.onclick=data.run}back.focus({preventScroll:true});};
  nav.addEventListener('click',e=>{const b=e.target.closest('[data-menu-view]');if(b)openPage(b.dataset.menuView)});
  back.addEventListener('click',()=>{panel.hidden=true;nav.hidden=false;const first=nav.querySelector('[data-menu-view="load"]');first&&first.focus({preventScroll:true})});
+ const menuJobsButton=document.getElementById('mainMenuJobs');if(menuJobsButton)menuJobsButton.addEventListener('click',()=>{try{econOpen('jobs',false)}catch(_){}});
  settings.addEventListener('click',()=>{window.__mainMenuSettingsOpen=true;const pause=document.getElementById('pause');pause.style.display='flex';pause.setAttribute('aria-hidden','false');document.getElementById('pauseTitle').textContent='Configurações';pause.querySelector('.pause-kicker').textContent='Costa GTBr 3D · MENU PRINCIPAL';pause.querySelector('#pauseNotice strong').textContent='Ajustes antes de começar';pause.querySelector('#pauseNotice small').textContent='As opções e controles existentes na pausa também estão disponíveis aqui.';document.getElementById('pc').textContent='Voltar ao menu';document.getElementById('pr').hidden=true;requestAnimationFrame(()=>document.getElementById('pc').focus({preventScroll:true}));});
 })();
 </script>
