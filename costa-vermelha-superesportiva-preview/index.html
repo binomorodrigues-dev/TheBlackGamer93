@@ -1363,7 +1363,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const act=mk(new T.CylinderGeometry(20,20,.14,24),L(0x9aa0a4,{roughness:.95}));act.position.set(CX,.06,CZ);act.receiveShadow=true;S.add(act);
  const JUNC=[];
  for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++){const px=bounds.minX+i*PD+10,pz=bounds.minZ+j*PD+10;
-   const isDirt=isle==='vale'&&(valeDirtX(i)||valeDirtZ(j));
+   const isDirt=isle==='vale'&&valeDirtX(i)&&valeDirtZ(j);
    const isArt=(px===CX||pz===CZ);
    JUNC.push([px,isArt?.155:(isDirt?.145:.135),pz,1,0,isDirt?1:isArt?2:0])}
  inst(new T.BoxGeometry(17,1,17),L(0x8d9296,{roughness:.98}),JUNC.filter(a=>a[5]===0),false);
