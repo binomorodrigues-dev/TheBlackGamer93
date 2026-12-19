@@ -1267,8 +1267,8 @@ function isleSpecial(isle,x,z,kind,seedN){
 function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand){
  const W=bounds.maxX-bounds.minX,D=bounds.maxZ-bounds.minZ,CX=(bounds.minX+bounds.maxX)/2,CZ=(bounds.minZ+bounds.maxZ)/2;
  // plataforma da ilha (terra) + borda de areia + faixa verde
- const base=mk(new T.BoxGeometry(W+70,1.6,D+70),L(0xd9c08a,{roughness:1}));base.position.set(CX,-1.66,CZ);base.receiveShadow=true;S.add(base);
- const ground=mk(new T.BoxGeometry(W+16,.7,D+16),L(isle==='vale'?0x4a7a52:0x5c6658,{roughness:1}));ground.position.set(CX,-.31,CZ);ground.receiveShadow=true;S.add(ground);
+ const base=mk(new T.BoxGeometry(W+70,1.6,D+70),new T.MeshStandardMaterial({color:0xffffff,map:beachTex,roughness:.98}));base.position.set(CX,-1.66,CZ);base.receiveShadow=true;S.add(base);
+ const ground=mk(new T.BoxGeometry(W+16,.7,D+16),soilMat);ground.position.set(CX,-.31,CZ);ground.receiveShadow=true;S.add(ground);
  // malha de quarteiroes 80x80 (mesma escala da cidade principal)
  const cols=Math.floor(W/PD),rows=Math.floor(D/PD);
  const grassMat=L(0x3f7a48,{roughness:1}),pathMat=L(0xc9b183,{roughness:1});
@@ -1277,8 +1277,8 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
    const info=islandBlockAt(isle,i,j);
    if(info.kind==='park'||info.kind==='special'){
      // base do quarteirao
-     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?grassMat:pathMat);lawn.position.set(cx,-.04,cz);lawn.receiveShadow=true;S.add(lawn);
-     if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),L(0x8d9296,{roughness:.97}));spv.position.set(cx,-.03,cz);spv.receiveShadow=true;S.add(spv)}
+     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?new T.MeshStandardMaterial({color:0x62684a,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}):pathMat);lawn.position.set(cx,-.04,cz);lawn.receiveShadow=true;S.add(lawn);
+     if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),paveMatZ);spv.position.set(cx,-.03,cz);spv.receiveShadow=true;S.add(spv)}
      if(info.kind==='park'){
        isleAddBlocker(cx,cz,50,50);
        const cross1=mk(new T.BoxGeometry(52,.2,5),pathMat);cross1.position.set(cx,-.01,cz);cross1.receiveShadow=true;S.add(cross1);
@@ -1296,7 +1296,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
      continue;
    }
    // circulacao/calçada do quarteirao
-   const pave=mk(new T.BoxGeometry(58,.14,58),L(0x8d9296,{roughness:.95}));pave.position.set(cx,-.07,cz);pave.receiveShadow=true;S.add(pave);
+   const pave=mk(new T.BoxGeometry(58,.14,58),paveMatZ);pave.position.set(cx,-.07,cz);pave.receiveShadow=true;S.add(pave);
    const seed=i*17+j*5+seedSalt;
    if(info.kind==='tower'){
      const h=info.h,tint=info.tint;
@@ -1305,7 +1305,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
      isleAddBlocker(cx,cz,51,51);canopy(cx,cz,16);decorateBuilding(cx,cz,34,34,h,'tower',seed,9);
    }else if(info.kind==='mid'){
      const h=info.h,tint=info.tint;
-     const shell=bx(48,h,48,cx,0,cz,tint);const roof=bx(50,1.2,50,cx,h,cz,0,false,0x3a3640);
+     const shell=bx(48,h,48,cx,0,cz,tint);const roof=(()=>{const r=mk(new T.BoxGeometry(50,1.2,50),ARCH.dark);r.position.set(cx,h+.6,cz);r.castShadow=true;r.receiveShadow=true;S.add(r);return r})();
      registerKiStructure(cx,cz,51,51,0,h+2.7,'mid',[shell,roof]);isleAddBlocker(cx,cz,49,49);canopy(cx,cz,14);
      decorateBuilding(cx,cz,48,48,h,'mid',seed,null);
    }else if(info.kind==='shop'){
@@ -1341,7 +1341,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  }
  // ruas entre quarteiroes (malha, mesma linguagem da cidade principal)
  const roadMat=rm,lineMat=L(0xd8c98a,{roughness:.9});
- const dirtMat=L(0xa67c52,{roughness:1}),dirtEdge=L(0x7a5f3d,{roughness:1});
+ const dirtMat=farmRoadMat,dirtEdge=farmRoadEdge;
  const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
  const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
  for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
@@ -1360,7 +1360,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const artMat=rm;
  const artV=mk(new T.BoxGeometry(18,.2,D-40),artMat);artV.position.set(CX,.04,CZ);artV.receiveShadow=true;S.add(artV);
  const artH=mk(new T.BoxGeometry(W-40,.2,18),artMat);artH.position.set(CX,.04,CZ);artH.receiveShadow=true;S.add(artH);
- const act=mk(new T.CylinderGeometry(20,20,.14,24),L(0x9aa0a4,{roughness:.95}));act.position.set(CX,.12,CZ);act.receiveShadow=true;S.add(act);
+ const act=mk(new T.CylinderGeometry(20,20,.14,24),paveMatZ);act.position.set(CX,.12,CZ);act.receiveShadow=true;S.add(act);
  const laneArr=[],zebraArr=[],stopArr=[];
  for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;if(!valeDirtX(i)){laneArr.push([x,.145,CZ+6,1,0,0]);laneArr.push([x,.145,CZ-6,1,0,0])}}
  for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;if(!valeDirtZ(j)){laneArr.push([CX+6,.145,z,1,0,Math.PI/2]);laneArr.push([CX-6,.145,z,1,0,Math.PI/2])}}
@@ -1372,10 +1372,10 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  
  
  // faixa costeira + letreiro do nome da cidade (visivel do mar)
- const signBase=mk(new T.BoxGeometry(64,10,3),L(0x2b3a42,{roughness:.8}));signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
+ const signBase=mk(new T.BoxGeometry(64,10,3),ARCH.dark);signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
  sign(CX,11,bounds.minZ-28,58,9,seedSalt,label);
  // farol na ponta
- const farol=mk(new T.CylinderGeometry(2.3,3.4,17,10),L(0xf2ead8,{roughness:.7}));farol.position.set(bounds.maxX-16,8.5,bounds.maxZ+14);farol.castShadow=true;S.add(farol);
+ const farol=mk(new T.CylinderGeometry(2.3,3.4,17,10),ARCH.paintLight[0]);farol.position.set(bounds.maxX-16,8.5,bounds.maxZ+14);farol.castShadow=true;S.add(farol);
  const ftop=mk(new T.CylinderGeometry(2.7,2.7,2.6,10),L(coneColor,{roughness:.5,emissive:0xffd98a,emissiveIntensity:.7}));ftop.position.set(bounds.maxX-16,18.3,bounds.minZ+16);S.add(ftop);
  const fcone=mk(new T.ConeGeometry(3.4,3,10),L(0xc24a3a,{roughness:.8}));fcone.position.set(bounds.maxX-16,21,bounds.minZ+16);fcone.castShadow=true;S.add(fcone);
  return{cols,rows};
