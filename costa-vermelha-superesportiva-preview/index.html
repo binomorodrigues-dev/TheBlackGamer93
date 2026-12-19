@@ -650,7 +650,7 @@ body.photo-mode #mapPanel{display:none!important}
  <details><summary>Ver controles</summary><strong>Teclado e tela:</strong> W/A/S/D movem; Shift corre/nada rápido; E entra/sai; Espaço pula (e freia no carro); G acena; J gira; C agacha; Q rola; 1–4 selecionam armas; F usa/ataca; B abre o arsenal; H buzina; T avança 1 hora; vírgula/ponto acionam setas; Home teleporta para a casa; X Super Saiyajin; M Instinto Superior; Y voo; Espaço/Ctrl sobem/descem no voo; R Kameramera; Shift+R Final Kameramera; U Super Kameramera; Z Spirit Bomb; N Final Flash; V Godzilla; 6 bafo atômico; 7 pulso nuclear; 8 pisão; 9 golpe de cauda; 0 rugido; − investida; Esc/P pausa. No celular, o botão 🏠 CASA teleporta; arraste o direcional CÂMERA para olhar.<br><strong>PS3/PS4/Xbox (layout padrão reconhecido pelo navegador):</strong> analógico esquerdo move/pilota; analógico direito controla a câmera; R2/RT acelera; L2/LT freia/dá ré; A/✕ ataca; B/○ freia; X/□ buzina; Y/△ entra/sai; Select/Share avança 1 hora; Start/Menu pausa; L3 (pressionar analógico esquerdo) alterna corrida; R3 teleporta para casa; direcional ↑ pula ou sobe em voo, ↓ acena ou desce, ←/→ setas do carro. L1/LB sozinho agacha ao soltar; R1/RB sozinho rola ao soltar. <strong>Segure L1/LB:</strong> A/✕ Super Saiyajin, B/○ Instinto Superior, X/□ voo, Y/△ Spirit Bomb. <strong>Segure R1/RB:</strong> A/✕ Kameramera, B/○ Kameramera rápida, X/□ Super Kameramera, Y/△ Final Flash. L1+R1: A/✕ abre arsenal; Y/△ Final Kameramera. Na pausa, direcional navega, ✕/A confirma, ○/B volta; no mapa, o direcional percorre os destinos rápidos.</details>
 </div></div>
 <div id="economyPanel" role="dialog" aria-modal="true" aria-labelledby="economyTitle"><section class="economy-card"><header><div><small>Costa GTBr · CONTA</small><h2 id="economyTitle">Banco e carreira</h2><p id="economySummary"></p></div><button id="economyClose" type="button" aria-label="Fechar">✕</button></header><nav id="economyTabs" aria-label="Seções da economia"><button data-econ-tab="jobs">Empregos</button><button data-econ-tab="property">Imóveis</button><button data-econ-tab="shops">Lojas</button><button data-econ-tab="cheats">Cheats</button></nav><div id="economyContent"></div><details id="economyLedger"><summary>Histórico recente</summary><div id="economyHistory"></div></details></section></div>\n<div id="mapPanel" role="dialog" aria-modal="true" aria-labelledby="mapTitle" aria-describedby="mapStatus"><header id="mapHeader"><div><h2 id="mapTitle">Mapa da cidade, fazenda e oceano</h2><p>Norte para cima · toque em um ponto para marcar destino.</p></div><button id="mapCloseTop" class="alt" type="button" aria-label="Fechar mapa">Voltar à pausa ✕</button></header><div id="mapLayout"><div id="mapStage"><div id="mapCompass" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46"><circle cx="32" cy="32" r="29" fill="rgba(10,24,32,.78)" stroke="rgba(255,233,184,.75)" stroke-width="2"/><polygon points="32,6 38,32 32,58 26,32" fill="#ff5b4d"/><polygon points="32,6 38,32 26,32" fill="#ffe9b8"/><text x="32" y="17" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe9b8">N</text><text x="32" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe3d8">S</text><text x="8" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe3d8">O</text><text x="56" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe3d8">L</text></svg></div><canvas id="cityMap" width="1400" height="1400" role="img" aria-label="Mapa da cidade, pontes, praia e oceano com posição e destino selecionável"></canvas>
-   <div id="mapZoomBar" role="group" aria-label="Zoom do mapa"><button type="button" id="mapZoomOut" aria-label="Diminuir zoom">−</button><span id="mapZoomLabel">Zoom 100%</span><button type="button" id="mapZoomIn" aria-label="Aumentar zoom">+</button><button type="button" id="mapZoomReset">Reset</button></div></div><aside id="mapInfo"><h3>Legenda</h3><p id="mapStatus" aria-live="polite">Toque em um atalho ou no mapa para selecionar um destino. A seta mostra sua posição e direção.</p><div class="map-legend"><div class="legend-item"><span class="legend-dot" style="background:#ffe070">★</span>Sua casa</div><div class="legend-item"><span class="legend-dot" style="background:#f2a45d">G</span>Garagem</div><div class="legend-item"><span class="legend-dot" style="background:#66d5e4">B</span>Praia</div><div class="legend-item"><span class="legend-dot" style="background:#c79b66">═</span>Pontes e píer</div><div class="legend-item"><span class="legend-dot" style="background:#ff624f">Z</span>Distrito zumbi</div><div class="legend-item"><span class="legend-dot" style="background:#ff3b31">☣</span>Chefe perseguindo após a horda</div><div class="legend-item"><span class="legend-dot" style="background:#ffbd59">A</span>Acesso à ponte zumbi</div><div class="legend-item"><span class="legend-dot" style="background:#6db8ff">D</span>Delegacia</div><div class="legend-item"><span class="legend-dot" style="background:#8fb868">F</span>Fazenda Campos do Vale</div><div class="legend-item"><span class="legend-dot" style="background:#e4d67a">↥</span>Entrada da fazenda</div><div class="legend-item"><span class="legend-dot" style="background:#ffd166">M</span>Mercado</div><div class="legend-item"><span class="legend-dot" style="background:#82c7ff">R</span>Roupas</div><div class="legend-item"><span class="legend-dot" style="background:#65e0e0">E</span>Eletrônicos</div><div class="legend-item"><span class="legend-dot" style="background:#d6a5ff">S</span>Shopping</div><div class="legend-item"><span class="legend-dot" style="background:#5d9c68">P</span>Parque</div><div class="legend-item"><span class="legend-dot" style="background:#fff">▲</span>Você</div></div><h3>Destinos rápidos</h3><div class="map-shortcuts"><button type="button" data-map-poi="home">★ Casa</button><button type="button" data-map-poi="garage">▰ Garagem</button><button type="button" data-map-poi="market">M Mercado</button><button type="button" data-map-poi="clothes">R Roupas</button><button type="button" data-map-poi="electronics">E Eletrônicos</button><button type="button" data-map-poi="mall">S Shopping</button><button type="button" data-map-poi="park">P Parque</button><button type="button" data-map-poi="beach">🌊 Praia</button><button type="button" data-map-poi="farm">🌾 Fazenda</button><button type="button" data-map-poi="farmGate">🚪 Entrada da fazenda</button><button type="button" data-map-poi="zombieGate">🟠 Acesso à ponte</button><button type="button" data-map-poi="zombie">☣ Distrito zumbi</button><button type="button" data-map-poi="policeStation">D Delegacia</button><button type="button" data-map-poi="player">▲ Minha posição</button></div><div class="map-footer"><button id="clearDest" class="alt" type="button">Limpar destino</button><button id="closeMap" class="alt" type="button">Voltar</button></div><p class="map-hint">A linha pontilhada mostra a direção em linha reta; o jogo não calcula rota pelas ruas.</p></aside></div></div>
+   <div id="mapZoomBar" role="group" aria-label="Zoom do mapa"><button type="button" id="mapZoomOut" aria-label="Diminuir zoom">−</button><span id="mapZoomLabel">Zoom 100%</span><button type="button" id="mapZoomIn" aria-label="Aumentar zoom">+</button><button type="button" id="mapZoomReset">Reset</button></div></div><aside id="mapInfo"><h3>Legenda</h3><p id="mapStatus" aria-live="polite">Toque em um atalho ou no mapa para selecionar um destino. A seta mostra sua posição e direção.</p><div class="map-legend"><div class="legend-item"><span class="legend-dot" style="background:#ffe070">★</span>Sua casa</div><div class="legend-item"><span class="legend-dot" style="background:#f2a45d">G</span>Garagem</div><div class="legend-item"><span class="legend-dot" style="background:#66d5e4">B</span>Praia</div><div class="legend-item"><span class="legend-dot" style="background:#c79b66">═</span>Pontes e píer</div><div class="legend-item"><span class="legend-dot" style="background:#ff624f">Z</span>Distrito zumbi</div><div class="legend-item"><span class="legend-dot" style="background:#ff3b31">☣</span>Chefe perseguindo após a horda</div><div class="legend-item"><span class="legend-dot" style="background:#ffbd59">A</span>Acesso à ponte zumbi</div><div class="legend-item"><span class="legend-dot" style="background:#6db8ff">D</span>Delegacia</div><div class="legend-item"><span class="legend-dot" style="background:#8fb868">F</span>Fazenda Campos do Vale</div><div class="legend-item"><span class="legend-dot" style="background:#e4d67a">↥</span>Entrada da fazenda</div><div class="legend-item"><span class="legend-dot" style="background:#ffd166">M</span>Mercado</div><div class="legend-item"><span class="legend-dot" style="background:#82c7ff">R</span>Roupas</div><div class="legend-item"><span class="legend-dot" style="background:#65e0e0">E</span>Eletrônicos</div><div class="legend-item"><span class="legend-dot" style="background:#d6a5ff">S</span>Shopping</div><div class="legend-item"><span class="legend-dot" style="background:#5d9c68">P</span>Parque</div><div class="legend-item"><span class="legend-dot" style="background:#fff">▲</span>Você</div></div><h3>Destinos rápidos</h3><div class="map-shortcuts"><button type="button" data-map-poi="home">★ Casa</button><button type="button" data-map-poi="garage">▰ Garagem</button><button type="button" data-map-poi="market">M Mercado</button><button type="button" data-map-poi="clothes">R Roupas</button><button type="button" data-map-poi="electronics">E Eletrônicos</button><button type="button" data-map-poi="mall">S Shopping</button><button type="button" data-map-poi="park">P Parque</button><button type="button" data-map-poi="beach">🌊 Praia</button><button type="button" data-map-poi="farm">🌾 Fazenda</button><button type="button" data-map-poi="farmGate">🚪 Entrada da fazenda</button><button type="button" data-map-poi="anjos">✦ Corredor dos Anjos</button><button type="button" data-map-poi="vale">🌿 Vale Divino</button><button type="button" data-map-poi="cinema">🎬 Cinema</button><button type="button" data-map-poi="zombieGate">🟠 Acesso à ponte</button><button type="button" data-map-poi="zombie">☣ Distrito zumbi</button><button type="button" data-map-poi="policeStation">D Delegacia</button><button type="button" data-map-poi="player">▲ Minha posição</button></div><div class="map-footer"><button id="clearDest" class="alt" type="button">Limpar destino</button><button id="closeMap" class="alt" type="button">Voltar</button></div><p class="map-hint">A linha pontilhada mostra a direção em linha reta; o jogo não calcula rota pelas ruas.</p></aside></div></div>
 <style>
 #cgtbrCreatorSplash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:#000;opacity:1;transition:opacity .48s ease}
 #cgtbrCreatorSplash.is-leaving{opacity:0;pointer-events:none}
@@ -1075,15 +1075,247 @@ const shoreLine=new T.Mesh(new T.PlaneGeometry(WS+138,.9),new T.MeshBasicMateria
 const surfCanvas=document.createElement('canvas');surfCanvas.width=512;surfCanvas.height=64;{const g=surfCanvas.getContext('2d'),pts=[];for(let x=0;x<=512;x+=4){const y=33+Math.sin(x/512*PI*8)*3.2+Math.sin(x/512*PI*16)*1.15;pts.push([x,y])}for(const [w,c]of[[15,'rgba(95,202,210,.14)'],[9,'rgba(225,250,244,.30)'],[3,'rgba(255,255,255,.62)']]){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.stroke()}let seed=48127;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};for(let i=0;i<170;i++){const x=rand()*512,y=26+rand()*16,r=.4+rand()*2.2;g.fillStyle=`rgba(255,255,255,${.10+rand()*.34})`;g.beginPath();g.ellipse(x,y,r,r*.48,0,0,PI*2);g.fill()}}const surfTex=new T.CanvasTexture(surfCanvas);surfTex.colorSpace=T.SRGBColorSpace;surfTex.wrapS=T.RepeatWrapping;surfTex.wrapT=T.ClampToEdgeWrapping;surfTex.repeat.set(4,1);surfTex.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());const surfFoam=new T.Mesh(new T.PlaneGeometry(WS+120,18),new T.MeshBasicMaterial({map:surfTex,color:0xe9ffff,transparent:true,opacity:.72,depthWrite:false,side:T.DoubleSide,toneMapped:false}));surfFoam.rotation.x=-PI/2;surfFoam.position.set(WS*.5,.044,WS+130);surfFoam.renderOrder=2;surfFoam.userData.oceanKeep=true;S.add(surfFoam);
 // Expose the beachhead as a named map destination near the shore end of the city road.
 const BEACH_ENTRY={type:'beach',label:'Início da praia / ponte',x:ROAD_LANE(COAST_X+35),z:WS+6,mapHidden:false};INTERIOR_ENTRIES.push(BEACH_ENTRY);
+INTERIOR_ENTRIES.push({type:'anjos',label:'Corredor dos Anjos',x:WS+600,z:320,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'vale',label:'Vale Divino',x:-240,z:-240,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'cinema',label:'Cinema (Corredor dos Anjos)',x:WS+360+1*80+50,z:120+1*80+50,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'fastfood',label:'Fast Food (Corredor dos Anjos)',x:WS+360+4*80+50,z:120+1*80+50,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'courts',label:'Quadras de Esporte (Corredor dos Anjos)',x:WS+360+2*80+50,z:120+3*80+50,mapHidden:false});
+INTERIOR_ENTRIES.push({type:'valePark',label:'Parque dos Animais (Vale Divino)',x:-400+2*80+50,z:-400+2*80+50,mapHidden:false});
+
 const pierMat=L(0x70533c,{roughness:.92}),pierRail=L(0x453c34,{roughness:.86});for(let k=0;k<24;k++){const z=WS+12+k*9.0,deck=new T.Mesh(new T.BoxGeometry(5.4,.22,8.6),pierMat);deck.position.set(COAST_X+148,.18,z);deck.receiveShadow=true;deck.userData.oceanKeep=true;S.add(deck);if(k%2===0)for(const x of[COAST_X+145.3,COAST_X+150.7]){const post=new T.Mesh(new T.BoxGeometry(.22,1.1,.22),pierRail);post.position.set(x,.40,z);post.userData.oceanKeep=true;S.add(post)}}
 const coastVessels=[];
 const oceanBridgeMat=L(0x806343,{roughness:.92}),oceanRailMat=L(0x554431,{roughness:.94}),oceanPierMat=L(0x493a2e,{roughness:1});
 function buildOceanBridge(x0,z0,x1,z1,width=7){const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz),heading=Math.atan2(dx,dz),root=new T.Group();root.position.set((x0+x1)/2,.24,(z0+z1)/2);root.rotation.y=heading;root.userData.oceanBridge={x0,z0,x1,z1,width};const mesh=(geo,mat,x,y,z)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.userData.oceanKeep=true;m.castShadow=false;m.receiveShadow=true;root.add(m);return m};mesh(new T.BoxGeometry(width,.34,len),oceanBridgeMat,0,0,0);for(const side of[-1,1]){mesh(new T.BoxGeometry(.24,.22,len),oceanRailMat,side*(width/2-.2),.32,0);for(let z=-len/2;z<=len/2;z+=Math.max(12,len/9))mesh(new T.BoxGeometry(.20,1.18,.20),oceanRailMat,side*(width/2-.2),.64,z);for(let z=-len/2;z<=len/2;z+=24)mesh(new T.BoxGeometry(.42,1.65,.42),oceanPierMat,side*(width/2-.55),-.68,z)}S.add(root);return root}
 // Raised, rail-protected pedestrian bridges link city-edge streets to surrounding shore and water; the main south bridge joins its road exit and the beach marker exactly.
-const SOUTH_BRIDGE_X=ROAD_LANE(COAST_X+35),SOUTH_BRIDGE_LANDING_Z=WS+166,ZOMBIE_CITY_X=Math.round(WS*.52),ZOMBIE_CITY_Z0=WS+286,ZOMBIE_CITY_Z1=WS+706,ZOMBIE_CITY_CENTER_Z=WS+496,ZOMBIE_TOWN_BOUNDS={minX:WS*.25,maxX:WS*.78,minZ:ZOMBIE_CITY_Z0,maxZ:ZOMBIE_CITY_Z1},ZOMBIE_CITY_ENTRY={type:'zombie',label:'Distrito dos infectados',x:ZOMBIE_CITY_X,z:ZOMBIE_CITY_Z0+22,mapHidden:false},ZOMBIE_ACCESS_START={type:'zombieGate',label:'Acesso à ponte do distrito',x:SOUTH_BRIDGE_X,z:WS-34,mapHidden:false},FARM_CENTER_X=ROAD_LANE(WS*.5),FARM_BOUNDS={minX:FARM_CENTER_X-320,maxX:FARM_CENTER_X+320,minZ:-397,maxZ:-18},FARM_ENTRY={type:'farm',label:'Fazenda Campos do Vale',x:FARM_CENTER_X,z:-200,mapHidden:false},FARM_GATE_ENTRY={type:'farmGate',label:'Entrada da Fazenda Campos do Vale',x:FARM_CENTER_X,z:-28,mapHidden:false},oceanBridgePaths=[[SOUTH_BRIDGE_X,WS-36,SOUTH_BRIDGE_X,SOUTH_BRIDGE_LANDING_Z,12],[WS-24,ROAD_LANE(WS*.53),WS+176,ROAD_LANE(WS*.53),12],[ROAD_LANE(WS*.46),18,ROAD_LANE(WS*.46),-176,12],[18,ROAD_LANE(WS*.53),-176,ROAD_LANE(WS*.53),12],[COAST_X+148,WS+219,COAST_X+45,WS+374,12],[SOUTH_BRIDGE_X,WS-34,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,18],[ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0+22,18],[FARM_CENTER_X,12,FARM_CENTER_X,-27,14]],oceanBridges=oceanBridgePaths.map(p=>buildOceanBridge(...p));
+const SOUTH_BRIDGE_X=ROAD_LANE(COAST_X+35),SOUTH_BRIDGE_LANDING_Z=WS+166,ZOMBIE_CITY_X=Math.round(WS*.52),ZOMBIE_CITY_Z0=WS+286,ZOMBIE_CITY_Z1=WS+706,ZOMBIE_CITY_CENTER_Z=WS+496,ZOMBIE_TOWN_BOUNDS={minX:WS*.25,maxX:WS*.78,minZ:ZOMBIE_CITY_Z0,maxZ:ZOMBIE_CITY_Z1},ZOMBIE_CITY_ENTRY={type:'zombie',label:'Distrito dos infectados',x:ZOMBIE_CITY_X,z:ZOMBIE_CITY_Z0+22,mapHidden:false},ZOMBIE_ACCESS_START={type:'zombieGate',label:'Acesso à ponte do distrito',x:SOUTH_BRIDGE_X,z:WS-34,mapHidden:false},FARM_CENTER_X=ROAD_LANE(WS*.5),FARM_BOUNDS={minX:FARM_CENTER_X-320,maxX:FARM_CENTER_X+320,minZ:-397,maxZ:-18},FARM_ENTRY={type:'farm',label:'Fazenda Campos do Vale',x:FARM_CENTER_X,z:-200,mapHidden:false},FARM_GATE_ENTRY={type:'farmGate',label:'Entrada da Fazenda Campos do Vale',x:FARM_CENTER_X,z:-28,mapHidden:false},ANJOS_BOUNDS={minX:WS+360,maxX:WS+840,minZ:120,maxZ:520},VALE_BOUNDS={minX:-400,maxX:-80,minZ:-400,maxZ:-80},ANJOS_SPECIALS={'1,1':'cinema','4,1':'fastfood','5,3':'fastfood','2,3':'courts','3,2':'playground','0,3':'hotel'},VALE_SPECIALS={'1,1':'fountain','2,1':'animals','2,2':'animals','0,3':'pond','3,0':'mirante','1,3':'capela'},islandBlockAt=(isle,i,j)=>{const sp=(isle==='anjos'?ANJOS_SPECIALS:VALE_SPECIALS)[i+','+j];if(sp)return{kind:'special',special:sp};const salt=isle==='anjos'?7:23;if(hash(i*3+salt,j*5+salt)<(isle==='anjos'?.14:.38))return{kind:'park'};const r=hash(i*5+1+salt,j*3+2+salt),tint=TINT[(hash(i*3+salt,j*7+salt)*8)|0];if(isle==='anjos'&&r<.18)return{kind:'tower',h:48+hash(j,i*2+salt)*62,tint};if(r<.48)return{kind:'mid',h:16+hash(i,j*3+salt)*26,tint};if(r<.66)return{kind:'shop',h:7+hash(i+3,j)*6,tint};return{kind:'house',tint}},newCityContains=(x,z)=>(x>=ANJOS_BOUNDS.minX&&x<=ANJOS_BOUNDS.maxX&&z>=ANJOS_BOUNDS.minZ&&z<=ANJOS_BOUNDS.maxZ)||(x>=VALE_BOUNDS.minX&&x<=VALE_BOUNDS.maxX&&z>=VALE_BOUNDS.minZ&&z<=VALE_BOUNDS.maxZ),
+// Layout deterministico das duas cidades-ilha (usado pelo 3D e pelo mapa 3D -- mesma fonte)
+oceanBridgePaths=[[SOUTH_BRIDGE_X,WS-36,SOUTH_BRIDGE_X,SOUTH_BRIDGE_LANDING_Z,12],[WS-24,ROAD_LANE(WS*.53),WS+176,ROAD_LANE(WS*.53),12],[ROAD_LANE(WS*.46),18,ROAD_LANE(WS*.46),-176,12],[18,ROAD_LANE(WS*.53),-176,ROAD_LANE(WS*.53),12],[COAST_X+148,WS+219,COAST_X+45,WS+374,12],[SOUTH_BRIDGE_X,WS-34,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,18],[ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0+22,18],[FARM_CENTER_X,12,FARM_CENTER_X,-27,14],[WS+176,ROAD_LANE(WS*.53),WS+360,ROAD_LANE(WS*.53),12],[-176,ROAD_LANE(WS*.53),-80,-240,12]],oceanBridges=oceanBridgePaths.map(p=>buildOceanBridge(...p));
 const sandAccessMat=L(0xd2bb8c,{roughness:1}),sandAccesses=beachAccessXs.map(x=>{const m=new T.Mesh(new T.PlaneGeometry(13,166),sandAccessMat);m.rotation.x=-PI/2;m.position.set(x,.035,WS+49);m.userData.oceanKeep=true;m.receiveShadow=true;S.add(m);return m});
+
+/* ============================================================
+   DUAS CIDADES-ILHA no oceano: Corredor dos Anjos (leste) e
+   Vale Divino (sudoeste). Mesmos materiais/prédios da cidade
+   principal (bx/decorateBuilding/sign/canopy), pontes ligando
+   as 3 cidades, atrações turísticas e vegetação completa.
+   ============================================================ */
+const isleBlockers=[];
+function isleBlocked(x,z,r=.55){for(const b of isleBlockers)if(Math.abs(x-b[0])<b[2]/2+r&&Math.abs(z-b[1])<b[3]/2+r)return true;return false}
+function isleAddBlocker(x,z,w,d){isleBlockers.push([x,z,w,d])}
+function isleMesh(geo,mat,x,y,z,ry=0){const m=mk(geo,mat);m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.receiveShadow=true;S.add(m);return m}
+function isleTree(x,z,h,seedN){
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=hash(seedN,z)*PI*2;
+ const trunkH=h*(.45+hash(x,seedN)*.2);
+ const trunk=mk(new T.CylinderGeometry(.16,.26,trunkH,6),L(0x6b4a2f,{roughness:1}));trunk.position.y=trunkH/2;g.add(trunk);
+ const greens=[0x2e7d46,0x3c9450,0x277040,0x4aa35e];
+ const c1=greens[(hash(seedN,x)*4)|0],c2=greens[(hash(z,seedN)*4)|0];
+ const s1=mk(new T.SphereGeometry(h*.34,8,6),L(c1,{roughness:.95}));s1.position.y=trunkH+h*.30;s1.scale.y=.85;g.add(s1);
+ const s2=mk(new T.SphereGeometry(h*.24,8,6),L(c2,{roughness:.95}));s2.position.set(h*.16,trunkH+h*.52,0);s2.scale.y=.85;g.add(s2);
+ if(hash(seedN,9)>.72){const fl=mk(new T.SphereGeometry(h*.10,6,5),L(0xff8fb3,{roughness:.8,emissive:0x90354f,emissiveIntensity:.25}));fl.position.set(-h*.18,trunkH+h*.42,h*.1);g.add(fl)}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true}});S.add(g);return g;
+}
+function islePine(x,z,h,seedN){
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=hash(seedN,x)*PI*2;
+ const trunk=mk(new T.CylinderGeometry(.14,.22,h*.3,6),L(0x5d4630,{roughness:1}));trunk.position.y=h*.15;g.add(trunk);
+ for(let k=0;k<3;k++){const cone=mk(new T.ConeGeometry(h*(.30-k*.06),h*.42,8),L(k?0x2a6b40:0x35744a,{roughness:.95}));cone.position.y=h*(.38+k*.24);cone.castShadow=true;g.add(cone)}
+ S.add(g);return g;
+}
+function isleAnimal(x,z,kind,seedN){
+ // Animais simples e simpaticos p/ o parque do Vale (corpo+pescoço+cabeça+orelhas+pata)
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=hash(seedN,x+z)*PI*2;
+ const bodyC=kind==='deer'?0xb5854f:kind==='coala'?0x8d99a8:kind==='capivara'?0x8a6b4f:0xf2ead8;
+ const body=mk(new T.SphereGeometry(.85,8,6),L(bodyC,{roughness:.9}));body.position.y=.95;body.scale.set(1,.8,1.35);g.add(body);
+ const neck=mk(new T.CylinderGeometry(.16,.22,kind==='deer'?1.0:.6,6),L(bodyC,{roughness:.9}));neck.position.set(0,1.5,.85);if(kind==='deer')neck.rotation.x=-.5;g.add(neck);
+ const head=mk(new T.SphereGeometry(kind==='capivara'?.42:.34,7,6),L(bodyC,{roughness:.9}));head.position.set(0,kind==='deer'?2.15:1.8,1.12);g.add(head);
+ for(const sd of[-1,1]){const ear=mk(new T.SphereGeometry(.14,6,5),L(kind==='coala'?0xd8dee8:bodyC,{roughness:.9}));ear.position.set(sd*(kind==='coala'?.36:.2),kind==='deer'?2.4:2.0,1.05);g.add(ear);
+   const leg=mk(new T.CylinderGeometry(.07,.07,.8,5),L(0x6b5138,{roughness:.95}));leg.position.set(sd*.32,.4,.45);g.add(leg);
+   const leg2=mk(new T.CylinderGeometry(.07,.07,.8,5),L(0x6b5138,{roughness:.95}));leg2.position.set(sd*.32,.4,-.45);g.add(leg2)}
+ if(kind==='deer')for(const sd of[-1,1]){const ant=mk(new T.CylinderGeometry(.03,.05,.6,4),L(0xd9c9a3,{roughness:.9}));ant.position.set(sd*.18,2.62,1.05);ant.rotation.z=sd*-.5;g.add(ant)}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});S.add(g);return g;
+}
+function islePlayground(cx,cz,seedN){
+ isleAddBlocker(cx,cz,30,30);
+ const sandMat=L(0xd9c08a,{roughness:1});
+ const sand=mk(new T.CircleGeometry(15,20),sandMat);sand.rotation.x=-PI/2;sand.position.set(cx,.06,cz);sand.receiveShadow=true;S.add(sand);
+ const pole=(x,z,h,c)=>{const m2=mk(new T.CylinderGeometry(.12,.12,h,6),L(c,{roughness:.5,metalness:.3}));m2.position.set(x,h/2,z);m2.castShadow=true;S.add(m2);return m2};
+ // escorregador
+ pole(cx-8,cz-4,4.6,0xd64545);pole(cx-8,cz+2,4.6,0xd64545);
+ const slide=mk(new T.BoxGeometry(.9,.12,6.4),L(0xffb020,{roughness:.4,metalness:.15}));slide.position.set(cx-8,2.2,cz+5.6);slide.rotation.x=.62;slide.castShadow=true;S.add(slide);
+ const plat=mk(new T.BoxGeometry(2.4,.18,2.4),L(0x3f8fbf,{roughness:.6}));plat.position.set(cx-8,4.5,cz-.8);plat.castShadow=true;S.add(plat);
+ // balanços
+ const bar=mk(new T.CylinderGeometry(.1,.1,7,6),L(0x777777,{roughness:.4,metalness:.5}));bar.rotation.z=PI/2;bar.position.set(cx+6,3.4,cz-6);bar.castShadow=true;S.add(bar);
+ pole(cx+2.6,cz-6,3.4,0x888888);pole(cx+9.4,cz-6,3.4,0x888888);
+ for(const off of[-1.6,1.6]){const rope=mk(new T.CylinderGeometry(.03,.03,2.2,4),L(0x333333,{roughness:.8}));rope.position.set(cx+6+off,2.3,cz-6);S.add(rope);
+   const seat=mk(new T.BoxGeometry(.9,.08,.34),L(0xd64545,{roughness:.6}));seat.position.set(cx+6+off,1.15,cz-6);seat.castShadow=true;S.add(seat)}
+ // gangorra
+ const ful=mk(new T.CylinderGeometry(.18,.24,1.1,6),L(0x555555,{roughness:.6,metalness:.3}));ful.position.set(cx+7,.55,cz+5);S.add(ful);
+ const beam=mk(new T.BoxGeometry(5.4,.14,.34),L(0x2fc4b2,{roughness:.5}));beam.position.set(cx+7,1.25,cz+5);beam.rotation.z=.16;beam.castShadow=true;S.add(beam);
+ // gira-gira
+ pole(cx-2,cz+8,1.0,0x777777);const wheel=mk(new T.CylinderGeometry(1.7,1.7,.1,16),L(0xffc83d,{roughness:.5}));wheel.rotation.x=PI/2;wheel.position.set(cx-2,1.35,cz+8);wheel.castShadow=true;S.add(wheel);
+}
+function isleSpecial(isle,x,z,kind,seedN){
+ const cx=x,cz=z;
+ if(kind==='cinema'){
+   isleAddBlocker(cx,cz,38,30);
+   const shell=bx(34,13,26,cx,0,cz,0x3a2b4d,false,0x4a3670);registerKiStructure(cx,cz,36,28,0,14.5,'public',[shell]);
+   bx(36,1.2,28,cx,13,cz,0,false,0x241a38);
+   const scr=mk(new T.PlaneGeometry(26,9),L(0xf5f9ff,{roughness:.25,emissive:0xbfd9ff,emissiveIntensity:.55}));scr.position.set(cx-.0,7.6,cz-13.15);scr.rotation.y=PI;S.add(scr);
+   for(let rr=0;rr<3;rr++){const row=mk(new T.BoxGeometry(24,.7,1.8),L(0x7a2434,{roughness:.8}));row.position.set(cx,1.0+rr*.9,cz+3+rr*3.4);row.castShadow=true;S.add(row)}
+   const ticket=mk(new T.BoxGeometry(8,3.4,2.2),L(0xd9a13b,{roughness:.6}));ticket.position.set(cx-14,1.7,cz-15);ticket.castShadow=true;S.add(ticket);
+   sign(cx,12.2,cz-13.3,16,2.6,seedN,'CINEMA');
+ }else if(kind==='fastfood'){
+   isleAddBlocker(cx,cz,34,24);
+   const shell=bx(28,8,20,cx,0,cz,0xc94f38,false,0xd95f43);registerKiStructure(cx,cz,30,22,0,9.5,'shop',[shell]);
+   bx(30,1,22,cx,8,cz,0,false,0x8a3324);
+   canopy(cx,cz,13);
+   const drive=mk(new T.BoxGeometry(10,3.2,3),L(0xe8e2d4,{roughness:.7}));drive.position.set(cx+17,1.6,cz-6);drive.castShadow=true;S.add(drive);
+   for(const dx of[-10,0,10]){const umb=mk(new T.ConeGeometry(2.2,.8,8),L(0xffb020,{roughness:.7}));umb.position.set(cx+dx,3.1,cz+14);umb.castShadow=true;S.add(umb);
+     const tp=mk(new T.CylinderGeometry(.06,.06,3,5),L(0x888888,{roughness:.5,metalness:.4}));tp.position.set(cx+dx,1.5,cz+14);S.add(tp)}
+   sign(cx,7.6,cz-10.3,15,2.5,seedN,'FAST FOOD');
+ }else if(kind==='courts'){
+   isleAddBlocker(cx,cz,46,32);
+   const court=mk(new T.BoxGeometry(30,.18,16),L(0x2e7fb8,{roughness:.8}));court.position.set(cx,0.12,cz-4);court.receiveShadow=true;S.add(court);
+   const court2=mk(new T.BoxGeometry(30,.18,16),L(0xd97b2f,{roughness:.8}));court2.position.set(cx,0.12,cz+13);court2.receiveShadow=true;S.add(court2);
+   for(const sx of[-15.4,15.4])for(const sz of[-12,4,21]){const post=mk(new T.CylinderGeometry(.09,.09,3.4,6),L(0xe8e8e8,{roughness:.5,metalness:.3}));post.position.set(cx+sx,1.7,cz+sz);post.castShadow=true;S.add(post)}
+   const net=mk(new T.BoxGeometry(17,1.1,.06),L(0x222222,{roughness:.9,transparent:true,opacity:.55}));net.position.set(cx,1.5,cz-4);S.add(net);
+   const hoop=(hx,hz)=>{const pole2=mk(new T.CylinderGeometry(.14,.14,3.9,6),L(0x555555,{metalness:.4,roughness:.5}));pole2.position.set(hx,1.95,hz);pole2.castShadow=true;S.add(pole2);
+     const back=mk(new T.BoxGeometry(1.9,1.2,.08),L(0xf2f2f2,{roughness:.4}));back.position.set(hx,3.6,hz);back.castShadow=true;S.add(back);
+     const rim=mk(new T.TorusGeometry(.32,.05,6,12),L(0xff7a1a,{roughness:.4,metalness:.3}));rim.rotation.x=PI/2;rim.position.set(hx,3.2,hz);S.add(rim)};
+   hoop(cx-12,cz+13);hoop(cx+12,cz+13);
+   const ball=mk(new T.SphereGeometry(.5,10,8),L(0xff8c2e,{roughness:.6}));ball.position.set(cx+3,.62,cz+9);ball.castShadow=true;S.add(ball);
+ }else if(kind==='fountain'){
+   isleAddBlocker(cx,cz,30,30);
+   const basin=mk(new T.CylinderGeometry(11,12,1.1,20),L(0xcfd8dc,{roughness:.55}));basin.position.set(cx,.55,cz);basin.castShadow=true;S.add(basin);
+   const water=mk(new T.CylinderGeometry(10.4,10.4,.3,20),new T.MeshStandardMaterial({color:0x4fb3d9,roughness:.15,metalness:.1,transparent:true,opacity:.85}));water.position.set(cx,1.05,cz);S.add(water);
+   const col=mk(new T.CylinderGeometry(.5,.8,4.6,8),L(0xb0bec5,{roughness:.5}));col.position.set(cx,2.3,cz);col.castShadow=true;S.add(col);
+   const jets=mk(new T.ConeGeometry(2.6,3.4,10),new T.MeshStandardMaterial({color:0xbfeaff,roughness:.1,transparent:true,opacity:.55}));jets.position.set(cx,6.2,cz);S.add(jets);
+   for(let k=0;k<8;k++){const a=k/8*PI*2;const jx=cx+Math.cos(a)*6.5,jz=cz+Math.sin(a)*6.5;
+     const arc=mk(new T.CylinderGeometry(.09,.09,4.6,5),new T.MeshStandardMaterial({color:0xbfeaff,roughness:.1,transparent:true,opacity:.6}));
+     arc.position.set(jx,2.6,jz);arc.rotation.set(Math.sin(a)*.7,0,-Math.cos(a)*.7);S.add(arc)}
+   // bancos ao redor
+   for(const a of[0,PI/2,PI,PI*1.5]){const bench=mk(new T.BoxGeometry(4,.18,.9),L(0x7a5a3a,{roughness:.85}));bench.position.set(cx+Math.cos(a)*14,.7,cz+Math.sin(a)*14);bench.rotation.y=-a;bench.castShadow=true;S.add(bench)}
+ }else if(kind==='animals'){
+   isleAddBlocker(cx,cz,44,44);
+   const fenceMat=L(0x8a6b48,{roughness:.95});
+   for(let k=0;k<16;k++){const a=k/16*PI*2;const px=cx+Math.cos(a)*21,pz=cz+Math.sin(a)*21;
+     const post=mk(new T.CylinderGeometry(.09,.09,1.5,5),fenceMat);post.position.set(px,.75,pz);post.castShadow=true;S.add(post)}
+   const rail=mk(new T.TorusGeometry(21,.06,5,40),fenceMat);rail.rotation.x=PI/2;rail.position.set(cx,1.25,cz);S.add(rail);
+   const shelter=mk(new T.BoxGeometry(6,3,5),L(0xa67c52,{roughness:.9}));shelter.position.set(cx-12,1.5,cz-12);shelter.castShadow=true;S.add(shelter);
+   const roof=mk(new T.ConeGeometry(4.6,2.2,4),L(0x8a3b2e,{roughness:.9}));roof.position.set(cx-12,4.1,cz-12);roof.rotation.y=PI/4;roof.castShadow=true;S.add(roof);
+   const kinds=['deer','coala','capivara','lhama'];
+   for(let k=0;k<5;k++){const a=hash(seedN+k,k)*PI*2,rr=5+hash(k,seedN)*12;isleAnimal(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr,kinds[k%4],seedN+k)}
+   for(let k=0;k<6;k++)isleTree(cx-18+hash(seedN+k*3,k)*36,cz-18+hash(k,seedN+k)*36,6,seedN+k+30);
+ }else if(kind==='pond'){
+   const pond=mk(new T.CylinderGeometry(16,17,1.0,18),new T.MeshStandardMaterial({color:0x3f9db8,roughness:.18,transparent:true,opacity:.88}));pond.position.set(cx,.4,cz);S.add(pond);
+   const deck=mk(new T.CylinderGeometry(3,3.4,1.4,10),L(0x8a6b48,{roughness:.95}));deck.position.set(cx-8,.7,cz-6);deck.castShadow=true;S.add(deck);
+   for(let k=0;k<7;k++){const a=hash(seedN+k,k*2)*PI*2;isleTree(cx+Math.cos(a)*20,cz+Math.sin(a)*20,7+hash(k,seedN),seedN+k+50);
+     const bush=mk(new T.SphereGeometry(1.1,7,6),L(0x3f8f5a,{roughness:.95}));bush.position.set(cx+Math.cos(a+1)*19,.8,cz+Math.sin(a+1)*19);bush.castShadow=true;S.add(bush)}
+ }else if(kind==='mirante'){
+   isleAddBlocker(cx,cz,22,22);
+   const towerC=mk(new T.CylinderGeometry(2.2,3.2,16,8),L(0xd8cfc0,{roughness:.7}));towerC.position.set(cx,8,cz);towerC.castShadow=true;S.add(towerC);
+   const cab=mk(new T.CylinderGeometry(4.6,4.6,2.8,10),new T.MeshStandardMaterial({color:0x9fd4e8,roughness:.15,metalness:.2,transparent:true,opacity:.75}));cab.position.set(cx,17.2,cz);S.add(cab);
+   const roof2=mk(new T.ConeGeometry(5.6,2.4,10),L(0xc24a3a,{roughness:.8}));roof2.position.set(cx,19.8,cz);roof2.castShadow=true;S.add(roof2);
+ }else if(kind==='capela'){
+   isleAddBlocker(cx,cz,26,24);
+   const nave=bx(14,7,20,cx,0,cz,0xf0e6d4,false,0xf5edda);registerKiStructure(cx,cz,16,22,0,9,'public',[nave]);
+   const roof3=mk(new T.ConeGeometry(11,5,4),L(0x8a4a38,{roughness:.9}));roof3.position.set(cx,9.5,cz);roof3.rotation.y=PI/4;roof3.scale.set(1,1,1.45);roof3.castShadow=true;S.add(roof3);
+   const steeple=mk(new T.BoxGeometry(3.4,11,3.4),L(0xe8dcc4,{roughness:.8}));steeple.position.set(cx,5.5,cz-10);steeple.castShadow=true;S.add(steeple);
+   const spire=mk(new T.ConeGeometry(2.6,4.2,4),L(0x5b7d94,{roughness:.7}));spire.position.set(cx,13.1,cz-10);spire.rotation.y=PI/4;spire.castShadow=true;S.add(spire);
+   const winM=new T.MeshStandardMaterial({color:0xffd98a,emissive:0xffb84d,emissiveIntensity:.8,roughness:.4});
+   for(const sz of[-6,0,6]){const wnd=mk(new T.BoxGeometry(.3,4.4,1.8),winM);wnd.position.set(cx-7.1,3.6,cz+sz);S.add(wnd);
+     const wnd2=mk(new T.BoxGeometry(.3,4.4,1.8),winM);wnd2.position.set(cx+7.1,3.6,cz+sz);S.add(wnd2)}
+ }else if(kind==='hotel'){
+   isleAddBlocker(cx,cz,40,30);
+   const shell=bx(30,20,22,cx,0,cz,0xe8ddc8,false,0xefe3cc);registerKiStructure(cx,cz,32,24,0,21.5,'public',[shell]);
+   const pool=mk(new T.BoxGeometry(16,.5,8),new T.MeshStandardMaterial({color:0x4fb3d9,roughness:.15,transparent:true,opacity:.9}));pool.position.set(cx,0.3,cz+17);S.add(pool);
+   const canopyH=mk(new T.BoxGeometry(18,.4,6),L(0x2e7fb8,{roughness:.6}));canopyH.position.set(cx,4.4,cz-13.5);canopyH.castShadow=true;S.add(canopyH);
+   sign(cx,17,cz-11.2,14,2.4,seedN,'HOTEL');
+   for(const dx of[-12,0,12])islePine(cx+dx,cz+16,8,seedN+dx);
+ }
+}
+function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand){
+ const W=bounds.maxX-bounds.minX,D=bounds.maxZ-bounds.minZ,CX=(bounds.minX+bounds.maxX)/2,CZ=(bounds.minZ+bounds.maxZ)/2;
+ // plataforma da ilha (terra) + borda de areia + faixa verde
+ const base=mk(new T.BoxGeometry(W+70,1.6,D+70),L(0xd9c08a,{roughness:1}));base.position.set(CX,-.55,CZ);base.receiveShadow=true;S.add(base);
+ const ground=mk(new T.BoxGeometry(W+16,.7,D+16),L(isle==='vale'?0x4a7a52:0x5c6658,{roughness:1}));ground.position.set(CX,-.05,CZ);ground.receiveShadow=true;S.add(ground);
+ // malha de quarteiroes 80x80 (mesma escala da cidade principal)
+ const cols=Math.floor(W/PD),rows=Math.floor(D/PD);
+ const grassMat=L(0x3f7a48,{roughness:1}),pathMat=L(0xc9b183,{roughness:1});
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+   const bx0=bounds.minX+i*PD,bz0=bounds.minZ+j*PD,cx=bx0+50,cz=bz0+50;
+   const info=islandBlockAt(isle,i,j);
+   if(info.kind==='park'||info.kind==='special'){
+     // base do quarteirao
+     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?grassMat:pathMat);lawn.position.set(cx,.1,cz);lawn.receiveShadow=true;S.add(lawn);
+     if(info.kind==='park'){
+       isleAddBlocker(cx,cz,50,50);
+       const cross1=mk(new T.BoxGeometry(52,.2,5),pathMat);cross1.position.set(cx,.16,cz);cross1.receiveShadow=true;S.add(cross1);
+       const cross2=mk(new T.BoxGeometry(5,.2,52),pathMat);cross2.position.set(cx,.16,cz);cross2.receiveShadow=true;S.add(cross2);
+       const nT=isle==='vale'?14:8;
+       for(let q=0;q<nT;q++){const txp=cx-24+hash(q*11+i*7,j*13+q)*48,tzp=cz-24+hash(q*5+j*17,i*19+q)*48;
+         if(Math.abs(txp-cx)<4||Math.abs(tzp-cz)<4)continue;
+         if(hash(q,i*7+j)>.78)islePine(txp,tzp,7+hash(q,j)*4,seedSalt+q);else isleTree(txp,tzp,6.5+hash(q,i)*4.5,seedSalt+q)}
+       for(let q=0;q<5;q++){const bush=mk(new T.SphereGeometry(1.0+hash(q,i)*0.7,7,6),L(q%2?0x3f8f5a:0x57a86a,{roughness:.95}));bush.position.set(cx-22+hash(q*3,j)*44,.75,cz-22+hash(j,q*7)*44);bush.castShadow=true;S.add(bush)}
+       if(isle==='vale'&&hash(i,j)>.45)islePlayground(cx+14,cz+14,seedSalt+i*10+j);
+     }else{
+       isleSpecial(isle,cx,cz,info.special,seedSalt+i*17+j*5);
+       if(info.special==='playground')islePlayground(cx,cz,seedSalt+i*10+j);
+     }
+     continue;
+   }
+   // circulacao/calçada do quarteirao
+   const pave=mk(new T.BoxGeometry(58,.14,58),L(0x8d9296,{roughness:.95}));pave.position.set(cx,.08,cz);pave.receiveShadow=true;S.add(pave);
+   const seed=i*17+j*5+seedSalt;
+   if(info.kind==='tower'){
+     const h=info.h,tint=info.tint;
+     const baseS=bx(50,9,50,cx,0,cz,tint);const sh=bx(34,h,34,cx,9,cz,tint);const top=bx(22,16,22,cx,9+h,cz,tint);
+     registerKiStructure(cx,cz,50,50,0,9+h+42,'tower',[baseS,sh,top]);
+     isleAddBlocker(cx,cz,51,51);canopy(cx,cz,16);decorateBuilding(cx,cz,34,34,h,'tower',seed,9);
+   }else if(info.kind==='mid'){
+     const h=info.h,tint=info.tint;
+     const shell=bx(48,h,48,cx,0,cz,tint);const roof=bx(50,1.2,50,cx,h,cz,0,false,0x3a3640);
+     registerKiStructure(cx,cz,51,51,0,h+2.7,'mid',[shell,roof]);isleAddBlocker(cx,cz,49,49);canopy(cx,cz,14);
+     decorateBuilding(cx,cz,48,48,h,'mid',seed,null);
+   }else if(info.kind==='shop'){
+     for(const sd of[-1,1]){const h=info.h*(sd>0?1:.85),x=cx+sd*12.5;
+       const shell=bx(23,h,48,x,0,cz,info.tint);
+       registerKiStructure(x,cz,25,50,0,h+1.5,'shop',[shell]);isleAddBlocker(x,cz,24,49);
+       const awning=mk(CITY_CORE_BOX,L(pick([0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff])));awning.scale.set(23,.5,3.4);awning.position.set(x,4.2,cz-25.4);awning.castShadow=true;S.add(awning);
+       sign(x,5.9,cz-25.2,13,2,seed+sd,sd>0?'FAST FOOD':'LOJA');
+       decorateBuilding(x,cz,23,48,h,'shop',seed+sd,null)}
+   }else{ // casa
+     const tint=info.tint;
+     for(const sd of[-1,1]){const x=cx+sd*13;
+       const w=18+hash(seed+sd,1)*3,d=23+hash(seed+sd,2)*5,h=7.2+hash(seed+sd,3)*1.4;
+       const shell=bx(w,h,d,x,0,cz,tint);
+       registerKiStructure(x,cz,w+1.4,d+1.4,0,h+3,'house',[shell]);isleAddBlocker(x,cz,w+1,d+1);
+       const roofH=mk(new T.ConeGeometry(Math.max(w,d)*.62,h*.55,4),L(0x9a5a44,{roughness:.9}));roofH.position.set(x,h+h*.27,cz);roofH.rotation.y=PI/4;roofH.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofH.castShadow=true;S.add(roofH);
+       if(hash(seed+sd,8)>.55)isleTree(x-w/2-3.2,cz+hash(seed,4)*d*.6-d*.3,5.5,seed+sd)}
+   }
+   // arvores de calcada do quarteirao (nunca no asfalto)
+   for(const[lx,lz]of[[23,37],[23,63],[77,37],[77,63],[37,23],[63,23],[37,77],[63,77]])isleTree(bx0+lx,bz0+lz,6,seedSalt+lx+lz+i);
+ }
+ // ruas entre quarteiroes (malha, mesma linguagem da cidade principal)
+ const roadMat=L(0x3c4147,{roughness:.97}),lineMat=L(0xd8c98a,{roughness:.9});
+ for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;const r1=mk(new T.BoxGeometry(13,.1,D),roadMat);r1.position.set(x,.06,CZ);r1.receiveShadow=true;S.add(r1);
+   const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.09,CZ);S.add(ln)}
+ for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;const r2=mk(new T.BoxGeometry(W,.1,13),roadMat);r2.position.set(CX,.06,z);r2.receiveShadow=true;S.add(r2);
+   const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.09,z);S.add(ln2)}
+ // faixa costeira + letreiro do nome da cidade (visivel do mar)
+ const signBase=mk(new T.BoxGeometry(64,10,3),L(0x2b3a42,{roughness:.8}));signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
+ sign(CX,11,bounds.minZ-28,58,9,seedSalt,label);
+ // farol na ponta
+ const farol=mk(new T.CylinderGeometry(2.3,3.4,17,10),L(0xf2ead8,{roughness:.7}));farol.position.set(bounds.maxX-16,8.5,bounds.maxZ+14);farol.castShadow=true;S.add(farol);
+ const ftop=mk(new T.CylinderGeometry(2.7,2.7,2.6,10),L(coneColor,{roughness:.5,emissive:0xffd98a,emissiveIntensity:.7}));ftop.position.set(bounds.maxX-16,18.3,bounds.minZ+16);S.add(ftop);
+ const fcone=mk(new T.ConeGeometry(3.4,3,10),L(0xc24a3a,{roughness:.8}));fcone.position.set(bounds.maxX-16,21,bounds.minZ+16);fcone.castShadow=true;S.add(fcone);
+ return{cols,rows};
+}
+/* Corredor dos Anjos: leste, turistica (cinema, fast food, quadras, pracinha, hotel) */
+buildNewCityIsland('anjos',ANJOS_BOUNDS,7,.14,'CORREDOR DOS ANJOS',0xffb020,false);
+/* Vale Divino: sudoeste, natureza (mais parques, animais, lago, mirante, fonte, capela) */
+buildNewCityIsland('vale',VALE_BOUNDS,23,.38,'VALE DIVINO',0x7fe0c8,true);
+
 function onOceanBridge(x,z){for(const b of oceanBridges){const a=b.userData.oceanBridge,dx=a.x1-a.x0,dz=a.z1-a.z0,l2=dx*dx+dz*dz||1,t=clamp(((x-a.x0)*dx+(z-a.z0)*dz)/l2,0,1),d=Math.hypot(x-(a.x0+t*dx),z-(a.z0+t*dz));if(d<a.width/2+1.5)return true}return false}
-function swimmingAt(x,z){return !farmContains(x,z)&&oceanWaterAt(x,z)&&!onOceanBridge(x,z)}
+function swimmingAt(x,z){return !farmContains(x,z)&&!newCityContains(x,z)&&oceanWaterAt(x,z)&&!onOceanBridge(x,z)}
 function addCoastVessel(kind,x,z,heading=0){const g=new T.Group(),boat=kind==='ship'?{len:54,w:13,h:12}:kind==='jetski'?{len:3.2,w:1.05,h:1.2}:{len:8.2,w:2.8,h:3.3},hullMat=L(kind==='ship'?0x735045:kind==='jetski'?0xe35b31:0x28748a,{roughness:.48,metalness:.20,emissive:kind==='jetski'?0x562014:kind==='ship'?0x24140f:0x103441,emissiveIntensity:.28}),deckMat=L(kind==='jetski'?0xffc25b:kind==='ship'?0xe3e1d6:0xe0e4dc,{roughness:.56,metalness:.12}),hull=new T.Mesh(new T.CylinderGeometry(boat.w*.16,boat.w*.52,boat.len,10,1),hullMat);hull.rotation.x=PI/2;hull.position.y=.18;g.add(hull);const box=(px,py,pz,sx,sy,sz,mat)=>{const m=new T.Mesh(new T.BoxGeometry(sx,sy,sz),mat);m.position.set(px,py,pz);g.add(m);return m};
  if(kind==='ship'){box(0,1.10,-boat.len*.18,boat.w*.82,.62,boat.len*.56,deckMat);box(0,3.05,boat.len*.32,boat.w*.52,4.4,boat.len*.24,L(0xdfe5df,{roughness:.55}));for(let r=0;r<2;r++)for(let c=0;c<4;c++)box((c-1.5)*boat.w*.19,1.5+r*1.55,-boat.len*.13,boat.w*.17,1.3,boat.len*.21,L([0xb5543c,0x385f78,0xbca15f,0x536754][(r*4+c)%4],{roughness:.75}));box(0,5.3,boat.len*.34,.22,2,.22,pierRail)}else if(kind==='jetski'){box(0,.82,-.12,boat.w*.48,.45,boat.len*.50,deckMat);box(0,1.15,-.05,.65,.16,.8,L(0x242b30,{roughness:.62}));box(0,1.28,-.6,.72,.12,.12,pierRail)}else{box(0,1.12,-.12,boat.w*.82,.34,boat.len*.62,deckMat);box(0,2.02,boat.len*.18,boat.w*.46,1.45,boat.len*.30,L(0xe7e3d7,{roughness:.42,metalness:.12}));for(const side of[-1,1])box(side*boat.w*.20,2.16,boat.len*.18,.045,.82,boat.len*.23,L(0x91c7d1,{roughness:.24,metalness:.14}));box(0,2.92,-boat.len*.05,boat.w*.28,.10,.24,pierRail)}
  g.position.set(x,-.22,z);g.rotation.y=heading;g.scale.setScalar(kind==='jetski'?1.55:kind==='ship'?1.10:1.35);g.userData.oceanKeep=true;g.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});S.add(g);coastVessels.push({g,kind,phase:Math.random()*PI*2,speed:0,maxSpeed:kind==='jetski'?22:kind==='ship'?7.2:13,turnRate:kind==='jetski'?2.1:kind==='ship'?.55:1.25,accel:kind==='jetski'?9:kind==='ship'?2.4:5.2});return g}
@@ -3201,6 +3433,57 @@ function drawCityMap3D(ctx,to,size,pad,span,scale){
        polyIsShadow(cx+sd*13,cz,w,d,h);drawItem(cx+sd*13,cz,w,d,h,tint)}
    }
  }
+
+ // --- CIDADES-ILHA no oceano (mesma fonte de dados do 3D) ---
+ const drawIsleMap=(bounds,isle,salt,name,col)=>{
+   const[mx0,my0]=to(bounds.minX-30,bounds.minZ-30),[mx1,my1]=to(bounds.maxX+30,bounds.maxZ+30);
+   // areia + plataforma
+   ctx.fillStyle='#dec084';ctx.fillRect(mx0,my0,mx1-mx0,my1-my0);
+   ctx.fillStyle=isle==='vale'?'#3f6b4a':'#46524b';ctx.fillRect(mx0+24*scale,my0+24*scale,(mx1-mx0)-48*scale,(my1-my0)-48*scale);
+   const colsI=Math.floor((bounds.maxX-bounds.minX)/PD),rowsI=Math.floor((bounds.maxZ-bounds.minZ)/PD);
+   // ruas
+   ctx.strokeStyle='#454e55';ctx.lineWidth=Math.max(3,9*scale);ctx.lineCap='round';
+   for(let i=0;i<=colsI;i++){const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
+   for(let j=0;j<=rowsI;j++){const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
+   ctx.strokeStyle='rgba(255,224,130,.85)';ctx.lineWidth=Math.max(1,1.3*scale);ctx.setLineDash([6*scale,6*scale]);
+   for(let i=0;i<=colsI;i++){const q=to(bounds.minX+i*PD+10,bounds.minZ);ctx.beginPath();ctx.moveTo(q[0],my0+24*scale);ctx.lineTo(q[0],my1-24*scale);ctx.stroke()}
+   for(let j=0;j<=rowsI;j++){const q=to(bounds.minX,bounds.minZ+j*PD+10);ctx.beginPath();ctx.moveTo(mx0+24*scale,q[1]);ctx.lineTo(mx1-24*scale,q[1]);ctx.stroke()}
+   ctx.setLineDash([]);
+   // quarteiroes (predios 3D/agua/areas especiais nas mesmas formulas)
+   for(let i=0;i<colsI;i++)for(let j=0;j<rowsI;j++){
+     const bx0=bounds.minX+i*PD,bz0=bounds.minZ+j*PD,cx=bx0+50,cz=bz0+50,info=islandBlockAt(isle,i,j);
+     if(info.kind==='park'){
+       const[px,py]=to(bx0+15,bz0+15);ctx.fillStyle='#2c6b45';ctx.fillRect(px,py,50*scale,50*scale);
+       ctx.fillStyle='#357a50';const[gx,gy]=to(bx0+20,bz0+20);ctx.fillRect(gx,gy,40*scale,40*scale);
+       for(let q=0;q<8;q++){const txp=cx-22+hash(q*11+i*7,j*13+q)*44,tzp=cz-22+hash(q*5+j*17,i*19+q)*44;if(Math.abs(txp-cx)<5||Math.abs(tzp-cz)<5)continue;tree(txp,tzp,7+hash(q,i)*4,q%2)}
+     }else if(info.kind==='special'){
+       const sp=info.special;
+       const sc={cinema:'#4a3670',fastfood:'#d95f43',courts:'#2e7fb8',playground:'#c9b183',hotel:'#efe3cc',fountain:'#4fb3d9',animals:'#8a6b48',pond:'#3f9db8',mirante:'#d8cfc0',capela:'#f5edda'}[sp]||'#888888';
+       polyIsShadow(cx,cz,44,34,sp==='hotel'?20:sp==='cinema'?13:6);
+       box3(cx,cz,44,34,sp==='hotel'?20:sp==='cinema'?13:6,shade(sc,1.15),shade(sc,.6),shade(sc,.84));
+       if(sp==='fountain'){const[fx,fy]=isoX(cx,0,cz);ctx.fillStyle='#bfeaff';ctx.beginPath();ctx.ellipse(fx,fy,16*scale,7*scale,0,0,TAU2);ctx.fill()}
+       if(sp==='pond'){const[fx,fy]=isoX(cx,0,cz);ctx.fillStyle='#3f9db8';ctx.beginPath();ctx.ellipse(fx,fy,18*scale,9*scale,0,0,TAU2);ctx.fill()}
+       if(sp==='courts'){for(const off of[-12,12]){const[qx,qy]=to(cx-15,cz+off-8);ctx.fillStyle=off<0?'#2e7fb8':'#d97b2f';ctx.fillRect(qx,qy,30*scale,16*scale)}}
+       if(sp==='animals'){for(let q=0;q<4;q++)tree(cx-18+hash(q*3,i)*36,cz-18+hash(j,q*7)*36,6,q%2);
+         ctx.fillStyle='#3f6b4a';ctx.font='bold '+Math.max(7,9*scale)+'px system-ui';ctx.textAlign='center';ctx.fillText('ANIMAIS',...to(cx,cz))}
+       if(sp==='playground'){ctx.fillStyle='#ffd166';ctx.font='bold '+Math.max(7,9*scale)+'px system-ui';ctx.textAlign='center';ctx.fillText('BRINQUEDOS',...to(cx,cz))}
+     }else{
+       ctx.fillStyle=(i+j)%2?'#37444a':'#3d4b51';ctx.fillRect(...to(bx0+6,bz0+6),48*scale,48*scale);
+       const tintC=['#a8b5b2','#c8b8d8','#b8d8e8','#e8c8a8','#a8d8b8','#d8c8e8','#e8d8b8','#b8c8e8'][(hash(i*3+salt,j*7+salt)*8)|0];
+       if(info.kind==='tower'){polyIsShadow(cx,cz,50,50,9+info.h+16);drawItem(cx,cz,50,50,9,tintC);drawItem(cx,cz,34,34,9+info.h,tintC);drawItem(cx,cz,22,22,9+info.h+16,tintC)}
+       else if(info.kind==='mid'){polyIsShadow(cx,cz,48,48,info.h);drawItem(cx,cz,48,48,info.h,tintC)}
+       else if(info.kind==='shop'){for(const sd of[-1,1]){const h=info.h*(sd>0?1:.85),x=cx+sd*12.5;polyIsShadow(x,cz,23,48,h);drawItem(x,cz,23,48,h,tintC)}}
+       else{for(const sd of[-1,1]){const seed=i*73+j*19+(sd>0?7:3)+salt;const w=18+hash(seed,1)*3,d=23+hash(seed,2)*5,h=7.2+hash(seed,3)*1.4;polyIsShadow(cx+sd*13,cz,w,d,h);drawItem(cx+sd*13,cz,w,d,h,tintC)}}
+     }
+   }
+   // letreiro do nome
+   ctx.save();ctx.fillStyle='#fff3d6';ctx.font='900 '+Math.max(9,15*scale)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.lineWidth=3;ctx.strokeStyle='#22303a';const[nx,ny]=to((bounds.minX+bounds.maxX)/2,bounds.minZ-16);
+   ctx.strokeText(name,nx,ny);ctx.fillText(name,nx,ny);ctx.restore();
+   ctx.fillStyle=col;const [rx,ry]=to(bounds.minX+18,bounds.minZ+18);ctx.beginPath();ctx.arc(rx,ry,Math.max(3,6*scale),0,TAU2);ctx.fill();
+ };
+ drawIsleMap(ANJOS_BOUNDS,'anjos',7,'CORREDOR DOS ANJOS','#ffb020');
+ drawIsleMap(VALE_BOUNDS,'vale',23,'VALE DIVINO','#7fe0c8');
  // arvores de calcada nos quarteiroes nao-parque (posicoes reais do gerador)
  for(const[i,j,cx,cz]of quadras){for(const[lx,lz]of[[23,37],[23,63],[77,37],[77,63],[37,23],[63,23],[37,77],[63,77]]){tree(i*PD+lx,j*PD+lz,6.5,((i+j+lx)%2))}}
 }
@@ -3210,7 +3493,7 @@ function drawCityMap(){const c=$('cityMap'),ctx=c&&c.getContext('2d');if(!ctx)re
  {const[a,b]=to(ZOMBIE_ACCESS_START.x,ZOMBIE_ACCESS_START.z),[x,y]=to(ZOMBIE_CITY_ENTRY.x,ZOMBIE_CITY_ENTRY.z);ctx.save();ctx.strokeStyle='#ffbd59';ctx.lineWidth=Math.max(3,5*scale);ctx.setLineDash([8*scale,5*scale]);ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);for(const[qx,qy,ch]of[[a,b,'A'],[x,y,'Z']]){ctx.fillStyle=ch==='A'?'#ffbd59':'#ff624f';ctx.beginPath();ctx.arc(qx,qy,Math.max(9,13*scale),0,PI*2);ctx.fill();ctx.fillStyle='#201a17';ctx.font='900 '+Math.max(8,11*scale)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,qx,qy)}ctx.restore()}
   if(infectedBossAwake){const boss=cityZombies.find(z=>z.type==='boss'&&!z.dead);if(boss){const[bx,by]=to(boss.x,boss.z),[px,py]=to(st.x,st.z),distance=Math.round(Math.hypot(boss.x-st.x,boss.z-st.z));ctx.save();ctx.setLineDash([7,5]);ctx.strokeStyle='rgba(255,70,55,.78)';ctx.lineWidth=Math.max(2,3*scale);ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);drawBossPursuitPin(ctx,bx,by,scale,boss.heading,false);ctx.fillStyle='#fff0d2';ctx.font='900 '+Math.max(10,13*scale)+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#251513';ctx.strokeText('CHEFE · '+distance+' m',bx+Math.max(12,18*scale),by-Math.max(10,14*scale));ctx.fillText('CHEFE · '+distance+' m',bx+Math.max(12,18*scale),by-Math.max(10,14*scale));ctx.restore()}}
   if(recurringVillainActive&&!recurringVillain.dead){const[bx,by]=to(recurringVillain.x,recurringVillain.z),[px,py]=to(st.x,st.z),d=Math.round(Math.hypot(st.x-recurringVillain.x,st.z-recurringVillain.z));ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(160,82,255,.88)';ctx.lineWidth=Math.max(2,3*scale);ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);drawBossPursuitPin(ctx,bx,by,scale,recurringVillain.heading,false);ctx.fillStyle='#f1ddff';ctx.font='900 '+Math.max(10,13*scale)+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#201427';ctx.strokeText('INVASOR · '+d+' m',bx+Math.max(12,18*scale),by-Math.max(10,14*scale));ctx.fillText('INVASOR · '+d+' m',bx+Math.max(12,18*scale),by-Math.max(10,14*scale));ctx.restore()}
- const marks={market:['#ffd166','M'],clothes:['#82c7ff','R'],electronics:['#65e0e0','E'],mall:['#d6a5ff','S'],home:['#ffe070','★'],garage:['#f2a45d','G'],beach:['#66d5e4','B'],zombie:['#ff624f','Z'],zombieGate:['#ffbd59','A'],farm:['#8fb868','F'],farmGate:['#e4d67a','↥'],policeStation:['#6db8ff','D']};for(const e of INTERIOR_ENTRIES){if(e.mapHidden)continue;const[x,y]=to(e.x,e.z),[color,symbol]=marks[e.type]||['#fff','•'],r=Math.max(6,(e.type==='home'?12:9)*scale);ctx.save();ctx.shadowColor=color;ctx.shadowBlur=9*scale;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#132027';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#152128';ctx.font='900 '+Math.max(8,11*scale)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(symbol,x,y+.4);ctx.restore()}const[fgx,fgy]=to(FARM_GATE_ENTRY.x,FARM_GATE_ENTRY.z);ctx.save();ctx.fillStyle='#fff5bd';ctx.strokeStyle='#172016';ctx.lineWidth=3;ctx.font='900 '+Math.max(9,13*scale)+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.strokeText('ENTRADA',fgx+10,fgy-10);ctx.fillText('ENTRADA',fgx+10,fgy-10);ctx.restore();
+ const marks={market:['#ffd166','M'],clothes:['#82c7ff','R'],electronics:['#65e0e0','E'],mall:['#d6a5ff','S'],home:['#ffe070','★'],garage:['#f2a45d','G'],beach:['#66d5e4','B'],zombie:['#ff624f','Z'],zombieGate:['#ffbd59','A'],farm:['#8fb868','F'],farmGate:['#e4d67a','↥'],policeStation:['#6db8ff','D'],anjos:['#ffb020','A'],vale:['#7fe0c8','V'],cinema:['#d6a5ff','C'],fastfood:['#ff944d','F'],courts:['#65e0a0','Q'],valePark:['#8fe07f','P']};for(const e of INTERIOR_ENTRIES){if(e.mapHidden)continue;const[x,y]=to(e.x,e.z),[color,symbol]=marks[e.type]||['#fff','•'],r=Math.max(6,(e.type==='home'?12:9)*scale);ctx.save();ctx.shadowColor=color;ctx.shadowBlur=9*scale;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#132027';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#152128';ctx.font='900 '+Math.max(8,11*scale)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(symbol,x,y+.4);ctx.restore()}const[fgx,fgy]=to(FARM_GATE_ENTRY.x,FARM_GATE_ENTRY.z);ctx.save();ctx.fillStyle='#fff5bd';ctx.strokeStyle='#172016';ctx.lineWidth=3;ctx.font='900 '+Math.max(9,13*scale)+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.strokeText('ENTRADA',fgx+10,fgy-10);ctx.fillText('ENTRADA',fgx+10,fgy-10);ctx.restore();
  for(const r of responders){if(r.type!=='police'||r.destroyed)continue;const[rx,ry]=to(r.x,r.z);ctx.fillStyle=r.patrol?'#76c2ff':'#ff5364';ctx.strokeStyle='#172027';ctx.lineWidth=2;ctx.beginPath();ctx.arc(rx,ry,Math.max(4,6*scale),0,PI*2);ctx.fill();ctx.stroke()}if(missionMode==='story'&&activeStoryMission&&STORY_CHAPTERS[activeStoryMission.chapter]?.meetLia&&storyLia){const[lx,ly]=to(storyLia.x,storyLia.z);ctx.save();ctx.fillStyle='#65e5d8';ctx.strokeStyle='#102329';ctx.lineWidth=3;ctx.shadowColor='#54e8da';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(lx,ly,Math.max(9,13*scale),0,PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#102329';ctx.font='900 '+Math.max(9,12*scale)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('L',lx,ly);ctx.restore()}if(activeCityMission){const stop=activeCityMission.stops[activeCityMission.index],[mx,my]=to(stop.x,stop.z);ctx.save();ctx.shadowColor='#ffd269';ctx.shadowBlur=15;ctx.fillStyle='#ffc84b';ctx.strokeStyle='#fff5cf';ctx.lineWidth=3;ctx.beginPath();ctx.arc(mx,my,Math.max(9,13*scale),0,PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#282015';ctx.font='900 '+Math.max(9,12*scale)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!',mx,my);ctx.restore()}
  drawMissionRouteMap(ctx,to,false);
  if(destination){const[a,b]=to(st.x,st.z),[x,y]=to(destination.x,destination.z);ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle='#fff2b7';ctx.lineWidth=Math.max(2.5,4*scale);ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);ctx.shadowColor='#ffb84d';ctx.shadowBlur=16*scale;ctx.fillStyle='#ffb84d';ctx.beginPath();ctx.arc(x,y,Math.max(7,11*scale),0,PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff7d4';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
