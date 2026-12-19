@@ -4299,32 +4299,48 @@ function buildFigures(){
     for(let i=0;i<900;i++){x.fillRect(Math.random()*128,Math.random()*128,1+Math.random()*3,1+Math.random()*2)}
     const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx||2,ry||2);if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;return t;
   }
-  function mat(o){const m=new T.MeshStandardMaterial(o);return m}
+  function mat(o){return new T.MeshStandardMaterial(o)}
+  // volume humano solido: membros grossos, tronco largo, cabeca proporcional
   function limb(rt,rb,len,m,yo){
-    const g=new T.Group();const mesh=new T.Mesh(new T.CylinderGeometry(rt,rb,len,10),m);mesh.position.y=-len/2;mesh.castShadow=false;g.add(mesh);g.position.y=yo;return g;
+    const g=new T.Group();const mesh=new T.Mesh(new T.CylinderGeometry(rt,rb,len,14),m);mesh.position.y=-len/2;mesh.castShadow=false;g.add(mesh);g.position.y=yo;return g;
   }
   function rig(o){
     const root=new T.Group();root.scale.setScalar(o.hs||1);
-    const pelvis=new T.Mesh(new T.CylinderGeometry(o.hip*.52,o.hip*.44,.18,12),o.pants);pelvis.position.y=.94;root.add(pelvis);
-    const torso=new T.Group();torso.position.y=1.02;root.add(torso);
-    const chest=new T.Mesh(new T.CylinderGeometry(o.sh*.52,o.hip*.5,.54,14),o.shirt);chest.position.y=.27;torso.add(chest);
-    const coat=new T.Mesh(new T.CylinderGeometry(o.sh*.59,o.sh*.59+(o.flare||0),o.flare?1.15:.62,16,1,true),o.coat);
-    coat.material.side=T.DoubleSide;coat.position.y=o.flare?-.14:.26;torso.add(coat);
-    const neck=new T.Mesh(new T.CylinderGeometry(.068,.078,.11,10),o.skin);neck.position.y=.57;torso.add(neck);
-    const headP=new T.Group();headP.position.y=.74;torso.add(headP);
-    const head=new T.Mesh(new T.SphereGeometry(.125,16,12),o.skin);head.scale.set(.92,1.12,1.02);headP.add(head);
-    const nose=new T.Mesh(new T.ConeGeometry(.022,.055,8),o.skin);nose.rotation.x=Math.PI/2.3;nose.position.set(0,-.01,.125);headP.add(nose);
-    function leg(side){const L=limb(.088,.065,.44,o.pants,.90);L.position.x=side*o.hip*.27;const sh=limb(.063,.048,.42,o.boots,-.44);L.add(sh);root.add(L);return{L,sh}}
+    // pelve/bacia cheia
+    const pelvis=new T.Mesh(new T.SphereGeometry(.19,16,12),o.pants);pelvis.scale.set(1.05,.78,.82);pelvis.position.y=.96;root.add(pelvis);
+    const torso=new T.Group();torso.position.y=self0();root.add(torso);
+    function self0(){return 1.02}
+    // tronco: peito largo (esfera achatada) + barriga, jaqueta fechada por cima
+    const chest=new T.Mesh(new T.SphereGeometry(.24,18,14),o.shirt);chest.scale.set(1.18,1.25,.78);chest.position.y=.28;torso.add(chest);
+    const belly=new T.Mesh(new T.SphereGeometry(.20,16,12),o.shirt);belly.scale.set(1.05,1.05,.75);belly.position.y=.02;torso.add(belly);
+    // casaco solido aberto na frente (cilindro grosso ao redor do tronco, sem virar folha)
+    const coat=new T.Mesh(new T.CylinderGeometry(o.sh*.62,o.sh*.62+(o.flare||0),o.flare?1.12:.60,20,1,true),o.coat);
+    coat.material.side=T.DoubleSide;coat.position.y=o.flare?-.12:.27;coat.scale.set(1,1,.82);torso.add(coat);
+    // ombros: esferas nos articulacoes dos bracos
+    const neck=new T.Mesh(new T.CylinderGeometry(.075,.09,.12,12),o.skin);neck.position.y=.60;torso.add(neck);
+    const headP=new T.Group();headP.position.y=.76;torso.add(headP);
+    const head=new T.Mesh(new T.SphereGeometry(.135,20,16),o.skin);head.scale.set(.94,1.14,1.04);headP.add(head);
+    // mandibula/quexo
+    const jaw=new T.Mesh(new T.SphereGeometry(.105,16,12),o.skin);jaw.scale.set(.88,.72,.95);jaw.position.set(0,-.075,.018);headP.add(jaw);
+    const nose=new T.Mesh(new T.ConeGeometry(.024,.06,10),o.skin);nose.rotation.x=Math.PI/2.3;nose.position.set(0,-.005,.135);headP.add(nose);
+    function leg(side){
+      const L=limb(.105,.078,.46,o.pants,.92);L.position.x=side*o.hip*.30;
+      const sh=limb(.075,.055,.44,o.boots,-.46);L.add(sh);
+      const foot=new T.Mesh(new T.BoxGeometry(.11,.07,.26),o.boots);foot.position.set(0,-.44,.055);sh.add(foot);
+      const thigh=new T.Mesh(new T.SphereGeometry(.11,14,10),o.pants);thigh.scale.set(1,1.15,1);thigh.position.y=-.06;L.add(thigh);
+      root.add(L);return{L,sh};
+    }
     function arm(side){
-      const shG=new T.Group();shG.position.set(side*o.sh*.57,.49,0);
-      const up=limb(.064,.052,.29,o.coat,0);const el=new T.Group();el.position.y=-.29;
-      const fo=limb(.051,.042,.26,o.shirt,0);const hand=new T.Mesh(new T.BoxGeometry(.075,.09,.055),o.skin);hand.position.y=-.28;
+      const shG=new T.Group();shG.position.set(side*o.sh*.60,.50,0);
+      const delt=new T.Mesh(new T.SphereGeometry(.098,14,10),o.coat);shG.add(delt);
+      const up=limb(.078,.062,.30,o.coat,0);const el=new T.Group();el.position.y=-.30;
+      const fo=limb(.062,.048,.27,o.shirt,0);const hand=new T.Mesh(new T.BoxGeometry(.085,.10,.06),o.skin);hand.position.y=-.29;
       el.add(fo,hand);up.add(el);shG.add(up);torso.add(shG);return{sh:shG,el,hand};
     }
     const legL=leg(-1),legR=leg(1),armL=arm(-1),armR=arm(1);
     return{root,torso,headP,legL,legR,armL,armR};
   }
-  // LEON
+  // LEON (volume completo)
   const lSkin=mat({map:noiseTex('#ddb091','#b68263',2,2,.16),roughness:.65});
   const lJacket=mat({map:noiseTex('#3a2216','#5e3c28',3,3,.28),roughness:.5,metalness:.06});
   const lShirt=mat({color:0x1b1d22,roughness:.85});
@@ -4332,17 +4348,19 @@ function buildFigures(){
   const lBoots=mat({color:0x181412,roughness:.45});
   const lHair=mat({map:noiseTex('#d8b25e','#f3dc9a',2,4,.3),roughness:.6});
   const lMetal=mat({map:noiseTex('#3b4048','#8e98a6',2,2,.35),roughness:.3,metalness:.85});
-  const L=rig({skin:lSkin,shirt:lShirt,coat:lJacket,pants:lPants,boots:lBoots,hs:1,sh:.45,hip:.34,flare:.03});
-  const collar=new T.Mesh(new T.TorusGeometry(.135,.038,8,16),mat({color:0x5c422c,roughness:.95}));
-  collar.rotation.x=Math.PI/2;collar.position.y=.55;L.torso.add(collar);
-  const cap=new T.Mesh(new T.SphereGeometry(.136,16,12),lHair);cap.scale.set(.98,1.05,1.08);cap.position.set(0,.035,-.015);L.headP.add(cap);
-  for(let i=-3;i<=3;i++){const lock=new T.Mesh(new T.ConeGeometry(.038,.16,6),lHair);lock.position.set(i*.034,-.03,.105-Math.abs(i)*.01);lock.rotation.x=Math.PI-.22;lock.rotation.z=-i*.12;L.headP.add(lock)}
+  const L=rig({skin:lSkin,shirt:lShirt,coat:lJacket,pants:lPants,boots:lBoots,hs:1.02,sh:.46,hip:.35,flare:.03});
+  const collar=new T.Mesh(new T.TorusGeometry(.14,.042,10,20),mat({color:0x5c422c,roughness:.95}));
+  collar.rotation.x=Math.PI/2;collar.position.y=.57;L.torso.add(collar);
+  const cap=new T.Mesh(new T.SphereGeometry(.148,20,16),lHair);cap.scale.set(1,1.06,1.1);cap.position.set(0,.045,-.018);L.headP.add(cap);
+  for(let i=-3;i<=3;i++){const lock=new T.Mesh(new T.ConeGeometry(.042,.18,8),lHair);lock.position.set(i*.036,-.035,.115-Math.abs(i)*.01);lock.rotation.x=Math.PI-.22;lock.rotation.z=-i*.12;L.headP.add(lock)}
   const pistol=new T.Group();
-  const slide=new T.Mesh(new T.BoxGeometry(.038,.042,.21),lMetal);slide.position.set(0,.02,.07);
-  const grip=new T.Mesh(new T.BoxGeometry(.034,.1,.05),lJacket);grip.position.set(0,-.035,0);grip.rotation.x=.25;pistol.add(slide,grip);L.armR.hand.add(pistol);
-  const knife=new T.Mesh(new T.BoxGeometry(.016,.035,.16),lMetal);knife.position.set(-.23,.14,.04);knife.rotation.y=Math.PI/2;L.torso.add(knife);
+  const slide=new T.Mesh(new T.BoxGeometry(.042,.046,.23),lMetal);slide.position.set(0,.022,.075);
+  const grip=new T.Mesh(new T.BoxGeometry(.038,.11,.055),lJacket);grip.position.set(0,-.038,0);grip.rotation.x=.25;pistol.add(slide,grip);L.armR.hand.add(pistol);
+  const knife=new T.Mesh(new T.BoxGeometry(.018,.04,.18),lMetal);knife.position.set(-.24,.15,.045);knife.rotation.y=Math.PI/2;L.torso.add(knife);
+  // coldre na coxa direita
+  const holster=new T.Mesh(new T.BoxGeometry(.07,.16,.05),lJacket);holster.position.set(.20,-.18,.02);L.legR.L.add(holster);
   L.root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
-  // MERCANTE
+  // MERCANTE (mesmo volume) + capuz/mascara/luzes
   const mSkin=mat({color:0x3b2c25,roughness:.8});
   const mCoat=mat({map:noiseTex('#25221e','#463f35',3,3,.3),roughness:.88});
   const mShirt=mat({color:0x1b1714,roughness:.9});
@@ -4350,18 +4368,18 @@ function buildFigures(){
   const mBoots=mat({color:0x120f0d,roughness:.7});
   const mMask=mat({color:0x4b2119,roughness:.65});
   const mGold=mat({color:0xd9a13b,roughness:.35,metalness:.8});
-  const M=rig({skin:mSkin,shirt:mShirt,coat:mCoat,pants:mPants,boots:mBoots,hs:1.08,sh:.52,hip:.4,flare:.24});
-  const hood=new T.Mesh(new T.SphereGeometry(.165,16,12),mCoat);hood.scale.set(1.05,1.15,1.1);hood.position.set(0,.02,-.02);M.headP.add(hood);
-  const mask=new T.Mesh(new T.CylinderGeometry(.08,.11,.18,12),mMask);mask.position.set(0,-.015,.09);mask.rotation.x=.22;M.headP.add(mask);
+  const M=rig({skin:mSkin,shirt:mShirt,coat:mCoat,pants:mPants,boots:mBoots,hs:1.10,sh:.53,hip:.41,flare:.24});
+  const hood=new T.Mesh(new T.SphereGeometry(.178,18,14),mCoat);hood.scale.set(1.08,1.18,1.14);hood.position.set(0,.025,-.022);M.headP.add(hood);
+  const mask=new T.Mesh(new T.CylinderGeometry(.085,.115,.19,14),mMask);mask.position.set(0,-.02,.10);mask.rotation.x=.22;M.headP.add(mask);
   const eyeMat=new T.MeshBasicMaterial({color:0x45b6ff});
-  [-1,1].forEach(s=>{const e=new T.Mesh(new T.SphereGeometry(.014,8,8),eyeMat);e.position.set(s*.036,.025,.12);M.headP.add(e)});
+  [-1,1].forEach(sd=>{const e=new T.Mesh(new T.SphereGeometry(.015,8,8),eyeMat);e.position.set(sd*.038,.028,.13);M.headP.add(e)});
   const stock=new T.Group();
-  const sg=new T.Mesh(new T.CylinderGeometry(.024,.024,.58,8),lMetal);sg.rotation.z=.22;sg.position.set(-.12,.18,.24);
-  const rf=new T.Mesh(new T.CylinderGeometry(.018,.018,.66,8),mGold);rf.rotation.z=-.18;rf.position.set(.13,.16,.25);stock.add(sg,rf);M.torso.add(stock);
+  const sg=new T.Mesh(new T.CylinderGeometry(.026,.026,.62,10),lMetal);sg.rotation.z=.22;sg.position.set(-.13,.19,.26);
+  const rf=new T.Mesh(new T.CylinderGeometry(.02,.02,.70,10),mGold);rf.rotation.z=-.18;rf.position.set(.14,.17,.27);stock.add(sg,rf);M.torso.add(stock);
   const lamp=new T.Group();
-  const lampBody=new T.Mesh(new T.CylinderGeometry(.06,.075,.14,10),mGold);
-  const lampGlow=new T.Mesh(new T.SphereGeometry(.05,10,8),new T.MeshBasicMaterial({color:0xffb84d}));lampGlow.position.y=.02;
-  lamp.add(lampBody,lampGlow);lamp.position.set(.3,-.15,.15);M.torso.add(lamp);
+  const lampBody=new T.Mesh(new T.CylinderGeometry(.065,.08,.15,12),mGold);
+  const lampGlow=new T.Mesh(new T.SphereGeometry(.055,12,10),new T.MeshBasicMaterial({color:0xffb84d}));lampGlow.position.y=.02;
+  lamp.add(lampBody,lampGlow);lamp.position.set(.32,-.16,.16);M.torso.add(lamp);
   M.root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
   return{leon:L,merch:M};
 }
