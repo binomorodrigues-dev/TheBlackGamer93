@@ -1267,8 +1267,8 @@ function isleSpecial(isle,x,z,kind,seedN){
 function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand){
  const W=bounds.maxX-bounds.minX,D=bounds.maxZ-bounds.minZ,CX=(bounds.minX+bounds.maxX)/2,CZ=(bounds.minZ+bounds.maxZ)/2;
  // plataforma da ilha (terra) + borda de areia + faixa verde
- const base=mk(new T.BoxGeometry(W+70,1.6,D+70),L(0xd9c08a,{roughness:1}));base.position.set(CX,-1.15,CZ);base.receiveShadow=true;S.add(base);
- const ground=mk(new T.BoxGeometry(W+16,.7,D+16),L(isle==='vale'?0x4a7a52:0x5c6658,{roughness:1}));ground.position.set(CX,-.05,CZ);ground.receiveShadow=true;S.add(ground);
+ const base=mk(new T.BoxGeometry(W+70,1.6,D+70),L(0xd9c08a,{roughness:1}));base.position.set(CX,-1.66,CZ);base.receiveShadow=true;S.add(base);
+ const ground=mk(new T.BoxGeometry(W+16,.7,D+16),L(isle==='vale'?0x4a7a52:0x5c6658,{roughness:1}));ground.position.set(CX,-.31,CZ);ground.receiveShadow=true;S.add(ground);
  // malha de quarteiroes 80x80 (mesma escala da cidade principal)
  const cols=Math.floor(W/PD),rows=Math.floor(D/PD);
  const grassMat=L(0x3f7a48,{roughness:1}),pathMat=L(0xc9b183,{roughness:1});
@@ -1277,12 +1277,12 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
    const info=islandBlockAt(isle,i,j);
    if(info.kind==='park'||info.kind==='special'){
      // base do quarteirao
-     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?grassMat:pathMat);lawn.position.set(cx,.30,cz);lawn.receiveShadow=true;S.add(lawn);
-     if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),L(0x8d9296,{roughness:.97}));spv.position.set(cx,.31,cz);spv.receiveShadow=true;S.add(spv)}
+     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?grassMat:pathMat);lawn.position.set(cx,-.04,cz);lawn.receiveShadow=true;S.add(lawn);
+     if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),L(0x8d9296,{roughness:.97}));spv.position.set(cx,-.03,cz);spv.receiveShadow=true;S.add(spv)}
      if(info.kind==='park'){
        isleAddBlocker(cx,cz,50,50);
-       const cross1=mk(new T.BoxGeometry(52,.2,5),pathMat);cross1.position.set(cx,.33,cz);cross1.receiveShadow=true;S.add(cross1);
-       const cross2=mk(new T.BoxGeometry(5,.2,52),pathMat);cross2.position.set(cx,.33,cz);cross2.receiveShadow=true;S.add(cross2);
+       const cross1=mk(new T.BoxGeometry(52,.2,5),pathMat);cross1.position.set(cx,-.01,cz);cross1.receiveShadow=true;S.add(cross1);
+       const cross2=mk(new T.BoxGeometry(5,.2,52),pathMat);cross2.position.set(cx,-.01,cz);cross2.receiveShadow=true;S.add(cross2);
        const nT=isle==='vale'?14:8;
        for(let q=0;q<nT;q++){const txp=cx-24+hash(q*11+i*7,j*13+q)*48,tzp=cz-24+hash(q*5+j*17,i*19+q)*48;
          if(Math.abs(txp-cx)<4||Math.abs(tzp-cz)<4)continue;
@@ -1296,7 +1296,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
      continue;
    }
    // circulacao/calçada do quarteirao
-   const pave=mk(new T.BoxGeometry(58,.14,58),L(0x8d9296,{roughness:.95}));pave.position.set(cx,.03,cz);pave.receiveShadow=true;S.add(pave);
+   const pave=mk(new T.BoxGeometry(58,.14,58),L(0x8d9296,{roughness:.95}));pave.position.set(cx,-.07,cz);pave.receiveShadow=true;S.add(pave);
    const seed=i*17+j*5+seedSalt;
    if(info.kind==='tower'){
      const h=info.h,tint=info.tint;
@@ -1345,24 +1345,24 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
  const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
  for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
-   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(13,.12,D),dirtMat);d1.position.set(x,.43,CZ);d1.receiveShadow=true;S.add(d1);
-     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*6.2,.44,CZ);S.add(eg)}}
-   else{const r1=mk(new T.BoxGeometry(13,.1,D),roadMat);r1.position.set(x,.42,CZ);r1.receiveShadow=true;S.add(r1);
-     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),lineMat);eg.position.set(x+sd*6.2,.44,CZ);S.add(eg)}
-     const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.44,CZ);S.add(ln)}}
+   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(13,.12,D),dirtMat);d1.position.set(x,.05,CZ);d1.receiveShadow=true;S.add(d1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*6.2,.05,CZ);S.add(eg)}}
+   else{const r1=mk(new T.BoxGeometry(13,.1,D),roadMat);r1.position.set(x,.04,CZ);r1.receiveShadow=true;S.add(r1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),lineMat);eg.position.set(x+sd*6.2,.05,CZ);S.add(eg)}
+     const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.05,CZ);S.add(ln)}}
  for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;
-   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.12,13),dirtMat);d2.position.set(CX,.43,z);d2.receiveShadow=true;S.add(d2);
-     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.44,z+sd*6.2);S.add(eg)}}
-   else{const r2=mk(new T.BoxGeometry(W,.1,13),roadMat);r2.position.set(CX,.42,z);r2.receiveShadow=true;S.add(r2);
-     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),lineMat);eg.position.set(CX,.44,z+sd*6.2);S.add(eg)}
-     const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.44,z);S.add(ln2)}}
+   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.12,13),dirtMat);d2.position.set(CX,.05,z);d2.receiveShadow=true;S.add(d2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.05,z+sd*6.2);S.add(eg)}}
+   else{const r2=mk(new T.BoxGeometry(W,.1,13),roadMat);r2.position.set(CX,.04,z);r2.receiveShadow=true;S.add(r2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),lineMat);eg.position.set(CX,.05,z+sd*6.2);S.add(eg)}
+     const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.05,z);S.add(ln2)}}
  // arteriais: avenida central asfaltada (mais longa) + pavimentacao extra nas esquinas
  const artMat=L(0x2e3338,{roughness:.95});
- const artV=mk(new T.BoxGeometry(18,.13,D-40),artMat);artV.position.set(CX,.46,CZ);artV.receiveShadow=true;S.add(artV);
- const artH=mk(new T.BoxGeometry(W-40,.13,18),artMat);artH.position.set(CX,.46,CZ);artH.receiveShadow=true;S.add(artH);
- const act=mk(new T.CylinderGeometry(20,20,.14,24),L(0x9aa0a4,{roughness:.95}));act.position.set(CX,.46,CZ);act.receiveShadow=true;S.add(act);
+ const artV=mk(new T.BoxGeometry(18,.13,D-40),artMat);artV.position.set(CX,.06,CZ);artV.receiveShadow=true;S.add(artV);
+ const artH=mk(new T.BoxGeometry(W-40,.13,18),artMat);artH.position.set(CX,.06,CZ);artH.receiveShadow=true;S.add(artH);
+ const act=mk(new T.CylinderGeometry(20,20,.14,24),L(0x9aa0a4,{roughness:.95}));act.position.set(CX,.06,CZ);act.receiveShadow=true;S.add(act);
  for(let i=0;i<=cols;i+=2)for(let j=0;j<=rows;j+=2){const px=bounds.minX+i*PD+10,pz=bounds.minZ+j*PD+10;
-   const eq=mk(new T.BoxGeometry(17,.11,17),L(0x8d9296,{roughness:.98}));eq.position.set(px,.44,pz);eq.receiveShadow=true;S.add(eq)}
+   const eq=mk(new T.BoxGeometry(17,.11,17),L(0x8d9296,{roughness:.98}));eq.position.set(px,.05,pz);eq.receiveShadow=true;S.add(eq)}
  // faixa costeira + letreiro do nome da cidade (visivel do mar)
  const signBase=mk(new T.BoxGeometry(64,10,3),L(0x2b3a42,{roughness:.8}));signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
  sign(CX,11,bounds.minZ-28,58,9,seedSalt,label);
