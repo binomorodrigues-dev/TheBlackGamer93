@@ -1268,7 +1268,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const W=bounds.maxX-bounds.minX,D=bounds.maxZ-bounds.minZ,CX=(bounds.minX+bounds.maxX)/2,CZ=(bounds.minZ+bounds.maxZ)/2;
  // plataforma da ilha (terra) + borda de areia + faixa verde
  const base=mk(new T.BoxGeometry(W+70,1.6,D+70),L(0xd9c08a,{roughness:1}));base.position.set(CX,-.55,CZ);base.receiveShadow=true;S.add(base);
- const ground=mk(new T.BoxGeometry(W+16,.7,D+16),L(isle==='vale'?0x4a7a52:0x5c6658,{roughness:1}));ground.position.set(CX,-.05,CZ);ground.receiveShadow=true;S.add(ground);
+ const ground=mk(new T.BoxGeometry(W+16,.7,D+16),L(isle==='vale'?0x4a7a52:0x5c6658,{roughness:1}));ground.position.set(CX,-.42,CZ);ground.receiveShadow=true;S.add(ground);
  // malha de quarteiroes 80x80 (mesma escala da cidade principal)
  const cols=Math.floor(W/PD),rows=Math.floor(D/PD);
  const grassMat=L(0x3f7a48,{roughness:1}),pathMat=L(0xc9b183,{roughness:1});
