@@ -403,6 +403,23 @@ body.photo-mode #mapPanel{display:none!important}
  #pause button{max-width:100%}
 }
 </style>
+<style id="pause-layout-v2">
+/* Pause layout v2: centered single column; Abrir mapa + Conta go to the bottom */
+#pause .card{display:flex!important;flex-direction:column;width:min(100%,680px)!important;max-width:680px!important;margin-left:auto!important;margin-right:auto!important}
+#pause .pause-head{order:0;justify-content:center!important;text-align:center}
+#pause .pause-head>div{text-align:center}
+#pause #pauseNotice{order:1}
+#pause #dailyBonusCard{order:2}
+#pause #weatherCalendarCard{order:3}
+#pause .pause-sections{order:4;grid-template-columns:minmax(0,1fr)!important;width:100%}
+#pause .pause-section:first-child{grid-column:auto!important}
+#pause .pause-section:first-child .pause-grid{grid-template-columns:minmax(0,1fr)!important}
+#pause .pause-actions{order:5;justify-content:center!important;text-align:center}
+#pause #mapToggle{order:6!important;width:100%!important}
+#pause #gpn{order:7;text-align:center}
+#pause #economyPauseOpen{order:8!important;width:100%!important}
+#pause details{order:9}
+</style>
 </head>
 <body>
 <script>
