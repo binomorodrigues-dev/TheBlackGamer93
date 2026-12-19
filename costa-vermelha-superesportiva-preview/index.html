@@ -607,6 +607,11 @@ body.photo-mode #mapPanel{display:none!important}
 #pause .pause-bottom #mapToggle{top:8px!important}
 #pause .pause-bottom .pause-actions #pr{top:38px!important;right:10px!important;width:auto!important;max-width:150px!important;min-height:0!important;height:auto!important;padding:4px 10px!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap!important}
 </style>
+<style id="pause-back-visible-v9">
+/* v9: botao Voltar ao menu principal SEMPRE visivel abaixo do Abrir mapa (clone #prMain) */
+#pause .pause-bottom #prMain{position:absolute!important;top:38px!important;right:10px!important;width:auto!important;max-width:150px!important;min-height:0!important;height:auto!important;padding:4px 10px!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;margin:0!important;z-index:7!important;display:flex!important;align-items:center!important;gap:5px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:8px!important;background:rgba(255,255,255,.08)!important;color:#f6ead4!important;cursor:pointer!important;font-family:system-ui,sans-serif!important;font-weight:700!important}
+#pause .pause-bottom #prMain:active{transform:scale(.96)!important}
+</style>
 </head>
 <body>
 <script>
@@ -4067,6 +4072,17 @@ $('play').onclick=()=>{$('menu').style.display='none';if(!OCEAN_ONLY){const spaw
  back.addEventListener('click',()=>{panel.hidden=true;nav.hidden=false;const first=nav.querySelector('[data-menu-view="load"]');first&&first.focus({preventScroll:true})});
  const menuJobsButton=document.getElementById('mainMenuJobs');if(menuJobsButton)menuJobsButton.addEventListener('click',()=>{try{econOpen('jobs',false)}catch(_){}});
  settings.addEventListener('click',()=>{window.__mainMenuSettingsOpen=true;const pause=document.getElementById('pause');pause.style.display='flex';pause.setAttribute('aria-hidden','false');document.getElementById('pauseTitle').textContent='Configurações';pause.querySelector('.pause-kicker').textContent='Costa GTBr 3D · MENU PRINCIPAL';pause.querySelector('#pauseNotice strong').textContent='Ajustes antes de começar';pause.querySelector('#pauseNotice small').textContent='As opções e controles existentes na pausa também estão disponíveis aqui.';document.getElementById('pc').textContent='Voltar ao menu';document.getElementById('pr').hidden=true;requestAnimationFrame(()=>document.getElementById('pc').focus({preventScroll:true}));});
+})();
+</script>
+
+<script>
+/* Clone visivel do Voltar: o #pr original e escondido pelo JS quando a pausa abre pelas Configuracoes do menu principal */
+(function(){
+ var orig=document.getElementById('pr');if(!orig||document.getElementById('prMain'))return;
+ var b=document.createElement('button');b.type='button';b.id='prMain';b.className='alt';
+ b.innerHTML='<span aria-hidden="true">⌂</span><span>Voltar ao menu principal</span>';
+ orig.parentNode.appendChild(b);
+ b.addEventListener('click',function(){try{orig.click()}catch(e){}});
 })();
 </script>
 </body>
