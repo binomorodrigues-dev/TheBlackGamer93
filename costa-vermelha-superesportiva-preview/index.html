@@ -1340,7 +1340,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
    for(const[lx,lz]of[[23,37],[23,63],[77,37],[77,63],[37,23],[63,23],[37,77],[63,77]])isleTree(bx0+lx,bz0+lz,6,seedSalt+lx+lz+i);
  }
  // ruas entre quarteiroes (malha, mesma linguagem da cidade principal)
- const roadTexPair=surfaceCanvas('asphalt'),roadTex=roadTexPair.map.clone();roadTex.wrapS=roadTex.wrapT=T.RepeatWrapping;roadTex.repeat.set(6,6);roadTex.colorSpace=T.SRGBColorSpace;roadTex.anisotropy=8;roadTex.needsUpdate=true;const roadBump=roadTexPair.bump.clone();roadBump.wrapS=roadBump.wrapT=T.RepeatWrapping;roadBump.repeat.set(6,6);roadBump.anisotropy=8;roadBump.needsUpdate=true;const roadMat=L(0x3c4147,{roughness:.97,map:roadTex,bumpMap:roadBump,bumpScale:.12}),lineMat=L(0xd8c98a,{roughness:.9});
+ const roadMat=rm,lineMat=L(0xd8c98a,{roughness:.9});
  const dirtMat=L(0xa67c52,{roughness:1}),dirtEdge=L(0x7a5f3d,{roughness:1});
  const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
  const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
@@ -1357,18 +1357,19 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
      for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),lineMat);eg.position.set(CX,.06,z+sd*6.2);S.add(eg)}
      const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.09,z);S.add(ln2)}}
  // arteriais: avenida central asfaltada (mais longa) + pavimentacao extra nas esquinas
- const artMat=L(0x2e3338,{roughness:.95,map:roadTex,bumpMap:roadBump,bumpScale:.12});
+ const artMat=rm;
  const artV=mk(new T.BoxGeometry(18,.2,D-40),artMat);artV.position.set(CX,.04,CZ);artV.receiveShadow=true;S.add(artV);
  const artH=mk(new T.BoxGeometry(W-40,.2,18),artMat);artH.position.set(CX,.04,CZ);artH.receiveShadow=true;S.add(artH);
  const act=mk(new T.CylinderGeometry(20,20,.14,24),L(0x9aa0a4,{roughness:.95}));act.position.set(CX,.12,CZ);act.receiveShadow=true;S.add(act);
- const JUNC=[];
+ const laneArr=[],zebraArr=[],stopArr=[];
+ for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;if(!valeDirtX(i)){laneArr.push([x,.145,CZ+6,1,0,0]);laneArr.push([x,.145,CZ-6,1,0,0])}}
+ for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;if(!valeDirtZ(j)){laneArr.push([CX+6,.145,z,1,0,Math.PI/2]);laneArr.push([CX-6,.145,z,1,0,Math.PI/2])}}
  for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++){const px=bounds.minX+i*PD+10,pz=bounds.minZ+j*PD+10;
-   const isDirt=isle==='vale'&&valeDirtX(i)&&valeDirtZ(j);
-   const isArt=(px===CX||pz===CZ);
-   JUNC.push([px,isDirt?.14:isArt?.155:.135,pz,1,0,isDirt?1:isArt?2:0])}
- inst(new T.BoxGeometry(17,1,17),roadMat,JUNC.filter(a=>a[5]===0),false);
- inst(new T.BoxGeometry(17,1,17),dirtMat,JUNC.filter(a=>a[5]===1),false);
- inst(new T.BoxGeometry(17,1,17),artMat,JUNC.filter(a=>a[5]===2),false);
+   if(!valeDirtX(i))for(let sIdx=-3;sIdx<=3;sIdx++)zebraArr.push([px+sIdx*2.6,.155,pz+10.5,1,0,Math.PI/2]);
+   if(!valeDirtZ(j))for(let sIdx=-3;sIdx<=3;sIdx++)zebraArr.push([px+10.5,.155,pz+sIdx*2.6,1,0,0])}
+ inst(new T.BoxGeometry(9,.06,.5),lineMat,laneArr,false);
+ inst(new T.BoxGeometry(4,.06,.9),lineMat,zebraArr,false);
+ 
  
  // faixa costeira + letreiro do nome da cidade (visivel do mar)
  const signBase=mk(new T.BoxGeometry(64,10,3),L(0x2b3a42,{roughness:.8}));signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
