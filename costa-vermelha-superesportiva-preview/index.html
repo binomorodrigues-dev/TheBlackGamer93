@@ -502,6 +502,18 @@ body.photo-mode #mapPanel{display:none!important}
 #pause details{width:100%!important;box-sizing:border-box!important}
 #pause *{box-sizing:border-box!important}
 </style>
+<style id="pause-clean-v9">
+/* v9: pausa limpa - sem mapa/empregos por enquanto, Voltar bem pequeno, sliders mais largos */
+#pause .pause-bottom #mapToggle,#pause .pause-bottom #economyPauseOpen,#pause .pause-bottom #gpn{display:none!important}
+#pause .pause-bottom{gap:8px!important}
+#pause .pause-bottom .pause-actions{flex-direction:column!important;align-items:center!important;gap:8px!important;width:100%!important}
+#pause .pause-bottom .pause-actions #pc{width:100%!important;max-width:340px!important;min-height:46px!important}
+#pause .pause-bottom .pause-actions #pr{width:auto!important;max-width:170px!important;min-height:28px!important;height:28px!important;padding:3px 12px!important;font-size:11px!important;line-height:1.1!important}
+#pause .pause-grid .opt input[type=range]{width:58%!important}
+#pause .pause-section .pause-grid input[type=range]{width:58%!important}
+#pause .camera-distance-opt input[type=range],#pause .opt input[type=range]{max-width:260px!important}
+@media(max-width:600px){#pause .pause-grid .opt input[type=range]{width:62%!important}}
+</style>
 </head>
 <body>
 <script>
