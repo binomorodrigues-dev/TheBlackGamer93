@@ -435,6 +435,19 @@ body.photo-mode #mapPanel{display:none!important}
 #pause .pause-bottom #gpn{text-align:center}
 #pause details{order:10}
 </style>
+<style id="pause-fit-v4">
+/* Pause fit v4: everything framed inside the viewport, clean centered column, no sideways overflow */
+#pause{overflow:hidden!important;padding:10px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left))!important}
+#pause .card{width:min(100%,520px)!important;max-width:520px!important;height:auto!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:auto!important;padding:18px 16px!important;border-radius:20px!important}
+#pause .pause-sections,#pause .pause-grid,#pause .pause-section:first-child .pause-grid{grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+#pause .pause-head{justify-content:center!important;text-align:center}
+#pause .pause-head>div{text-align:center}
+#pause .pause-mark{display:none!important}
+#pause .pause-bottom{margin-top:14px!important;padding-top:14px!important}
+#pause .pause-bottom .pause-actions button,#pause .pause-bottom #mapToggle,#pause .pause-bottom #economyPauseOpen{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#pause .opt{min-width:0!important}
+#pause *{max-width:100%}
+</style>
 </head>
 <body>
 <script>
