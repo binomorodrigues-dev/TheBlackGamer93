@@ -529,6 +529,23 @@ body.photo-mode #mapPanel{display:none!important}
 #pause .pause-bottom{gap:6px!important;margin-top:10px!important;padding-top:10px!important}
 #pause .pause-bottom .pause-actions{gap:6px!important}
 </style>
+<style id="pause-fix-v12">
+/* v12: cartao em coluna flex (largura garantida), Voltar minusculo no canto sup. direito, Ver controles abaixo */
+#pause{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important;padding:12px!important;box-sizing:border-box!important}
+#pause .card{display:block!important;position:relative!important;width:100%!important;max-width:520px!important;flex:0 0 auto!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0 auto!important;padding:16px 14px!important;box-sizing:border-box!important}
+#pause .pause-mark{display:none!important}
+#pause .pause-head{padding-right:118px!important}
+#pause .pause-sections{display:block!important;width:100%!important}
+#pause .pause-section{margin:0 0 10px!important}
+#pause .pause-grid,#pause .pause-section:first-child .pause-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+#pause .opt{min-width:0!important}
+#pause .pause-bottom .pause-actions #pr{position:absolute!important;top:8px!important;right:10px!important;width:auto!important;max-width:96px!important;min-height:0!important;height:auto!important;padding:2px 8px!important;font-size:9px!important;line-height:1.25!important;white-space:nowrap!important;margin:0!important;z-index:6!important}
+#pause .card>details{position:absolute!important;top:34px!important;right:10px!important;width:220px!important;max-width:60%!important;margin:0!important;padding:5px 8px!important;font-size:11px!important;line-height:1.45!important;text-align:left!important;background:rgba(10,18,24,.78)!important;border:1px solid rgba(228,237,227,.16)!important;border-radius:10px!important;z-index:6!important}
+#pause .card>details summary{font-size:10px!important;text-align:right!important;cursor:pointer!important;padding:1px 0!important}
+#pause .pause-bottom{gap:6px!important;margin-top:10px!important;padding-top:10px!important}
+#pause .pause-bottom .pause-actions{gap:6px!important}
+#pause *{box-sizing:border-box!important}
+</style>
 </head>
 <body>
 <script>
