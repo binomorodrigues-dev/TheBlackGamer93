@@ -2185,7 +2185,8 @@ const ACHIEVEMENTS=[
  {id:'photo_goal',icon:'📸',name:'Fotógrafo da cidade',desc:'Complete o objetivo diário de 3 fotos.',reward:150},
  {id:'weather_goal',icon:'🌤️',name:'Caçador de clima',desc:'Complete o objetivo diário de 3 eventos climáticos.',reward:150},
  {id:'perfect_day',icon:'🏆',name:'Dia perfeito',desc:'Feche os 5 objetivos do dia (trabalhos, ondas, estruturas, fotos e clima) no mesmo dia.',reward:500},
- {id:'streak_3',icon:'🔥',name:'Em chamas',desc:'Feche 3 Dias Perfeitos seguidos.',reward:750}
+ {id:'streak_3',icon:'🔥',name:'Em chamas',desc:'Feche 3 Dias Perfeitos seguidos.',reward:750},
+ {id:'streak_7',icon:'👑',name:'Semana perfeita',desc:'Feche 7 Dias Perfeitos seguidos.',reward:2000}
 ];
 function achUnlock(id){
   try{
@@ -2231,6 +2232,7 @@ function achProgress(a){
     case 'weather_goal':return m((function(){try{return weatherGoalState().count||0}catch(_){return 0}})(),3);
     case 'perfect_day':return m([dailyGoalState().paid||dailyGoalState().count>=3,dailyWaveGoalState().paid||dailyWaveGoalState().count>=2,destructTodayCount()>=15,photoGoalState().paid||photoGoalState().count>=3,weatherGoalState().paid||weatherGoalState().count>=3].filter(Boolean).length,5);
     case 'streak_3':return m((function(){try{const c=perfectStreakState();return Math.max(c.best||0,c.streak||0)}catch(_){return 0}})(),3);
+    case 'streak_7':return m((function(){try{const c=perfectStreakState();return Math.max(c.best||0,c.streak||0)}catch(_){return 0}})(),7);
   }
   return 0;
 }
@@ -2245,7 +2247,7 @@ function achCheck(){
     if(typeof storyChapterIndex==='number'){if(storyChapterIndex>=5)achUnlock('story_5');if(storyChapterIndex>=26)achUnlock('story_26')}
     if(economy.xp>=850)achUnlock('xp_850');
     try{if((playerStats.breaths||0)>=25)achUnlock('breath_25');if((playerStats.pulses||0)>=10)achUnlock('pulse_10');if((playerStats.kaijuWaves||0)>=5)achUnlock('waves_5');if((playerStats.kaijuKills||0)>=5)achUnlock('kills_5');if((playerStats.alphaRoars||0)>=5)achUnlock('roar_5');if((playerStats.playSec||0)>=3600)achUnlock('play_1h')}catch(_){}
-    try{if((dailyGoalState().count||0)>=3)achUnlock('daily_goal');if((dailyWaveGoalState().count||0)>=2)achUnlock('wave_goal');if(destructTodayCount()>=15)achUnlock('destroy_goal');if((photoGoalState().count||0)>=3)achUnlock('photo_goal');if((weatherGoalState().count||0)>=3)achUnlock('weather_goal');if(perfectDayState().paid)achUnlock('perfect_day');try{if(Math.max((perfectStreakState().best||0),(perfectStreakState().streak||0))>=3)achUnlock('streak_3')}catch(_){}}catch(_){}
+    try{if((dailyGoalState().count||0)>=3)achUnlock('daily_goal');if((dailyWaveGoalState().count||0)>=2)achUnlock('wave_goal');if(destructTodayCount()>=15)achUnlock('destroy_goal');if((photoGoalState().count||0)>=3)achUnlock('photo_goal');if((weatherGoalState().count||0)>=3)achUnlock('weather_goal');if(perfectDayState().paid)achUnlock('perfect_day');try{if(Math.max((perfectStreakState().best||0),(perfectStreakState().streak||0))>=3)achUnlock('streak_3')}catch(_){};try{const bs=Math.max((perfectStreakState().best||0),(perfectStreakState().streak||0));if(bs>=7)achUnlock('streak_7')}catch(_){}}catch(_){}
   }catch(_){}
 }
 function dailyBonusClaimable(){
