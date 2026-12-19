@@ -2386,8 +2386,8 @@ function impactRecurringVillainProjectile(p,x,z){const radius=p.radius,ground=ki
 function updateRecurringVillainUnit(v,dt){if(!recurringVillainActive||v.dead)return;const dx=st.x-v.x,dz=st.z-v.z,d=Math.hypot(dx,dz);v.heading=Math.atan2(dx,dz);v.attackCooldown=Math.max(0,v.attackCooldown-dt);v.specialCooldown=Math.max(0,v.specialCooldown-dt);const wantsFlight=d>22;v.flightMix+=(Number(wantsFlight)-v.flightMix)*Math.min(1,dt*2.2);v.flightHeight=2.4*v.flightMix;const moving=d>1.65?1:0;v.moveBlend+=(moving-v.moveBlend)*Math.min(1,dt*(moving?3.5:4.5));if(moving)zombieTryMove(v,v.x+Math.sin(v.heading)*v.speed*(1+.45*v.flightMix)*v.moveBlend*dt,v.z+Math.cos(v.heading)*v.speed*(1+.45*v.flightMix)*v.moveBlend*dt);if(d<2.6&&v.attackCooldown<=0&&playerZombieHitCooldown<=0){v.attackCooldown=1.05;v.attackAnim=.42;v.attackSide=Math.random()<.5?-1:1;cityHealth=Math.max(35,cityHealth-7);playerZombieHitCooldown=.8;msg('Golpe do invasor · sua proteção impede derrota',.9);if(cityHealth<=38){repelRecurringVillain('O invasor foi repelido pela proteção de ki');return}}if(d<58&&v.specialCooldown<=0){const kind=['nova','laser','eraser'][v.attackPattern%3];v.attackPattern++;v.specialCooldown=kind==='nova'?9:kind==='laser'?5.2:6.8;if(kind==='laser'){launchRecurringVillainProjectile(v,'laser');const length=Math.min(64,d+2),beam=new T.Group(),mat=new T.MeshBasicMaterial({color:0xd850ff,transparent:true,opacity:.92,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}),core=new T.Mesh(new T.CylinderGeometry(.045,.045,1,7),mat),dir=new T.Vector3(dx,0,dz).normalize();beam.position.set(v.x+dir.x*length*.5,kiGroundY(v.x,v.z)+v.flightHeight+1.85,v.z+dir.z*length*.5);beam.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);core.scale.y=length;beam.add(core);S.add(beam);kiVisuals.push({mesh:beam,life:.24,max:.24,kind:'simple'});if(d<length&&playerZombieHitCooldown<=0){cityHealth=Math.max(35,cityHealth-6);playerZombieHitCooldown=.65;msg('Raio perfurante · proteção de ki ativa',.9);if(cityHealth<=38){repelRecurringVillain('O invasor foi repelido pela proteção de ki');return}}}else launchRecurringVillainProjectile(v,kind)}for(let i=recurringVillainProjectiles.length-1;i>=0;i--){const p=recurringVillainProjectiles[i];p.life-=dt;if(p.kind==='laser'){p.mesh.position.set(v.x+Math.sin(v.heading)*1.45,kiGroundY(v.x,v.z)+v.flightHeight+1.9,v.z+Math.cos(v.heading)*1.45);if(p.life<=0){S.remove(p.mesh);recurringVillainProjectiles.splice(i,1)}continue}const step=Math.min(p.speed*dt,Math.hypot(p.targetX-p.x,p.targetZ-p.z));p.x+=p.dx*step;p.z+=p.dz*step;p.y+=(kiGroundY(p.x,p.z)+p.targetHeight-p.y)*Math.min(1,dt*2);p.mesh.position.set(p.x,p.y+Math.sin(performance.now()*.018+p.phase)*.08,p.z);p.mesh.rotation.x+=dt*1.4;p.mesh.rotation.y+=dt*2;if(step>=Math.hypot(p.targetX-(p.x-p.dx*step),p.targetZ-(p.z-p.dz*step))-.002||p.life<=0){impactRecurringVillainProjectile(p,p.x,p.z);S.remove(p.mesh);recurringVillainProjectiles.splice(i,1)}}if(!recurringVillainActive)return;v.walkT+=dt*(.8+v.moveBlend*5);v.g.rotation.y+=wrap(v.heading-v.g.rotation.y)*Math.min(1,dt*5);v.g.position.set(v.x,v.flightHeight+Math.abs(Math.sin(v.walkT))*.035,v.z);v.g.handPose='fist';swing(v.g,v.walkT,.26+v.moveBlend*.42,v.moveBlend);if(v.g.body){v.g.body.rotation.x=-.08;v.g.body.rotation.z=Math.sin(v.walkT*.7)*.035}if(v.g.ar){v.g.ar.rotation.x=v.attackAnim>0?-.9*Math.sin((1-v.attackAnim/.42)*PI):-.18;if(v.g.al)v.g.al.rotation.x=v.attackAnim>0?-.72*Math.sin((1-v.attackAnim/.42)*PI):-.12}v.attackAnim=Math.max(0,v.attackAnim-dt);if(v.g.userData.villainTail)v.g.userData.villainTail.rotation.y=Math.sin(v.walkT*1.7)*.45;if(v.g.userData.villainAura){const pulse=1+Math.sin(performance.now()*.009)*.10;v.g.userData.villainAura.scale.set(.72*pulse,1.12*(2-pulse),.58*pulse)}applyFootTerrainPose(v.g,v.x,v.z,v.heading,v.moveBlend,v.walkT);if(v.g.skeleton)v.g.skeleton.update()}
 function registerKiZombieRespawn(z){if(!z)return;if(!z.bombRestore){z.bombRestore={x:z.x,z:z.z,hp:z.hp,dead:z.dead,mode:z.mode,heading:z.heading,think:z.think,attackCooldown:z.attackCooldown,shotCooldown:z.shotCooldown,position:z.g.position.clone(),rotationY:z.g.rotation.y,respawnAt:performance.now()+60000};spiritBombZombieRestores.add(z)}else z.bombRestore.respawnAt=performance.now()+60000}function damageKiZombie(z,damage){if(!z||z.dead)return false;const lethal=z.hp<=damage&&z.type!=='recurringVillain';if(lethal)registerKiZombieRespawn(z);const killed=damageZombie(z,damage);if(lethal)registerKiZombieRespawn(z);return killed}
 function damageZombie(z,damage){if(!z||z.dead)return false;z.hp=Math.max(0,z.hp-damage);z.hitReact=.34;z.hitSide=Math.random()<.5?-1:1;z.mode=z.hp<=0?'dead':'alert';if(z.hp<=0){z.dead=true;z.g.visible=false;cityZombieKills++;if(z.type==='recurringVillain'){repelRecurringVillain('Soberano da Ruína derrotado');return true}if(z.type==='boss'){completeInfectedBoss();msg('CHEFE DERROTADO · distrito restaurado',3)}return true}return false}
-function zombieTryMove(z,nx,nz){const b=ZOMBIE_TOWN_BOUNDS;if(z.type==='recurringVillain'||(z.type==='boss'||z.bossTemporary)&&infectedBossAwake){nx=clamp(nx,8,WS-8);nz=clamp(nz,8,WS-8);if(solid(nx,nz)||statHit(nx,nz,z.radius*.72)){z.heading+=PI*(.18+Math.random()*.32);z.think=.35;return false}z.x=nx;z.z=nz;return true}nx=clamp(nx,b.minX+8,b.maxX-8);nz=clamp(nz,b.minZ+8,b.maxZ-8);if(!zombieCityContains(nx,nz)||zombieCityBlocked(nx,nz,z.radius)){z.heading+=PI*(.38+Math.random()*.60);z.think=.35;z.mode='patrol';return false}z.x=nx;z.z=nz;return true}
-function updateZombieCity(dt){const inTown=zombieCityContains(st.x,st.z),nearCity=recurringVillainActive||infectedBossAwake||Math.hypot(st.x-zombieCityCenter.x,st.z-zombieCityCenter.z)<300||inTown;zombieHud.style.display=nearCity?'block':'none';const bossUnit=cityZombies.find(z=>z.type==='boss'),regularRemaining=cityZombies.some(z=>z.type!=='boss'&&z.type!=='recurringVillain'&&!z.bossTemporary&&!z.dead);if(!infectedBossAwake&&!regularRemaining&&bossUnit&&!bossUnit.dead){infectedBossAwake=true;syncInfectedBossButton();bossUnit.g.visible=true;bossUnit.aggro=1800;bossUnit.think=0;bossUnit.mode='alert';infectedContamClock=2;msg('Todos os infectados caíram · o CHEFE despertou e está vindo para a cidade!',4)}if(infectedBossAwake&&bossUnit&&!bossUnit.dead){infectedContamClock-=dt;if(infectedContamClock<=0){infectedContamClock=6;for(const n of npcs){if(infectedVictims.length>=12)break;if(n.isChild||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering'||n.bossContaminated)continue;if(Math.hypot(n.x-bossUnit.x,n.z-bossUnit.z)>8)continue;const originalMode=n.mode,originalVisible=n.g.visible,infected=createZombie('Infectado temporário','runner',2.35,34,110,.72,n.x,n.z,cityZombies.length);infected.bossTemporary=true;infected.aggro=110;n.bossContaminated=true;n.bossOriginalMode=originalMode;n.g.visible=false;infectedVictims.push({n,z:infected});npcFlee(n,n.x-1,n.z-1,1)}}if(recurringVillainActive&&!recurringVillain.bossContaminated&&Math.hypot(recurringVillain.x-bossUnit.x,recurringVillain.z-bossUnit.z)<9)zombifyRecurringVillain(recurringVillain);try{bossContaminateNearbyKaijus()}catch(_){}}let active=0,boss=null,villain=null;for(const z of cityZombies){if(z.type==='boss'&&!infectedBossAwake)continue;if(z.dead)continue;active++;if(z.type==='boss')boss=z;if(z.type==='recurringVillain')villain=z;if(z.type==='recurringVillain'){updateRecurringVillainUnit(z,dt);continue}const dx=st.x-z.x,dz=st.z-z.z,distSq=dx*dx+dz*dz;z.g.visible=distSq<ZOMBIE_RENDER_VIEW*ZOMBIE_RENDER_VIEW;if(distSq>=(z.type==='boss'&&infectedBossAwake?1800*1800:280*280))continue;const d=Math.sqrt(distSq);z.attackCooldown=Math.max(0,z.attackCooldown-dt);z.shotCooldown=Math.max(0,z.shotCooldown-dt);z.think-=dt;const __stunned=z.stunUntil&&performance.now()*.001<z.stunUntil;if(__stunned){z.mode='stunned';z.attackCooldown=Math.max(z.attackCooldown,.4);z.shotCooldown=Math.max(z.shotCooldown,.4)}const canHunt=!__stunned&&(inTown||(z.type==='boss'||z.bossTemporary)&&infectedBossAwake)&&d<z.aggro;
+function zombieTryMove(z,nx,nz){const b=ZOMBIE_TOWN_BOUNDS;if(z.evElite||z.type==='recurringVillain'||(z.type==='boss'||z.bossTemporary)&&infectedBossAwake){nx=clamp(nx,8,WS-8);nz=clamp(nz,8,WS-8);if(solid(nx,nz)||statHit(nx,nz,z.radius*.72)){z.heading+=PI*(.18+Math.random()*.32);z.think=.35;return false}z.x=nx;z.z=nz;return true}nx=clamp(nx,b.minX+8,b.maxX-8);nz=clamp(nz,b.minZ+8,b.maxZ-8);if(!zombieCityContains(nx,nz)||zombieCityBlocked(nx,nz,z.radius)){z.heading+=PI*(.38+Math.random()*.60);z.think=.35;z.mode='patrol';return false}z.x=nx;z.z=nz;return true}
+function updateZombieCity(dt){const inTown=zombieCityContains(st.x,st.z),nearCity=recurringVillainActive||infectedBossAwake||Math.hypot(st.x-zombieCityCenter.x,st.z-zombieCityCenter.z)<300||inTown;zombieHud.style.display=nearCity?'block':'none';const bossUnit=cityZombies.find(z=>z.type==='boss'),regularRemaining=cityZombies.some(z=>z.type!=='boss'&&z.type!=='recurringVillain'&&!z.bossTemporary&&!z.dead);if(!infectedBossAwake&&!regularRemaining&&bossUnit&&!bossUnit.dead){infectedBossAwake=true;syncInfectedBossButton();bossUnit.g.visible=true;bossUnit.aggro=1800;bossUnit.think=0;bossUnit.mode='alert';infectedContamClock=2;msg('Todos os infectados caíram · o CHEFE despertou e está vindo para a cidade!',4)}if(infectedBossAwake&&bossUnit&&!bossUnit.dead){infectedContamClock-=dt;if(infectedContamClock<=0){infectedContamClock=6;for(const n of npcs){if(infectedVictims.length>=12)break;if(n.isChild||n.mode==='dead'||n.mode==='fallen'||n.mode==='recovering'||n.bossContaminated)continue;if(Math.hypot(n.x-bossUnit.x,n.z-bossUnit.z)>8)continue;const originalMode=n.mode,originalVisible=n.g.visible,infected=createZombie('Infectado temporário','runner',2.35,34,110,.72,n.x,n.z,cityZombies.length);infected.bossTemporary=true;infected.aggro=110;n.bossContaminated=true;n.bossOriginalMode=originalMode;n.g.visible=false;infectedVictims.push({n,z:infected});npcFlee(n,n.x-1,n.z-1,1)}}if(recurringVillainActive&&!recurringVillain.bossContaminated&&Math.hypot(recurringVillain.x-bossUnit.x,recurringVillain.z-bossUnit.z)<9)zombifyRecurringVillain(recurringVillain);try{bossContaminateNearbyKaijus()}catch(_){}}let active=0,boss=null,villain=null;for(const z of cityZombies){if(z.type==='boss'&&!infectedBossAwake)continue;if(z.dead)continue;active++;if(z.type==='boss')boss=z;if(z.type==='recurringVillain')villain=z;if(z.type==='recurringVillain'){updateRecurringVillainUnit(z,dt);continue}const dx=st.x-z.x,dz=st.z-z.z,distSq=dx*dx+dz*dz;z.g.visible=distSq<ZOMBIE_RENDER_VIEW*ZOMBIE_RENDER_VIEW;if(distSq>=((z.type==='boss'&&infectedBossAwake)||z.evElite?1800*1800:280*280))continue;const d=Math.sqrt(distSq);z.attackCooldown=Math.max(0,z.attackCooldown-dt);z.shotCooldown=Math.max(0,z.shotCooldown-dt);z.think-=dt;const __stunned=z.stunUntil&&performance.now()*.001<z.stunUntil;if(__stunned){z.mode='stunned';z.attackCooldown=Math.max(z.attackCooldown,.4);z.shotCooldown=Math.max(z.shotCooldown,.4)}const canHunt=!__stunned&&(inTown||z.evElite||(z.type==='boss'||z.bossTemporary)&&infectedBossAwake)&&d<z.aggro;
  if(z.type==='armed'&&canHunt&&d<31&&d>5&&z.shotCooldown<=0&&playerZombieHitCooldown<=0){z.shotCooldown=2.4+Math.random()*.8;if(z.weapon&&z.weapon.userData.flash){z.weapon.userData.flash.visible=true;setTimeout(()=>{if(z.weapon&&z.weapon.userData&&z.weapon.userData.flash)z.weapon.userData.flash.visible=false},110)}cityHealth=Math.max(0,cityHealth-12);playerZombieHitCooldown=1.05;msg('Disparo recebido · ZUMBI ARMADO',.9)}
  if(canHunt&&z.attackCooldown<=0&&d<2.15&&playerZombieHitCooldown<=0){const damage=z.type==='boss'?24:z.type==='aggressive'?17:z.type==='runner'?13:z.type==='armed'?10:8;cityHealth=Math.max(0,cityHealth-damage);z.attackCooldown=z.type==='boss'?1.2:1.35;z.attackAnim=.48;z.attackSide=(Math.random()<.5?-1:1);playerZombieHitCooldown=1.0;msg(z.type==='boss'?'O CHEFE acertou você!':'Um '+z.label.toLowerCase()+' atacou!',.85)}
  if(canHunt){z.mode='chase';z.heading=Math.atan2(dx,dz);const wantsFlight=z.type==='boss'&&d>7;z.flightMix+=(Number(wantsFlight)-z.flightMix)*Math.min(1,dt*(wantsFlight?1.35:2.7));z.flightHeight=3.0*z.flightMix;const wantsMove=d>1.45?1:0;z.moveBlend+=(wantsMove-z.moveBlend)*Math.min(1,dt*(wantsMove>z.moveBlend?2.8:4.2));const combatSpeed=z.speed*(1+1.25*z.flightMix);if(wantsMove)zombieTryMove(z,z.x+Math.sin(z.heading)*combatSpeed*z.moveBlend*dt,z.z+Math.cos(z.heading)*combatSpeed*z.moveBlend*dt)}else{z.flightMix+=(0-z.flightMix)*Math.min(1,dt*2.7);z.flightHeight=3.0*z.flightMix;if(z.mode==='chase'||z.mode==='alert')z.mode='patrol';if(z.think<=0){z.think=1.1+Math.random()*2.5;z.heading+=((Math.random()-.5)*1.9);if(Math.random()<.23)z.mode='idle';else z.mode='patrol'}const wantsMove=z.mode==='patrol'?.34:0;z.moveBlend+=(wantsMove-z.moveBlend)*Math.min(1,dt*(wantsMove>z.moveBlend?2.8:4.2));if(wantsMove)zombieTryMove(z,z.x+Math.sin(z.heading)*z.speed*z.moveBlend*dt,z.z+Math.cos(z.heading)*z.speed*z.moveBlend*dt)}
@@ -4370,6 +4370,14 @@ function spawnFigure(fig,x,z,faceYaw){
 }
 function hideFigure(fig){try{if(fig&&fig.root)fig.root.visible=false}catch(e){}}
 function heroPos(){const p=playerPos();return{x:(p&&isFinite(p.x))?p.x:1280,z:(p&&isFinite(p.z))?p.z:1280}}
+function homeSpot(){
+  try{
+    if(typeof HOME_GARAGE!=='undefined'&&HOME_GARAGE&&isFinite(HOME_GARAGE.approach.x))return{x:HOME_GARAGE.approach.x,z:HOME_GARAGE.front-6};
+    if(typeof HOME_X!=='undefined')return{x:HOME_X+40,z:HOME_Z-5};
+  }catch(e){}
+  try{if(typeof findClearWalkSpawn==='function'){const sp=findClearWalkSpawn();if(sp)return sp}}catch(e){}
+  return{x:640,z:640};
+}
 function findSpot(cx,cz,rad){
   const b=(typeof ZOMBIE_TOWN_BOUNDS!=='undefined')?ZOMBIE_TOWN_BOUNDS:{minX:320,maxX:1000,minZ:1566,maxZ:1986};
   for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,r=rad+(Math.random()*8);
@@ -4380,20 +4388,24 @@ function findSpot(cx,cz,rad){
   return{x:clampN(cx+rad,b.minX+10,b.maxX-10),z:cz};
 }
 function ensureEventZombies(){
-  // marca 300 zumbis vivos do distrito como do evento (sem respawn enquanto durar)
+  // 300 infectados do evento surgem NA CIDADE, ao redor da casa, e cacam a pe
   try{
-    const list=W.cityZombies||(typeof cityZombies!=='undefined'?cityZombies:null);
+    const list=(typeof cityZombies!=='undefined')?cityZombies:null;
     if(!list)return 0;
+    const home=homeSpot();
+    evIds.clear();
     let n=0;
     for(const z of list){
       if(!z||z.type==='boss'||z.type==='recurringVillain')continue;
-      if(z.dead)continue;
-      z.evElite=true;evIds.add(z);n++;
       if(n>=300)break;
+      const spot=findSpot(home.x,home.z,26+((n*37)%120));
+      z.x=spot.x;z.z=spot.z;z.evElite=true;z.dead=false;z.hp=z.maxHp;z.mode='alert';z.aggro=1800;z.think=0;z.attackCooldown=.8;
+      if(z.g){z.g.visible=true;z.g.position.set(z.x,0,z.z);z.g.rotation.y=Math.atan2(home.x-z.x,home.z-z.z)}
+      z.heading=Math.atan2(home.x-z.x,home.z-z.z);
+      evIds.add(z);n++;
     }
-    // se faltar (muitos mortos), revive ate 300 do distrito nao-chefe
-    if(n<300){for(const z of list){if(!z||z.type==='boss'||z.type==='recurringVillain')continue;if(z.evElite)continue;
-      z.evElite=true;z.dead=false;z.hp=z.maxHp;z.mode='alert';if(z.g){z.g.visible=true}evIds.add(z);n++;if(n>=300)break}}
+    // chefe zumbi desperto junto, na cidade
+    try{if(typeof spawnInfectedBoss==='function')spawnInfectedBoss()}catch(e){}
     return n;
   }catch(e){return 0}
 }
@@ -4407,14 +4419,20 @@ function startEliteEvent(){
   if(evActive)return;
   evActive=true;evPhase=1;evClock=0;evIds.clear();
   const figs=buildFigures();
+  const home=homeSpot();
+  // o evento acontece na cidade, perto da casa do personagem
+  try{
+    if(typeof st!=='undefined'&&st){st.x=home.x;st.z=home.z;st.inCar=false;st.inBoat=false;
+      try{if(typeof pl!=='undefined'&&pl){pl.position.set(st.x,terrainBaseY(st.x,st.z),st.z);if(pl.parent&&typeof S!=='undefined'&&pl.parent!==S){pl.parent.remove(pl);S.add(pl)}}}catch(e){}
+    }
+  }catch(e){}
   if(figs){leon=figs.leon;merch=figs.merch;
-    const p=heroPos();
-    const lp=findSpot(p.x,p.z,4), mp=findSpot(p.x,p.z,7);
-    spawnFigure(leon,lp.x,lp.z,Math.atan2(p.x-lp.x,p.z-lp.z));
-    spawnFigure(merch,mp.x,mp.z,Math.atan2(p.x-mp.x,p.z-mp.z));
+    const lp=findSpot(home.x,home.z,4), mp=findSpot(home.x,home.z,7);
+    spawnFigure(leon,lp.x,lp.z,Math.atan2(home.x-lp.x,home.z-lp.z));
+    spawnFigure(merch,mp.x,mp.z,Math.atan2(home.x-mp.x,home.z-mp.z));
     leon.x=lp.x;leon.z=lp.z;merch.x=mp.x;merch.z=mp.z;
   }
-  try{hideFigure(leon)}catch(e){}
+  try{hideFigure(leon);hideFigure(merch)}catch(e){}
   try{showHud()}catch(e){}
   msgSafe('🎯 ATIRADOR DE ELITE · O Mercante tem 1 minuto… prepare-se!');
   logEv('start elite event');
