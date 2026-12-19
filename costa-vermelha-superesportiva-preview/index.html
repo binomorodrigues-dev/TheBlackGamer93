@@ -688,12 +688,11 @@ body.photo-mode #mapPanel{display:none!important}
 #cgtbrCreatorSplash.is-leaving{opacity:0;pointer-events:none}
 #cgtbrCreatorSplash img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 @media(prefers-reduced-motion:reduce){#cgtbrCreatorSplash{transition:none}}
-</style><style id="actions-row-bottom-small-v26">
-/* Barra de acoes em UMA fileira horizontal pequena, bem embaixo, junto do analogico */
+</style><style id="actions-row-scroll-v27">
+/* Fileira de acoes rolavel pro lado: arrastar desliza; toque rapido continua acionando o botao */
 @media(max-width:760px),(pointer:coarse){
- #touch>#touchActions{position:fixed!important;left:max(168px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(18px,env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;max-width:calc(100vw - 176px)!important;height:30px!important;max-height:30px!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;align-items:center!important;padding:1px!important}
- #touch>#touchActions>.b{flex:0 0 auto!important;width:auto!important;min-width:36px!important;height:24px!important;min-height:24px!important;font-size:8px!important;padding:0 4px!important}
- #stick{bottom:max(22px,env(safe-area-inset-bottom))!important}
+ #touch>#touchActions{touch-action:pan-x!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}
+ #touch>#touchActions>.b{touch-action:pan-x!important}
 }
 </style>
 
@@ -4205,6 +4204,15 @@ $('play').onclick=()=>{$('menu').style.display='none';if(!OCEAN_ONLY){const spaw
  };
  b.addEventListener('click',backGo);
  var ba=document.getElementById('prBackArrow');if(ba)ba.addEventListener('click',backGo);
+})();
+</script>
+
+<script id="actions-row-drag">
+/* Arrastar a fileira de acoes desliza pro lado (so apos mover alguns px; toque continua normal) */
+(()=>{const bar=document.getElementById('touchActions');if(!bar)return;let sx=0,ss=0,drag=false;
+bar.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;ss=bar.scrollLeft;drag=false},{passive:true});
+bar.addEventListener('touchmove',e=>{const t=e.touches[0];const dx=sx-t.clientX,dy=Math.abs(t.clientY-(e.touches[0].clientY||0));if(!drag&&Math.abs(dx)>7){drag=true}if(drag){e.preventDefault();bar.scrollLeft=ss+dx}},{passive:false});
+bar.addEventListener('touchend',()=>{drag=false},{passive:true});
 })();
 </script>
 </body>
