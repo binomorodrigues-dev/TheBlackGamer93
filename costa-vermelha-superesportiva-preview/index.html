@@ -547,9 +547,9 @@ function sky(px,pz){
   stars.position.copy(cam.position);stars.material.opacity=nightF*(.78+.22*Math.sin(performance.now()*.0017));sunHalo.position.copy(sunD.position);moonHalo.position.copy(moonD.position);sunHalo.material.opacity=(1-nightF)*.28;moonHalo.material.opacity=nightF*.24;
   if(!window.__skyCl)window.__skyCl=new T.Color();const cl=window.__skyCl.copy(skyM.uniforms.hor.value).lerp(C2.set(0xffffff),.5);
   for(const c of clouds){c.material.color.copy(cl);c.position.x+=.4/60;if(c.position.x>WS+200)c.position.x=-200}
-  lampRefresh-=1/60;if(lampRefresh<=0){lampRefresh=.20;const near=LP.map(a=>({a,d:(a[0]-px)**2+(a[2]-pz)**2})).filter(o=>o.d<44*44).sort((a,b)=>a.d-b.d).slice(0,localLampLights.length);for(let i=0;i<localLampLights.length;i++){const l=localLampLights[i],o=near[i];l.intensity=o?nightF*.62*(1-o.d/(48*48)):0;if(o)l.position.set(o.a[0],6.7,o.a[2])}}
+  lampRefresh-=1/60;if(lampRefresh<=0){lampRefresh=.20;const near=LP.map(a=>({a,d:(a[0]-px)**2+(a[2]-pz)**2})).filter(o=>o.d<44*44).sort((a,b)=>a.d-b.d).slice(0,localLampLights.length);for(let i=0;i<localLampLights.length;i++){const l=localLampLights[i],o=near[i];l.intensity=o?nightF*7.5*(1-o.d/(48*48)):0;if(o)l.position.set(o.a[0],6.7,o.a[2])}}
   NIGHT.win.forEach(m=>m.emissiveIntensity=nightF*.8);ARCH_GLOW.forEach(m=>m.emissiveIntensity=nightF*.72);ARCH.shopGlass.emissiveIntensity=.06+nightF*.18;NIGHT.lamp.emissiveIntensity=nightF*1.3;glowM.opacity=nightF*.45;poolM.opacity=nightF*.3;
-  NIGHT.head.emissiveIntensity=nightF*3.4;NIGHT.tail.emissiveIntensity=0;spot.intensity=nightF*(st.inCar?2.5:.85);spotR.intensity=nightF*(st.inCar?2.5:.85);
+  NIGHT.head.emissiveIntensity=nightF*3.4;NIGHT.tail.emissiveIntensity=0;spot.intensity=nightF*(st.inCar?30:10);spotR.intensity=nightF*(st.inCar?30:10);
 }
 
 /* chão, ruas, faixas */
@@ -622,7 +622,7 @@ function tx(p,w,h,e){const rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.ro
 const TINT=[0xffd6c0,0xffe8c0,0xc0f0ea,0xdccaf0,0xf0e8d8,0xc8d8f5,0xf5b8a0,0xb8d8a8],ROOF=L(0x4a4452),CITY_CORE_BOX=new T.BoxGeometry(1,1,1);
 // Hybrid realista + low-poly suave: city massing gets tiny one-segment chamfers,
 // so broad PBR facades catch light on readable facets without changing bounds.
-const CITY_BEVELED_BOX=(()=>{const c=.055,shape=new T.Shape();shape.moveTo(-.5+c,-.5);shape.lineTo(.5-c,-.5);shape.lineTo(.5,-.5+c);shape.lineTo(.5,.5-c);shape.lineTo(.5-c,.5);shape.lineTo(-.5+c,.5);shape.lineTo(-.5,.5-c);shape.lineTo(-.5,-.5+c);shape.closePath();const g=new T.ExtrudeGeometry(shape,{depth:.95,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.035,bevelThickness:.025,curveSegments:1});g.translate(0,0,-.475);return g})();
+const CITY_BEVELED_BOX=new T.BoxGeometry(1,1,1); // r160 fix: ExtrudeGeometry shells rendered see-through on device; BoxGeometry has 6 groups matching bx() material array [facade,facade,ROOF,ROOF,facade,facade]
 const BX_MATERIALS=new Map(),BX_MATERIAL_ARRAYS=new Map(),BX_SOLID_MATERIALS=new Map();
 function bx(w,h,d,x,y,z,tint,win=true,col){
   let m;if(win){const p=(Math.random()*FAC.length)|0,rw=Math.max(1,Math.round(w/10)),rh=Math.max(1,Math.round(h/14)),key=`${tint}|${p}|${rw}|${rh}`;let mat=BX_MATERIALS.get(key);if(!mat){mat=addSurfaceShaderDetail(L(tint,{map:tx(p,w,h,0),emissiveMap:tx(p,w,h,1),normalMap:tx(p,w,h,2),normalScale:new T.Vector2(.52,.52),emissive:0xffffff,emissiveIntensity:0,roughness:.87,flatShading:true}),'facade');BX_MATERIALS.set(key,mat);NIGHT.win.push(mat)}m=BX_MATERIAL_ARRAYS.get(key);if(!m){m=[mat,mat,ROOF,ROOF,mat,mat];BX_MATERIAL_ARRAYS.set(key,m)}}else{m=BX_SOLID_MATERIALS.get(col);if(!m){m=L(col);BX_SOLID_MATERIALS.set(col,m)}}
@@ -642,7 +642,7 @@ const HOUSE_MAT={roof:[0x665348,0x4e4b48,0x70584c,0x5d4d43].map(c=>addSurfaceSha
 const HOUSE_BUSH=[[],[],[]],HOUSE_BUSH_GEO=new T.SphereGeometry(1,8,6);
 const ARCH_BATCH=new Map(),ARCH_GEO=new T.BoxGeometry(1,1,1);
 function detailBox(w,h,d,x,y,z,mat,rx=0,ry=0,rz=0){let a=ARCH_BATCH.get(mat);if(!a){a=[];ARCH_BATCH.set(mat,a)}a.push([w,h,d,x,y,z,rx,ry,rz])}
-function flushArchitecture(){for(const[mat,a]of ARCH_BATCH){const mesh=new T.InstancedMesh(ARCH_GEO,mat,a.length);for(let i=0;i<a.length;i++){const q=a[i];D.position.set(q[3],q[4],q[5]);D.scale.set(q[0],q[1],q[2]);D.rotation.set(q[6]||0,q[7]||0,q[8]||0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=false;mesh.receiveShadow=false;S.add(mesh)}ARCH_BATCH.clear()}
+function flushArchitecture(){for(const[mat,a]of ARCH_BATCH){const mesh=new T.InstancedMesh(ARCH_GEO,mat,a.length);for(let i=0;i<a.length;i++){const q=a[i];D.position.set(q[3],q[4],q[5]);D.scale.set(q[0],q[1],q[2]);D.rotation.set(q[6]||0,q[7]||0,q[8]||0);D.updateMatrix();mesh.setMatrixAt(i,D.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=false;S.add(mesh)}ARCH_BATCH.clear()}
 function storefrontEntrance(x,y,z,width,height,seed){
  const w=width,h=height,mat=ARCH.entryDoor[Math.abs(seed)%ARCH.entryDoor.length];
  // Contrasting jamb, glazed upper panel, sill and a readable handle; all details join the existing instanced architecture batches.
