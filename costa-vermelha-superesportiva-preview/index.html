@@ -1268,7 +1268,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  const W=bounds.maxX-bounds.minX,D=bounds.maxZ-bounds.minZ,CX=(bounds.minX+bounds.maxX)/2,CZ=(bounds.minZ+bounds.maxZ)/2;
  // plataforma da ilha (terra) + borda de areia + faixa verde
  const base=mk(new T.BoxGeometry(W+70,1.6,D+70),new T.MeshStandardMaterial({color:0xffffff,map:beachTex,roughness:.98}));base.position.set(CX,-1.66,CZ);base.receiveShadow=true;S.add(base);
- const ground=mk(new T.BoxGeometry(W+16,.7,D+16),new T.MeshStandardMaterial({color:0x62684a,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}));ground.position.set(CX,-.31,CZ);ground.receiveShadow=true;S.add(ground);
+ const ground=mk(new T.BoxGeometry(W+16,.7,D+16),new T.MeshStandardMaterial({color:0x4a7a52,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}));ground.position.set(CX,-.31,CZ);ground.receiveShadow=true;S.add(ground);
  // malha de quarteiroes 80x80 (mesma escala da cidade principal)
  const cols=Math.floor(W/PD),rows=Math.floor(D/PD);
  const grassMat=L(0x3f7a48,{roughness:1}),pathMat=L(0xc9b183,{roughness:1});
@@ -1277,7 +1277,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
    const info=islandBlockAt(isle,i,j);
    if(info.kind==='park'||info.kind==='special'){
      // base do quarteirao
-     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?new T.MeshStandardMaterial({color:0x4f8a4e,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}):pathMat);lawn.position.set(cx,-.04,cz);lawn.receiveShadow=true;S.add(lawn);
+     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?new T.MeshStandardMaterial({color:0x4a7a52,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}):pathMat);lawn.position.set(cx,-.04,cz);lawn.receiveShadow=true;S.add(lawn);
      if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),paveMatZ);spv.position.set(cx,-.03,cz);spv.receiveShadow=true;S.add(spv)}
      if(info.kind==='park'){
        isleAddBlocker(cx,cz,50,50);
