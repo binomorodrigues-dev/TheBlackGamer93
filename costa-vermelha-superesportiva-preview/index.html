@@ -479,6 +479,29 @@ body.photo-mode #mapPanel{display:none!important}
 #pause details{width:100%!important;box-sizing:border-box!important}
 #pause *{box-sizing:border-box!important}
 </style>
+<style id="pause-restore-mainmenu-v7">
+/* v7: restore main menu (never force #pause display; JS shows/hides it) + much smaller map/jobs icons/buttons */
+#pause{align-items:flex-start!important;justify-content:center!important;overflow:hidden!important;padding:12px!important;box-sizing:border-box!important}
+#pause .card{display:block!important;width:100%!important;max-width:520px!important;flex:0 1 auto!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0 auto!important;padding:18px 16px!important;box-sizing:border-box!important}
+#pause .pause-head{display:flex!important;align-items:center!important;justify-content:space-between!important;text-align:left!important}
+#pause .pause-head>div{text-align:left!important}
+#pause .pause-mark{display:grid!important;width:40px!important;height:40px!important}
+#pause .pause-sections{display:block!important;width:100%!important}
+#pause .pause-section{margin:0 0 10px!important;width:auto!important}
+#pause .pause-grid,#pause .pause-section:first-child .pause-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+#pause .opt{min-width:0!important;width:auto!important}
+#pause .pause-bottom{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:100%!important;margin-top:14px!important;padding-top:14px!important;box-sizing:border-box!important}
+#pause .pause-bottom .pause-actions{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:100%!important;margin:0!important;padding:0!important;position:static!important;background:none!important}
+#pause .pause-bottom .pause-actions button{width:100%!important;max-width:340px!important;min-height:44px!important;box-sizing:border-box!important}
+/* Mapa + Conta: compact buttons with MUCH smaller icons */
+#pause .pause-bottom #mapToggle,#pause .pause-bottom #economyPauseOpen{width:100%!important;max-width:340px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:4px 10px!important;gap:7px!important;box-sizing:border-box!important;justify-content:flex-start!important}
+#pause .pause-bottom #mapToggle>span:first-child,#pause .pause-bottom #economyPauseOpen>span:first-child{width:22px!important;height:22px!important;min-width:22px!important;border-radius:6px!important;font-size:12px!important;line-height:1!important}
+#pause .pause-bottom #mapToggle>span:last-child,#pause .pause-bottom #economyPauseOpen>span:last-child{display:none!important}
+#pause .pause-bottom #mapToggle small,#pause .pause-bottom #economyPauseOpen small{display:none!important}
+#pause .pause-bottom #mapToggle strong,#pause .pause-bottom #economyPauseOpen strong{font-size:12px!important;font-weight:800!important;white-space:nowrap}
+#pause details{width:100%!important;box-sizing:border-box!important}
+#pause *{box-sizing:border-box!important}
+</style>
 </head>
 <body>
 <script>
