@@ -696,6 +696,14 @@ body.photo-mode #mapPanel{display:none!important}
  #stick{bottom:max(22px,env(safe-area-inset-bottom))!important}
 }
 </style>
+<style id="invoke-row-with-home-v29">
+/* Invocar vilao + chefe zumbi + botoes perto em UMA fileira so, na direita; Casa de primeiro, bem acima */
+@media(max-width:760px),(pointer:coarse){
+ #teleportHome{top:calc(env(safe-area-inset-top,0px) + 64px)!important;bottom:auto!important;right:max(8px,env(safe-area-inset-right))!important;left:auto!important;width:auto!important;min-width:86px!important;height:30px!important}
+ #villainStartButton,#zombieBossStartButton{position:fixed!important;top:auto!important;bottom:auto!important;right:auto!important;left:auto!important;width:auto!important;min-width:0!important;height:28px!important;padding:4px 8px!important;font-size:9px!important;border-radius:8px!important;white-space:nowrap!important}
+}
+</style>
+
 
 
 
@@ -4214,6 +4222,35 @@ $('play').onclick=()=>{$('menu').style.display='none';if(!OCEAN_ONLY){const spaw
 bar.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;ss=bar.scrollLeft;drag=false},{passive:true});
 bar.addEventListener('touchmove',e=>{const t=e.touches[0];const dx=sx-t.clientX,dy=Math.abs(t.clientY-(e.touches[0].clientY||0));if(!drag&&Math.abs(dx)>7){drag=true}if(drag){e.preventDefault();bar.scrollLeft=ss+dx}},{passive:false});
 bar.addEventListener('touchend',()=>{drag=false},{passive:true});
+})();
+</script>
+
+<script id="invoke-row-align">
+/* Alinha invocar vilao + chefe zumbi numa fileira so, calculando a posicao real dos botoes */
+(()=>{const v=document.getElementById('villainStartButton'),z=document.getElementById('zombieBossStartButton'),c=document.getElementById('teleportHome');if(!v||!z||!c)return;
+const baseBottom='max(18px,env(safe-area-inset-bottom))';
+function layout(){
+  [v,z,c].forEach(b=>{b.style.transform='';b.style.removeProperty('bottom');b.style.removeProperty('top')});
+  const W=innerWidth,H=innerHeight;
+  const vw=v.offsetWidth||120,zw=z.offsetWidth||150,cw=c.offsetWidth||86;
+  const gap=6,rowH=28;
+  const rightEdge=W-8; // safe-area direita desprezada pois botoes usam right:max(8px,...)
+  const bottomY=18; // distancia ate a borda inferior
+  const vx=rightEdge-gap-zw-vw, vz=rightEdge-gap-zw; // x do vilao (a esquerda), x do zumbi
+  const cy=H-bottomY-rowH-46; // Casa bem acima da fileira
+  const cx=rightEdge-cw;
+  const P=(el,k,val)=>el.style.setProperty(k,val,'important');
+  [v,z,c].forEach(el=>{P(el,'position','fixed');P(el,'transform','none');P(el,'right','auto');P(el,'bottom','auto')});
+  P(v,'left',vx+'px');P(v,'top',(H-bottomY-rowH)+'px');
+  P(z,'left',vz+'px');P(z,'top',(H-bottomY-rowH)+'px');
+  P(c,'left',cx+'px');P(c,'top',cy+'px');
+}
+let t=null;const deb=()=>{clearTimeout(t);t=setTimeout(layout,60)};
+addEventListener('resize',deb);addEventListener('orientationchange',()=>setTimeout(layout,120));
+const ro='ResizeObserver' in window?new ResizeObserver(deb):null;
+[ v,z ].forEach(b=>{ if(ro)ro.observe(b); b.addEventListener('click',()=>setTimeout(layout,30)) });
+const mo=new MutationObserver(deb); mo.observe(v,{childList:true,characterData:true}); mo.observe(z,{childList:true,characterData:true});
+setTimeout(layout,400); setTimeout(layout,1200);
 })();
 </script>
 </body>
