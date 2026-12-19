@@ -1384,7 +1384,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
     ILP.push([hx-9.5,.13,hz-9.5]);ILP.push([hx+9.5,.13,hz-9.5]);ILP.push([hx-9.5,.13,hz+9.5]);ILP.push([hx+9.5,.13,hz+9.5])}
   const mkLamp=(geo,mat,yawFn)=>{const m=new T.InstancedMesh(geo,mat,ILP.length);
     for(let k=0;k<ILP.length;k++){const a=ILP[k],mx=((a[0]-bounds.minX)%PD+PD)%PD,mz=((a[2]-bounds.minZ)%PD+PD)%PD;
-      const dx=mx<50?-1:1,dz=mz<50?-1:1;D.rotation.set(0,yawFn?Math.atan2(-dz,dx):0,0);D.position.set(a[0],a[1],a[2]);D.scale.set(1,1,1);D.updateMatrix();m.setMatrixAt(k,D.matrix)}
+      const dx=mx<50?-1:1,dz=mz<50?-1:1;ilhaDummy.rotation.set(0,yawFn?Math.atan2(-dz,dx):0,0);ilhaDummy.position.set(a[0],a[1],a[2]);ilhaDummy.scale.set(1,1,1);ilhaDummy.updateMatrix();m.setMatrixAt(k,ilhaDummy.matrix)}
     m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;S.add(m);return m};
   mkLamp(ilhaPoleGeo,ilhaLampSteel,false);
   mkLamp(ilhaArmGeo,ilhaLampSteel,true);
@@ -1393,7 +1393,7 @@ function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand
  return{cols,rows};
 }
 /* Corredor dos Anjos: leste, turistica (cinema, fast food, quadras, pracinha, hotel) */
-const ilhaLampSteel=new T.MeshStandardMaterial({color:0x71808a,metalness:.58,roughness:.42}),ilhaLensMat=new T.MeshStandardMaterial({color:0xffe1a0,emissive:0xffbd63,emissiveIntensity:1.15,roughness:.32});const ilhaPoleGeo=new T.CylinderGeometry(.15,.23,7,10);ilhaPoleGeo.translate(0,3.5,0);const ilhaArmGeo=new T.BoxGeometry(2.05,.14,.14);ilhaArmGeo.translate(1.02,6.27,0);const ilhaHeadGeo=new T.BoxGeometry(.92,.20,.46);ilhaHeadGeo.translate(1.86,6.22,0);const ilhaPrismGeo=new T.BoxGeometry(.55,.045,.32);ilhaPrismGeo.translate(1.86,6.105,0);
+const ilhaDummy=new T.Object3D();const ilhaLampSteel=new T.MeshStandardMaterial({color:0x71808a,metalness:.58,roughness:.42}),ilhaLensMat=new T.MeshStandardMaterial({color:0xffe1a0,emissive:0xffbd63,emissiveIntensity:1.15,roughness:.32});const ilhaPoleGeo=new T.CylinderGeometry(.15,.23,7,10);ilhaPoleGeo.translate(0,3.5,0);const ilhaArmGeo=new T.BoxGeometry(2.05,.14,.14);ilhaArmGeo.translate(1.02,6.27,0);const ilhaHeadGeo=new T.BoxGeometry(.92,.20,.46);ilhaHeadGeo.translate(1.86,6.22,0);const ilhaPrismGeo=new T.BoxGeometry(.55,.045,.32);ilhaPrismGeo.translate(1.86,6.105,0);
 buildNewCityIsland('anjos',ANJOS_BOUNDS,7,.14,'CORREDOR DOS ANJOS',0xffb020,false);
 /* Vale Divino: sudoeste, natureza (mais parques, animais, lago, mirante, fonte, capela) */
 buildNewCityIsland('vale',VALE_BOUNDS,23,.38,'VALE DIVINO',0x7fe0c8,true);
