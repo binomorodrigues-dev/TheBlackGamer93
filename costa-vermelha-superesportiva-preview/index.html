@@ -459,6 +459,26 @@ body.photo-mode #mapPanel{display:none!important}
 #pause .pause-bottom .pause-actions{gap:6px!important;margin-top:2px!important}
 #pause .pause-bottom .pause-actions button{min-height:40px!important;font-size:13px!important;padding:7px 12px!important}
 </style>
+<style id="pause-rebuild-v6">
+/* Pause rebuild v6: one centered framed card, ALWAYS full-width of its frame, vertical scroll inside only */
+#pause{display:flex!important;align-items:flex-start!important;justify-content:center!important;overflow:hidden!important;padding:12px!important;box-sizing:border-box!important}
+#pause .card{display:block!important;width:100%!important;max-width:520px!important;flex:0 1 auto!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0 auto!important;padding:18px 16px!important;box-sizing:border-box!important}
+#pause .pause-head{display:block!important;text-align:center!important}
+#pause .pause-head>div{text-align:center!important}
+#pause .pause-mark{display:none!important}
+#pause .pause-sections{display:block!important;width:100%!important}
+#pause .pause-section{margin:0 0 10px!important;width:auto!important}
+#pause .pause-grid,#pause .pause-section:first-child .pause-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+#pause .opt{min-width:0!important;width:auto!important}
+#pause .pause-notice{width:auto!important}
+#pause .pause-bottom{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;width:100%!important;margin-top:14px!important;padding-top:14px!important;box-sizing:border-box!important}
+#pause .pause-bottom .pause-actions{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:100%!important;margin:0!important;padding:0!important;position:static!important;background:none!important}
+#pause .pause-bottom .pause-actions button{width:100%!important;max-width:340px!important;min-height:46px!important;box-sizing:border-box!important}
+#pause .pause-bottom #mapToggle,#pause .pause-bottom #economyPauseOpen{width:100%!important;max-width:340px!important;min-height:46px!important;height:auto!important;margin:0!important;padding:8px 12px!important;box-sizing:border-box!important;justify-content:center!important}
+#pause .pause-bottom #mapToggle small,#pause .pause-bottom #economyPauseOpen small{display:none!important}
+#pause details{width:100%!important;box-sizing:border-box!important}
+#pause *{box-sizing:border-box!important}
+</style>
 </head>
 <body>
 <script>
