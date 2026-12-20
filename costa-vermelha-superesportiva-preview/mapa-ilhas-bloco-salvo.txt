@@ -1,0 +1,278 @@
+ANJOS_BOUNDS={minX:WS+360,maxX:WS+1640,minZ:-40,maxZ:1240},VALE_BOUNDS={minX:-1360,maxX:-80,minZ:-1360,maxZ:-80},ANJOS_SPECIALS={'1,1':'cinema','4,1':'fastfood','5,3':'fastfood','2,3':'courts','3,2':'playground','0,3':'hotel'},VALE_SPECIALS={'1,1':'fountain','2,1':'animals','2,2':'animals','0,3':'pond','3,0':'mirante','1,3':'capela'},islandBlockAt=(isle,i,j)=>{const sp=(isle==='anjos'?ANJOS_SPECIALS:VALE_SPECIALS)[i+','+j];if(sp)return{kind:'special',special:sp};const salt=isle==='anjos'?7:23;if(hash(i*3+salt,j*5+salt)<(isle==='anjos'?.14:.38))return{kind:'park'};const r=hash(i*5+1+salt,j*3+2+salt),tint=TINT[(hash(i*3+salt,j*7+salt)*8)|0];if(isle==='anjos'&&r<.18)return{kind:'tower',h:48+hash(j,i*2+salt)*62,tint};if(r<.48)return{kind:'mid',h:16+hash(i,j*3+salt)*26,tint};if(r<.66)return{kind:'shop',h:7+hash(i+3,j)*6,tint};if(r<.82)return{kind:'sobrado',tint};return{kind:'house',tint}},newCityContains=(x,z)=>(x>=ANJOS_BOUNDS.minX&&x<=ANJOS_BOUNDS.maxX&&z>=ANJOS_BOUNDS.minZ&&z<=ANJOS_BOUNDS.maxZ)||(x>=VALE_BOUNDS.minX&&x<=VALE_BOUNDS.maxX&&z>=VALE_BOUNDS.minZ&&z<=VALE_BOUNDS.maxZ),
+// Layout deterministico das duas cidades-ilha (usado pelo 3D e pelo mapa 3D -- mesma fonte)
+oceanBridgePaths=[[SOUTH_BRIDGE_X,WS-36,SOUTH_BRIDGE_X,SOUTH_BRIDGE_LANDING_Z,12],[WS-24,ROAD_LANE(WS*.53),WS+176,ROAD_LANE(WS*.53),12],[ROAD_LANE(WS*.46),18,ROAD_LANE(WS*.46),-176,12],[18,ROAD_LANE(WS*.53),-176,ROAD_LANE(WS*.53),12],[COAST_X+148,WS+219,COAST_X+45,WS+374,12],[SOUTH_BRIDGE_X,WS-34,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,18],[ZOMBIE_CITY_X,ZOMBIE_CITY_Z0-2,ZOMBIE_CITY_X,ZOMBIE_CITY_Z0+22,18],[FARM_CENTER_X,12,FARM_CENTER_X,-27,14],[WS+176,ROAD_LANE(WS*.53),WS+360,ROAD_LANE(WS*.53),12],[-176,ROAD_LANE(WS*.53),-80,-240,12],[-160,-240,-80,-240,12]],oceanBridges=oceanBridgePaths.map(p=>buildOceanBridge(...p));
+const sandAccessMat=L(0xd2bb8c,{roughness:1}),sandAccesses=beachAccessXs.map(x=>{const m=new T.Mesh(new T.PlaneGeometry(13,166),sandAccessMat);m.rotation.x=-PI/2;m.position.set(x,.035,WS+49);m.userData.oceanKeep=true;m.receiveShadow=true;S.add(m);return m});
+
+/* ============================================================
+   DUAS CIDADES-ILHA no oceano: Corredor dos Anjos (leste) e
+   Vale Divino (sudoeste). Mesmos materiais/prédios da cidade
+   principal (bx/decorateBuilding/sign/canopy), pontes ligando
+   as 3 cidades, atrações turísticas e vegetação completa.
+   ============================================================ */
+const isleBlockers=[];
+function isleBlocked(x,z,r=.55){for(const b of isleBlockers)if(Math.abs(x-b[0])<b[2]/2+r&&Math.abs(z-b[1])<b[3]/2+r)return true;return false}
+function isleAddBlocker(x,z,w,d){isleBlockers.push([x,z,w,d])}
+function isleMesh(geo,mat,x,y,z,ry=0){const m=mk(geo,mat);m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.receiveShadow=true;S.add(m);return m}
+function isleTree(x,z,h,seedN){
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=hash(seedN,z)*PI*2;
+ const trunkH=h*(.45+hash(x,seedN)*.2);
+ const trunk=mk(new T.CylinderGeometry(.16,.26,trunkH,6),L(0x6b4a2f,{roughness:1}));trunk.position.y=trunkH/2;g.add(trunk);
+ const greens=[0x2e7d46,0x3c9450,0x277040,0x4aa35e];
+ const c1=greens[(hash(seedN,x)*4)|0],c2=greens[(hash(z,seedN)*4)|0];
+ const s1=mk(new T.SphereGeometry(h*.34,8,6),L(c1,{roughness:.95}));s1.position.y=trunkH+h*.30;s1.scale.y=.85;g.add(s1);
+ const s2=mk(new T.SphereGeometry(h*.24,8,6),L(c2,{roughness:.95}));s2.position.set(h*.16,trunkH+h*.52,0);s2.scale.y=.85;g.add(s2);
+ if(hash(seedN,9)>.72){const fl=mk(new T.SphereGeometry(h*.10,6,5),L(0xff8fb3,{roughness:.8,emissive:0x90354f,emissiveIntensity:.25}));fl.position.set(-h*.18,trunkH+h*.42,h*.1);g.add(fl)}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true}});S.add(g);return g;
+}
+function islePine(x,z,h,seedN){
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=hash(seedN,x)*PI*2;
+ const trunk=mk(new T.CylinderGeometry(.14,.22,h*.3,6),L(0x5d4630,{roughness:1}));trunk.position.y=h*.15;g.add(trunk);
+ for(let k=0;k<3;k++){const cone=mk(new T.ConeGeometry(h*(.30-k*.06),h*.42,8),L(k?0x2a6b40:0x35744a,{roughness:.95}));cone.position.y=h*(.38+k*.24);cone.castShadow=true;g.add(cone)}
+ S.add(g);return g;
+}
+function isleAnimal(x,z,kind,seedN){
+ // Animais simples e simpaticos p/ o parque do Vale (corpo+pescoço+cabeça+orelhas+pata)
+ const g=new T.Group();g.position.set(x,0,z);g.rotation.y=hash(seedN,x+z)*PI*2;
+ const bodyC=kind==='deer'?0xb5854f:kind==='coala'?0x8d99a8:kind==='capivara'?0x8a6b4f:0xf2ead8;
+ const body=mk(new T.SphereGeometry(.85,8,6),L(bodyC,{roughness:.9}));body.position.y=.95;body.scale.set(1,.8,1.35);g.add(body);
+ const neck=mk(new T.CylinderGeometry(.16,.22,kind==='deer'?1.0:.6,6),L(bodyC,{roughness:.9}));neck.position.set(0,1.5,.85);if(kind==='deer')neck.rotation.x=-.5;g.add(neck);
+ const head=mk(new T.SphereGeometry(kind==='capivara'?.42:.34,7,6),L(bodyC,{roughness:.9}));head.position.set(0,kind==='deer'?2.15:1.8,1.12);g.add(head);
+ for(const sd of[-1,1]){const ear=mk(new T.SphereGeometry(.14,6,5),L(kind==='coala'?0xd8dee8:bodyC,{roughness:.9}));ear.position.set(sd*(kind==='coala'?.36:.2),kind==='deer'?2.4:2.0,1.05);g.add(ear);
+   const leg=mk(new T.CylinderGeometry(.07,.07,.8,5),L(0x6b5138,{roughness:.95}));leg.position.set(sd*.32,.4,.45);g.add(leg);
+   const leg2=mk(new T.CylinderGeometry(.07,.07,.8,5),L(0x6b5138,{roughness:.95}));leg2.position.set(sd*.32,.4,-.45);g.add(leg2)}
+ if(kind==='deer')for(const sd of[-1,1]){const ant=mk(new T.CylinderGeometry(.03,.05,.6,4),L(0xd9c9a3,{roughness:.9}));ant.position.set(sd*.18,2.62,1.05);ant.rotation.z=sd*-.5;g.add(ant)}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});S.add(g);return g;
+}
+function islePlayground(cx,cz,seedN){
+ isleAddBlocker(cx,cz,30,30);
+ const sandMat=L(0xd9c08a,{roughness:1});
+ const sand=mk(new T.CircleGeometry(15,20),sandMat);sand.rotation.x=-PI/2;sand.position.set(cx,.06,cz);sand.receiveShadow=true;S.add(sand);
+ const pole=(x,z,h,c)=>{const m2=mk(new T.CylinderGeometry(.12,.12,h,6),L(c,{roughness:.5,metalness:.3}));m2.position.set(x,h/2,z);m2.castShadow=true;S.add(m2);return m2};
+ // escorregador
+ pole(cx-8,cz-4,4.6,0xd64545);pole(cx-8,cz+2,4.6,0xd64545);
+ const slide=mk(new T.BoxGeometry(.9,.12,6.4),L(0xffb020,{roughness:.4,metalness:.15}));slide.position.set(cx-8,2.2,cz+5.6);slide.rotation.x=.62;slide.castShadow=true;S.add(slide);
+ const plat=mk(new T.BoxGeometry(2.4,.18,2.4),L(0x3f8fbf,{roughness:.6}));plat.position.set(cx-8,4.5,cz-.8);plat.castShadow=true;S.add(plat);
+ // balanços
+ const bar=mk(new T.CylinderGeometry(.1,.1,7,6),L(0x777777,{roughness:.4,metalness:.5}));bar.rotation.z=PI/2;bar.position.set(cx+6,3.4,cz-6);bar.castShadow=true;S.add(bar);
+ pole(cx+2.6,cz-6,3.4,0x888888);pole(cx+9.4,cz-6,3.4,0x888888);
+ for(const off of[-1.6,1.6]){const rope=mk(new T.CylinderGeometry(.03,.03,2.2,4),L(0x333333,{roughness:.8}));rope.position.set(cx+6+off,2.3,cz-6);S.add(rope);
+   const seat=mk(new T.BoxGeometry(.9,.08,.34),L(0xd64545,{roughness:.6}));seat.position.set(cx+6+off,1.15,cz-6);seat.castShadow=true;S.add(seat)}
+ // gangorra
+ const ful=mk(new T.CylinderGeometry(.18,.24,1.1,6),L(0x555555,{roughness:.6,metalness:.3}));ful.position.set(cx+7,.55,cz+5);S.add(ful);
+ const beam=mk(new T.BoxGeometry(5.4,.14,.34),L(0x2fc4b2,{roughness:.5}));beam.position.set(cx+7,1.25,cz+5);beam.rotation.z=.16;beam.castShadow=true;S.add(beam);
+ // gira-gira
+ pole(cx-2,cz+8,1.0,0x777777);const wheel=mk(new T.CylinderGeometry(1.7,1.7,.1,16),L(0xffc83d,{roughness:.5}));wheel.rotation.x=PI/2;wheel.position.set(cx-2,1.35,cz+8);wheel.castShadow=true;S.add(wheel);
+}
+function isleSpecial(isle,x,z,kind,seedN){
+ const cx=x,cz=z;
+ if(kind==='cinema'){
+   isleAddBlocker(cx,cz,38,30);
+   const shell=bx(34,13,26,cx,0,cz,0x3a2b4d,false,0x4a3670);registerKiStructure(cx,cz,36,28,0,14.5,'public',[shell]);
+   bx(36,1.2,28,cx,13,cz,0,false,0x241a38);
+   const scr=mk(new T.PlaneGeometry(26,9),L(0xf5f9ff,{roughness:.25,emissive:0xbfd9ff,emissiveIntensity:.55}));scr.position.set(cx-.0,7.6,cz-13.15);scr.rotation.y=PI;S.add(scr);
+   for(let rr=0;rr<3;rr++){const row=mk(new T.BoxGeometry(24,.7,1.8),L(0x7a2434,{roughness:.8}));row.position.set(cx,1.0+rr*.9,cz+3+rr*3.4);row.castShadow=true;S.add(row)}
+   const ticket=mk(new T.BoxGeometry(8,3.4,2.2),L(0xd9a13b,{roughness:.6}));ticket.position.set(cx-14,1.7,cz-15);ticket.castShadow=true;S.add(ticket);
+   sign(cx,12.2,cz-13.3,16,2.6,seedN,'CINEMA');
+ }else if(kind==='fastfood'){
+   isleAddBlocker(cx,cz,34,24);
+   const shell=bx(28,8,20,cx,0,cz,0xc94f38,false,0xd95f43);registerKiStructure(cx,cz,30,22,0,9.5,'shop',[shell]);
+   bx(30,1,22,cx,8,cz,0,false,0x8a3324);
+   canopy(cx,cz,13);
+   const drive=mk(new T.BoxGeometry(10,3.2,3),L(0xe8e2d4,{roughness:.7}));drive.position.set(cx+17,1.6,cz-6);drive.castShadow=true;S.add(drive);
+   for(const dx of[-10,0,10]){const umb=mk(new T.ConeGeometry(2.2,.8,8),L(0xffb020,{roughness:.7}));umb.position.set(cx+dx,3.1,cz+14);umb.castShadow=true;S.add(umb);
+     const tp=mk(new T.CylinderGeometry(.06,.06,3,5),L(0x888888,{roughness:.5,metalness:.4}));tp.position.set(cx+dx,1.5,cz+14);S.add(tp)}
+   sign(cx,7.6,cz-10.3,15,2.5,seedN,'FAST FOOD');
+ }else if(kind==='courts'){
+   isleAddBlocker(cx,cz,46,32);
+   const court=mk(new T.BoxGeometry(30,.18,16),L(0x2e7fb8,{roughness:.8}));court.position.set(cx,0.12,cz-4);court.receiveShadow=true;S.add(court);
+   const court2=mk(new T.BoxGeometry(30,.18,16),L(0xd97b2f,{roughness:.8}));court2.position.set(cx,0.12,cz+13);court2.receiveShadow=true;S.add(court2);
+   for(const sx of[-15.4,15.4])for(const sz of[-12,4,21]){const post=mk(new T.CylinderGeometry(.09,.09,3.4,6),L(0xe8e8e8,{roughness:.5,metalness:.3}));post.position.set(cx+sx,1.7,cz+sz);post.castShadow=true;S.add(post)}
+   const net=mk(new T.BoxGeometry(17,1.1,.06),L(0x222222,{roughness:.9,transparent:true,opacity:.55}));net.position.set(cx,1.5,cz-4);S.add(net);
+   const hoop=(hx,hz)=>{const pole2=mk(new T.CylinderGeometry(.14,.14,3.9,6),L(0x555555,{metalness:.4,roughness:.5}));pole2.position.set(hx,1.95,hz);pole2.castShadow=true;S.add(pole2);
+     const back=mk(new T.BoxGeometry(1.9,1.2,.08),L(0xf2f2f2,{roughness:.4}));back.position.set(hx,3.6,hz);back.castShadow=true;S.add(back);
+     const rim=mk(new T.TorusGeometry(.32,.05,6,12),L(0xff7a1a,{roughness:.4,metalness:.3}));rim.rotation.x=PI/2;rim.position.set(hx,3.2,hz);S.add(rim)};
+   hoop(cx-12,cz+13);hoop(cx+12,cz+13);
+   const ball=mk(new T.SphereGeometry(.5,10,8),L(0xff8c2e,{roughness:.6}));ball.position.set(cx+3,.62,cz+9);ball.castShadow=true;S.add(ball);
+ }else if(kind==='fountain'){
+   isleAddBlocker(cx,cz,30,30);
+   const basin=mk(new T.CylinderGeometry(11,12,1.1,20),L(0xcfd8dc,{roughness:.55}));basin.position.set(cx,.55,cz);basin.castShadow=true;S.add(basin);
+   const water=mk(new T.CylinderGeometry(10.4,10.4,.3,20),new T.MeshStandardMaterial({color:0x4fb3d9,roughness:.15,metalness:.1,transparent:true,opacity:.85}));water.position.set(cx,1.05,cz);S.add(water);
+   const col=mk(new T.CylinderGeometry(.5,.8,4.6,8),L(0xb0bec5,{roughness:.5}));col.position.set(cx,2.3,cz);col.castShadow=true;S.add(col);
+   const jets=mk(new T.ConeGeometry(2.6,3.4,10),new T.MeshStandardMaterial({color:0xbfeaff,roughness:.1,transparent:true,opacity:.55}));jets.position.set(cx,6.2,cz);S.add(jets);
+   for(let k=0;k<8;k++){const a=k/8*PI*2;const jx=cx+Math.cos(a)*6.5,jz=cz+Math.sin(a)*6.5;
+     const arc=mk(new T.CylinderGeometry(.09,.09,4.6,5),new T.MeshStandardMaterial({color:0xbfeaff,roughness:.1,transparent:true,opacity:.6}));
+     arc.position.set(jx,2.6,jz);arc.rotation.set(Math.sin(a)*.7,0,-Math.cos(a)*.7);S.add(arc)}
+   // bancos ao redor
+   for(const a of[0,PI/2,PI,PI*1.5]){const bench=mk(new T.BoxGeometry(4,.18,.9),L(0x7a5a3a,{roughness:.85}));bench.position.set(cx+Math.cos(a)*14,.7,cz+Math.sin(a)*14);bench.rotation.y=-a;bench.castShadow=true;S.add(bench)}
+ }else if(kind==='animals'){
+   isleAddBlocker(cx,cz,44,44);
+   const fenceMat=L(0x8a6b48,{roughness:.95});
+   for(let k=0;k<16;k++){const a=k/16*PI*2;const px=cx+Math.cos(a)*21,pz=cz+Math.sin(a)*21;
+     const post=mk(new T.CylinderGeometry(.09,.09,1.5,5),fenceMat);post.position.set(px,.75,pz);post.castShadow=true;S.add(post)}
+   const rail=mk(new T.TorusGeometry(21,.06,5,40),fenceMat);rail.rotation.x=PI/2;rail.position.set(cx,1.25,cz);S.add(rail);
+   const shelter=mk(new T.BoxGeometry(6,3,5),L(0xa67c52,{roughness:.9}));shelter.position.set(cx-12,1.5,cz-12);shelter.castShadow=true;S.add(shelter);
+   const roof=mk(new T.ConeGeometry(4.6,2.2,4),L(0x8a3b2e,{roughness:.9}));roof.position.set(cx-12,4.1,cz-12);roof.rotation.y=PI/4;roof.castShadow=true;S.add(roof);
+   const kinds=['deer','coala','capivara','lhama'];
+   for(let k=0;k<5;k++){const a=hash(seedN+k,k)*PI*2,rr=5+hash(k,seedN)*12;isleAnimal(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr,kinds[k%4],seedN+k)}
+   for(let k=0;k<6;k++)isleTree(cx-18+hash(seedN+k*3,k)*36,cz-18+hash(k,seedN+k)*36,6,seedN+k+30);
+ }else if(kind==='pond'){
+   const pond=mk(new T.CylinderGeometry(16,17,1.0,18),new T.MeshStandardMaterial({color:0x3f9db8,roughness:.18,transparent:true,opacity:.88}));pond.position.set(cx,.4,cz);S.add(pond);
+   const deck=mk(new T.CylinderGeometry(3,3.4,1.4,10),L(0x8a6b48,{roughness:.95}));deck.position.set(cx-8,.7,cz-6);deck.castShadow=true;S.add(deck);
+   for(let k=0;k<7;k++){const a=hash(seedN+k,k*2)*PI*2;isleTree(cx+Math.cos(a)*20,cz+Math.sin(a)*20,7+hash(k,seedN),seedN+k+50);
+     const bush=mk(new T.SphereGeometry(1.1,7,6),L(0x3f8f5a,{roughness:.95}));bush.position.set(cx+Math.cos(a+1)*19,.8,cz+Math.sin(a+1)*19);bush.castShadow=true;S.add(bush)}
+ }else if(kind==='mirante'){
+   isleAddBlocker(cx,cz,22,22);
+   const towerC=mk(new T.CylinderGeometry(2.2,3.2,16,8),L(0xd8cfc0,{roughness:.7}));towerC.position.set(cx,8,cz);towerC.castShadow=true;S.add(towerC);
+   const cab=mk(new T.CylinderGeometry(4.6,4.6,2.8,10),new T.MeshStandardMaterial({color:0x9fd4e8,roughness:.15,metalness:.2,transparent:true,opacity:.75}));cab.position.set(cx,17.2,cz);S.add(cab);
+   const roof2=mk(new T.ConeGeometry(5.6,2.4,10),L(0xc24a3a,{roughness:.8}));roof2.position.set(cx,19.8,cz);roof2.castShadow=true;S.add(roof2);
+ }else if(kind==='capela'){
+   isleAddBlocker(cx,cz,26,24);
+   const nave=bx(14,7,20,cx,0,cz,0xf0e6d4,false,0xf5edda);registerKiStructure(cx,cz,16,22,0,9,'public',[nave]);
+   const roof3=mk(new T.ConeGeometry(11,5,4),L(0x8a4a38,{roughness:.9}));roof3.position.set(cx,9.5,cz);roof3.rotation.y=PI/4;roof3.scale.set(1,1,1.45);roof3.castShadow=true;S.add(roof3);
+   const steeple=mk(new T.BoxGeometry(3.4,11,3.4),L(0xe8dcc4,{roughness:.8}));steeple.position.set(cx,5.5,cz-10);steeple.castShadow=true;S.add(steeple);
+   const spire=mk(new T.ConeGeometry(2.6,4.2,4),L(0x5b7d94,{roughness:.7}));spire.position.set(cx,13.1,cz-10);spire.rotation.y=PI/4;spire.castShadow=true;S.add(spire);
+   const winM=new T.MeshStandardMaterial({color:0xffd98a,emissive:0xffb84d,emissiveIntensity:.8,roughness:.4});
+   for(const sz of[-6,0,6]){const wnd=mk(new T.BoxGeometry(.3,4.4,1.8),winM);wnd.position.set(cx-7.1,3.6,cz+sz);S.add(wnd);
+     const wnd2=mk(new T.BoxGeometry(.3,4.4,1.8),winM);wnd2.position.set(cx+7.1,3.6,cz+sz);S.add(wnd2)}
+ }else if(kind==='hotel'){
+   isleAddBlocker(cx,cz,40,30);
+   const shell=bx(30,20,22,cx,0,cz,0xe8ddc8,false,0xefe3cc);registerKiStructure(cx,cz,32,24,0,21.5,'public',[shell]);
+   const pool=mk(new T.BoxGeometry(16,.5,8),new T.MeshStandardMaterial({color:0x4fb3d9,roughness:.15,transparent:true,opacity:.9}));pool.position.set(cx,0.3,cz+17);S.add(pool);
+   const canopyH=mk(new T.BoxGeometry(18,.4,6),L(0x2e7fb8,{roughness:.6}));canopyH.position.set(cx,4.4,cz-13.5);canopyH.castShadow=true;S.add(canopyH);
+   sign(cx,17,cz-11.2,14,2.4,seedN,'HOTEL');
+   for(const dx of[-12,0,12])islePine(cx+dx,cz+16,8,seedN+dx);
+ }
+}
+function buildNewCityIsland(isle,bounds,seedSalt,parkChance,label,coneColor,sand){
+ const W=bounds.maxX-bounds.minX,D=bounds.maxZ-bounds.minZ,CX=(bounds.minX+bounds.maxX)/2,CZ=(bounds.minZ+bounds.maxZ)/2;
+ // plataforma da ilha (terra) + borda de areia + faixa verde
+ const base=mk(new T.BoxGeometry(W+70,1.6,D+70),new T.MeshStandardMaterial({color:0xffffff,map:beachTex,roughness:.98}));base.position.set(CX,-1.66,CZ);base.receiveShadow=true;S.add(base);
+ const ground=mk(new T.BoxGeometry(W+16,.7,D+16),new T.MeshStandardMaterial({color:0x4a7a52,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}));ground.position.set(CX,-.31,CZ);ground.receiveShadow=true;S.add(ground);
+ // malha de quarteiroes 80x80 (mesma escala da cidade principal)
+ const cols=Math.floor(W/PD),rows=Math.floor(D/PD);
+ const grassMat=L(0x3f7a48,{roughness:1}),pathMat=L(0xc9b183,{roughness:1});
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+   const bx0=bounds.minX+i*PD,bz0=bounds.minZ+j*PD,cx=bx0+50,cz=bz0+50;
+   const info=islandBlockAt(isle,i,j);
+   if(info.kind==='park'||info.kind==='special'){
+     // base do quarteirao
+     const lawn=mk(new T.BoxGeometry(56,.16,56),info.kind==='park'?new T.MeshStandardMaterial({color:0x4a7a52,map:grassBaseTex,roughness:.98,roughnessMap:soilR,normalMap:grassBaseN,normalScale:new T.Vector2(.72,.72)}):pathMat);lawn.position.set(cx,-.04,cz);lawn.receiveShadow=true;S.add(lawn);
+     if(info.kind==='special'){const spv=mk(new T.BoxGeometry(66,.18,66),paveMatZ);spv.position.set(cx,-.03,cz);spv.receiveShadow=true;S.add(spv)}
+     if(info.kind==='park'){
+       isleAddBlocker(cx,cz,50,50);
+       const cross1=mk(new T.BoxGeometry(52,.2,5),pathMat);cross1.position.set(cx,-.01,cz);cross1.receiveShadow=true;S.add(cross1);
+       const cross2=mk(new T.BoxGeometry(5,.2,52),pathMat);cross2.position.set(cx,-.01,cz);cross2.receiveShadow=true;S.add(cross2);
+       const nT=isle==='vale'?14:8;
+       for(let q=0;q<nT;q++){const txp=cx-24+hash(q*11+i*7,j*13+q)*48,tzp=cz-24+hash(q*5+j*17,i*19+q)*48;
+         if(Math.abs(txp-cx)<4||Math.abs(tzp-cz)<4)continue;
+         if(hash(q,i*7+j)>.78)islePine(txp,tzp,7+hash(q,j)*4,seedSalt+q);else isleTree(txp,tzp,6.5+hash(q,i)*4.5,seedSalt+q)}
+       for(let q=0;q<5;q++){const bush=mk(new T.SphereGeometry(1.0+hash(q,i)*0.7,7,6),L(q%2?0x3f8f5a:0x57a86a,{roughness:.95}));bush.position.set(cx-22+hash(q*3,j)*44,.75,cz-22+hash(j,q*7)*44);bush.castShadow=true;S.add(bush)}
+       if(isle==='vale'&&hash(i,j)>.45)islePlayground(cx+14,cz+14,seedSalt+i*10+j);
+     }else{
+       isleSpecial(isle,cx,cz,info.special,seedSalt+i*17+j*5);
+       if(info.special==='playground')islePlayground(cx,cz,seedSalt+i*10+j);
+     }
+     continue;
+   }
+   // circulacao/calçada do quarteirao
+   const pave=mk(new T.BoxGeometry(58,.14,58),paveMatZ);pave.position.set(cx,-.07,cz);pave.receiveShadow=true;S.add(pave);
+   const seed=i*17+j*5+seedSalt;
+   if(info.kind==='tower'){
+     const h=info.h,tint=info.tint;
+     const baseS=bx(50,9,50,cx,0,cz,tint);const sh=bx(34,h,34,cx,9,cz,tint);const top=bx(22,16,22,cx,9+h,cz,tint);
+     registerKiStructure(cx,cz,50,50,0,9+h+42,'tower',[baseS,sh,top]);
+     isleAddBlocker(cx,cz,51,51);canopy(cx,cz,16);decorateBuilding(cx,cz,34,34,h,'tower',seed,9);
+   }else if(info.kind==='mid'){
+     const h=info.h,tint=info.tint;
+     const shell=bx(48,h,48,cx,0,cz,tint);const roof=(()=>{const r=mk(new T.BoxGeometry(50,1.2,50),ARCH.dark);r.position.set(cx,h+.6,cz);r.castShadow=true;r.receiveShadow=true;S.add(r);return r})();
+     registerKiStructure(cx,cz,51,51,0,h+2.7,'mid',[shell,roof]);isleAddBlocker(cx,cz,49,49);canopy(cx,cz,14);
+     decorateBuilding(cx,cz,48,48,h,'mid',seed,null);
+   }else if(info.kind==='shop'){
+     for(const sd of[-1,1]){const h=info.h*(sd>0?1:.85),x=cx+sd*12.5;
+       const shell=bx(23,h,48,x,0,cz,info.tint);
+       registerKiStructure(x,cz,25,50,0,h+1.5,'shop',[shell]);isleAddBlocker(x,cz,24,49);
+       const awning=mk(CITY_CORE_BOX,L(pick([0xe8553d,0x2fc4b2,0xffc83d,0x7a5cff])));awning.scale.set(23,.5,3.4);awning.position.set(x,4.2,cz-25.4);awning.castShadow=true;S.add(awning);
+       sign(x,5.9,cz-25.2,13,2,seed+sd,sd>0?'FAST FOOD':'LOJA');
+       decorateBuilding(x,cz,23,48,h,'shop',seed+sd,null)}
+   }else if(info.kind==='sobrado'){
+     const tint=info.tint;
+     for(const sd of[-1,1]){const x=cx+sd*13;
+       const w=19+hash(seed+sd,1)*3,d=24+hash(seed+sd,2)*4,h=11.5+hash(seed+sd,3)*1.6;
+       const shell=bx(w,h,d,x,0,cz,tint);
+       registerKiStructure(x,cz,w+1.4,d+1.4,0,h+3.4,'house',[shell]);isleAddBlocker(x,cz,w+1,d+1);
+       // faixa do 2o andar + beiral
+       const band=mk(CITY_CORE_BOX,ARCH.entryDoor[0]);band.scale.set(w+.5,.45,d+.5);band.position.set(x,6.1,cz);band.castShadow=true;S.add(band);
+       const roofS=mk(new T.ConeGeometry(Math.max(w,d)*.62,3.4,4),ARCH.paintBand[1]);roofS.position.set(x,h+1.7,cz);roofS.rotation.y=PI/4;roofS.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofS.castShadow=true;S.add(roofS);
+       // varanda do andar superior
+       const balc=mk(new T.BoxGeometry(6,.22,1.6),ARCH.entryDoor[0]);balc.position.set(x+(sd<0?w/2+.7:-w/2-.7),6.4,cz-4);balc.castShadow=true;S.add(balc);
+       if(hash(seed+sd,8)>.5)isleTree(x-w/2-3.2,cz+hash(seed,4)*d*.6-d*.3,5.5,seed+sd)}
+   }else{ // casa
+     const tint=info.tint;
+     for(const sd of[-1,1]){const x=cx+sd*13;
+       const w=18+hash(seed+sd,1)*3,d=23+hash(seed+sd,2)*5,h=7.2+hash(seed+sd,3)*1.4;
+       const shell=bx(w,h,d,x,0,cz,tint);
+       registerKiStructure(x,cz,w+1.4,d+1.4,0,h+3,'house',[shell]);isleAddBlocker(x,cz,w+1,d+1);
+       const roofH=mk(new T.ConeGeometry(Math.max(w,d)*.62,h*.55,4),ARCH.paintBand[1]);roofH.position.set(x,h+h*.27,cz);roofH.rotation.y=PI/4;roofH.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));roofH.castShadow=true;S.add(roofH);
+       if(hash(seed+sd,8)>.55)isleTree(x-w/2-3.2,cz+hash(seed,4)*d*.6-d*.3,5.5,seed+sd)}
+   }
+   // arvores de calcada do quarteirao (nunca no asfalto)
+   for(const[lx,lz]of[[23,37],[23,63],[77,37],[77,63],[37,23],[63,23],[37,77],[63,77]])isleTree(bx0+lx,bz0+lz,6,seedSalt+lx+lz+i);
+ }
+ // ruas entre quarteiroes (malha, mesma linguagem da cidade principal)
+ const roadMat=rm,lineMat=L(0xd8c98a,{roughness:.9});
+ const dirtMat=L(0x987d52,{roughness:.98}),dirtEdge=L(0x594c35,{roughness:.99});
+ const valeDirtX=i=>isle==='vale'&&(hash(i*13+5,31)>.55||i===0||i===cols);
+ const valeDirtZ=j=>isle==='vale'&&(hash(j*17+9,43)>.55||j===0||j===rows);
+ for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;
+   if(valeDirtX(i)){const d1=mk(new T.BoxGeometry(13,.18,D),dirtMat);d1.position.set(x,.04,CZ);d1.receiveShadow=true;S.add(d1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),dirtEdge);eg.position.set(x+sd*6.2,.06,CZ);S.add(eg)}}
+   else{const r1=mk(new T.BoxGeometry(13,.18,D),roadMat);r1.position.set(x,.04,CZ);r1.receiveShadow=true;S.add(r1);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(.7,.16,D),lineMat);eg.position.set(x+sd*6.2,.06,CZ);S.add(eg)}
+     const ln=mk(new T.BoxGeometry(.5,.12,D),lineMat);ln.position.set(x,.09,CZ);S.add(ln)}}
+ for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;
+   if(valeDirtZ(j)){const d2=mk(new T.BoxGeometry(W,.18,13),dirtMat);d2.position.set(CX,.04,z);d2.receiveShadow=true;S.add(d2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),dirtEdge);eg.position.set(CX,.06,z+sd*6.2);S.add(eg)}}
+   else{const r2=mk(new T.BoxGeometry(W,.18,13),roadMat);r2.position.set(CX,.04,z);r2.receiveShadow=true;S.add(r2);
+     for(const sd of[-1,1]){const eg=mk(new T.BoxGeometry(W,.16,.7),lineMat);eg.position.set(CX,.06,z+sd*6.2);S.add(eg)}
+     const ln2=mk(new T.BoxGeometry(W,.12,.5),lineMat);ln2.position.set(CX,.09,z);S.add(ln2)}}
+ // arteriais: avenida central asfaltada (mais longa) + pavimentacao extra nas esquinas
+ const artMat=rm;
+ const artV=mk(new T.BoxGeometry(18,.2,D-40),artMat);artV.position.set(CX,.04,CZ);artV.receiveShadow=true;S.add(artV);
+ const artH=mk(new T.BoxGeometry(W-40,.2,18),artMat);artH.position.set(CX,.04,CZ);artH.receiveShadow=true;S.add(artH);
+ const act=mk(new T.CylinderGeometry(20,20,.14,24),paveMatZ);act.position.set(CX,.12,CZ);act.receiveShadow=true;S.add(act);
+ const laneArr=[],zebraArr=[],stopArr=[];
+ for(let i=0;i<=cols;i++){const x=bounds.minX+i*PD+10;if(!valeDirtX(i)){laneArr.push([x,.145,CZ+6,1,0,0]);laneArr.push([x,.145,CZ-6,1,0,0])}}
+ for(let j=0;j<=rows;j++){const z=bounds.minZ+j*PD+10;if(!valeDirtZ(j)){laneArr.push([CX+6,.145,z,1,0,Math.PI/2]);laneArr.push([CX-6,.145,z,1,0,Math.PI/2])}}
+ for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++){const px=bounds.minX+i*PD+10,pz=bounds.minZ+j*PD+10;
+   if(!valeDirtX(i))for(let sIdx=-3;sIdx<=3;sIdx++)zebraArr.push([px+sIdx*2.6,.155,pz+10.5,1,0,Math.PI/2]);
+   if(!valeDirtZ(j))for(let sIdx=-3;sIdx<=3;sIdx++)zebraArr.push([px+10.5,.155,pz+sIdx*2.6,1,0,0])}
+ inst(new T.BoxGeometry(9,.06,.5),lineMat,laneArr,false);
+ inst(new T.BoxGeometry(4,.06,.9),lineMat,zebraArr,false);
+ 
+ 
+ // faixa costeira + letreiro do nome da cidade (visivel do mar)
+ const signBase=mk(new T.BoxGeometry(64,10,3),ARCH.dark);signBase.position.set(CX,5,bounds.minZ-26);signBase.castShadow=true;S.add(signBase);
+ sign(CX,11,bounds.minZ-28,58,9,seedSalt,label);
+ // farol na ponta
+ const farol=mk(new T.CylinderGeometry(2.3,3.4,17,10),ARCH.paintLight[0]);farol.position.set(bounds.maxX-16,8.5,bounds.maxZ+14);farol.castShadow=true;S.add(farol);
+ const ftop=mk(new T.CylinderGeometry(2.7,2.7,2.6,10),L(coneColor,{roughness:.5,emissive:0xffd98a,emissiveIntensity:.7}));ftop.position.set(bounds.maxX-16,18.3,bounds.minZ+16);S.add(ftop);
+ const fcone=mk(new T.ConeGeometry(3.4,3,10),ARCH.paintBand[1]);fcone.position.set(bounds.maxX-16,21,bounds.minZ+16);fcone.castShadow=true;S.add(fcone);
+ // postes de luz iguais aos da cidade principal (mesmas geometrias/materiais, instanciados)
+ {const ILP=[];
+  for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++){const hx=bounds.minX+i*PD+10,hz=bounds.minZ+j*PD+10;
+    ILP.push([hx-9.5,.13,hz-9.5]);ILP.push([hx+9.5,.13,hz-9.5]);ILP.push([hx-9.5,.13,hz+9.5]);ILP.push([hx+9.5,.13,hz+9.5])}
+  const mkLamp=(geo,mat,yawFn)=>{const m=new T.InstancedMesh(geo,mat,ILP.length);
+    for(let k=0;k<ILP.length;k++){const a=ILP[k],mx=((a[0]-bounds.minX)%PD+PD)%PD,mz=((a[2]-bounds.minZ)%PD+PD)%PD;
+      const dx=mx<50?-1:1,dz=mz<50?-1:1;ilhaDummy.rotation.set(0,yawFn?Math.atan2(-dz,dx):0,0);ilhaDummy.position.set(a[0],a[1],a[2]);ilhaDummy.scale.set(1,1,1);ilhaDummy.updateMatrix();m.setMatrixAt(k,ilhaDummy.matrix)}
+    m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;S.add(m);return m};
+  mkLamp(ilhaPoleGeo,ilhaLampSteel,false);
+  mkLamp(ilhaArmGeo,ilhaLampSteel,true);
+  mkLamp(ilhaHeadGeo,ilhaLampSteel,true);
+  mkLamp(ilhaPrismGeo,ilhaLensMat,true)}
+ return{cols,rows};
+}
+/* Corredor dos Anjos: leste, turistica (cinema, fast food, quadras, pracinha, hotel) */
+const ilhaDummy=new T.Object3D();const ilhaLampSteel=new T.MeshStandardMaterial({color:0x71808a,metalness:.58,roughness:.42}),ilhaLensMat=new T.MeshStandardMaterial({color:0xffe1a0,emissive:0xffbd63,emissiveIntensity:1.15,roughness:.32});const ilhaPoleGeo=new T.CylinderGeometry(.15,.23,7,10);ilhaPoleGeo.translate(0,3.5,0);const ilhaArmGeo=new T.BoxGeometry(2.05,.14,.14);ilhaArmGeo.translate(1.02,6.27,0);const ilhaHeadGeo=new T.BoxGeometry(.92,.20,.46);ilhaHeadGeo.translate(1.86,6.22,0);const ilhaPrismGeo=new T.BoxGeometry(.55,.045,.32);ilhaPrismGeo.translate(1.86,6.105,0);
+buildNewCityIsland('anjos',ANJOS_BOUNDS,7,.14,'CORREDOR DOS ANJOS',0xffb020,false);
+/* Vale Divino: sudoeste, natureza (mais parques, animais, lago, mirante, fonte, capela) */
+buildNewCityIsland('vale',VALE_BOUNDS,23,.38,'VALE DIVINO',0x7fe0c8,true);
